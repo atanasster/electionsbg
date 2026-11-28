@@ -782,6 +782,29 @@ const PEER_INDICATORS_ANNUAL: AnnualPeerIndicatorConfig[] = [
       "https://ec.europa.eu/eurostat/databrowser/view/earn_nt_taxwedge/default/table",
     minYears: 8,
   },
+  // Private debt by sector (MIP definition: consolidated loans + debt
+  // securities, % of GDP). Eurostat publishes EU27_2020 directly. Direction
+  // "none" on the taxWedge precedent: low private debt is both "less
+  // leveraged" and "less credit reaching households and firms", so a rank
+  // pill would editorialise.
+  {
+    key: "householdDebt",
+    dataset: "tipspd22",
+    query: { unit: "PC_GDP" },
+    direction: "none",
+    sourceUrl:
+      "https://ec.europa.eu/eurostat/databrowser/view/tipspd22/default/table",
+    minYears: 8,
+  },
+  {
+    key: "corporateDebt",
+    dataset: "tipspd30",
+    query: { unit: "PC_GDP" },
+    direction: "none",
+    sourceUrl:
+      "https://ec.europa.eu/eurostat/databrowser/view/tipspd30/default/table",
+    minYears: 8,
+  },
   {
     key: "digitalSkills",
     dataset: "isoc_sk_dskl_i21",

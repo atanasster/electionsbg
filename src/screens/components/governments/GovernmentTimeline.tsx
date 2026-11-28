@@ -147,6 +147,10 @@ const SERIES_COLORS: Record<MacroIndicatorKey, string> = {
   compensationPerEmployee: "#b45309",
   priceIndex: "#9f1239",
   taxWedge: "#7c3aed",
+  // private debt by sector — warm for households, cool for firms, both
+  // distinct from govDebt's cyan on the same page
+  householdDebt: "#db2777",
+  corporateDebt: "#4f46e5",
   // sentiment (different scales — own chart)
   consumerConfidence: "#38bdf8",
   economicSentiment: "#4f46e5",

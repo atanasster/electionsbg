@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-28T06:00:53.922Z",
+  "fetchedAt": "2026-11-28T13:16:24.441Z",
   "source": {
     "name": "Eurostat",
     "dataset": "gov_10a_main",
@@ -32680,6 +32680,1008 @@
       },
       "latestDistribution": null
     },
+    "householdDebt": {
+      "cadence": "annual",
+      "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/view/tipspd22/default/table",
+      "dataset": "tipspd22",
+      "direction": "none",
+      "series": {
+        "BG": [
+          {
+            "year": 2010,
+            "period": "2010",
+            "value": 28.6
+          },
+          {
+            "year": 2011,
+            "period": "2011",
+            "value": 26.4
+          },
+          {
+            "year": 2012,
+            "period": "2012",
+            "value": 25.4
+          },
+          {
+            "year": 2013,
+            "period": "2013",
+            "value": 25.5
+          },
+          {
+            "year": 2014,
+            "period": "2014",
+            "value": 25.1
+          },
+          {
+            "year": 2015,
+            "period": "2015",
+            "value": 23.2
+          },
+          {
+            "year": 2016,
+            "period": "2016",
+            "value": 22.6
+          },
+          {
+            "year": 2017,
+            "period": "2017",
+            "value": 22.6
+          },
+          {
+            "year": 2018,
+            "period": "2018",
+            "value": 23
+          },
+          {
+            "year": 2019,
+            "period": "2019",
+            "value": 23.1
+          },
+          {
+            "year": 2020,
+            "period": "2020",
+            "value": 24.1
+          },
+          {
+            "year": 2021,
+            "period": "2021",
+            "value": 23.7
+          },
+          {
+            "year": 2022,
+            "period": "2022",
+            "value": 22.3
+          },
+          {
+            "year": 2023,
+            "period": "2023",
+            "value": 23.4
+          },
+          {
+            "year": 2024,
+            "period": "2024",
+            "value": 25.5
+          },
+          {
+            "year": 2025,
+            "period": "2025",
+            "value": 28.1
+          }
+        ],
+        "EU27_2020": [
+          {
+            "year": 2010,
+            "period": "2010",
+            "value": 62.9
+          },
+          {
+            "year": 2011,
+            "period": "2011",
+            "value": 61.8
+          },
+          {
+            "year": 2012,
+            "period": "2012",
+            "value": 61.8
+          },
+          {
+            "year": 2013,
+            "period": "2013",
+            "value": 61
+          },
+          {
+            "year": 2014,
+            "period": "2014",
+            "value": 59.7
+          },
+          {
+            "year": 2015,
+            "period": "2015",
+            "value": 58.4
+          },
+          {
+            "year": 2016,
+            "period": "2016",
+            "value": 58
+          },
+          {
+            "year": 2017,
+            "period": "2017",
+            "value": 57.3
+          },
+          {
+            "year": 2018,
+            "period": "2018",
+            "value": 56.9
+          },
+          {
+            "year": 2019,
+            "period": "2019",
+            "value": 56.6
+          },
+          {
+            "year": 2020,
+            "period": "2020",
+            "value": 60.7
+          },
+          {
+            "year": 2021,
+            "period": "2021",
+            "value": 58.1
+          },
+          {
+            "year": 2022,
+            "period": "2022",
+            "value": 54.6
+          },
+          {
+            "year": 2023,
+            "period": "2023",
+            "value": 51.4
+          },
+          {
+            "year": 2024,
+            "period": "2024",
+            "value": 49.6
+          },
+          {
+            "year": 2025,
+            "period": "2025",
+            "value": 49.2
+          }
+        ],
+        "RO": [
+          {
+            "year": 2010,
+            "period": "2010",
+            "value": 22.2
+          },
+          {
+            "year": 2011,
+            "period": "2011",
+            "value": 20.7
+          },
+          {
+            "year": 2012,
+            "period": "2012",
+            "value": 19.7
+          },
+          {
+            "year": 2013,
+            "period": "2013",
+            "value": 19.3
+          },
+          {
+            "year": 2014,
+            "period": "2014",
+            "value": 18
+          },
+          {
+            "year": 2015,
+            "period": "2015",
+            "value": 17.4
+          },
+          {
+            "year": 2016,
+            "period": "2016",
+            "value": 17
+          },
+          {
+            "year": 2017,
+            "period": "2017",
+            "value": 16.3
+          },
+          {
+            "year": 2018,
+            "period": "2018",
+            "value": 15.8
+          },
+          {
+            "year": 2019,
+            "period": "2019",
+            "value": 15.5
+          },
+          {
+            "year": 2020,
+            "period": "2020",
+            "value": 16.2
+          },
+          {
+            "year": 2021,
+            "period": "2021",
+            "value": 15.9
+          },
+          {
+            "year": 2022,
+            "period": "2022",
+            "value": 14.2
+          },
+          {
+            "year": 2023,
+            "period": "2023",
+            "value": 12.7
+          },
+          {
+            "year": 2024,
+            "period": "2024",
+            "value": 12.4
+          },
+          {
+            "year": 2025,
+            "period": "2025",
+            "value": 12.4
+          }
+        ],
+        "GR": [
+          {
+            "year": 2010,
+            "period": "2010",
+            "value": 62.2
+          },
+          {
+            "year": 2011,
+            "period": "2011",
+            "value": 65.3
+          },
+          {
+            "year": 2012,
+            "period": "2012",
+            "value": 67
+          },
+          {
+            "year": 2013,
+            "period": "2013",
+            "value": 66.8
+          },
+          {
+            "year": 2014,
+            "period": "2014",
+            "value": 65
+          },
+          {
+            "year": 2015,
+            "period": "2015",
+            "value": 63.2
+          },
+          {
+            "year": 2016,
+            "period": "2016",
+            "value": 61.3
+          },
+          {
+            "year": 2017,
+            "period": "2017",
+            "value": 58.2
+          },
+          {
+            "year": 2018,
+            "period": "2018",
+            "value": 58.5
+          },
+          {
+            "year": 2019,
+            "period": "2019",
+            "value": 55.4
+          },
+          {
+            "year": 2020,
+            "period": "2020",
+            "value": 58.7
+          },
+          {
+            "year": 2021,
+            "period": "2021",
+            "value": 54.6
+          },
+          {
+            "year": 2022,
+            "period": "2022",
+            "value": 45.1
+          },
+          {
+            "year": 2023,
+            "period": "2023",
+            "value": 40.8
+          },
+          {
+            "year": 2024,
+            "period": "2024",
+            "value": 38.8
+          },
+          {
+            "year": 2025,
+            "period": "2025",
+            "value": 37.8
+          }
+        ],
+        "HU": [
+          {
+            "year": 2010,
+            "period": "2010",
+            "value": 39.7
+          },
+          {
+            "year": 2011,
+            "period": "2011",
+            "value": 37.8
+          },
+          {
+            "year": 2012,
+            "period": "2012",
+            "value": 32
+          },
+          {
+            "year": 2013,
+            "period": "2013",
+            "value": 28.5
+          },
+          {
+            "year": 2014,
+            "period": "2014",
+            "value": 25.9
+          },
+          {
+            "year": 2015,
+            "period": "2015",
+            "value": 21.4
+          },
+          {
+            "year": 2016,
+            "period": "2016",
+            "value": 20.3
+          },
+          {
+            "year": 2017,
+            "period": "2017",
+            "value": 18.8
+          },
+          {
+            "year": 2018,
+            "period": "2018",
+            "value": 17.8
+          },
+          {
+            "year": 2019,
+            "period": "2019",
+            "value": 18.4
+          },
+          {
+            "year": 2020,
+            "period": "2020",
+            "value": 20.7
+          },
+          {
+            "year": 2021,
+            "period": "2021",
+            "value": 20.9
+          },
+          {
+            "year": 2022,
+            "period": "2022",
+            "value": 18.7
+          },
+          {
+            "year": 2023,
+            "period": "2023",
+            "value": 16.9
+          },
+          {
+            "year": 2024,
+            "period": "2024",
+            "value": 17.2
+          },
+          {
+            "year": 2025,
+            "period": "2025",
+            "value": 18.1
+          }
+        ],
+        "HR": [
+          {
+            "year": 2010,
+            "period": "2010",
+            "value": 42.2
+          },
+          {
+            "year": 2011,
+            "period": "2011",
+            "value": 41.7
+          },
+          {
+            "year": 2012,
+            "period": "2012",
+            "value": 41.5
+          },
+          {
+            "year": 2013,
+            "period": "2013",
+            "value": 40.5
+          },
+          {
+            "year": 2014,
+            "period": "2014",
+            "value": 40.6
+          },
+          {
+            "year": 2015,
+            "period": "2015",
+            "value": 38.8
+          },
+          {
+            "year": 2016,
+            "period": "2016",
+            "value": 35.7
+          },
+          {
+            "year": 2017,
+            "period": "2017",
+            "value": 34.7
+          },
+          {
+            "year": 2018,
+            "period": "2018",
+            "value": 34.4
+          },
+          {
+            "year": 2019,
+            "period": "2019",
+            "value": 34.9
+          },
+          {
+            "year": 2020,
+            "period": "2020",
+            "value": 38.6
+          },
+          {
+            "year": 2021,
+            "period": "2021",
+            "value": 34.7
+          },
+          {
+            "year": 2022,
+            "period": "2022",
+            "value": 31.5
+          },
+          {
+            "year": 2023,
+            "period": "2023",
+            "value": 29.4
+          },
+          {
+            "year": 2024,
+            "period": "2024",
+            "value": 29.7
+          },
+          {
+            "year": 2025,
+            "period": "2025",
+            "value": 31
+          }
+        ]
+      },
+      "latestDistribution": null
+    },
+    "corporateDebt": {
+      "cadence": "annual",
+      "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/view/tipspd30/default/table",
+      "dataset": "tipspd30",
+      "direction": "none",
+      "series": {
+        "BG": [
+          {
+            "year": 2010,
+            "period": "2010",
+            "value": 107.8
+          },
+          {
+            "year": 2011,
+            "period": "2011",
+            "value": 102
+          },
+          {
+            "year": 2012,
+            "period": "2012",
+            "value": 102.3
+          },
+          {
+            "year": 2013,
+            "period": "2013",
+            "value": 104.6
+          },
+          {
+            "year": 2014,
+            "period": "2014",
+            "value": 100.1
+          },
+          {
+            "year": 2015,
+            "period": "2015",
+            "value": 85.5
+          },
+          {
+            "year": 2016,
+            "period": "2016",
+            "value": 81.3
+          },
+          {
+            "year": 2017,
+            "period": "2017",
+            "value": 76.2
+          },
+          {
+            "year": 2018,
+            "period": "2018",
+            "value": 72.2
+          },
+          {
+            "year": 2019,
+            "period": "2019",
+            "value": 68.2
+          },
+          {
+            "year": 2020,
+            "period": "2020",
+            "value": 66.5
+          },
+          {
+            "year": 2021,
+            "period": "2021",
+            "value": 59.2
+          },
+          {
+            "year": 2022,
+            "period": "2022",
+            "value": 50.4
+          },
+          {
+            "year": 2023,
+            "period": "2023",
+            "value": 47.8
+          },
+          {
+            "year": 2024,
+            "period": "2024",
+            "value": 45.7
+          },
+          {
+            "year": 2025,
+            "period": "2025",
+            "value": 45.1
+          }
+        ],
+        "EU27_2020": [
+          {
+            "year": 2010,
+            "period": "2010",
+            "value": 82.9
+          },
+          {
+            "year": 2011,
+            "period": "2011",
+            "value": 82.8
+          },
+          {
+            "year": 2012,
+            "period": "2012",
+            "value": 84
+          },
+          {
+            "year": 2013,
+            "period": "2013",
+            "value": 82.6
+          },
+          {
+            "year": 2014,
+            "period": "2014",
+            "value": 81.9
+          },
+          {
+            "year": 2015,
+            "period": "2015",
+            "value": 82.8
+          },
+          {
+            "year": 2016,
+            "period": "2016",
+            "value": 82.4
+          },
+          {
+            "year": 2017,
+            "period": "2017",
+            "value": 80.4
+          },
+          {
+            "year": 2018,
+            "period": "2018",
+            "value": 79.2
+          },
+          {
+            "year": 2019,
+            "period": "2019",
+            "value": 79
+          },
+          {
+            "year": 2020,
+            "period": "2020",
+            "value": 85.9
+          },
+          {
+            "year": 2021,
+            "period": "2021",
+            "value": 83.2
+          },
+          {
+            "year": 2022,
+            "period": "2022",
+            "value": 78.2
+          },
+          {
+            "year": 2023,
+            "period": "2023",
+            "value": 74.1
+          },
+          {
+            "year": 2024,
+            "period": "2024",
+            "value": 71.7
+          },
+          {
+            "year": 2025,
+            "period": "2025",
+            "value": 70.2
+          }
+        ],
+        "RO": [
+          {
+            "year": 2010,
+            "period": "2010",
+            "value": 50.8
+          },
+          {
+            "year": 2011,
+            "period": "2011",
+            "value": 49.6
+          },
+          {
+            "year": 2012,
+            "period": "2012",
+            "value": 49.3
+          },
+          {
+            "year": 2013,
+            "period": "2013",
+            "value": 48
+          },
+          {
+            "year": 2014,
+            "period": "2014",
+            "value": 44.1
+          },
+          {
+            "year": 2015,
+            "period": "2015",
+            "value": 40.8
+          },
+          {
+            "year": 2016,
+            "period": "2016",
+            "value": 37.7
+          },
+          {
+            "year": 2017,
+            "period": "2017",
+            "value": 35.1
+          },
+          {
+            "year": 2018,
+            "period": "2018",
+            "value": 31.7
+          },
+          {
+            "year": 2019,
+            "period": "2019",
+            "value": 31.6
+          },
+          {
+            "year": 2020,
+            "period": "2020",
+            "value": 32.3
+          },
+          {
+            "year": 2021,
+            "period": "2021",
+            "value": 32.3
+          },
+          {
+            "year": 2022,
+            "period": "2022",
+            "value": 30.2
+          },
+          {
+            "year": 2023,
+            "period": "2023",
+            "value": 28.5
+          },
+          {
+            "year": 2024,
+            "period": "2024",
+            "value": 27.6
+          },
+          {
+            "year": 2025,
+            "period": "2025",
+            "value": 27.7
+          }
+        ],
+        "GR": [
+          {
+            "year": 2010,
+            "period": "2010",
+            "value": 67.8
+          },
+          {
+            "year": 2011,
+            "period": "2011",
+            "value": 67.8
+          },
+          {
+            "year": 2012,
+            "period": "2012",
+            "value": 70.1
+          },
+          {
+            "year": 2013,
+            "period": "2013",
+            "value": 68
+          },
+          {
+            "year": 2014,
+            "period": "2014",
+            "value": 68.7
+          },
+          {
+            "year": 2015,
+            "period": "2015",
+            "value": 67
+          },
+          {
+            "year": 2016,
+            "period": "2016",
+            "value": 66.1
+          },
+          {
+            "year": 2017,
+            "period": "2017",
+            "value": 62.3
+          },
+          {
+            "year": 2018,
+            "period": "2018",
+            "value": 60.3
+          },
+          {
+            "year": 2019,
+            "period": "2019",
+            "value": 54.3
+          },
+          {
+            "year": 2020,
+            "period": "2020",
+            "value": 65
+          },
+          {
+            "year": 2021,
+            "period": "2021",
+            "value": 65.4
+          },
+          {
+            "year": 2022,
+            "period": "2022",
+            "value": 54.7
+          },
+          {
+            "year": 2023,
+            "period": "2023",
+            "value": 53
+          },
+          {
+            "year": 2024,
+            "period": "2024",
+            "value": 56.8
+          },
+          {
+            "year": 2025,
+            "period": "2025",
+            "value": 59.7
+          }
+        ],
+        "HU": [
+          {
+            "year": 2010,
+            "period": "2010",
+            "value": 75.3
+          },
+          {
+            "year": 2011,
+            "period": "2011",
+            "value": 76.7
+          },
+          {
+            "year": 2012,
+            "period": "2012",
+            "value": 70.2
+          },
+          {
+            "year": 2013,
+            "period": "2013",
+            "value": 67.3
+          },
+          {
+            "year": 2014,
+            "period": "2014",
+            "value": 65.5
+          },
+          {
+            "year": 2015,
+            "period": "2015",
+            "value": 62.4
+          },
+          {
+            "year": 2016,
+            "period": "2016",
+            "value": 56.3
+          },
+          {
+            "year": 2017,
+            "period": "2017",
+            "value": 51.2
+          },
+          {
+            "year": 2018,
+            "period": "2018",
+            "value": 50.9
+          },
+          {
+            "year": 2019,
+            "period": "2019",
+            "value": 48.8
+          },
+          {
+            "year": 2020,
+            "period": "2020",
+            "value": 55.8
+          },
+          {
+            "year": 2021,
+            "period": "2021",
+            "value": 61.3
+          },
+          {
+            "year": 2022,
+            "period": "2022",
+            "value": 63.2
+          },
+          {
+            "year": 2023,
+            "period": "2023",
+            "value": 55.9
+          },
+          {
+            "year": 2024,
+            "period": "2024",
+            "value": 56.5
+          },
+          {
+            "year": 2025,
+            "period": "2025",
+            "value": 52.2
+          }
+        ],
+        "HR": [
+          {
+            "year": 2010,
+            "period": "2010",
+            "value": 80.5
+          },
+          {
+            "year": 2011,
+            "period": "2011",
+            "value": 78.3
+          },
+          {
+            "year": 2012,
+            "period": "2012",
+            "value": 76.2
+          },
+          {
+            "year": 2013,
+            "period": "2013",
+            "value": 75
+          },
+          {
+            "year": 2014,
+            "period": "2014",
+            "value": 75.6
+          },
+          {
+            "year": 2015,
+            "period": "2015",
+            "value": 72.5
+          },
+          {
+            "year": 2016,
+            "period": "2016",
+            "value": 68.2
+          },
+          {
+            "year": 2017,
+            "period": "2017",
+            "value": 62.8
+          },
+          {
+            "year": 2018,
+            "period": "2018",
+            "value": 58.8
+          },
+          {
+            "year": 2019,
+            "period": "2019",
+            "value": 54.4
+          },
+          {
+            "year": 2020,
+            "period": "2020",
+            "value": 58.8
+          },
+          {
+            "year": 2021,
+            "period": "2021",
+            "value": 51.9
+          },
+          {
+            "year": 2022,
+            "period": "2022",
+            "value": 47.7
+          },
+          {
+            "year": 2023,
+            "period": "2023",
+            "value": 41.8
+          },
+          {
+            "year": 2024,
+            "period": "2024",
+            "value": 41.2
+          },
+          {
+            "year": 2025,
+            "period": "2025",
+            "value": 40.4
+          }
+        ]
+      },
+      "latestDistribution": null
+    },
     "digitalSkills": {
       "cadence": "annual",
       "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/view/isoc_sk_dskl_i21/default/table",
@@ -32801,7 +33803,7 @@
     }
   },
   "wgi": {
-    "fetchedAt": "2026-11-28T06:00:53.917Z",
+    "fetchedAt": "2026-11-28T13:16:24.427Z",
     "latestYear": 2025,
     "source": {
       "name": "World Bank — Worldwide Governance Indicators",

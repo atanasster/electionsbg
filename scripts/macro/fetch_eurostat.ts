@@ -1078,6 +1078,42 @@ const EUROSTAT_INDICATORS: EurostatIndicator[] = [
     titleEn: "Tax wedge on labour costs",
     titleBg: "Данъчна тежест върху труда",
   },
+  // Private debt by sector — the two arms gov_10q_ggdebt does not cover, so
+  // "how indebted is the economy" is answerable beside the state's own debt.
+  // Eurostat's MIP private-debt definition: CONSOLIDATED loans + debt
+  // securities (F3+F4), % of GDP — published ready-made per sector, so never
+  // derived here from nasa_10_f_bs. ⚠️ The basis differs from govDebt
+  // (Maastricht gross debt also counts deposits, F2), so the three can be
+  // set side by side but a sum is a reader's construction, not a published
+  // total. NFC debt includes cross-border intra-group loans, which is a large
+  // share in an FDI-heavy economy like Bulgaria's.
+  {
+    source: "eurostat",
+    key: "householdDebt",
+    dataset: "tipspd22",
+    query: { geo: "BG", unit: "PC_GDP", freq: "A" },
+    cadence: "annual",
+    sourceUrl:
+      "https://ec.europa.eu/eurostat/databrowser/view/tipspd22/default/table",
+    unitLabelEn: "% of GDP (consolidated loans + debt securities, incl. NPISH)",
+    unitLabelBg:
+      "% от БВП (консолидирани заеми и дългови ценни книжа, вкл. НТООД)",
+    titleEn: "Household debt",
+    titleBg: "Дълг на домакинствата",
+  },
+  {
+    source: "eurostat",
+    key: "corporateDebt",
+    dataset: "tipspd30",
+    query: { geo: "BG", unit: "PC_GDP", freq: "A" },
+    cadence: "annual",
+    sourceUrl:
+      "https://ec.europa.eu/eurostat/databrowser/view/tipspd30/default/table",
+    unitLabelEn: "% of GDP (consolidated loans + debt securities)",
+    unitLabelBg: "% от БВП (консолидирани заеми и дългови ценни книжа)",
+    titleEn: "Non-financial corporate debt",
+    titleBg: "Дълг на нефинансовите предприятия",
+  },
 ];
 
 const WORLD_BANK_INDICATORS: WorldBankIndicator[] = [

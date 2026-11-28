@@ -23,6 +23,7 @@ import type { MacroIndicatorKey } from "@/data/macro/useMacro";
 import { DebtEmissionsTable } from "@/screens/components/governments/DebtEmissionsTable";
 import { xDomainFor } from "@/screens/components/governments/governmentTimelineUtils";
 import { PeerSnapshotTable } from "@/screens/components/macro/PeerSnapshotTable";
+import { PeerSnapshotStripAnnual } from "@/screens/components/macro/PeerSnapshotStripAnnual";
 import { FdiMonthlyTile } from "@/screens/components/macro/FdiMonthlyTile";
 import { MunicipalCommitmentsTile } from "@/screens/components/macro/MunicipalCommitmentsTile";
 import {
@@ -31,6 +32,14 @@ import {
   SectionAsOf,
 } from "./indicatorsShared";
 import { pickAtOrBefore } from "@/data/macro/kpiSelectors";
+
+// Private debt by sector — annual, % of GDP, on a DIFFERENT basis from
+// govDebt (consolidated loans + debt securities vs Maastricht gross debt), so
+// it gets its own chart rather than two more lines on the fiscal one.
+const PRIVATE_DEBT_KEYS: MacroIndicatorKey[] = [
+  "householdDebt",
+  "corporateDebt",
+];
 
 const FISCAL_INDICATOR_KEYS: MacroIndicatorKey[] = [
   "govDebt",
@@ -210,6 +219,61 @@ export const IndicatorsFiscalScreen = () => {
           height={320}
           peerOverlay={peerOverlay}
           peerCompareEnabled={compare}
+        />
+      </section>
+
+      <section id="private-debt" className="mb-10 scroll-mt-20">
+        <h2 className="text-lg font-semibold mb-3">
+          {t("indicators_private_debt")}
+        </h2>
+        <p className="text-xs text-muted-foreground mb-3 max-w-3xl">
+          {t("indicators_private_debt_explainer")}
+        </p>
+        <ChartSources
+          prefix={t("governments_chart_sources_prefix")}
+          sources={[
+            {
+              href: "https://ec.europa.eu/eurostat/databrowser/view/tipspd22/default/table",
+              label:
+                "Eurostat tipspd22 (household debt, consolidated, % of GDP)",
+            },
+            {
+              href: "https://ec.europa.eu/eurostat/databrowser/view/tipspd30/default/table",
+              label:
+                "Eurostat tipspd30 (non-financial corporate debt, consolidated, % of GDP)",
+            },
+          ]}
+        />
+        {/* Annual peers ride strips, not ghost-lines: `peerOverlay` reads the
+            QUARTERLY block and these land in `indicatorsAnnual` — the same
+            arrangement as the tax wedge on /indicators/economy. The strip has
+            no title of its own, so each is labelled here. */}
+        {compare &&
+          PRIVATE_DEBT_KEYS.map((key) => (
+            <div key={key} className="mb-2">
+              <div className="text-xs font-medium text-muted-foreground">
+                {
+                  macro?.indicators?.[key]?.[
+                    lang === "bg" ? "titleBg" : "titleEn"
+                  ]
+                }
+              </div>
+              <PeerSnapshotStripAnnual
+                indicatorKey={key}
+                formatValue={(v) =>
+                  `${v.toFixed(1).replace(".", lang === "bg" ? "," : ".")}%`
+                }
+              />
+            </div>
+          ))}
+        <GovernmentTimeline
+          governments={governments}
+          macro={macro}
+          macroPending={macroPending}
+          indicatorKeys={PRIVATE_DEBT_KEYS}
+          yAxisFormatter={(v) => `${v}%`}
+          unitFormatter={(_k, v) => `${v.toFixed(1)}%`}
+          height={260}
         />
       </section>
 

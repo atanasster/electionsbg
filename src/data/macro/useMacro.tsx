@@ -75,6 +75,11 @@ export type MacroIndicatorKey =
   // annual). A FIXED standardised case (single, no children, 67% of average
   // earnings), not the average worker — see its unitLabel.
   | "taxWedge"
+  // Eurostat — private debt by sector (tipspd22 / tipspd30, annual, % GDP,
+  // consolidated loans + debt securities). A different basis from govDebt
+  // (Maastricht gross debt) — see fetch_eurostat.ts.
+  | "householdDebt"
+  | "corporateDebt"
   // Eurostat — social (quarterly / annual)
   | "youthUnemployment"
   | "housePricesYoY"

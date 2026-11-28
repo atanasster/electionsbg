@@ -213,6 +213,17 @@ const DATASETS: { code: string; query: string }[] = [
     code: "earn_nt_taxwedge",
     query: "geo=BG&unit=RT&freq=A",
   },
+  // Household + non-financial-corporate debt (tipspd22 / tipspd30, annual,
+  // % of GDP) — the private-debt arms on /indicators/fiscal. They ride the
+  // financial-accounts calendar, not the quarterly GFS one gov_10q_ggdebt does.
+  {
+    code: "tipspd22",
+    query: "geo=BG&unit=PC_GDP&freq=A",
+  },
+  {
+    code: "tipspd30",
+    query: "geo=BG&unit=PC_GDP&freq=A",
+  },
 ];
 
 const buildUrl = (code: string, query: string): string =>
