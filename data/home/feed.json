@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-11-27T23:59:59.999Z",
+  "computedAt": "2026-11-28T23:59:59.999Z",
   "windowDays": 30,
   "events": [
     {
@@ -8,8 +8,8 @@
       "id": "prices:promotion:500g-pasirani-domati-the-chefs",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-11-27T00:00:00.000Z",
-      "firstSeenAt": "2026-11-27T00:00:00.000Z",
+      "occurredAt": "2026-11-28T00:00:00.000Z",
+      "firstSeenAt": "2026-11-28T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -41,8 +41,8 @@
       "id": "prices:promotion:limoni",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-11-27T00:00:00.000Z",
-      "firstSeenAt": "2026-11-27T00:00:00.000Z",
+      "occurredAt": "2026-11-28T00:00:00.000Z",
+      "firstSeenAt": "2026-11-28T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -197,11 +197,11 @@
     },
     {
       "schemaVersion": 1,
-      "id": "prices:promotion:morkovi",
+      "id": "prices:promotion:krave-maslo-frensko-monarch-250-g",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-11-27T00:00:00.000Z",
-      "firstSeenAt": "2026-11-27T00:00:00.000Z",
+      "occurredAt": "2026-11-28T00:00:00.000Z",
+      "firstSeenAt": "2026-11-28T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -214,18 +214,18 @@
         "complete": false,
         "noteKey": "home_coverage_prices_partial"
       },
-      "route": "/product/morkovi",
+      "route": "/product/krave-maslo-frensko-monarch-250-g",
       "factKey": "home_fact_promotion",
       "factArgs": {
-        "title": "МОРКОВИ",
-        "pct": 51,
-        "promoEur": "0.49",
-        "regularEur": "0.99",
-        "chains": 6
+        "title": "КРАВЕ МАСЛО ФРЕНСКО MONARCH 250 Г",
+        "pct": 50,
+        "promoEur": "2.09",
+        "regularEur": "4.18",
+        "chains": 2
       },
       "backfill": false,
       "verification": "automatic",
-      "materiality": 0.7285714285714285,
+      "materiality": 0.7142857142857143,
       "actionability": 0.85
     },
     {
@@ -512,34 +512,35 @@
     },
     {
       "schemaVersion": 1,
-      "id": "prices:basket_moved:2026-10-29",
-      "kind": "basket_moved",
-      "category": "prices",
-      "occurredAt": "2026-10-29T00:00:00.000Z",
-      "firstSeenAt": "2026-10-29T00:00:00.000Z",
+      "id": "council:resolution:VTR01-2026-prot49-r1162",
+      "kind": "council_resolution",
+      "category": "local",
+      "occurredAt": "2026-11-05T00:00:00.000Z",
+      "firstSeenAt": "2026-11-05T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
-        "level": "national"
+        "level": "municipality",
+        "id": "VTR01"
       },
       "source": {
-        "id": "prices_grid",
-        "labelKey": "home_source_prices"
+        "id": "council_minutes",
+        "labelKey": "home_source_council"
       },
       "coverage": {
         "complete": false,
-        "noteKey": "home_coverage_prices_partial"
+        "noteKey": "home_coverage_council_partial"
       },
-      "route": "/consumption",
-      "factKey": "home_fact_basket_up",
+      "route": "/council/resolution/VTR01-2026-prot49-r1162",
+      "factKey": "home_fact_council_resolution",
       "factArgs": {
-        "pct": "2.8",
-        "costEur": "15.51",
-        "days": 7
+        "title": "Проектобюджет за 2027 година и актуализирана бюджетна прогноза на Община Велико Търново за периода 2028-2029 година на п",
+        "council": "VTR01",
+        "number": "1162"
       },
       "backfill": false,
       "verification": "automatic",
-      "materiality": 0.69575,
-      "actionability": 0.5
+      "materiality": 0.55,
+      "actionability": 0.3
     },
     {
       "schemaVersion": 1,
@@ -796,38 +797,6 @@
       "verification": "automatic",
       "materiality": 0.2,
       "actionability": 0.3
-    },
-    {
-      "schemaVersion": 1,
-      "id": "council:resolution:PDV01-2026-prot18-r430",
-      "kind": "council_resolution",
-      "category": "local",
-      "occurredAt": "2026-11-12T00:00:00.000Z",
-      "firstSeenAt": "2026-11-12T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "municipality",
-        "id": "PDV01"
-      },
-      "source": {
-        "id": "council_minutes",
-        "labelKey": "home_source_council"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_council_partial"
-      },
-      "route": "/council/resolution/PDV01-2026-prot18-r430",
-      "factKey": "home_fact_council_resolution",
-      "factArgs": {
-        "title": "Вземане на решение за продажба на недвижим имот – частна общинска собственост, находящ се в гр. Пловдив, ЖР „Тракия“, бл",
-        "council": "PDV01",
-        "number": "430"
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.2,
-      "actionability": 0.3
     }
   ],
   "sourceCoverage": {
@@ -878,8 +847,8 @@
     },
     "prices": {
       "available": true,
-      "asOf": "2026-11-27",
-      "observedAt": "2026-11-27",
+      "asOf": "2026-11-28",
+      "observedAt": "2026-11-28",
       "staleAfterDays": 5,
       "stale": false
     }
