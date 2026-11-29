@@ -1,0 +1,621 @@
+{
+  "schema": 1,
+  "session": "20261129T054406Z-df6f",
+  "kind": "ingest",
+  "startedAt": "2026-11-29T05:50:48.988Z",
+  "git": {
+    "shaStart": "b23c0b83f94d29bd9e49509fe1a6bd2ff3a12d38",
+    "shaEnd": "a03f60d9e47381a53dd0096059be284c9e25435f"
+  },
+  "env": {
+    "egress:bg": {
+      "ok": true,
+      "detail": "exit IP country US — met through the BG proxy mac:8118; КЗК, АСП and ГИТ answer only a Bulgarian exit"
+    },
+    "reach:gov-hosts": {
+      "ok": true,
+      "detail": "www.parliament.bg, www.mod.bg answer (exit US)"
+    },
+    "pg-local": {
+      "ok": true,
+      "detail": "docker Postgres answers SELECT 1 on 127.0.0.1:5433"
+    },
+    "headed": {
+      "ok": true,
+      "detail": "a display is available for headed Playwright"
+    },
+    "drive:prices": {
+      "ok": false,
+      "detail": "raw_data/prices → /Volumes/Storage/data-bg/raw_data/prices: the link's target is not reachable — mount the external drive"
+    },
+    "tr-state": {
+      "ok": true,
+      "detail": "raw_data/tr/state.sqlite present"
+    },
+    "bin:pdftotext": {
+      "ok": true,
+      "detail": "pdftotext on PATH"
+    },
+    "bin:unzip": {
+      "ok": true,
+      "detail": "unzip on PATH"
+    },
+    "gemini": {
+      "ok": true,
+      "detail": "GEMINI_API_KEY is set"
+    },
+    "proxy": {
+      "ok": true,
+      "detail": "Cloud SQL proxy answers SELECT 1 on 127.0.0.1:5434"
+    },
+    "bin:gsutil": {
+      "ok": true,
+      "detail": "gsutil on PATH"
+    },
+    "git": {
+      "ok": true,
+      "detail": "on main; 1 tracked file(s) under data/ with uncommitted changes"
+    },
+    "lock": {
+      "ok": true,
+      "detail": "held by this run (session 20261129T054406Z-df6f)"
+    },
+    "pending-manifest": {
+      "ok": true,
+      "detail": "no unpublished manifest"
+    },
+    "pg-shm": {
+      "ok": true,
+      "detail": "Postgres /dev/shm is 1024 MB"
+    },
+    "disk": {
+      "ok": true,
+      "detail": "repo volume 14.3 GB free (min 10); Docker VM 41.5 GB free (min 8; `docker builder prune -af` frees space)"
+    }
+  },
+  "units": [
+    {
+      "id": "watcher",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 1,
+          "id": "watch",
+          "command": "pnpm run watch",
+          "phase": "plan",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 398890,
+          "medianMs": 196825,
+          "log": "logs/pipeline/20261129T054406Z-df6f/001-watch.log"
+        }
+      ],
+      "gates": [],
+      "summary": "7 changed, 97 skipped, 39 unchanged"
+    },
+    {
+      "id": "tr-daily-refresh",
+      "status": "ok",
+      "sources": [
+        "egov_commerce"
+      ],
+      "steps": [
+        {
+          "seq": 2,
+          "id": "tr:daily-refresh › tsx ./scripts/declarations/tr/daily_refresh.ts",
+          "command": "tsx ./scripts/declarations/tr/daily_refresh.ts",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 192510,
+          "medianMs": 459605,
+          "log": "logs/pipeline/20261129T054406Z-df6f/002-tr_daily-refresh_tsx_._scripts_declarations_tr_daily_refresh.ts.log",
+          "chainOf": "tr:daily-refresh"
+        },
+        {
+          "seq": 3,
+          "id": "tr:daily-refresh › db:pg:up",
+          "command": "pnpm run db:pg:up",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 566,
+          "medianMs": 658,
+          "log": "logs/pipeline/20261129T054406Z-df6f/003-tr_daily-refresh_db_pg_up.log",
+          "chainOf": "tr:daily-refresh"
+        },
+        {
+          "seq": 4,
+          "id": "tr:daily-refresh › db:load:tr:pg",
+          "command": "pnpm run db:load:tr:pg",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 183237,
+          "medianMs": 192287.5,
+          "log": "logs/pipeline/20261129T054406Z-df6f/004-tr_daily-refresh_db_load_tr_pg.log",
+          "chainOf": "tr:daily-refresh"
+        },
+        {
+          "seq": 5,
+          "id": "tr:daily-refresh › db:load:cr-founding:pg",
+          "command": "pnpm run db:load:cr-founding:pg",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 529,
+          "medianMs": 802,
+          "log": "logs/pipeline/20261129T054406Z-df6f/005-tr_daily-refresh_db_load_cr-founding_pg.log",
+          "chainOf": "tr:daily-refresh"
+        },
+        {
+          "seq": 6,
+          "id": "tr:daily-refresh › db:load:cr-nkid:pg",
+          "command": "pnpm run db:load:cr-nkid:pg",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 307,
+          "medianMs": 1204,
+          "log": "logs/pipeline/20261129T054406Z-df6f/006-tr_daily-refresh_db_load_cr-nkid_pg.log",
+          "chainOf": "tr:daily-refresh"
+        },
+        {
+          "seq": 7,
+          "id": "tr:daily-refresh › db:load:graph:pg",
+          "command": "pnpm run db:load:graph:pg",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 10982,
+          "medianMs": 20897,
+          "log": "logs/pipeline/20261129T054406Z-df6f/007-tr_daily-refresh_db_load_graph_pg.log",
+          "chainOf": "tr:daily-refresh"
+        },
+        {
+          "seq": 8,
+          "id": "tr:daily-refresh › db:load:tr-company-place:pg",
+          "command": "pnpm run db:load:tr-company-place:pg",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 7494,
+          "medianMs": 10837,
+          "log": "logs/pipeline/20261129T054406Z-df6f/008-tr_daily-refresh_db_load_tr-company-place_pg.log",
+          "chainOf": "tr:daily-refresh"
+        },
+        {
+          "seq": 9,
+          "id": "tr:daily-refresh › db:load:tr-announced-acts:pg",
+          "command": "pnpm run db:load:tr-announced-acts:pg",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1648,
+          "medianMs": 23137,
+          "log": "logs/pipeline/20261129T054406Z-df6f/009-tr_daily-refresh_db_load_tr-announced-acts_pg.log",
+          "chainOf": "tr:daily-refresh"
+        },
+        {
+          "seq": 10,
+          "id": "db:load:company-founded:pg",
+          "command": "pnpm run db:load:company-founded:pg",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 539,
+          "medianMs": 613,
+          "log": "logs/pipeline/20261129T054406Z-df6f/010-db_load_company-founded_pg.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [],
+      "summary": "9 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "update-procurement",
+      "status": "skipped",
+      "sources": [
+        "eop_procurement"
+      ],
+      "steps": [],
+      "gates": [],
+      "why": "delegated to the update-procurement runbook (not yet a script)"
+    },
+    {
+      "id": "update-zdoi",
+      "status": "ok",
+      "sources": [
+        "zdoi_pitay"
+      ],
+      "steps": [
+        {
+          "seq": 11,
+          "id": "zdoi:fetch --refresh",
+          "command": "pnpm run zdoi:fetch --refresh",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 5460782,
+          "medianMs": 5496423,
+          "log": "logs/pipeline/20261129T054406Z-df6f/011-zdoi_fetch_--refresh.log"
+        },
+        {
+          "seq": 12,
+          "id": "db:load:zdoi:pg",
+          "command": "pnpm run db:load:zdoi:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 41558,
+          "medianMs": 47746,
+          "log": "logs/pipeline/20261129T054406Z-df6f/012-db_load_zdoi_pg.log"
+        },
+        {
+          "seq": 13,
+          "id": "zdoi.data.test",
+          "command": "pnpm exec vitest run scripts/db/tests/zdoi.data.test.ts",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 25169,
+          "medianMs": 49013,
+          "log": "logs/pipeline/20261129T054406Z-df6f/013-zdoi.data.test.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [],
+      "summary": "3 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "update-macro",
+      "status": "ok",
+      "sources": [
+        "eurostat"
+      ],
+      "steps": [
+        {
+          "seq": 14,
+          "id": "fetch_eurostat",
+          "command": "pnpm exec tsx scripts/macro/fetch_eurostat.ts",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 11272,
+          "medianMs": 16701.5,
+          "log": "logs/pipeline/20261129T054406Z-df6f/014-fetch_eurostat.log"
+        },
+        {
+          "seq": 15,
+          "id": "fetch_cofog",
+          "command": "pnpm exec tsx scripts/macro/fetch_cofog.ts",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 4050,
+          "medianMs": 3481,
+          "log": "logs/pipeline/20261129T054406Z-df6f/015-fetch_cofog.log"
+        },
+        {
+          "seq": 16,
+          "id": "fetch_eu_peers",
+          "command": "pnpm exec tsx scripts/macro/fetch_eu_peers.ts",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 11445,
+          "medianMs": 16473.5,
+          "log": "logs/pipeline/20261129T054406Z-df6f/016-fetch_eu_peers.log"
+        },
+        {
+          "seq": 17,
+          "id": "fetch_food_pli",
+          "command": "pnpm exec tsx scripts/macro/fetch_food_pli.ts",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3553,
+          "medianMs": 1203,
+          "log": "logs/pipeline/20261129T054406Z-df6f/017-fetch_food_pli.log"
+        },
+        {
+          "seq": 18,
+          "id": "admin:build-context",
+          "command": "pnpm run admin:build-context",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 456,
+          "medianMs": 476.5,
+          "log": "logs/pipeline/20261129T054406Z-df6f/018-admin_build-context.log"
+        },
+        {
+          "seq": 19,
+          "id": "social:poverty_impact",
+          "command": "pnpm exec tsx scripts/social/fetch_poverty_impact.ts",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1506,
+          "medianMs": 818,
+          "log": "logs/pipeline/20261129T054406Z-df6f/019-social_poverty_impact.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/administration/context.json",
+        "data/cofog.json",
+        "data/macro.json",
+        "data/macro_peers.json",
+        "data/social/poverty_impact.json"
+      ],
+      "summary": "6 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "update-vaccines",
+      "status": "ok",
+      "sources": [
+        "his_immunizations_daily",
+        "his_immunization_app"
+      ],
+      "steps": [
+        {
+          "seq": 20,
+          "id": "vaccines:snapshot --only his",
+          "command": "pnpm run vaccines:snapshot --only his",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3325,
+          "medianMs": 2837,
+          "log": "logs/pipeline/20261129T054406Z-df6f/020-vaccines_snapshot_--only_his.log"
+        },
+        {
+          "seq": 21,
+          "id": "vaccines:snapshot --only infoapp",
+          "command": "pnpm run vaccines:snapshot --only infoapp",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 5083,
+          "medianMs": 13340,
+          "log": "logs/pipeline/20261129T054406Z-df6f/021-vaccines_snapshot_--only_infoapp.log"
+        },
+        {
+          "seq": 22,
+          "id": "db:load:vaccines:pg",
+          "command": "pnpm run db:load:vaccines:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1593,
+          "medianMs": 1405,
+          "log": "logs/pipeline/20261129T054406Z-df6f/022-db_load_vaccines_pg.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/health/vaccines/his_daily.jsonl"
+      ],
+      "summary": "3 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "update-prices",
+      "status": "blocked",
+      "sources": [
+        "kzp_prices"
+      ],
+      "steps": [],
+      "gates": [],
+      "why": "drive:prices: raw_data/prices → /Volumes/Storage/data-bg/raw_data/prices: the link's target is not reachable — mount the external drive"
+    },
+    {
+      "id": "post:price-hub-payloads",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 23,
+          "id": "prices:payloads",
+          "command": "pnpm run prices:payloads",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 51746,
+          "medianMs": 142416,
+          "log": "logs/pipeline/20261129T054406Z-df6f/023-prices_payloads.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    },
+    {
+      "id": "post:myarea-alerts",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 24,
+          "id": "myarea:alerts",
+          "command": "pnpm run myarea:alerts",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 17755,
+          "medianMs": 17510,
+          "log": "logs/pipeline/20261129T054406Z-df6f/024-myarea_alerts.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    },
+    {
+      "id": "post:data-map",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 25,
+          "id": "data:map",
+          "command": "pnpm run data:map",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 5453,
+          "medianMs": 6471.5,
+          "log": "logs/pipeline/20261129T054406Z-df6f/025-data_map.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/data_map.json"
+      ]
+    },
+    {
+      "id": "post:governance-hub-stats",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 26,
+          "id": "db:gen-governance-hub-stats",
+          "command": "pnpm run db:gen-governance-hub-stats",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 607,
+          "medianMs": 623.5,
+          "log": "logs/pipeline/20261129T054406Z-df6f/026-db_gen-governance-hub-stats.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/governance/hub_stats.json"
+      ]
+    },
+    {
+      "id": "post:home",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 27,
+          "id": "db:gen-home-hub-stats",
+          "command": "pnpm run db:gen-home-hub-stats",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 195,
+          "medianMs": 441,
+          "log": "logs/pipeline/20261129T054406Z-df6f/027-db_gen-home-hub-stats.log"
+        },
+        {
+          "seq": 28,
+          "id": "db:gen-home-flyover",
+          "command": "pnpm run db:gen-home-flyover",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 7277,
+          "medianMs": 8554.5,
+          "log": "logs/pipeline/20261129T054406Z-df6f/028-db_gen-home-flyover.log"
+        },
+        {
+          "seq": 29,
+          "id": "db:gen-home-price-events",
+          "command": "pnpm run db:gen-home-price-events",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2576,
+          "medianMs": 4328,
+          "log": "logs/pipeline/20261129T054406Z-df6f/029-db_gen-home-price-events.log"
+        },
+        {
+          "seq": 30,
+          "id": "db:gen-home-feed",
+          "command": "pnpm run db:gen-home-feed",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1069,
+          "medianMs": 1140,
+          "log": "logs/pipeline/20261129T054406Z-df6f/030-db_gen-home-feed.log"
+        },
+        {
+          "seq": 31,
+          "id": "home:health",
+          "command": "pnpm run home:health",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 226,
+          "medianMs": 497,
+          "log": "logs/pipeline/20261129T054406Z-df6f/031-home_health.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    },
+    {
+      "id": "post:check-generated",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 32,
+          "id": "db:check-generated",
+          "command": "pnpm run db:check-generated",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 1,
+          "durationMs": 1685,
+          "medianMs": 1068.5,
+          "log": "logs/pipeline/20261129T054406Z-df6f/032-db_check-generated.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    },
+    {
+      "id": "post:check-cloud",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 33,
+          "id": "db:check-cloud",
+          "command": "pnpm run db:check-cloud",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2407,
+          "medianMs": 1347.5,
+          "log": "logs/pipeline/20261129T054406Z-df6f/033-db_check-cloud.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    }
+  ],
+  "needsOperator": [],
+  "needsAgent": [
+    {
+      "unit": "update-procurement",
+      "id": "run-runbook",
+      "instruction": "Run update-procurement for eop_procurement. Planned steps: pnpm exec tsx scripts/procurement/ingest_eop.ts --self-heal --apply → pnpm run procurement:ingest → pnpm exec tsx scripts/procurement/ingest_tenders.ts --apply → pnpm exec tsx scripts/procurement/eop_field_map.ts --apply → pnpm exec tsx scripts/procurement/by_id_shards.ts → pnpm exec tsx scripts/procurement/ingest_anexi.ts → pnpm exec tsx scripts/procurement/anexi_current_value.ts --apply → pnpm run proc:backfill-unp:apply → pnpm run proc:reconcile:apply → pnpm exec tsx scripts/procurement/rebuild_from_cache.ts → pnpm exec tsx scripts/procurement/contract_index.ts → pnpm exec tsx scripts/procurement/rebuild_derived.ts → pnpm run db:refresh.",
+      "doc": ".claude/skills/update-procurement/SKILL.md"
+    }
+  ],
+  "findings": [
+    "db:check-generated exited 1: it found something — read logs/pipeline/20261129T054406Z-df6f/032-db_check-generated.log"
+  ],
+  "publish": {
+    "decision": "go",
+    "heldBecause": []
+  },
+  "exitCode": 0,
+  "endedAt": "2026-11-29T08:04:25.295Z",
+  "verdict": "degraded",
+  "published": {
+    "exitCode": 0,
+    "report": "state/pipeline/runs/20261129T073150Z-4602/report.md"
+  }
+}
