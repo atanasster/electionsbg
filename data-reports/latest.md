@@ -1,17 +1,18 @@
-# Watch report — 2026-11-28 (28.11.2026 г., 07:41 Europe/Sofia)
+# Watch report — 2026-11-29 (29.11.2026 г., 07:44 Europe/Sofia)
 
 ## Changed
-- **Parliament roll-call votes**: 1 new roll-call session(s) since 2026-11-26 (latest: 2026-11-26)
-- **Платформа за достъп до обществена информация (pitay.government.bg) — заявления по ЗДОИ**: 16 new ЗДОИ request(s), newest id 23002 → 23018 — crawl and load (update-zdoi: zdoi:fetch --refresh)
-- **ЦАИС ЕОП open data (storage.eop.bg — договори + поръчки + OCDS обявления)**: 1 new publication day(s) (latest 2026-11-26) — run the incremental EOP gap-fill + geo refresh in /update-procurement
-- **Eurostat macro (BG): 29 datasets**: new release · ei_bssi_m_r2 2026-11-27T11:00:00+0100, nama_10_gdp 2026-11-27T23:00:00+0100, nama_10_lp_ulc 2026-11-27T23:00:00+0100, namq_10_a10 2026-11-27T23:00:00+0100, namq_10_gdp 2026-11-27T23:00:00+0100, sts_trtu_m 2026-11-27T11:00:00+0100
-- **Council resolutions + vote tallies**: 1 município(s) changed: VAR01 +48
-- **КЗП Колко струва (retail prices, kolkostruva.bg)**: new daily price archive: 2026-11-27 (was 2026-11-25)
-- **НЗИС — имунизации от началото на годината (his.bg)**: 2026: 1,446,862 immunizations, flu 403,395 (as of 2026-11-28T06:09:00) — flu +7,723
-- **ИАЛ СЕСПА — лекарства с установен недостиг (чл. 217в ЗЛПХМ)**: 2026-11-27…2026-12-03: 59 products, vaccines: Fluenz · via BG proxy mac:8118
+- **Платформа за достъп до обществена информация (pitay.government.bg) — заявления по ЗДОИ**: 12 new ЗДОИ request(s), newest id 23018 → 23030 — crawl and load (update-zdoi: zdoi:fetch --refresh)
+- **data.egov.bg Commerce Registry (Търговски регистър)**: 1 new resource(s) on top: c03405aa-38a2-4fd6-ad19-1df2d4f58ef5 · via BG proxy mac:8118
+- **ЦАИС ЕОП open data (storage.eop.bg — договори + поръчки + OCDS обявления)**: 1 new publication day(s) (latest 2026-11-27) — run the incremental EOP gap-fill + geo refresh in /update-procurement
+- **Eurostat macro (BG): 31 datasets**: new release · sts_trtu_m 2026-11-28T11:00:00+0100 | now watching · tipspd22, tipspd30
+- **КЗП Колко струва (retail prices, kolkostruva.bg)**: new daily price archive: 2026-11-28 (was 2026-11-27)
+- **НЗИС — имунизации от началото на годината (his.bg)**: 2026: 1,447,501 immunizations, flu 403,653 (as of 2026-11-29T06:07:00) — flu +258
+- **НЗИС — имунизации по месец, област, възраст (info-app)**: 111,439 cells to 2026-11, 11,152,235 immunizations
 
 ## Unchanged
+- Parliament roll-call votes: unchanged (no new sessions (max id 11202, 2026-11-26))
 - Parliament MPs (active roster): unchanged (52-ро Народно събрание — 240 MPs)
+- OFAC SDN — Bulgaria-linked designations (sanctions facet): unchanged (92 Bulgaria-linked SDN row(s))
 - Комисия по досиетата (comdos.bg) — решения (ДС facet): unchanged (latest DecisionID 2207 on the comdos.bg archive)
 - Курирани решения за идентичност на лица: unchanged (2 audited person identity decision(s))
 - BG Wikipedia polls (cross-check only): unchanged (115 parliamentary + 19 presidential poll table rows)
@@ -26,12 +27,15 @@
 - Сметна палата declarations — MPs: unchanged (727 MP declarations in scope for 2026, hash 46cf32bda5447c0d)
 - Сметна палата declarations — executive (officials): unchanged (11317 declarations in scope for 2026, hash 85857c57c626707e)
 - Сметна палата declarations — municipal (mayors & councillors): unchanged (6499 declarations in scope for 2026, hash 5dbbf6f1df11f716)
+- МОН регистър на институциите (Tier R crosswalk + Tier B на awarder geo): unchanged (4512 institutions) · via BG proxy mac:8118
 - Interreg — трансгранични покани: unchanged (31 покани от 5 програми · недостъпни: interreg-bsb)
 - АХУ — конкурси за финансиране (хора с увреждания): unchanged (7 конкурса за финансиране на страницата с новини)
 - ИСУН — отворени процедури: unchanged (50 отворени · 0 за обсъждане)
 - ДВ — обнародвани бюджетни закони (ЗДБРБ / ЗБДОО / ЗБНЗОК): unchanged (бр. 107 от 2026-11-27 · 15 акт(а) в официалния раздел · 3 бюджетен(ни) закон(а) проследени · неинспектирани броеве: 100)
 - МРРБ — ИПОП (Инвестиционна програма за общински проекти) изпълнение: unchanged (IPOP CSV sample 32768B · hash c80f2b397fe71582)
 - AZ (Агенция по заетостта): annual unemployment reviews: unchanged (18 annual reviews · latest 2025)
+- МОН: ДЗИ резултати (data.egov.bg): unchanged (10 resources) · via BG proxy mac:8118
+- МОН: НВО 7. клас резултати (data.egov.bg): unchanged (9 resources) · via BG proxy mac:8118
 - НСИ: население по общини (timeseries XLSX): unchanged (351945 bytes)
 - НСИ: раждания, умирания и миграция по общини (timeseries XLSX): unchanged (568322 bytes)
 - НСИ: Баланс на територията (LANDUSE annex): unchanged (1 upcoming · 9.06.2027: Баланс на територията на Република България по вид територии - 2026 година)
@@ -40,14 +44,16 @@
 - TED — обявления за България (api.ted.europa.eu): unchanged (26,800 BG notices published this year)
 - CIK local-elections results bundles: unchanged (0/2 regular bundle(s) reachable · 15 partial cycle(s) tracked)
 - ЦИК presidential-elections results bundles: unchanged (5 presidential cycle(s) in the index · 0 not yet ingested · 0 with a separate round-2 bundle)
+- ИАОС air quality (data.egov.bg): unchanged (6 total resources · PM10 6 res) · via BG proxy mac:8118
+- Council resolutions + vote tallies: unchanged (16 município(s) wired, 969 session-link(s) total · 1 fetch error(s))
 - Procurement scope windows (calendar / election rollover): unchanged (16 year window(s) 2011..2026 + 13 election window(s) (+ all))
+- ИАЛ СЕСПА — лекарства с установен недостиг (чл. 217в ЗЛПХМ): unchanged (2026-11-27…2026-12-03: 59 products, vaccines: Fluenz) · via BG proxy mac:8118
 - НЦЗПБ — седмична заболяемост от грип и ОРЗ (grippe.gateway.bg): unchanged (week 47 (2026-11-16): 3,201 cases, 92.11 per 10,000)
 
 ## Skipped (off-cadence)
 - АДФИ — доклади от финансови инспекции (adfi.minfin.bg) (weekly): 2,256 inspection reports listed · next check 2026-12-02
 - АОП — исторически списък с външни експерти по отм. чл. 232а, ал. 2 ЗОП (aop.bg) (weekly): 92 expert(s) — register closed since 2023-01-01 · next check 2026-12-02
 - ИСУН 2020 — приключени без финансова корекция (2020.eufunds.bg) (weekly): contracts=410 · beneficiaries=1417 page(s) of 25 · next check 2026-12-02
-- OFAC SDN — Bulgaria-linked designations (sanctions facet) (weekly): 92 Bulgaria-linked SDN row(s) · next check 2026-11-28
 - Регулатори / независими органи — състави (regulator facet) (monthly): Конституционен съд — 12 съдии, председател Павлина Панова · next check 2026-12-18
 - Регистър на физическите лица в несъстоятелност (РНФЛ) (weekly): статистика: публикувана (16775B) · дело №1: няма запис · номенклатури 4d2ef77a1a374f1e · next check 2026-12-02
 - МК регистър на държавните културни институти (mc.government.bg) (monthly): 70 държавни културни институти listed · next check 2026-12-17
@@ -59,13 +65,11 @@
 - Сметна палата party financing (weekly): index hash b4dfe4c5759f4f81 · next check 2026-12-02
 - Сметна палата annual-report index (monthly): 15 years, latest 2025 · next check 2026-12-17
 - ЕРИК campaign financing (Сметна палата, изборни дарения/отчети) (weekly): 2026_04_19: 25 participants, 848 donors, €1,300,979 donated (hash feee721e7018dc50) · next check 2026-12-02
-- data.egov.bg Commerce Registry (Търговски регистър) (daily): 10 resources on page 1, hash af599cde620cda7c · next check 2026-11-28
 - Български пощи — пощенски кодове (data.egov.bg) (monthly): 5293 postcode rows, hash 3be6f2ba6308076e · next check 2026-12-04
 - data.egov.bg АОП (Агенция по обществени поръчки) (weekly): 6 datasets on page 1, latest OCDS resource „Автоматично генерирани данни за обявления, публикувани в ЦАИС ЕОП на 31.10.2026 г., съгласно стандарт OCDS", hash 84d9124dde3bb87b · next check 2026-12-03
 - АОП debarred-suppliers register (monthly): 3 entries on debarred register, hash 0f289ac0f9e9c51f · next check 2026-12-06
 - КЗК procurement-appeals register (жалби по ЗОП) (weekly): 1240 complaints this year, newest 300700004 (hash bcfa0bccff494df0) · next check 2026-12-02
 - КЗК decisions register (решения и определения по ЗОП) (weekly): 612 acts this year, newest АКТ-1183-18.11.2026 (hash 516aecb0cebf7e74) · next check 2026-12-02
-- МОН регистър на институциите (Tier R crosswalk + Tier B на awarder geo) (daily): 4512 institutions · next check 2026-11-28
 - ИСУН EU funds (beneficiaries) (weekly): 53201 beneficiaries · 83400 contracts · €46,170,602,166 contracted · next check 2026-12-02
 - ИСУН EU funds (projects) (weekly): 83400 contracts · €46,170,602,166 total · €20,694,767,256 paid · next check 2026-12-02
 - keep.eu Interreg (programme re-imports) (weekly): 11/22 programmes · newest import 2027-10-28 · next check 2026-12-02
@@ -117,13 +121,10 @@
 - Minfin programme-budget execution reports (via Wayback) (monthly): 27 report(s) cached · latest 2024-06 (H1) · next check 2026-12-22
 - МВнР programmatic execution reports (via Wayback) (monthly): 22 report(s) cached · latest 2025-12 (annual) · next check 2026-12-07
 - State Budget Law promulgation (minfin, via Wayback) (weekly): 45 budget-law file(s) cached · latest FY 2025 · next check 2026-12-02
-- МОН: ДЗИ резултати (data.egov.bg) (daily): 10 resources · next check 2026-11-28
-- МОН: НВО 7. клас резултати (data.egov.bg) (daily): 9 resources · next check 2026-11-28
 - Transparency International CPI (Bulgaria) (monthly): 2025 CPI = 40/100, rank 84/182 (-3 y/y) · next check 2026-12-17
 - World Bank WGI (Bulgaria, Rule of Law canary) (monthly): 21 year(s) · latest 2025 = -0.046 (Rule of Law) · next check 2026-12-06
 - Standard Eurobarometer (institutional trust) (monthly): latest wave: Standard Eurobarometer 105 (Spring 2026) · next check 2026-12-17
 - iisda.government.bg — Кметове на общини (monthly): 265 mayors registered · page-1 sample of 30 IDs · next check 2026-12-21
-- ИАОС air quality (data.egov.bg) (weekly): 6 total resources · PM10 6 res · next check 2026-11-28
 - Прозрачност без граници — LISI (monthly): latest year on page: 2024 · next check 2026-12-21
 - ВСС — съдебна статистика (monthly): 34 statistics PDFs · latest year 2026 · next check 2026-12-04
 - ИВСС — декларации на магистрати (monthly): register years 2017-2026 (290 letter pages) · 4 ИВСС lists, 37 named · next check 2026-12-06
@@ -149,7 +150,7 @@
 - Eurostat — обхват с грипна ваксина 65+ (hlth_ps_immu) (weekly): updated 2026-07-13T11:00:00+0200; BG 2024 = 19.4% · next check 2026-11-29
 
 ## Errors
-- **НЗИС — имунизации по месец, област, възраст (info-app)**: his_infoapp: Sheet_1 row 111439 has an out-of-range string index null (retried: via BG proxy: his_infoapp: Sheet_1 row 111439 has an out-of-range string index null) _(failing 3 runs in a row)_
+_(none)_
 
 ---
-_Watcher run at 2026-11-28T05:41:46.135Z UTC._
+_Watcher run at 2026-11-29T05:44:08.283Z UTC._
