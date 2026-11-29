@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "session": "20261129T110023Z-a3e9",
+  "kind": "publish",
+  "startedAt": "2026-11-29T11:00:23.904Z",
+  "git": {
+    "shaStart": "c6e72b8cb70b84003339a101c94e3ebcd0abe9ef",
+    "shaEnd": "c6e72b8cb70b84003339a101c94e3ebcd0abe9ef"
+  },
+  "env": {
+    "proxy": {
+      "ok": true,
+      "detail": "up"
+    }
+  },
+  "units": [
+    {
+      "id": "bucket",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 1,
+          "id": "bucket:sync:paths:dry",
+          "command": "pnpm run bucket:sync:paths:dry data_map.json home governance/hub_stats.json home/flyover.json home/price_events.json home/feed.json",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 5654,
+          "medianMs": 4336,
+          "log": "logs/pipeline/20261129T110023Z-a3e9/001-bucket_sync_paths_dry.log"
+        },
+        {
+          "seq": 2,
+          "id": "bucket:sync:paths data_map.json",
+          "command": "pnpm run bucket:sync:paths data_map.json",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3804,
+          "medianMs": 2148.5,
+          "log": "logs/pipeline/20261129T110023Z-a3e9/002-bucket_sync_paths_data_map.json.log"
+        },
+        {
+          "seq": 3,
+          "id": "bucket:sync:paths home",
+          "command": "pnpm run bucket:sync:paths home",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 4697,
+          "medianMs": 2279.5,
+          "log": "logs/pipeline/20261129T110023Z-a3e9/003-bucket_sync_paths_home.log"
+        },
+        {
+          "seq": 4,
+          "id": "bucket:sync:paths governance/hub_stats.json",
+          "command": "pnpm run bucket:sync:paths governance/hub_stats.json",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 4149,
+          "medianMs": 1994,
+          "log": "logs/pipeline/20261129T110023Z-a3e9/004-bucket_sync_paths_governance_hub_stats.json.log"
+        },
+        {
+          "seq": 5,
+          "id": "bucket:sync:paths home/flyover.json",
+          "command": "pnpm run bucket:sync:paths home/flyover.json",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 4814,
+          "medianMs": 1636,
+          "log": "logs/pipeline/20261129T110023Z-a3e9/005-bucket_sync_paths_home_flyover.json.log"
+        },
+        {
+          "seq": 6,
+          "id": "bucket:sync:paths home/price_events.json",
+          "command": "pnpm run bucket:sync:paths home/price_events.json",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3929,
+          "medianMs": 1484.5,
+          "log": "logs/pipeline/20261129T110023Z-a3e9/006-bucket_sync_paths_home_price_events.json.log"
+        },
+        {
+          "seq": 7,
+          "id": "bucket:sync:paths home/feed.json",
+          "command": "pnpm run bucket:sync:paths home/feed.json",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 4073,
+          "medianMs": 1569.5,
+          "log": "logs/pipeline/20261129T110023Z-a3e9/007-bucket_sync_paths_home_feed.json.log"
+        },
+        {
+          "seq": 8,
+          "id": "bucket:gz",
+          "command": "pnpm run bucket:gz",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 302837,
+          "medianMs": 154692.5,
+          "log": "logs/pipeline/20261129T110023Z-a3e9/008-bucket_gz.log"
+        }
+      ],
+      "gates": []
+    },
+    {
+      "id": "cloud",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 9,
+          "id": "prices:ingest:cloud",
+          "command": "pnpm run prices:ingest:cloud",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3882444,
+          "medianMs": 1496409.5,
+          "log": "logs/pipeline/20261129T110023Z-a3e9/009-prices_ingest_cloud.log"
+        },
+        {
+          "seq": 10,
+          "id": "myarea:alerts:cloud",
+          "command": "pnpm run myarea:alerts:cloud",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 67810,
+          "medianMs": 21017.5,
+          "log": "logs/pipeline/20261129T110023Z-a3e9/010-myarea_alerts_cloud.log"
+        }
+      ],
+      "gates": []
+    },
+    {
+      "id": "verify",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 11,
+          "id": "db:check-generated",
+          "command": "pnpm run db:check-generated",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3293,
+          "medianMs": 1413.5,
+          "log": "logs/pipeline/20261129T110023Z-a3e9/011-db_check-generated.log"
+        },
+        {
+          "seq": 12,
+          "id": "db:check-cloud",
+          "command": "pnpm run db:check-cloud",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3145,
+          "medianMs": 2167.5,
+          "log": "logs/pipeline/20261129T110023Z-a3e9/012-db_check-cloud.log"
+        }
+      ],
+      "gates": []
+    }
+  ],
+  "needsOperator": [],
+  "needsAgent": [],
+  "findings": [],
+  "manifestDigest": "90ef8bc8ced67475",
+  "publish": {
+    "decision": "go",
+    "heldBecause": []
+  },
+  "exitCode": 0,
+  "endedAt": "2026-11-29T12:11:54.737Z",
+  "verdict": "clean"
+}
