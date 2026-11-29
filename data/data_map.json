@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "generatedAt": "2026-11-28T10:11:51.433Z",
+  "generatedAt": "2026-11-29T07:31:32.075Z",
   "nodes": [
     {
       "id": "src:water",
@@ -245,7 +245,7 @@
       "url": "https://pitay.government.bg/",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-11-28T05:41:46.135Z",
+      "freshness": "2026-11-29T05:44:08.283Z",
       "skills": [
         "update-zdoi"
       ],
@@ -255,7 +255,7 @@
           "label": "Платформа за достъп до обществена информация (pitay.government.bg) — заявления по ЗДОИ",
           "url": "https://pitay.government.bg/",
           "cadence": "daily",
-          "freshness": "2026-11-28T05:41:46.135Z"
+          "freshness": "2026-11-29T05:44:08.283Z"
         }
       ],
       "x": 28,
@@ -518,7 +518,7 @@
       "url": "https://data.egov.bg/",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-11-27T08:44:27.560Z",
+      "freshness": "2026-11-29T05:44:08.283Z",
       "skills": [
         "update-procurement",
         "update-connections",
@@ -540,7 +540,7 @@
           "label": "data.egov.bg Commerce Registry (Търговски регистър)",
           "url": "https://data.egov.bg/organisation/dataset/2df0c2af-e769-4397-be33-fcbe269806f3?rpage=1",
           "cadence": "daily",
-          "freshness": "2026-11-27T08:44:27.560Z"
+          "freshness": "2026-11-29T05:44:08.283Z"
         },
         {
           "id": "egov_budget_execution",
@@ -628,7 +628,7 @@
       "url": "https://storage.eop.bg/",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-11-28T05:41:46.135Z",
+      "freshness": "2026-11-29T05:44:08.283Z",
       "skills": [
         "update-procurement"
       ],
@@ -638,7 +638,7 @@
           "label": "ЦАИС ЕОП open data (storage.eop.bg — договори + поръчки + OCDS обявления)",
           "url": "https://storage.eop.bg",
           "cadence": "daily",
-          "freshness": "2026-11-28T05:41:46.135Z"
+          "freshness": "2026-11-29T05:44:08.283Z"
         }
       ],
       "x": 28,
@@ -1488,7 +1488,7 @@
       "url": "https://ec.europa.eu/eurostat/",
       "origin": "eu",
       "cadence": "daily",
-      "freshness": "2026-11-28T05:41:46.135Z",
+      "freshness": "2026-11-29T05:44:08.283Z",
       "skills": [
         "update-macro",
         "update-regional",
@@ -1497,10 +1497,10 @@
       "sources": [
         {
           "id": "eurostat",
-          "label": "Eurostat macro (BG): 29 datasets",
+          "label": "Eurostat macro (BG): 31 datasets",
           "url": "https://ec.europa.eu/eurostat/databrowser/",
           "cadence": "daily",
-          "freshness": "2026-11-28T05:41:46.135Z"
+          "freshness": "2026-11-29T05:44:08.283Z"
         },
         {
           "id": "eurostat_policy",
@@ -1822,7 +1822,7 @@
       "url": "https://kolkostruva.bg/opendata",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-11-28T05:41:46.135Z",
+      "freshness": "2026-11-29T05:44:08.283Z",
       "skills": [
         "update-prices"
       ],
@@ -1832,7 +1832,7 @@
           "label": "КЗП Колко струва (retail prices, kolkostruva.bg)",
           "url": "https://kolkostruva.bg/opendata",
           "cadence": "daily",
-          "freshness": "2026-11-28T05:41:46.135Z"
+          "freshness": "2026-11-29T05:44:08.283Z"
         }
       ],
       "issue": {
@@ -2197,7 +2197,7 @@
       "url": "https://his.bg/",
       "origin": "state",
       "cadence": "hourly",
-      "freshness": "2026-11-28T05:41:46.135Z",
+      "freshness": "2026-11-29T05:44:08.283Z",
       "skills": [],
       "sources": [
         {
@@ -2205,14 +2205,14 @@
           "label": "НЗИС — имунизации от началото на годината (his.bg)",
           "url": "https://his.bg/bg/statistical-reports/immunizations/2026",
           "cadence": "hourly",
-          "freshness": "2026-11-28T05:41:46.135Z"
+          "freshness": "2026-11-29T05:44:08.283Z"
         },
         {
           "id": "his_immunization_app",
           "label": "НЗИС — имунизации по месец, област, възраст (info-app)",
           "url": "https://his.bg/infoapps/immunization_bg/results-immunization_bg.html",
           "cadence": "daily",
-          "freshness": "2026-11-23T22:43:49.995Z"
+          "freshness": "2026-11-29T05:44:08.283Z"
         },
         {
           "id": "ial_shortage_list",

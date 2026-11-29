@@ -1,6 +1,26 @@
 {
-  "updatedAt": "2026-11-28T10:11:11.624Z",
+  "updatedAt": "2026-11-29T07:30:17.007Z",
   "entries": [
+    {
+      "timestamp": "2026-11-29T07:30:17.007Z",
+      "date": "2026-11-29",
+      "skill": "update-vaccines",
+      "summary": "3 step(s) ok",
+      "source": "НЗИС — имунизации от началото на годината (his.bg); НЗИС — имунизации по месец, област, възраст (info-app)"
+    },
+    {
+      "timestamp": "2026-11-29T07:30:06.877Z",
+      "date": "2026-11-29",
+      "skill": "update-macro",
+      "summary": "6 step(s) ok",
+      "source": "Eurostat macro (BG): 31 datasets",
+      "links": [
+        {
+          "to": "/demographics",
+          "labelKey": "data_changes_link_demographics"
+        }
+      ]
+    },
     {
       "timestamp": "2026-11-28T10:11:11.624Z",
       "date": "2026-11-28",
