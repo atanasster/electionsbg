@@ -1,0 +1,20 @@
+{
+  "session": "20261129T103439Z-914b",
+  "createdAt": "2026-11-29T10:56:06.491Z",
+  "commit": "a4f17184e8f38b4f2e26a4041177dabc24445dd1",
+  "skills": [
+    "update-prices"
+  ],
+  "paths": [
+    "data_map.json",
+    "home",
+    "governance/hub_stats.json",
+    "home/flyover.json",
+    "home/price_events.json",
+    "home/feed.json"
+  ],
+  "cloudCommands": [
+    "pnpm run prices:ingest:cloud",
+    "pnpm run myarea:alerts:cloud"
+  ]
+}
