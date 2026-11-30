@@ -2,7 +2,7 @@
 
 **Status: 2026-11-30 — Phase 1 RUNNING through the proxy (terminal tab „dossier
 backfill", log `raw_data/procurement/eop_dossier_backfill.log`); Phase 0.2 measured and
-0.3 built (`--refresh-open`, `eop_refresh.ts`); Phase 0.1 pilot load in progress.**
+0.3 built (`--refresh-open`, `eop_refresh.ts`); Phase 0.1 pilot loaded and gated.**
 
 The dossier crawlers were repointed at ЦАИС's REST API in `2cf6d8b2e5` (the WCF
 `NX1Service.svc` surface now 401s every method). This plan fills what the store is
@@ -76,6 +76,15 @@ Disk, all comfortable: store 1.84 GB → ~5 GB (Mac: 26 GiB free); local PG doss
    `tender_subcontracting` declarations found, documents indexed. **A parser that silently
    emits nulls on eForms is the failure this phase exists to catch** — the August corpus
    cannot show it.
+
+   **✅ DONE.** REST-era parse quality matches the WCF era (2026 notices: eForms 97.4% vs
+   99.1%, ~42 BT codes per notice vs 43, award 38.6% vs 40.2%). It found one real defect,
+   older than the outage: `tender_notice.form_type` was NULL on **every** row, because the
+   loader accepted only a string and ЦАИС sends `PublicationFormType` as an enum NUMBER. It
+   is now decoded through `scripts/procurement/eop_enums.ts` (82 forms, read from the app
+   bundle; an unknown code is stored as `code:<n>`, never NULL). Measured after a local
+   reload: 219,634 notices, **0 NULL, 0 unknown codes**. The four dossier gates pass (60
+   tests).
 2. **Mutation measurement — ✅ DONE.** 192 stored tenders re-fetched ~3.5 months after
    their August fetch, parsed bodies compared kind by kind with dates normalised and token
    fields (`Version`, `Guid`, `Id`, `ModifiedDate`) ignored:

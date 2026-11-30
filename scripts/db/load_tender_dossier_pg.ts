@@ -32,6 +32,7 @@ import {
 } from "../procurement/eop_notice_parse";
 import { classifyDocName } from "../procurement/eop_doc_kind";
 import { wcfDate } from "../procurement/eop_api";
+import { publicationFormType } from "../procurement/eop_enums";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const STORE_FILE = path.resolve(
@@ -259,9 +260,9 @@ function* genNotices(
         p.TenderPublicationId,
         unp,
         tenderId,
-        typeof p.PublicationFormType === "string"
-          ? p.PublicationFormType
-          : null,
+        // A NUMBER on the wire (both API vintages). The string-only check this
+        // replaced stored NULL for every notice in the corpus.
+        publicationFormType(p.PublicationFormType),
         p.BulgarianNumber ?? null,
         f.isEforms,
         f.btCount,
