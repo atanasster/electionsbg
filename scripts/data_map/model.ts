@@ -1892,6 +1892,8 @@ export const UNCLAIMED: Record<string, string> = {
   tmp_all_slugs: "scratch, from a person-slug audit",
   tmp_rank_slugs: "scratch, from a person-slug audit",
   price_stage: "UNLOGGED staging table for the daily price load",
+  tender_dossier_load_mark:
+    "ingest plumbing — the watermark db:load:tender-dossier:pg --incremental reads (the last crawl time + PROJECTION_VERSION it projected); holds no corpus data",
   agri_subsidies_stage:
     "UNLOGGED staging table for the ДФЗ subsidies load — same shape as price_stage, dropped when the load commits",
   contracts_stage:
