@@ -254,3 +254,49 @@ describe("schema reconcile", () => {
     warm.close();
   });
 });
+
+// A reader must never take the write lock: on 2026-11-30 a test run that merely
+// OPENED the live store read-write (reconcile's seeding INSERT) killed the Phase 1
+// crawl with `database is locked`.
+describe("read-only open", () => {
+  test("reads what a writer wrote, and refuses to write", () => {
+    store.putAnswer("details", 7, '{"a":1}', 200, "v1");
+    const ro = new EopDossierStore(path.join(dir, "t.sqlite"), {
+      readOnly: true,
+    });
+    try {
+      expect(ro.has("details", 7)).toBe(true);
+      expect(() => ro.putAnswer("details", 8, "{}", 200, "v1")).toThrow(
+        /readonly|query_only/i,
+      );
+    } finally {
+      ro.close();
+    }
+  });
+
+  test("opens while another connection holds the write lock", () => {
+    const file = path.join(dir, "t.sqlite");
+    store.putAnswer("details", 9, "{}", 200, "v1");
+    const writer = new DatabaseSync(file);
+    writer.exec("BEGIN IMMEDIATE");
+    try {
+      // A reader that took the write lock would wait out busy_timeout here.
+      const t0 = Date.now();
+      const ro = new EopDossierStore(file, { readOnly: true });
+      expect(ro.answeredIds("details").has(9)).toBe(true);
+      ro.close();
+      expect(Date.now() - t0).toBeLessThan(2_000);
+    } finally {
+      writer.exec("ROLLBACK");
+      writer.close();
+    }
+  });
+
+  test("a missing store is an error, never silently created", () => {
+    const file = path.join(dir, "absent.sqlite");
+    expect(() => new EopDossierStore(file, { readOnly: true })).toThrow(
+      /no dossier store/,
+    );
+    expect(fs.existsSync(file)).toBe(false);
+  });
+});

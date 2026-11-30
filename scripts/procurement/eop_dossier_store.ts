@@ -160,9 +160,30 @@ const sha256 = (s: string): string =>
 export class EopDossierStore {
   private db: DatabaseSync;
 
-  constructor(file: string) {
+  /**
+   * `readOnly` is for consumers that never write (the PG loader, the coverage data
+   * test). ⚠️ It exists because the read-write open is NOT harmless: `reconcile()`
+   * ends in an `INSERT … SELECT` over `eop_doc_text`, which takes the WRITE lock for
+   * the length of that scan. On 2026-11-30 a test run that merely opened the store
+   * killed the 22-hour Phase 1 crawl with `database is locked` (that process
+   * predated `busy_timeout`). A read-only open skips SCHEMA and reconcile entirely
+   * and sets `query_only`, so a reader can never take the write lock; it does not
+   * use SQLite's read-only FLAG, which cannot open a WAL file whose `-shm` is gone
+   * (every time no writer is running).
+   */
+  constructor(file: string, opts: { readOnly?: boolean } = {}) {
+    if (opts.readOnly) {
+      if (!fs.existsSync(file))
+        throw new Error(`no dossier store at ${file} (read-only open)`);
+      this.db = new DatabaseSync(file);
+      // First, before anything that could need a lock.
+      this.db.exec("PRAGMA busy_timeout = 30000; PRAGMA query_only = ON;");
+      return;
+    }
     fs.mkdirSync(path.dirname(file), { recursive: true });
     this.db = new DatabaseSync(file);
+    // First, so even SCHEMA's own statements wait on a concurrent writer.
+    this.db.exec("PRAGMA busy_timeout = 30000;");
     this.db.exec(SCHEMA);
     this.reconcile();
   }
@@ -194,12 +215,20 @@ export class EopDossierStore {
     // Without this a warm store's MD5-less documents miss the resume probe once
     // and are re-downloaded — cheap, but pointless, and the table exists precisely
     // to stop that.
-    this.db.exec(
-      `INSERT INTO eop_doc_seen (document_id, md5, seen_at)
-         SELECT document_id, md5, fetched_at FROM eop_doc_text
-       WHERE true
-       ON CONFLICT (document_id) DO NOTHING`,
-    );
+    //
+    // One-time: only while eop_doc_seen is still EMPTY. Unconditional, it re-scanned
+    // the whole of eop_doc_text under the write lock on every open, for nothing —
+    // tier B writes both tables, so once seeded the two stay in step.
+    const seeded = this.db
+      .prepare("SELECT 1 AS x FROM eop_doc_seen LIMIT 1")
+      .get();
+    if (!seeded)
+      this.db.exec(
+        `INSERT INTO eop_doc_seen (document_id, md5, seen_at)
+           SELECT document_id, md5, fetched_at FROM eop_doc_text
+         WHERE true
+         ON CONFLICT (document_id) DO NOTHING`,
+      );
   }
 
   /** Resume predicate for tier A. Consults ANSWERS ONLY — a previous failure must

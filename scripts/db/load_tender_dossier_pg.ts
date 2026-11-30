@@ -846,7 +846,7 @@ const main = async (args: {
     return;
   }
 
-  const store = new EopDossierStore(STORE_FILE);
+  const store = new EopDossierStore(STORE_FILE, { readOnly: true });
   // Taken BEFORE the walk: a row the crawl writes while this load runs is stamped
   // after it, so the next incremental load picks it up.
   const snapshot = store.maxFetchedAt();

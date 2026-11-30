@@ -226,7 +226,7 @@ if (!fs.existsSync(STORE)) {
   // write lock, so a developer running the suite mid-crawl gets SQLITE_BUSY. Turn
   // every such failure into a visible skip carrying the driver's own message.
   try {
-    store = new EopDossierStore(STORE);
+    store = new EopDossierStore(STORE, { readOnly: true });
     const all = [...store.answeredIds("details")].sort((a, b) => a - b);
     if (all.length === 0) {
       skip = `${rel} holds no 'details' dossiers — the crawl captured ids but no bodies`;
