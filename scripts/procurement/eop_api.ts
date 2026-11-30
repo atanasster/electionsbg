@@ -200,7 +200,51 @@ export const throttleSummary = (): string | null =>
 export const __resetThrottleForTests = (): void => {
   brakeUntil = 0;
   throttleHits = 0;
+  failedTransportCalls = 0;
 };
+
+// ---- transport retries -------------------------------------------------------
+//
+// A transport failure (`fetch failed` — a reset, a DNS blip, a dropped proxy hop)
+// used to share the generic budget: three tries 400/800 ms apart, i.e. the whole
+// budget spent inside 1.2 s. That is shorter than the blips actually seen. Measured
+// on the 2026-11-30 Phase 1 crawl through the BG proxy: 805 of ~40k calls (2%)
+// ended in `fetch failed` at a STEADY 5–8 a minute, every endpoint alike — never
+// a burst. A 2% call-level loss after three tries is not three independent 27%
+// coin flips; it is a hiccup of a few seconds that all three tries fell inside,
+// leaving ~9% of tenders with a missing piece for a later run to mop up.
+//
+// So a transport failure gets its OWN budget (the throttle's pattern — it does not
+// spend `tries`), escalating 1 s, 2 s, 4 s, 8 s with jitter: ~15 s per call at
+// most, long enough to ride out a blip.
+//
+// ⚠️ THE OUTAGE CUT-OFF IS WHAT MAKES THAT SAFE. Widening the backoff alone makes a
+// REAL outage (the proxy down, the home line gone) ~12× slower to fail: every call
+// would sit out its 15 s before giving up, and a crawl of ~440k calls would grind
+// on for days instead of reporting „every call failed". So the process counts
+// consecutive CALLS that ended in a transport failure, and past
+// OUTAGE_CALL_THRESHOLD it stops granting the wide budget — calls fall back to the
+// old fast-fail shape until one gets through, which resets the count. A blip never
+// trips it (a blip is what the wide budget absorbs); only a sustained outage does.
+
+const TRANSPORT_BASE_MS = 1_000;
+const TRANSPORT_MAX_MS = 8_000;
+/** Ceiling on transport-only retries, separate from `tries`: 1+2+4+8 ≈ 15 s. */
+const MAX_TRANSPORT_RETRIES = 4;
+/** Consecutive transport-failed calls after which the wide budget is withheld. */
+export const OUTAGE_CALL_THRESHOLD = 25;
+
+let failedTransportCalls = 0;
+
+/** Escalating, capped, ±25% jittered — so N workers that all lost the same hop do
+ *  not reconnect in the same millisecond. `base` 0 (tests) means no wait at all. */
+const transportDelay = (n: number, base: number): number =>
+  Math.min(base * 2 ** n, TRANSPORT_MAX_MS) * (0.75 + Math.random() * 0.5);
+
+/** True while the process believes the exit is down — exported for the crawlers'
+ *  summaries and for eop_api.test.ts. */
+export const transportOutage = (): boolean =>
+  failedTransportCalls >= OUTAGE_CALL_THRESHOLD;
 
 /**
  * One anonymous call, with bounded retries on the transient reasons only.
@@ -211,10 +255,37 @@ export const __resetThrottleForTests = (): void => {
 export const eopCall = async <T = unknown>(
   method: string,
   params: Record<string, unknown>,
-  opts: { tries?: number; baseDelayMs?: number } = {},
+  opts: { tries?: number; baseDelayMs?: number; transportBaseMs?: number } = {},
+): Promise<EopResult<T>> => {
+  const r = await eopCallInner<T>(method, params, opts);
+  // Only a call that ENDED in a transport failure counts toward an outage; any
+  // answer — even a 404 or a denial — proves the exit is up.
+  failedTransportCalls =
+    !r.ok && r.reason === "transport" ? failedTransportCalls + 1 : 0;
+  return r;
+};
+
+const eopCallInner = async <T = unknown>(
+  method: string,
+  params: Record<string, unknown>,
+  opts: { tries?: number; baseDelayMs?: number; transportBaseMs?: number },
 ): Promise<EopResult<T>> => {
   const tries = opts.tries ?? 3;
   const base = opts.baseDelayMs ?? 400;
+  const transportBase = opts.transportBaseMs ?? TRANSPORT_BASE_MS;
+  let transportRetries = 0;
+  // Set by a transport failure that was granted a wide retry; otherwise the next
+  // attempt waits the generic `base * attempt`.
+  let transportWait: number | null = null;
+  /** Called on a transport failure. True → retry after a transport backoff without
+   *  spending `tries` (the caller must `attempt--`). False → fall back to the
+   *  generic budget: the wide one is used up, or the exit looks down. */
+  const grantTransportRetry = (): boolean => {
+    if (transportOutage() || transportRetries >= MAX_TRANSPORT_RETRIES)
+      return false;
+    transportWait = transportDelay(transportRetries++, transportBase);
+    return true;
+  };
   let last: EopResult<T> = { ok: false, reason: "transport" };
   // A throttle gets its OWN budget and does not consume `tries`. Charging it against
   // the retry budget means the crawl abandons a subject purely because the register
@@ -225,7 +296,9 @@ export const eopCall = async <T = unknown>(
   // mistaken for a transport failure and retried.
   const url = eopUrl(method, params);
   for (let attempt = 0; attempt < tries; attempt++) {
-    if (attempt > 0) await sleep(base * attempt);
+    if (transportWait !== null) await sleep(transportWait);
+    else if (attempt > 0) await sleep(base * attempt);
+    transportWait = null;
     await awaitBrake();
     let res: Response;
     try {
@@ -236,6 +309,7 @@ export const eopCall = async <T = unknown>(
         reason: "transport",
         detail: (e as Error).message.slice(0, 120),
       };
+      if (grantTransportRetry()) attempt--;
       continue;
     }
     if (res.status === 401 || res.status === 403) {
@@ -270,6 +344,7 @@ export const eopCall = async <T = unknown>(
         reason: "transport",
         detail: (e as Error).message.slice(0, 120),
       };
+      if (grantTransportRetry()) attempt--;
       continue;
     }
     if (!res.ok) {

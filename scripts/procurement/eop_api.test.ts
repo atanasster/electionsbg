@@ -8,6 +8,8 @@ import {
   METHOD_CONTROLLER,
   throttleCount,
   throttleSummary,
+  transportOutage,
+  OUTAGE_CALL_THRESHOLD,
   __resetThrottleForTests,
 } from "./eop_api";
 
@@ -293,5 +295,91 @@ describe("eopCall throttling", () => {
     );
     await eopCall("GetPublishedLots", {}, { tries: 2, baseDelayMs: 0 });
     expect(throttleSummary()).toContain("1 time(s)");
+  });
+});
+
+// Transport failures (`fetch failed`) get their own, wider budget — measured on the
+// 2026-11-30 crawl, the old 1.2 s of retries lost 2% of calls to blips of a few
+// seconds. `transportBaseMs: 0` keeps these fast; one test waits for real.
+describe("eopCall transport retries", () => {
+  const failing = () => {
+    const f = vi.fn(async () => {
+      throw new TypeError("fetch failed");
+    });
+    vi.stubGlobal("fetch", f);
+    return f;
+  };
+  const fast = { tries: 1, baseDelayMs: 0, transportBaseMs: 0 };
+
+  test("a transport failure does not spend `tries` — a blip is ridden out", async () => {
+    let n = 0;
+    const f = vi.fn(async () => {
+      if (++n <= 3) throw new TypeError("fetch failed");
+      return new Response('{"ok":1}', { status: 200 });
+    });
+    vi.stubGlobal("fetch", f);
+    // tries: 1 — the old shape would have recorded a failure on the first throw.
+    expect(await eopCall("GetPublishedLots", {}, fast)).toMatchObject({
+      ok: true,
+    });
+    expect(f).toHaveBeenCalledTimes(4);
+  });
+
+  test("a sustained transport failure terminates via its own budget", async () => {
+    const f = failing();
+    expect(await eopCall("GetPublishedLots", {}, fast)).toMatchObject({
+      ok: false,
+      reason: "transport",
+      detail: "fetch failed",
+    });
+    // tries (1) + MAX_TRANSPORT_RETRIES (4)
+    expect(f).toHaveBeenCalledTimes(5);
+  });
+
+  test("the transport backoff is actually waited out", async () => {
+    let n = 0;
+    vi.stubGlobal("fetch", async () => {
+      if (++n === 1) throw new TypeError("fetch failed");
+      return new Response("{}", { status: 200 });
+    });
+    const t0 = Date.now();
+    await eopCall("GetPublishedLots", {}, { tries: 1, transportBaseMs: 200 });
+    // 200 ms with ±25% jitter.
+    expect(Date.now() - t0).toBeGreaterThanOrEqual(140);
+  });
+
+  // The cut-off is what keeps a REAL outage from costing ~15 s per call.
+  test("a sustained outage withholds the wide budget until a call gets through", async () => {
+    const f = failing();
+    for (let i = 0; i < OUTAGE_CALL_THRESHOLD; i++)
+      await eopCall("GetPublishedLots", {}, fast);
+    expect(transportOutage()).toBe(true);
+    f.mockClear();
+    await eopCall("GetPublishedLots", {}, fast);
+    expect(f).toHaveBeenCalledTimes(1); // fast-fail: tries only
+
+    // One answer — any answer — proves the exit is back.
+    vi.stubGlobal("fetch", async () => new Response("", { status: 404 }));
+    await eopCall("GetPublishedLots", {}, fast);
+    expect(transportOutage()).toBe(false);
+
+    const g = failing();
+    await eopCall("GetPublishedLots", {}, fast);
+    expect(g).toHaveBeenCalledTimes(5); // the wide budget is granted again
+  });
+
+  test("scattered failures between answers never trip the cut-off", async () => {
+    let n = 0;
+    // Runs of five fetches alternate failing and answering, so every call that
+    // fails outright is followed by answered ones.
+    vi.stubGlobal("fetch", async () => {
+      n++;
+      if (Math.floor((n - 1) / 5) % 2 === 0)
+        throw new TypeError("fetch failed");
+      return new Response("{}", { status: 200 });
+    });
+    for (let i = 0; i < OUTAGE_CALL_THRESHOLD * 3; i++)
+      await eopCall("GetPublishedLots", {}, fast);
+    expect(transportOutage()).toBe(false);
   });
 });
