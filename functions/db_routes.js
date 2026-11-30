@@ -1436,6 +1436,7 @@ const DB_ROUTES = {
       nkid,
       cleanDelivery,
       declaredStakes,
+      entityKinds,
     ] = await Promise.all([
       // ⚠️ 42703 (undefined_column), NOT the usual 42883/42P01 pair every other guarded
       // arm here tests. `tr_companies` is ancient, so this arm could never fail on a
@@ -1759,10 +1760,43 @@ const DB_ROUTES = {
         );
         return [];
       }),
+      // Which EIK-keyed sector tiles can have anything to show. CompanyDbScreen mounts ten
+      // hospital/school tiles that each fetch their own /api/db/*-by-eik route and
+      // self-hide on null — for EVERY company, although <1% of EIKs are hospitals or
+      // schools. Measured 2026-11-23→29 those ten routes were 22% of all db requests, and
+      // `nzok_financials_measure_fan` was the single largest serving query by total time
+      // (810k calls). The four nzok_* tables are exactly what those nine functions read by
+      // EIK; `schools` is what school-by-eik reads. All five are indexed on eik.
+      //
+      // ⚠️ NULL MEANS „UNKNOWN — MOUNT THE TILES", never „not a hospital". Any failure
+      // (a table absent on this database, a reload lock) degrades to [] → null, and the
+      // screen then falls back to the old unconditional mount. Only an explicit `false`
+      // hides a tile, so a degrade can cost requests but never a hospital's tiles.
+      dbRows(
+        `SELECT EXISTS (SELECT 1 FROM nzok_hospital_payments WHERE eik = $1)
+             OR EXISTS (SELECT 1 FROM nzok_hospital_financials WHERE eik = $1)
+             OR EXISTS (SELECT 1 FROM nzok_activities WHERE eik = $1)
+             OR EXISTS (SELECT 1 FROM nzok_drug_overpay WHERE eik = $1) AS nzok,
+                EXISTS (SELECT 1 FROM schools WHERE eik = $1) AS school`,
+        [eik],
+      ).catch((e) => {
+        if (!RELOAD_DEGRADE.includes(e?.code)) return Promise.reject(e);
+        logMissOnce(
+          `ek:read-failed:${e.code}`,
+          `company entity-kinds: read failed (${e.code}) — mounting every sector tile.`,
+        );
+        return [];
+      }),
     ]);
     return {
       body: {
         eik,
+        entityKinds: entityKinds[0]
+          ? {
+              nzok: entityKinds[0].nzok === true,
+              school: entityKinds[0].school === true,
+            }
+          : null,
         company: company[0] ?? null,
         summary: summary[0] ?? null,
         officers,

@@ -476,6 +476,16 @@ export const CompanyDbScreen: FC = () => {
   const [cleanDelivery, setCleanDelivery] = useState<CleanDeliveryInfo | null>(
     null,
   );
+  // Which hospital/school tiles can have data (/api/db/company `entityKinds`). NULL =
+  // unknown (older function, or the probe degraded): mount them all, as before. Only an
+  // explicit `false` skips a tile — each one fetches its own route, and ten such fetches
+  // on every company page were 22% of all db requests (2026-11-23→29).
+  const [entityKinds, setEntityKinds] = useState<{
+    nzok: boolean;
+    school: boolean;
+  } | null>(null);
+  const showSchoolTiles = entityKinds?.school !== false;
+  const showNzokTiles = entityKinds?.nzok !== false;
   // See cleanContractNumbers.ts for why this is `undefined` and never an empty Set.
   const cleanContractNumbers = useMemo(
     () => cleanContractNumbersOf(cleanDelivery),
@@ -661,6 +671,7 @@ export const CompanyDbScreen: FC = () => {
           setSubsidies(j.subsidies ?? null);
           setRetailChain(j.retailChain ?? null);
           setCleanDelivery(j.cleanDelivery ?? null);
+          setEntityKinds(j.entityKinds ?? null);
           setDeclaredStakes(j.declaredStakes ?? null);
           setAwarderGrade(j.awarderRiskGrade ?? null);
           setSupplierGrade(j.supplierRiskGrade ?? null);
@@ -1022,33 +1033,33 @@ export const CompanyDbScreen: FC = () => {
           {/* Entity-graph identity — this EIK is a school (schools.eik join).
               Self-hides unless the EIK matched a school; links to its report
               card on /school/:id. */}
-          <SchoolIdentityTile eik={eik} />
+          {showSchoolTiles && <SchoolIdentityTile eik={eik} />}
           {/* …and what a school spends its own procurement on that is specific to
               being a school: which publishers it buys textbooks from. The market
               blob behind /sector/edu is aggregate-only, so this is computed from
               the school's own CPV-22112 rows. Self-hides unless the EIK is a
               school with textbook contracts. */}
-          <SchoolTextbookSuppliersTile eik={eik} />
+          {showSchoolTiles && <SchoolTextbookSuppliersTile eik={eik} />}
           {/* Money IN — НЗОК hospital-care reimbursement. Self-hides unless this
               EIK is a matched hospital; sits above the ЗОП (money-out) tiles. */}
-          <NzokHospitalReimbursementTile eik={eik} />
+          {showNzokTiles && <NzokHospitalReimbursementTile eik={eik} />}
           {/* The WORK behind that money — this hospital's case-mix (top pathways
               by cases + national share). The per-patient denominator. Self-hides
               unless this EIK matched a facility in the activity crosswalk. */}
-          <NzokActivityByEikTile eik={eik} />
+          {showNzokTiles && <NzokActivityByEikTile eik={eik} />}
           {/* This hospital's own drug packs priced above the national year-median
               — the per-entity view of the health pack's price-dispersion tile.
               Rows link to /molecule/:inn and the pack trend. Self-hides unless
               this EIK has above-median drug rows. */}
-          <NzokDrugOverpayByEikTile eik={eik} />
+          {showNzokTiles && <NzokDrugOverpayByEikTile eik={eik} />}
           {/* Everything BELOW the НЗОК money line — revenue vs expense, total and
               overdue liabilities, occupancy, length of stay. Self-hides unless
               this EIK matched a hospital in the МЗ quarterly financials. */}
-          <NzokFinancialHealthStrip eik={eik} />
+          {showNzokTiles && <NzokFinancialHealthStrip eik={eik} />}
           {/* The peer-comparison reading of those same financials — each ratio
               measure badged vs the national median (CMS Care Compare) + a decile
               fan over time (OpenPrescribing). Self-hides unless matched. */}
-          <NzokReportCardTile eik={eik} />
+          {showNzokTiles && <NzokReportCardTile eik={eik} />}
           {/* Procurement risk exposure — hoisted here (below the page controls +
               identity tiles, above the money-detail tiles) so the buyer/supplier
               risk grade is prominent instead of buried under funding/subsidies.
