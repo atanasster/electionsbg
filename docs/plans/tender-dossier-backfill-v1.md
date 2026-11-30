@@ -1,6 +1,8 @@
 # ЦАИС tender-dossier backfill — v1
 
-**Status: plan, 2026-11-30. Nothing here has run except the probes cited.**
+**Status: 2026-11-30 — Phase 1 RUNNING through the proxy (terminal tab „dossier
+backfill", log `raw_data/procurement/eop_dossier_backfill.log`); Phase 0.2 measured and
+0.3 built (`--refresh-open`, `eop_refresh.ts`); Phase 0.1 pilot load in progress.**
 
 The dossier crawlers were repointed at ЦАИС's REST API in `2cf6d8b2e5` (the WCF
 `NX1Service.svc` surface now 401s every method). This plan fills what the store is
@@ -49,10 +51,13 @@ unbuilt.
 | | rate | 87k tenders |
 | --- | --- | --- |
 | direct, BG residential (2026-08-19, concurrency 6) | ~4,850 tenders/h average over 10 active hours, 9,298 peak | **~18 h** |
-| via the Mac-mini proxy from abroad (2026-11-30, 40-tender probe) | ~430 tenders/h | **~200 h (~8.5 days)** |
+| via the Mac-mini proxy from abroad (2026-11-30, the real run's first 14 min) | ~3,700 tenders/h | **~24 h** |
 
-The probe through the proxy: 227 answers, **0 denied**, 7 `transport` resets (spread
-across kinds — the tailnet/home-line path, not the API).
+⚠️ A 40-tender probe measured ~430/h and predicted 8.5 days; that was wrong. A probe
+this small is dominated by its fan-out tail (announcement documents, buyer profiles),
+which the full run amortises. The real run's first 875 tenders took 14 minutes. Measure
+on the run, not the probe. Transport resets run at ~3% through the proxy and are retried
+by the next pass; `denied` is 0.
 
 Tier B is ~57 GB of transfer for ~68% of tenders at full corpus (original plan §5). It
 downloads files, so through the proxy it runs at the home line's UPLOAD speed. **Do not
@@ -71,17 +76,31 @@ Disk, all comfortable: store 1.84 GB → ~5 GB (Mac: 26 GiB free); local PG doss
    `tender_subcontracting` declarations found, documents indexed. **A parser that silently
    emits nulls on eForms is the failure this phase exists to catch** — the August corpus
    cannot show it.
-2. **Mutation measurement.** Re-fetch ~300 stored tenders stratified by year and by
-   offer-phase-ended-at-fetch, compare PARSED bodies kind by kind (not `content_hash` —
-   every hash flips anyway because the date encoding changed). Output: which kinds change
-   after fetch, and for how long after the offer phase. This sets the refresh rule in 3.
-3. **Build `--refresh-open`.** Named in the original architecture, never implemented
-   (`--refresh` is all-or-nothing). Select stored tenders whose dossier was fetched before
-   it could have settled, per the rule step 2 measures. ⚠️ The original plan's "immutable
-   past `offer_phase_end`" is a hypothesis: the award trail (`announcements`,
-   `contract_items`, `exports`) is by definition written AFTER the offer phase.
-   `ExplicitTenderStatus` (seen: 0, 1, 3, 5) has no decoded meaning yet; decode it from
-   the app bundle before using it.
+2. **Mutation measurement — ✅ DONE.** 192 stored tenders re-fetched ~3.5 months after
+   their August fetch, parsed bodies compared kind by kind with dates normalised and token
+   fields (`Version`, `Guid`, `Id`, `ModifiedDate`) ignored:
+
+   | age at fetch | any real change | award trail changed |
+   | --- | --- | --- |
+   | 0–6 months | 25/25 | 23/25 |
+   | 6–12 | 10/25 | 7/25 |
+   | 18–24 | 11/27 | 8/27 |
+   | 24–36 | 5/25 | 4/25 |
+   | 36+ | 7/90 | 3/90 |
+
+   The original plan's "immutable past `offer_phase_end`" is **wrong**: what changes is
+   the award trail (announcements 0→N, contracts and annexes appearing), which lands for
+   many months after the offer phase. The discriminator is AGE AT FETCH. 2020–2022 (fetched
+   at 36+ months) is ~3% award-trail drift — not worth a 50k re-crawl through the proxy;
+   optional from a direct exit.
+3. **`--refresh-open` — ✅ BUILT** (`scripts/procurement/eop_refresh.ts`, tested). A stored
+   tender is re-fetched whole when it was under 24 months old at its last fetch, that fetch
+   is ≥90 days old (the measured interval), and it is not Canceled/Archived.
+   `ExplicitTenderStatus` decoded from the app bundle: 0 None, 1 Paused, 2 Resumed,
+   3 Canceled, 4 Activated, 5 Archived, 6 Unarchived — 0 is 79% of the corpus and covers
+   live and finished procedures alike, so status alone cannot drive the rule. Selects 800
+   stored tenders today (the 2024–2026 samples). Self-retiring: a tender fetched at 24+
+   months stops qualifying. Steady state ~15k re-fetches/month at today's volume.
 
 ### Phase 1 — tier A gap: 87k tenders
 
@@ -96,9 +115,11 @@ report the residual from `eop_dossier_failed`.
 
 ### Phase 2 — refresh stale rows
 
-`--refresh-open` over the whole store. Covers the ~1,100 2023+ probe samples (cached, so
-Phase 1 skips them, and fetched while young) and any 2020–2022 procedure that was still
-in its award stage in August.
+```bash
+pnpm run bg -- pnpm exec tsx scripts/procurement/ingest_eop_dossier.ts --from-year 2023 --apply --refresh-open
+```
+
+The 800 qualifying samples plus a retry of every Phase 1 transport failure.
 
 ### Phase 3 — tier B, a separate decision
 
@@ -137,7 +158,7 @@ an interrupted run is repaired by re-running (CLAUDE.md, „tender_dossier"). It
 
 | option | wall clock | cost |
 | --- | --- | --- |
-| **A. Start now on the laptop via the proxy; finish at home** | starts today; whatever is left runs at full speed on return | laptop must stay awake and online; a little home bandwidth (JSON only) |
+| **A. Start now on the laptop via the proxy — CHOSEN, running** | ~24 h at the measured rate | laptop must stay awake (`caffeinate -i`), lid open, online |
 | B. Run it ON the Mac mini (`ssh brook@mac`) | ~18 h | needs a checkout + node there, an `--ids-file` flag so the work set needs no Postgres, and an rsync of the ~5 GB store back |
 | C. Wait until back on a BG exit | ~18 h, later | nothing until then |
 

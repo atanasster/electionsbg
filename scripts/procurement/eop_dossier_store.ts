@@ -210,6 +210,17 @@ export class EopDossierStore {
     return r !== undefined;
   }
 
+  /** When the stored answer was fetched, or null when there is none. Drives
+   *  `--refresh-open` (eop_refresh.ts), which keys on the age AT that fetch. */
+  fetchedAt(kind: DossierKind, subjectId: number): string | null {
+    const r = this.db
+      .prepare(
+        "SELECT fetched_at FROM eop_dossier WHERE kind = ? AND subject_id = ?",
+      )
+      .get(kind, subjectId) as { fetched_at: string } | undefined;
+    return r?.fetched_at ?? null;
+  }
+
   /** Bulk resume: which of these subjectIds are already answered for `kind`. */
   answeredIds(kind: DossierKind): Set<number> {
     const rows = this.db

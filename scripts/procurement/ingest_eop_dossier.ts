@@ -23,6 +23,7 @@
 //   tsx scripts/procurement/ingest_eop_dossier.ts --probe --apply    # 200 tenders, write
 //   tsx scripts/procurement/ingest_eop_dossier.ts --apply            # full crawl, resumable
 //   tsx scripts/procurement/ingest_eop_dossier.ts --apply --from-year 2024 --limit 5000
+//   tsx scripts/procurement/ingest_eop_dossier.ts --apply --refresh-open      # + re-fetch unsettled
 
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -37,6 +38,7 @@ import {
   type EopResult,
 } from "./eop_api";
 import { EopDossierStore, type DossierKind } from "./eop_dossier_store";
+import { isUnsettled } from "./eop_refresh";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const STORE_FILE = path.resolve(
@@ -64,6 +66,8 @@ type Counters = {
   failures: number;
   skipped: number;
   denied: number;
+  /** Stored tenders re-fetched by --refresh-open (eop_refresh.ts). */
+  refreshed: number;
   /** `<kind> <reason>[ <status>]` → count, so a summary names WHAT failed. A dry
    *  run writes no failure rows, so without this its failures are unreadable. */
   failuresBy: Map<string, number>;
@@ -75,6 +79,7 @@ const newCounters = (): Counters => ({
   failures: 0,
   skipped: 0,
   denied: 0,
+  refreshed: 0,
   failuresBy: new Map(),
 });
 
@@ -123,6 +128,7 @@ const main = async (args: {
   fromYear?: string;
   toYear?: string;
   refresh: boolean;
+  refreshOpen: boolean;
 }): Promise<void> => {
   const store = args.apply ? new EopDossierStore(STORE_FILE) : null;
   if (!args.apply)
@@ -159,12 +165,19 @@ const main = async (args: {
   const explicit = args.limit ? parseInt(args.limit, 10) : null;
   const limit =
     explicit && Number.isFinite(explicit) ? explicit : args.probe ? 200 : null;
-  const rows = await allRows<{ tender_id: number; unp: string }>(
-    `SELECT tender_id, unp FROM tenders WHERE ${where.join(" AND ")}
+  const rows = await allRows<{
+    tender_id: number;
+    unp: string;
+    publication_date: string | null;
+  }>(
+    `SELECT tender_id, unp, publication_date FROM tenders WHERE ${where.join(" AND ")}
       ORDER BY publication_date DESC, unp
       ${limit ? `LIMIT ${limit}` : ""}`,
   );
   const ids = rows.map((r) => Number(r.tender_id));
+  const publishedAt = new Map(
+    rows.map((r) => [Number(r.tender_id), r.publication_date]),
+  );
   console.log(
     `→ work set: ${ids.length.toLocaleString()} tender(s)` +
       (fromYear || toYear ? ` in ${fromYear ?? "…"}–${toYear ?? "…"}` : "") +
@@ -177,8 +190,23 @@ const main = async (args: {
   let done = 0;
 
   await mapPool(ids, CONCURRENCY, async (tenderId) => {
+    // --refresh-open: a stored tender whose dossier was fetched before it could
+    // have settled is re-fetched WHOLE (all five kinds), so its award trail and its
+    // details stay one vintage. A dry run has no store and so selects nothing.
+    const stale =
+      args.refreshOpen &&
+      !!store &&
+      isUnsettled({
+        publishedAt: publishedAt.get(tenderId),
+        fetchedAt: store.fetchedAt("details", tenderId),
+        explicitStatus: store.getJson<{ ExplicitTenderStatus?: number }>(
+          "details",
+          tenderId,
+        )?.ExplicitTenderStatus,
+      });
+    if (stale) c.refreshed++;
     for (const { kind, method } of TENDER_METHODS) {
-      if (!args.refresh && store?.has(kind, tenderId)) {
+      if (!args.refresh && !stale && store?.has(kind, tenderId)) {
         c.skipped++;
         // Still need the ids the later passes fan out over, so read them back
         // from the store rather than re-fetching.
@@ -256,7 +284,10 @@ const main = async (args: {
       (c.denied
         ? ` (${c.denied} DENIED — a method left the anonymous surface!)`
         : "") +
-      `, ${c.skipped.toLocaleString()} already cached`,
+      `, ${c.skipped.toLocaleString()} already cached` +
+      (args.refreshOpen
+        ? `, ${c.refreshed.toLocaleString()} stored tender(s) re-fetched as unsettled`
+        : ""),
   );
   for (const [key, n] of [...c.failuresBy].sort((a, b) => b[1] - a[1]))
     console.log(`  ✗ ${n} × ${key}`);
@@ -299,6 +330,13 @@ const cli = command({
       description: "Re-fetch subjects already answered (default: resume).",
       defaultValue: () => false,
     }),
+    refreshOpen: flag({
+      type: optional(boolean),
+      long: "refresh-open",
+      description:
+        "Also re-fetch stored tenders fetched before they could settle (<24 months old at fetch, >90 days ago, not cancelled/archived). See eop_refresh.ts.",
+      defaultValue: () => false,
+    }),
     limit: option({
       type: optional(string),
       long: "limit",
@@ -320,6 +358,7 @@ const cli = command({
       probe: !!args.probe,
       apply: !!args.apply,
       refresh: !!args.refresh,
+      refreshOpen: !!args.refreshOpen,
       limit: args.limit,
       fromYear: args.fromYear,
       toYear: args.toYear,
