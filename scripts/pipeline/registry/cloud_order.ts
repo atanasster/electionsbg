@@ -16,6 +16,9 @@ export const CLOUD_ORDER: readonly string[] = [
   // procurement corpus, then what is derived from it
   "db:load:pg:cloud",
   "db:load:tenders:pg:cloud",
+  // the dossier reads tenders' УНП; subcontracting is a projection over its notices
+  "db:load:tender-dossier:pg:cloud --incremental",
+  "db:load:subcontractors:pg:cloud",
   "db:load:awarder-seats:pg:cloud",
   "proc:verify-seats:cloud",
   "db:load:annexes:pg:cloud",

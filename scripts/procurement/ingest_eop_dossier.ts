@@ -25,6 +25,7 @@
 //   tsx scripts/procurement/ingest_eop_dossier.ts --apply --from-year 2024 --limit 5000
 //   tsx scripts/procurement/ingest_eop_dossier.ts --apply --refresh-open      # + re-fetch unsettled
 
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { command, run, optional, option, string, flag, boolean } from "cmd-ts";
@@ -50,6 +51,40 @@ const STORE_FILE = path.resolve(
  *  a 300-call burst). Do not raise without re-measuring — this is a shared public
  *  register, and the plan's §2.1 figure is the only evidence we have. */
 const CONCURRENCY = 6;
+
+/**
+ * One tier-A crawl per store. Two would fetch the same subjects twice and contend
+ * for the SQLite write lock; since the crawl joined the pipeline (the eop_dossier
+ * handler) a scheduled run can land while an operator's backfill is still going.
+ * Returns null when a live process holds the lock; a lock left by a dead one is
+ * taken over.
+ */
+const acquireCrawlLock = (store: string): { holder: number } | null => {
+  const lock = `${store}.crawl.lock`;
+  try {
+    fs.writeFileSync(lock, String(process.pid), { flag: "wx" });
+  } catch {
+    const holder = Number(fs.readFileSync(lock, "utf8"));
+    try {
+      if (holder > 0) {
+        process.kill(holder, 0); // throws when no such process
+        return { holder };
+      }
+    } catch {
+      /* stale: the holder died without releasing */
+    }
+    fs.writeFileSync(lock, String(process.pid));
+  }
+  process.on("exit", () => {
+    try {
+      if (fs.readFileSync(lock, "utf8") === String(process.pid))
+        fs.unlinkSync(lock);
+    } catch {
+      /* already gone */
+    }
+  });
+  return null;
+};
 
 /** The five tender-keyed methods, in the order the crawl issues them. */
 const TENDER_METHODS: { kind: DossierKind; method: string }[] = [
@@ -130,6 +165,16 @@ const main = async (args: {
   refresh: boolean;
   refreshOpen: boolean;
 }): Promise<void> => {
+  if (args.apply) {
+    const held = acquireCrawlLock(STORE_FILE);
+    if (held) {
+      // Not a failure: the running crawl is doing this run's work.
+      console.log(
+        `→ another dossier crawl (pid ${held.holder}) holds the store — nothing to do`,
+      );
+      return;
+    }
+  }
   const store = args.apply ? new EopDossierStore(STORE_FILE) : null;
   if (!args.apply)
     console.log("(dry run — nothing is written; pass --apply to store)");
@@ -305,6 +350,16 @@ const main = async (args: {
         `kinds ${JSON.stringify(s.byKind)}`,
     );
     store.close();
+  }
+  // Fail loudly for an unattended run: a denial means a method left the anonymous
+  // surface, and a run in which EVERY call failed is the wrong exit (ЦАИС answers
+  // only a Bulgarian one) rather than a quiet day.
+  if (c.denied) process.exitCode = 1;
+  else if (c.failures > 0 && c.answers === 0) {
+    console.log(
+      "  ✗ every call failed — check the exit country (ЦАИС serves only a Bulgarian one)",
+    );
+    process.exitCode = 1;
   }
 };
 

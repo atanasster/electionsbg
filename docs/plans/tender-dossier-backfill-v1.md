@@ -152,16 +152,29 @@ an interrupted run is repaired by re-running (CLAUDE.md, „tender_dossier"). It
 137k is unmeasured — off-peak. Afterwards check `/api/db/tender-search-coverage` and a
 `?q=` search for a 2025 specification term.
 
-### Phase 5 — never let it drift again
+### Phase 5 — never let it drift again — ✅ BUILT 2026-11-30
 
-- **An incremental run** (`--from-year <current year> --apply` + `--refresh-open`) on a
-  cadence, wired into the `update-procurement` skill after the tenders ingest, so new
-  procedures get a dossier within days. Today nothing runs the crawl at all, which is the
-  real reason 2023→ is empty.
-- **A canary for the route.** `/api/db/tender-document` 502'd every link from the moment
-  the WCF surface died until 2026-11-30, with nothing reporting it. One signed-URL call in
-  `pnpm run watch` (or `pipeline:doctor`) for a known document id would have caught it the
-  same day.
+- **The `eop_dossier` pipeline handler** (`scripts/pipeline/registry/handlers/procurement_funds.ts`),
+  queued by `eop_procurement`, after `update-procurement`: crawl `--from-year <year−2>
+  --apply --refresh-open` → `db:load:tender-dossier:pg --incremental` →
+  `db:load:subcontractors:pg` → the four dossier gates; publishes
+  `db:load:tender-dossier:pg:cloud --incremental` + `db:load:subcontractors:pg:cloud`.
+  Its own handler because it needs `egress:bg`, and an unmet need blocks the handler it
+  sits on — it must never block the contracts corpus.
+- **`--incremental` on the loader.** Each database records `tender_dossier_load_mark`
+  (capture high-water mark + `PROJECTION_VERSION`); an incremental load projects only the
+  tenders written since, and falls back to a full load with no mark or an older version.
+  Without it the daily publish would re-project the whole capture on Cloud SQL.
+- **Crawler hardening for unattended runs**: a per-store lock file (a scheduled run that
+  lands during an operator backfill exits 0 with „another dossier crawl holds the store"),
+  `busy_timeout` on the store, and a non-zero exit on any `denied` or when every call
+  failed (the wrong exit country).
+  ⚠️ The Phase 1 process started BEFORE the lock existed, so it does not hold one: do not
+  run `pipeline:ingest` with `eop_dossier` queued until Phase 1 finishes.
+- **The route canary** — watch source `tender_document_route`: two known document ids
+  through naiasno.bg, three tries each (Cloudflare returns a plain-text 502 on a cold
+  function now and then — 2 of 6 calls on 2026-11-30, both followed by a clean 302); it
+  THROWS when a document never signs, so the health ledger escalates it.
 
 ## 4. Decision: where Phase 1 runs
 

@@ -18,6 +18,7 @@ import { cacbgLocal } from "./cacbg_local";
 import { egovCommerce } from "./egov_commerce";
 import { egovProcurement } from "./egov_procurement";
 import { eopProcurement } from "./eop_procurement";
+import { tenderDocumentRoute } from "./tender_document_route";
 import { adfiInspections } from "./adfi_inspections";
 import { aopExperts } from "./aop_experts";
 import { isunCleanDelivery } from "./isun_clean_delivery";
@@ -186,6 +187,7 @@ export const SOURCES: WatchSource[] = [
   bgpostPostcodes,
   egovProcurement,
   eopProcurement,
+  tenderDocumentRoute,
   aopDebarred,
   kzkAppeals,
   kzkDecisions,

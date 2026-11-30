@@ -13,6 +13,8 @@ allowed-tools:
 <!-- pipeline-pointer:start (generated from the registry; edit scripts/pipeline/registry) -->
 > **Pipeline:** handler [`update-procurement`](../../../docs/pipeline-handlers.md#update-procurement) is still **delegated** — `pipeline:ingest` lists it under *Needs agent*; why is a comment on its entry in `scripts/pipeline/registry/handlers/`. Follow this runbook to run it.
 >
+> **Pipeline:** handler [`eop_dossier`](../../../docs/pipeline-handlers.md#eop_dossier) runs this unattended — `pnpm run pipeline:ingest --only eop_dossier`. The registry holds its commands, gates and publish set; this runbook covers what a script cannot do (operator steps, judgement calls, troubleshooting). When a step fails, start from the repair packet the run writes, not from the procedure below.
+>
 > **Pipeline:** handler [`mon_ri_register`](../../../docs/pipeline-handlers.md#mon_ri_register) is still **delegated** — `pipeline:ingest` lists it under *Needs agent*; why is a comment on its entry in `scripts/pipeline/registry/handlers/`. Follow this runbook to run it.
 <!-- pipeline-pointer:end -->
 
@@ -404,8 +406,10 @@ the `tender_search_text` index behind the tenders document search (147). Three t
 about it differ from every other line above:
 
 - **Its input is a gitignored local SQLite capture** — `raw_data/procurement/eop_dossier.sqlite`,
-  written by `pnpm exec tsx scripts/procurement/ingest_eop_dossier.ts` (a rate-limited ~26 h
-  crawl of a shared public register, an operator action, not part of this ingest). It is
+  written by `pnpm exec tsx scripts/procurement/ingest_eop_dossier.ts`. The daily increment
+  (new procedures + `--refresh-open`) runs as the separate **`eop_dossier`** pipeline handler
+  after this one, and publishes with `db:load:tender-dossier:pg:cloud --incremental` +
+  `db:load:subcontractors:pg:cloud`; a FULL crawl (~18–24 h) is still an operator action. It is
   therefore only useful on a machine that has earned that capture; elsewhere it applies
   the DDL and exits 0, which is the intended outcome rather than a failure.
 - **The LOCAL half needs naming too, because no chain runs it.** `pnpm run db:load:tender-dossier:pg`

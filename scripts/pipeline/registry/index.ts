@@ -26,7 +26,12 @@ export const HANDLERS: readonly Handler[] = [
  *
  *  An entry is a DECISION, not a todo: the coverage test fails on an id that
  *  is no longer registered, and on one that a handler has since picked up. */
-export const UNROUTED: Readonly<Record<string, string>> = {};
+export const UNROUTED: Readonly<Record<string, string>> = {
+  tender_document_route:
+    "a CANARY on our own /api/db/tender-document route: its signal is the ERROR " +
+    "streak in the health ledger, not a fingerprint flip, and no ingest can fix a " +
+    "dead signing API — a human probes ЦАИС (scripts/procurement/eop_api.ts).",
+};
 
 export const handlerById = (id: string): Handler | undefined =>
   HANDLERS.find((h) => h.id === id);

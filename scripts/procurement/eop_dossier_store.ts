@@ -55,6 +55,9 @@ const SCHEMA = `
 PRAGMA journal_mode = WAL;
 PRAGMA synchronous  = NORMAL;
 PRAGMA temp_store   = MEMORY;
+-- Wait for a concurrent writer rather than throwing SQLITE_BUSY: the loader, a
+-- tier-B pass or an id walk can hold the file while the tier-A crawl writes.
+PRAGMA busy_timeout = 30000;
 
 -- ANSWERS ONLY. A row means the register answered (a real body, or a confirmed
 -- empty-200 stored with byte_len = 0). body_gz NOT NULL is what makes it
@@ -219,6 +222,26 @@ export class EopDossierStore {
       )
       .get(kind, subjectId) as { fetched_at: string } | undefined;
     return r?.fetched_at ?? null;
+  }
+
+  /** The newest answer's `fetched_at`, or null on an empty store. The watermark an
+   *  incremental dossier load records (load_tender_dossier_pg.ts --incremental). */
+  maxFetchedAt(): string | null {
+    const r = this.db
+      .prepare("SELECT max(fetched_at) AS m FROM eop_dossier")
+      .get() as { m: string | null } | undefined;
+    return r?.m ?? null;
+  }
+
+  /** Every answer written AFTER `since` (ISO, compared as text — every writer stamps
+   *  `new Date().toISOString()`, so text order is time order). Reads no bodies.
+   *  Unindexed on purpose: a scan of row headers, run once per load, is cheaper than
+   *  an index the crawler would have to maintain on every write. */
+  changedSince(since: string): { kind: DossierKind; subjectId: number }[] {
+    const rows = this.db
+      .prepare("SELECT kind, subject_id FROM eop_dossier WHERE fetched_at > ?")
+      .all(since) as { kind: DossierKind; subject_id: number }[];
+    return rows.map((r) => ({ kind: r.kind, subjectId: Number(r.subject_id) }));
   }
 
   /** Bulk resume: which of these subjectIds are already answered for `kind`. */

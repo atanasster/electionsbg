@@ -330,6 +330,84 @@ export const PROCUREMENT_FUNDS: Handler[] = [
     outputs: ["data/procurement"],
   },
   {
+    // The ЦАИС per-procedure dossier (146/147, tender_subcontracting 171). Its
+    // own handler, not steps of update-procurement, because ЦАИС's REST API
+    // answers only a Bulgarian exit: an unmet `egress:bg` blocks the handler it
+    // sits on, and it must never block the contracts corpus.
+    //
+    // Two things the crawl now does on every run, which nothing did before
+    // 2026-11-30 (the reason 2023→ held ~1% coverage): new procedures, and
+    // `--refresh-open` re-fetches of procedures fetched while still unsettled
+    // (eop_refresh.ts — the award trail lands for months after the offer phase).
+    // `--from-year` reaches back two calendar years so every tender under the
+    // 24-month SETTLE window stays in the work set.
+    id: "eop_dossier",
+    skill: "update-procurement",
+    runner: "script",
+    sources: ["eop_procurement"],
+    needs: ["pg-local", "egress:bg"],
+    // The work set is the local `tenders` table, which update-procurement's
+    // db:refresh reloads.
+    after: ["update-procurement"],
+    steps: [
+      ingest(
+        "ingest_eop_dossier",
+        tsx(
+          "scripts/procurement/ingest_eop_dossier.ts",
+          "--apply",
+          "--refresh-open",
+        ),
+        {
+          args: (ctx) => ["--from-year", String(Number(currentYear(ctx)) - 2)],
+          // Steady state is minutes; a run that falls behind is resumable, so a
+          // timeout loses nothing but the time.
+          timeoutMin: 180,
+        },
+      ),
+      // Incremental: only what the crawl wrote since this database's mark
+      // (load_tender_dossier_pg.ts header). Not in db:refresh — its input is the
+      // gitignored capture.
+      derive(
+        "db:load:tender-dossier:pg",
+        pnpm("db:load:tender-dossier:pg", "--incremental"),
+        { timeoutMin: 90 },
+      ),
+      // A projection over tender_notice: stale after every dossier load.
+      derive("db:load:subcontractors:pg", pnpm("db:load:subcontractors:pg")),
+      verify(
+        "dossier:gates",
+        "pnpm exec vitest run scripts/db/tests/procurement_dossiers.data.test.ts " +
+          "scripts/db/tests/subcontractors.data.test.ts " +
+          "scripts/db/tests/tender_dossier_reconcile.data.test.ts " +
+          "scripts/db/tests/tender_search_text.data.test.ts",
+      ),
+    ],
+    publish: {
+      cloud: [
+        "pnpm run db:load:tender-dossier:pg:cloud --incremental",
+        "pnpm run db:load:subcontractors:pg:cloud",
+      ],
+    },
+    never: [
+      "Never run the dossier crawl and a second crawl against the same store at once.",
+      "Never run tier-B (ingest_eop_spec_text.ts) through the BG proxy — it downloads files over the home line's upload.",
+    ],
+    knownFailures: [
+      {
+        match: /\bDENIED\b/,
+        advice:
+          "A ЦАИС method left the anonymous surface (or the API moved again — the WCF surface died this way in 2026-08). Stop and probe it; do not retry.",
+      },
+      {
+        match: /every call failed/,
+        advice:
+          "The exit is not Bulgarian and the BG proxy did not carry it: check `nc -z mac 8118`. The store lost nothing; re-run.",
+      },
+    ],
+    changelog: "none",
+    outputs: [],
+  },
+  {
     id: "mon_ri_register",
     skill: "update-procurement",
     runner: "skill",

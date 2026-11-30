@@ -2305,12 +2305,27 @@ applier** — the tenders loader below carries 147 but NOT 146 — so a database
 ran this loader has the search index and none of the corpus.
 
 Its input is `raw_data/procurement/eop_dossier.sqlite`, **gitignored**, written by
-`pnpm exec tsx scripts/procurement/ingest_eop_dossier.ts` — a rate-limited ~26 h crawl of a
-shared public register, so it is an operator action rather than a pipeline step
-(`--probe` first to gauge the block state; `--to-year` for a stratified sample).
+`pnpm exec tsx scripts/procurement/ingest_eop_dossier.ts`. A full crawl is a rate-limited
+~18–24 h operator action (`--probe` first; `docs/plans/tender-dossier-backfill-v1.md`).
+**Since 2026-11-30 the INCREMENTAL half is a pipeline handler, `eop_dossier`** (after
+`update-procurement`, on `eop_procurement`): new procedures plus `--refresh-open`, which
+re-fetches a stored procedure fetched while under 24 months old, ≥90 days ago
+(`eop_refresh.ts` — the award trail lands for months after the offer phase, so "past
+`offer_phase_end`" is NOT settled). It is its own handler because ЦАИС's REST API answers
+only a Bulgarian exit, and an unmet `egress:bg` blocks the whole handler it sits on.
 `scripts/procurement/ingest_eop_spec_text.ts` is the tier-B pass over the same store:
-sign → fetch → extract text → **discard the bytes**. There is no `pnpm run` alias for
-either, on purpose — neither belongs in a chain.
+sign → fetch → extract text → **discard the bytes**; it stays manual and must never run
+through the BG proxy (it downloads files over the home line's upload).
+
+⚠️ **`db:load:tender-dossier:pg --incremental` projects only what the crawl wrote since
+the TARGET database's `tender_dossier_load_mark`, and it is only safe because of
+`PROJECTION_VERSION`.** Every load records the mark; an incremental run on a database with
+no mark, or one loaded by an older `PROJECTION_VERSION`, falls back to a full load. Bump that
+constant with EVERY change to what the loader emits — otherwise the incremental publish
+re-projects the handful of tenders the crawl touched and leaves the rest of the corpus on the
+old projection, with every row count reconciling. (v2 is the `form_type` fix: ЦАИС sends
+`PublicationFormType` as a NUMBER, and the string-only read left it NULL on all 219,634
+notices until 2026-11-30.)
 
 `tender_search_text` (migration 147, applied by `db:load:tender-dossier:pg` **and** by
 `db:load:tenders:pg`) is that corpus's SEARCH index — the long „Кратко описание", every rendered

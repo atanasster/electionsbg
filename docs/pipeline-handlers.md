@@ -6,7 +6,7 @@ Every watcher source and what runs when it moves. The registry is the source of
 truth; a skill's runbook covers only what a script cannot do (operator and agent
 steps, troubleshooting). Run it all with `pnpm run pipeline:nightly`.
 
-64 handlers: 43 script, 13 delegated to an agent, 8 operator-only.
+65 handlers: 44 script, 13 delegated to an agent, 8 operator-only.
 
 | handler | runner | sources |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ steps, troubleshooting). Run it all with `pnpm run pipeline:nightly`.
 | [`ec_forecast_bg`](#ec_forecast_bg) | script | `ec_forecast_bg` |
 | [`ec_oil_bulletin`](#ec_oil_bulletin) | script | `ec_oil_bulletin` |
 | [`ec_vat_gap`](#ec_vat_gap) | operator | `ec_vat_gap` |
+| [`eop_dossier`](#eop_dossier) | script | `eop_procurement` |
 | [`eu_alcohol_excise`](#eu_alcohol_excise) | script | `eu_alcohol_excise` |
 | [`eu_excise_rates`](#eu_excise_rates) | script | `eu_excise_rates` |
 | [`eu_tax_rates`](#eu_tax_rates) | script | `eu_tax_rates` |
@@ -74,6 +75,10 @@ steps, troubleshooting). Run it all with `pnpm run pipeline:nightly`.
 | [`update-vaccines`](#update-vaccines) | script | `his_immunizations_daily`, `his_immunization_app`, `ial_shortage_list`, `ncipd_flu_weekly`, `eurostat_vaccine_trade`, `eurostat_flu_coverage` |
 | [`update-zdoi`](#update-zdoi) | script | `zdoi_pitay` |
 | [`wiki_governments`](#wiki_governments) | operator | `wiki_governments` |
+
+## Unrouted sources
+
+- `tender_document_route`: a CANARY on our own /api/db/tender-document route: its signal is the ERROR streak in the health ledger, not a fingerprint flip, and no ingest can fix a dead signing API — a human probes ЦАИС (scripts/procurement/eop_api.ts).
 
 ## Handlers
 
@@ -159,6 +164,34 @@ steps, troubleshooting). Run it all with `pnpm run pipeline:nightly`.
 
 **Operator steps:**
 - `ec_vat_gap-manual` (blocks handler): A new EC VAT-gap report: update the curated VAT-gap figure.
+
+### `eop_dossier`
+
+- **Runner:** script — runs unattended under `pipeline:ingest`
+- **Runbook:** `.claude/skills/update-procurement/SKILL.md`
+- **Marker:** `state/ingest/eop_dossier.json`
+- **Sources:** `eop_procurement`
+- **Needs:** `pg-local`, `egress:bg`
+- **After:** `update-procurement`
+- **Changelog:** none
+
+| step | phase | command | only on |
+| --- | --- | --- | --- |
+| `ingest_eop_dossier` | ingest | `pnpm exec tsx scripts/procurement/ingest_eop_dossier.ts --apply --refresh-open` _+ scoped args_ | — |
+| `db:load:tender-dossier:pg` | derive | `pnpm run db:load:tender-dossier:pg --incremental` | — |
+| `db:load:subcontractors:pg` | derive | `pnpm run db:load:subcontractors:pg` | — |
+| `dossier:gates` | verify | `pnpm exec vitest run scripts/db/tests/procurement_dossiers.data.test.ts scripts/db/tests/subcontractors.data.test.ts scripts/db/tests/tender_dossier_reconcile.data.test.ts scripts/db/tests/tender_search_text.data.test.ts` | — |
+
+**Publish:**
+- cloud (global order applies): `pnpm run db:load:tender-dossier:pg:cloud --incremental`, `pnpm run db:load:subcontractors:pg:cloud`
+
+**Never:**
+- Never run the dossier crawl and a second crawl against the same store at once.
+- Never run tier-B (ingest_eop_spec_text.ts) through the BG proxy — it downloads files over the home line's upload.
+
+**Known failures:**
+- `/\bDENIED\b/`: A ЦАИС method left the anonymous surface (or the API moved again — the WCF surface died this way in 2026-08). Stop and probe it; do not retry.
+- `/every call failed/`: The exit is not Bulgarian and the BG proxy did not carry it: check `nc -z mac 8118`. The store lost nothing; re-run.
 
 ### `eu_alcohol_excise`
 

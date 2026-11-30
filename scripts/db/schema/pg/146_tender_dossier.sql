@@ -178,3 +178,20 @@ CREATE TABLE IF NOT EXISTS tender_document_text (
   text         text
 );
 CREATE INDEX IF NOT EXISTS idx_tender_document_text_doc ON tender_document_text(document_id);
+
+-- ---------------------------------------------------------------------------
+-- The incremental load's watermark (load_tender_dossier_pg.ts --incremental). One
+-- row per DATABASE: local and Cloud SQL each record how far into the capture they
+-- have been loaded, so neither needs to know when the other ran.
+--
+-- `projection_version` is the loader's PROJECTION_VERSION at that load. A mismatch
+-- forces a full load, so a parser fix cannot be skipped by an incremental run that
+-- only re-projects the tenders the crawl happened to touch.
+--
+-- Not served: no route reads it, so it carries no app_readonly GRANT.
+CREATE TABLE IF NOT EXISTS tender_dossier_load_mark (
+  id                 boolean PRIMARY KEY DEFAULT true CHECK (id),
+  loaded_through     text        NOT NULL,
+  projection_version integer     NOT NULL,
+  loaded_at          timestamptz NOT NULL DEFAULT now()
+);

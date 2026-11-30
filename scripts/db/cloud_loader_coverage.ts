@@ -51,13 +51,8 @@ export const CLOUD_SKILL_EXEMPTIONS: Record<
     reason:
       "carries a human-reviewed enrichment overlay between databases; not a corpus reload",
   },
-  "db:load:subcontractors:pg:cloud": {
-    kind: "manual-trigger",
-    reason:
-      "a PROJECTION over tender_notice whose only staleness trigger is a dossier " +
-      "load — itself a rate-limited ~26 h operator crawl with no watcher. The " +
-      "reload order is documented in CLAUDE.md's db:load:subcontractors:pg section.",
-  },
+  // db:load:subcontractors:pg:cloud left 2026-11-30: the eop_dossier handler
+  // publishes it after every incremental dossier load.
 
   // ── decided 2026-08-20 (cloud-loader-coverage-v1) ──────────────────────────
   // (db:load:cr-nkid:pg:cloud left this list 2026-11-12: the pipeline registry's
@@ -111,11 +106,8 @@ export const ORCHESTRATOR_EXEMPTIONS: Record<
       "leave prod on a previous vintage. The pipeline's doctor checks the proxy and the " +
       "runbooks name this as the recovery for a dead one — a mention, never an emit.",
   },
-  "db:load:tender-dossier:pg:cloud": {
-    kind: "manual-trigger",
-    reason:
-      "publishes the ЦАИС ЕОП dossier corpus, whose input raw_data/procurement/eop_dossier.sqlite grows only via a rate-limited ~26 h operator crawl (ingest_eop_dossier.ts) with no watcher. Named in update-procurement; reload order in CLAUDE.md's tender_dossier section.",
-  },
+  // db:load:tender-dossier:pg:cloud left 2026-11-30: the eop_dossier handler runs
+  // the crawl on every eop_procurement flip and publishes it with --incremental.
   "person:slug-redirects:cloud": {
     kind: "manual-trigger",
     reason:

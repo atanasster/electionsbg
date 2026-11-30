@@ -17,6 +17,17 @@
 //
 //   pnpm run db:load:tender-dossier:pg
 //   pnpm run db:load:tender-dossier:pg:cloud
+//   pnpm run db:load:tender-dossier:pg --incremental   # only what the crawl touched
+//
+// INCREMENTAL. A full load re-projects the whole capture (18m45s locally at 53k
+// tenders, 2026-11-30) — fine after a parser change, far too heavy for a daily
+// publish. `--incremental` reads `tender_dossier_load_mark` from the TARGET database
+// and projects only tenders whose capture rows were written after it, then advances
+// the mark. Every load, full or incremental, records the mark. It falls back to a
+// full load when the target has no mark or was loaded by a different
+// PROJECTION_VERSION — bump that constant with every change to what this file
+// emits, or an incremental run leaves every untouched procedure on the old
+// projection with nothing reporting it.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -33,6 +44,7 @@ import {
 import { classifyDocName } from "../procurement/eop_doc_kind";
 import { wcfDate } from "../procurement/eop_api";
 import { publicationFormType } from "../procurement/eop_enums";
+import { planSlices } from "../procurement/eop_dossier_slices";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const STORE_FILE = path.resolve(
@@ -40,6 +52,29 @@ const STORE_FILE = path.resolve(
   "../../raw_data/procurement/eop_dossier.sqlite",
 );
 const SCHEMA_FILE = path.resolve(__dirname, "schema/pg/146_tender_dossier.sql");
+
+/**
+ * What this loader emits, as a number. BUMP IT with every change to the projection
+ * (a new column, a parser fix, a changed mapping): a target database loaded by an
+ * older version refuses `--incremental` and takes a full load instead.
+ *   1 — the projection as of 2026-08 (form_type NULL on every notice)
+ *   2 — tender_notice.form_type decoded from the numeric PublicationFormType
+ */
+const PROJECTION_VERSION = 2;
+
+/** How far back of the recorded mark an incremental load re-reads. A row stamped
+ *  just before another process's commit could otherwise fall between two marks;
+ *  re-projecting ten minutes of tenders twice costs nothing and writes nothing. */
+const MARK_OVERLAP_MS = 10 * 60_000;
+
+/** The tender-keyed store kinds — the ones whose subject_id IS a tenderId. */
+const TENDER_KINDS = new Set([
+  "details",
+  "announcements",
+  "contract_items",
+  "lots",
+  "exports",
+]);
 // 147 also carries the app_readonly GRANTs for 146's tables, which shipped without
 // any. Applied here so a cloud load repairs an already-deployed 146 (see 147's head).
 const SEARCH_SCHEMA_FILE = path.resolve(
@@ -753,7 +788,47 @@ const refoldSearchText = async (args: { apply: boolean }): Promise<void> => {
   await getPool().end();
 };
 
-const main = async (args: { apply: boolean }): Promise<void> => {
+/** Which tenders an incremental load must re-project: every tender with a changed
+ *  tender-keyed row, plus the owner of every changed announcement_docs row (keyed on
+ *  the announcement, so its tender is recoverable only from the announcements
+ *  bodies — walked only when such a row exists). buyer_profile rows are keyed on
+ *  the organisation and are upserted on every load regardless. */
+const changedTenders = (store: EopDossierStore, since: string): Set<number> => {
+  const out = new Set<number>();
+  const annIds = new Set<number>();
+  for (const { kind, subjectId } of store.changedSince(since)) {
+    if (TENDER_KINDS.has(kind)) out.add(subjectId);
+    else if (kind === "announcement_docs") annIds.add(subjectId);
+  }
+  if (annIds.size)
+    for (const { subjectId, body } of store.iterate<{ Id?: number }[]>(
+      "announcements",
+    ))
+      if (Array.isArray(body) && body.some((a) => a.Id && annIds.has(a.Id)))
+        out.add(subjectId);
+  return out;
+};
+
+const readMark = async (): Promise<{
+  loadedThrough: string;
+  version: number;
+} | null> => {
+  const { rows } = await getPool().query<{
+    loaded_through: string;
+    projection_version: number;
+  }>("SELECT loaded_through, projection_version FROM tender_dossier_load_mark");
+  return rows[0]
+    ? {
+        loadedThrough: rows[0].loaded_through,
+        version: rows[0].projection_version,
+      }
+    : null;
+};
+
+const main = async (args: {
+  apply: boolean;
+  incremental: boolean;
+}): Promise<void> => {
   // ⚠️ DDL FIRST, BEFORE THE CAPTURE GUARD. The schema needs no capture, and 147 is
   // what repairs 146's missing app_readonly GRANTs on an already-deployed database —
   // precisely the case where the gitignored ~26 h capture is absent. With the guard
@@ -772,6 +847,9 @@ const main = async (args: { apply: boolean }): Promise<void> => {
   }
 
   const store = new EopDossierStore(STORE_FILE);
+  // Taken BEFORE the walk: a row the crawl writes while this load runs is stamped
+  // after it, so the next incremental load picks it up.
+  const snapshot = store.maxFetchedAt();
   const sc = readScope(store);
   console.log(
     `→ capture covers ${sc.unps.length.toLocaleString()} procedure(s) ` +
@@ -831,19 +909,40 @@ const main = async (args: { apply: boolean }): Promise<void> => {
   // walk. The generators read the store, and a set filter still decompresses all
   // 1.7 GB per slice to discard ~90% of it — measured at >13 min per slice against
   // ~2 min for the ranged read, i.e. the walk, not the database, becomes the cost.
-  const SLICE_TENDERS = 5_000;
-  const tenderIds = [...sc.unpByTender.keys()].sort((a, b) => a - b);
-  const slices: { range: IdRange; unps: string[] }[] = [];
-  for (let i = 0; i < tenderIds.length; i += SLICE_TENDERS) {
-    const chunk = tenderIds.slice(i, i + SLICE_TENDERS);
-    slices.push({
-      range: {
-        after: i === 0 ? -1 : tenderIds[i - 1],
-        upTo: chunk[chunk.length - 1],
-      },
-      unps: [...new Set(chunk.map((id) => sc.unpByTender.get(id) as string))],
-    });
+  //
+  // An incremental load plans the same windows over the changed tenders only
+  // (eop_dossier_slices.ts says why a window reads through short unchanged gaps).
+  let include: Set<number> | null = null;
+  if (args.incremental) {
+    const mark = await readMark();
+    if (!mark)
+      console.log(
+        "→ --incremental: this database has no load mark — FULL load",
+      );
+    else if (mark.version !== PROJECTION_VERSION)
+      console.log(
+        `→ --incremental: loaded by projection v${mark.version}, this is ` +
+          `v${PROJECTION_VERSION} — FULL load`,
+      );
+    else {
+      const since = new Date(
+        Date.parse(mark.loadedThrough) - MARK_OVERLAP_MS,
+      ).toISOString();
+      include = changedTenders(store, since);
+      console.log(
+        `→ --incremental: ${include.size.toLocaleString()} tender(s) written ` +
+          `since ${since}`,
+      );
+    }
   }
+  const tenderIds = [...sc.unpByTender.keys()].sort((a, b) => a - b);
+  const slices: { range: IdRange; unps: string[] }[] = planSlices(
+    tenderIds,
+    include,
+  ).map((p) => ({
+    range: { after: p.after, upTo: p.upTo },
+    unps: [...new Set(p.ids.map((id) => sc.unpByTender.get(id) as string))],
+  }));
 
   let done = 0;
   for (const [i, sl] of slices.entries()) {
@@ -893,6 +992,20 @@ const main = async (args: { apply: boolean }): Promise<void> => {
   }
   store.close();
 
+  // Only after every slice committed: an interrupted run leaves the old mark, so
+  // the next incremental load re-reads everything this one did not finish.
+  if (snapshot)
+    await getPool().query(
+      `INSERT INTO tender_dossier_load_mark (id, loaded_through, projection_version, loaded_at)
+       VALUES (true, $1, $2, now())
+       ON CONFLICT (id) DO UPDATE SET loaded_through = EXCLUDED.loaded_through,
+         projection_version = EXCLUDED.projection_version, loaded_at = now()`,
+      [snapshot, PROJECTION_VERSION],
+    );
+  console.log(
+    `  mark → ${snapshot ?? "(empty capture)"} (projection v${PROJECTION_VERSION})`,
+  );
+
   const { rows } = await getPool().query<{ t: string; n: string }>(
     `SELECT 'tender_dossier' t, count(*)::text n FROM tender_dossier
      UNION ALL SELECT 'tender_document', count(*)::text FROM tender_document
@@ -926,6 +1039,14 @@ run(
       // Deliberately a SEPARATE mode rather than something the normal load does: the
       // normal load needs the gitignored capture, and this exists precisely for the
       // machines that do not have it.
+      incremental: flag({
+        type: optional(boolean),
+        long: "incremental",
+        description:
+          "Project only tenders the crawl wrote since this database's last load " +
+          "(falls back to a full load with no mark or an older PROJECTION_VERSION).",
+        defaultValue: () => false,
+      }),
       refold: flag({
         type: optional(boolean),
         long: "refold",
@@ -938,7 +1059,7 @@ run(
     handler: (a) =>
       a.refold
         ? refoldSearchText({ apply: !a.dryRun })
-        : main({ apply: !a.dryRun }),
+        : main({ apply: !a.dryRun, incremental: !!a.incremental }),
   }),
   process.argv.slice(2),
 );

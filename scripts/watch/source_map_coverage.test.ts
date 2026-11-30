@@ -32,6 +32,9 @@ const INDEX = path.join(REPO, "docs/pipeline-handlers.md");
 const UNROUTED: Record<string, string> = {
   // interreg_calls and ember_generation left 2026-11-12: the generated handler
   // index names every registry source id, so neither needs a heading exemption.
+  tender_document_route:
+    "a canary on our own route — its signal is the error streak, not a flip; " +
+    "the pipeline registry's UNROUTED carries the full reason",
 };
 
 describe("the orchestrator's source→skill map", () => {
