@@ -15,8 +15,7 @@ overrides:
 
 # Dependency install scripts are denied unless listed here.
 allowBuilds:
-  # native binaries the scripts load (transformers' node runtime, pdfjs' canvas)
-  onnxruntime-node: true
+  # native binary the scripts load (pdfjs' canvas)
   canvas: true
   # binary self-checks; harmless, kept for parity with the npm install
   esbuild: true

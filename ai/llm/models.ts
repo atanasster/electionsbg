@@ -1,12 +1,10 @@
-import type { AppConfig } from "@mlc-ai/web-llm";
-
 // Short capability tags surfaced as chips on each model card. The picker maps
 // these to bilingual labels (ai/app/ModelPicker.tsx) so the registry stays
 // language-neutral.
 export type ModelTag = "bg-native" | "routes" | "fast" | "multimodal" | "cloud";
 
 export type ModelOption = {
-  id: string; // WebLLM model_id (in-browser), or the OpenRouter model id (cloud)
+  id: string; // the OpenRouter model id
   label: { bg: string; en: string };
   // The full size/availability note. For downloadable models it's a one-time
   // download size; for unavailable ones it's the reason ("requires MLC build").
@@ -23,25 +21,12 @@ export type ModelOption = {
   // Flags the on-brand default once it's loadable — gets a "Recommended" ribbon.
   recommended?: boolean;
   ready: boolean; // false => requires the M0 compile before it can load
-  // Which engine runs this model. "webllm" (default) = @mlc-ai/web-llm (in-browser,
-  // needs an MLC build). "cloud" = a hosted model reached via the Firebase Function
-  // proxy → Gemini API (NOT in-browser; the question is sent to a server). `id` is
-  // the OpenRouter model id for cloud models.
-  runtime?: "webllm" | "cloud";
-  appConfig?: AppConfig; // for custom (HF-hosted) WebLLM models
-  // May this model SELECT tools? Only Bulgarian-capable models should — BgGPT and
-  // the cloud models are trusted to fill routing gaps the rules decline. A model
-  // with routes:false narrates only and routing stays deterministic (small generic
-  // models mis-route, e.g. "compare elections" -> a machine-voting series).
+  // The only engine is "cloud": a hosted model reached via the Firebase Function
+  // proxy (the question is sent to a server). The in-browser WebLLM runtime was
+  // removed 2026-11-30; its eval captures stay in fcEval.captures for /evals.
+  runtime?: "cloud";
+  // May this model SELECT tools (fill routing gaps the rules decline)?
   routes?: boolean;
-  // EXPERIMENTAL — small constrained tool-router (off by default). When set, a gap
-  // the rules decline is routed by: retrieve top-k candidate tools (ai/llm/retrieve.ts)
-  // → compact declarations that fit the 512-tok window → grammar-constrain the output
-  // to {"name": <one of the k>}. The fc-eval ladder (/evals) shows an UNTUNED FG-270M
-  // reaches ~37% this way (k=3, vs ~33% chance) — proof-of-mechanism, NOT yet usable,
-  // so activation ALSO requires the runtime flag localStorage["naiasno:fg-router"]="1".
-  // Intended to light up once a domain fine-tune lands. See [[project_inbrowser_bg_model]].
-  constrainedRouter?: boolean;
 };
 
 // The public chat exposes one hosted assistant. Historical browser models and

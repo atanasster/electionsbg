@@ -1,7 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { HeuristicProvider } from "./provider";
 import { OpenRouterProvider } from "./openrouter";
-import { WebLLMProvider } from "./webllm";
 import { MODELS } from "./models";
 import { clearDataCache, setDbFetcher } from "../tools/dataClient";
 afterEach(() => {
@@ -34,7 +33,6 @@ it.each(["bg", "en"] as const)(
     const providers = [
       new HeuristicProvider(),
       cloud,
-      new WebLLMProvider(MODELS[0]),
     ];
     const text =
       lang === "bg"

@@ -75,8 +75,6 @@ const require = createRequire(import.meta.url);
 const apiNames = Object.keys(
   require("../../functions/db_routes.js").DB_ROUTES,
 ).sort();
-const vectors = JSON.parse(fs.readFileSync("ai/llm/tool_vectors.json", "utf8"))
-  .vectors as { name: string }[];
 const tools = TOOLS.map((t) => ({
   name: t.name,
   domain: t.domain,
@@ -118,9 +116,6 @@ const result = {
     apiRoutes: apiNames.length,
     literalApiRoutes: called.size,
   },
-  missingVectors: tools
-    .filter((t) => !vectors.some((v) => v.name === t.name))
-    .map((t) => t.name),
   routingMismatches: mismatches,
   reads,
   apiWithoutLiteralReader: apiNames.filter((n) => !called.has(n)),
@@ -136,7 +131,6 @@ console.log(
   JSON.stringify(
     {
       summary: result.summary,
-      missingVectors: result.missingVectors,
       unknownLiteralApi: result.unknownLiteralApi,
       excludedReads: reads.filter((r) => r.excluded),
       missingLocal: reads.filter((r) => r.existsLocally === false),

@@ -1,5 +1,4 @@
-// Shared helpers for the on-device model providers (WebLLM + transformers.js):
-// a script/language guard for narration and the "didn't understand" fallback.
+// Shared helpers for the model providers: a script/language guard for narration and the "didn't understand" fallback.
 
 import type { Lang } from "../tools/types";
 

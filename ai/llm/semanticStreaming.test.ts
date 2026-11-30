@@ -1,6 +1,5 @@
 import { expect, it, vi } from "vitest";
 import { OpenRouterProvider } from "./openrouter";
-import { WebLLMProvider } from "./webllm";
 import { MODELS } from "./models";
 import type { Envelope, Lang } from "../tools/types";
 const env: Envelope = {
@@ -45,40 +44,6 @@ it("cloud narration never exposes rejected streamed text", async () => {
         delta,
       )
     ).fromModel,
-  ).toBe(true);
-  expect(delta).toHaveBeenCalledExactlyOnceWith(good);
-});
-it("on-device narration also waits for the completed semantic check", async () => {
-  let text = bad;
-  const p = new WebLLMProvider(MODELS[0]) as unknown as {
-    engine: unknown;
-    narrateEnv: (
-      e: Envelope,
-      l: Lang,
-      u: { input: number; output: number },
-      delta: (s: string) => void,
-    ) => Promise<Result>;
-  };
-  p.engine = {
-    chat: {
-      completions: {
-        create: async () =>
-          (async function* () {
-            yield { choices: [{ delta: { content: text } }] };
-          })(),
-      },
-    },
-  };
-  const delta = vi.fn();
-  expect(
-    (await p.narrateEnv(env, "en", { input: 0, output: 0, calls: 0 }, delta))
-      .fromModel,
-  ).toBe(false);
-  expect(delta).not.toHaveBeenCalled();
-  text = good;
-  expect(
-    (await p.narrateEnv(env, "en", { input: 0, output: 0, calls: 0 }, delta))
-      .fromModel,
   ).toBe(true);
   expect(delta).toHaveBeenCalledExactlyOnceWith(good);
 });
