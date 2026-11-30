@@ -101,6 +101,12 @@ export const WATCH_ONLY_SOURCES: Record<string, string> = {
     "loader to re-run. Its downstream, the procurement corpus, is already on the " +
     "map under src:aop / src:eop; this source adds no data to it. Permanent — do " +
     "not remove this entry expecting a dataset to appear.",
+  tender_document_route:
+    "A CANARY on our own /api/db/tender-document route, not a publisher: it asks " +
+    "whether the deployed function still turns a document id into a signed ЦАИС " +
+    "download, and its signal is the error streak, not a flip. It ingests nothing " +
+    "and feeds no dataset; the ЦАИС dossier corpus it guards is already on the map " +
+    "under src:eop. Permanent — do not remove this entry expecting a dataset.",
 };
 
 /**
