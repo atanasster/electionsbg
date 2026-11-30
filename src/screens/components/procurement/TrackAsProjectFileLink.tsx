@@ -12,8 +12,13 @@ export const TrackAsProjectFileLink: FC<{ to: string }> = ({ to }) => {
   const { i18n } = useTranslation();
   return (
     <div className="pt-1">
+      {/* nofollow: the target is a noindex DIY file whose render runs whole-corpus
+          title searches — crawlers following this link on every contract/tender
+          page were 37% of the db function's server time (robots.txt also
+          disallows /procurement/project?). */}
       <Link
         to={to}
+        rel="nofollow"
         className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
       >
         <FolderPlus className="h-4 w-4" />

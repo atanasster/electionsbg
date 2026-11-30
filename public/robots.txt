@@ -1,68 +1,148 @@
 # Наясно — open data, open access for crawlers and AI agents.
 
+# Two kinds of URL no crawler should fetch, in EVERY group below (a crawler obeys
+# only its most specific group, so each restates them):
+#   /procurement/project?q=…  a reader's DIY project file, built from a contract or
+#       tender page's „проследявай" link. The page is noindex, but a crawler has to
+#       RENDER it to find that out, and the render runs whole-corpus title searches
+#       (7–8 s each). Measured 2026-11-23→29: 0.5% of db requests, 37% of its server
+#       time and half its 500s, nearly all Googlebot. The curated
+#       /procurement/project/<slug> dossiers stay crawlable (no `?`).
+#   /stats/  the first-party Umami tracker. Bots that execute JS were ~99% of its
+#       1.5M requests/month; Umami discards them anyway.
+# Applebot and Meta-ExternalAgent also skip /api/: they render every page and
+# replay each /api/db/* call behind it (52% of db requests), while their HTML
+# stays crawlable. NEVER add /api/ for Googlebot — its renderer obeys robots for
+# sub-resources, so the SPA would render empty for Google.
+
 User-agent: *
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 # Major search engines
 User-agent: Googlebot
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 User-agent: Bingbot
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 User-agent: DuckDuckBot
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 User-agent: YandexBot
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 # AI / LLM training and answer-engine crawlers
 User-agent: GPTBot
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 User-agent: OAI-SearchBot
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 User-agent: ChatGPT-User
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 User-agent: ClaudeBot
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 User-agent: Claude-Web
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 User-agent: anthropic-ai
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 User-agent: PerplexityBot
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 User-agent: Perplexity-User
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 User-agent: Google-Extended
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 User-agent: CCBot
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 User-agent: Applebot
+Disallow: /api/
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 User-agent: Applebot-Extended
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 User-agent: Meta-ExternalAgent
+Disallow: /api/
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 User-agent: Bytespider
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 User-agent: cohere-ai
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 User-agent: DiffbotBot
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Allow: /
 
 # SEO-tool crawlers: pages yes, the JSON API no, and slowly. They render each
@@ -71,19 +151,33 @@ Allow: /
 # the latter's bursts drawing Cloud Run 429s. A crawler obeys only its most
 # specific group, so each group restates Allow: / rather than inheriting `*`.
 User-agent: AhrefsBot
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Crawl-delay: 10
 Disallow: /api/
 Allow: /
 
 User-agent: SemrushBot
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Crawl-delay: 10
 Disallow: /api/
 Allow: /
 
 User-agent: ShapBot
+Disallow: /procurement/project?
+Disallow: /en/procurement/project?
+Disallow: /stats/
 Crawl-delay: 10
 Disallow: /api/
 Allow: /
+
+# Reflection AI's crawler (reflection.ai/bot): a JS renderer, ~6% of db requests
+# 2026-11-23→29, no search value.
+User-agent: Reflectionbot
+Disallow: /
 
 # ONE index, submitted once. `public/sitemap.xml` is a byte-identical back-compat
 # copy so /sitemap.xml resolves for a crawler that probes the conventional path —

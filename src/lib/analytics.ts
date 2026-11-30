@@ -146,15 +146,25 @@ export const trackSearchSelection = (selectedType: string) => {
   trackEvent("select_search_result", { result_type: selectedType });
 };
 
+/** Crawlers that execute JS (Googlebot's renderer, Applebot, Meta-ExternalAgent …) ran the
+ *  tracker on every page they rendered: measured 2026-11-28/29, ~99% of the `umami` service's
+ *  1.5M requests/month, all discarded by Umami's own bot filter. Googlebot reaches the site as
+ *  „… (compatible; Google-Firebase)" as well as „Googlebot", hence both. `bot[/;)]` rather
+ *  than a bare `bot` so a phone brand such as CUBOT is still counted. Exported for tests. */
+export const BOT_UA_RE =
+  /bot[/;)]|crawl|spider|slurp|google-firebase|googleother|google-inspectiontool|meta-externalagent|facebookexternalhit|headlesschrome|lighthouse|chrome-lighthouse|bingpreview|semrush|ahrefs|bytespider|petalbot|yandex/i;
+
 /** Whether the tracker should load in this environment. Exported for tests. */
 export const shouldLoadAnalytics = (env: {
   dev: boolean;
   webdriver: boolean;
   hostname: string;
   websiteId: string;
+  userAgent?: string;
 }) =>
   !env.dev &&
   !env.webdriver &&
+  !BOT_UA_RE.test(env.userAgent ?? "") &&
   env.websiteId !== "" &&
   env.hostname === ANALYTICS_HOSTNAME;
 
@@ -200,6 +210,7 @@ export const installAnalytics = () => {
       webdriver: typeof navigator !== "undefined" && !!navigator.webdriver,
       hostname: window.location.hostname,
       websiteId: UMAMI_WEBSITE_ID,
+      userAgent: typeof navigator !== "undefined" ? navigator.userAgent : "",
     })
   )
     return;
