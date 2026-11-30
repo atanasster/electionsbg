@@ -1,0 +1,147 @@
+# ЦАИС tender-dossier backfill — v1
+
+**Status: plan, 2026-11-30. Nothing here has run except the probes cited.**
+
+The dossier crawlers were repointed at ЦАИС's REST API in `2cf6d8b2e5` (the WCF
+`NX1Service.svc` surface now 401s every method). This plan fills what the store is
+missing. It does NOT re-crawl what we already have, and it does not revisit the blob tier
+(retired by the original dossier plan, `git show d9207beb9f^:docs/plans/tender-dossier-ingest-v1.md`).
+
+## 1. What is actually missing — measured 2026-11-30
+
+**The outage cost no data.** The store (`raw_data/procurement/eop_dossier.sqlite`) was
+last written **2026-08-19** and holds **0 `denied` rows**: the crawl simply has not run
+since the surface changed. So this is a coverage gap, not a repair.
+
+Tier A (JSON dossier), by publication year, against local `tenders` (ЦАИС era only —
+`ocid LIKE 'ocds-e82gsb-%'`, which is the crawler's own work-set predicate):
+
+| year | tenders | in store | coverage |
+| ---- | ------: | -------: | -------: |
+| 2020 |   8,288 |    8,279 |   99.9% |
+| 2021 |  19,300 |   19,288 |   99.9% |
+| 2022 |  21,897 |   21,802 |   99.6% |
+| 2023 |  23,234 |      299 |    1.3% |
+| 2024 |  22,764 |      300 |    1.3% |
+| 2025 |  24,017 |      300 |    1.2% |
+| 2026 |  18,254 |      200 |    1.1% |
+| **all** | **137,754** | **50,468** | **36.6%** |
+
+**87,286 tenders are missing, and they are the recent ones** — the opposite of what a
+reader assumes. The August run was stratified and finished 2020–2022 only; 2023+ holds
+the ~300/year probe samples. 5,549 of the missing tenders were published after the last
+crawl. Cloud SQL holds the same 50,283 procedures as local (`tender_dossier`).
+
+Why it matters beyond coverage: the original plan measured eForms BT-code coverage at
+**15–36% for 2020–2023 and 95–100% for 2024→**. The corpus we hold is almost entirely the
+TEXT era, so the structured-notice half of `load_tender_dossier_pg.ts` has run on ~900
+tenders. The backfill is its first real exercise.
+
+Also left over in the store: **1,186 `transport` failures** from the August run (668
+announcement docs, 518 across the five tender kinds). A re-run retries them —
+`EopDossierStore.has()` checks answers only.
+
+Tier B (specification text): **142 documents**, all from the 2026-08-04 probe. Effectively
+unbuilt.
+
+## 2. Cost, measured
+
+| | rate | 87k tenders |
+| --- | --- | --- |
+| direct, BG residential (2026-08-19, concurrency 6) | ~4,850 tenders/h average over 10 active hours, 9,298 peak | **~18 h** |
+| via the Mac-mini proxy from abroad (2026-11-30, 40-tender probe) | ~430 tenders/h | **~200 h (~8.5 days)** |
+
+The probe through the proxy: 227 answers, **0 denied**, 7 `transport` resets (spread
+across kinds — the tailnet/home-line path, not the API).
+
+Tier B is ~57 GB of transfer for ~68% of tenders at full corpus (original plan §5). It
+downloads files, so through the proxy it runs at the home line's UPLOAD speed. **Do not
+run tier B through the proxy.**
+
+Disk, all comfortable: store 1.84 GB → ~5 GB (Mac: 26 GiB free); local PG dossier family
+3.3 GB → ~9 GB (Docker VM: 42 GB free); Cloud SQL 27 GB of 43 GB, auto-resize on, +~6 GB.
+
+## 3. Phases
+
+### Phase 0 — prove the new-era path before spending 18 hours on it (small)
+
+1. **Pilot, 2026 only.** `ingest_eop_dossier.ts --from-year 2026 --limit 500 --apply`
+   (newest-first, so this is current tenders), then `db:load:tender-dossier:pg` locally and
+   the dossier data gates. Check, by year: notices parsed, BT fields populated,
+   `tender_subcontracting` declarations found, documents indexed. **A parser that silently
+   emits nulls on eForms is the failure this phase exists to catch** — the August corpus
+   cannot show it.
+2. **Mutation measurement.** Re-fetch ~300 stored tenders stratified by year and by
+   offer-phase-ended-at-fetch, compare PARSED bodies kind by kind (not `content_hash` —
+   every hash flips anyway because the date encoding changed). Output: which kinds change
+   after fetch, and for how long after the offer phase. This sets the refresh rule in 3.
+3. **Build `--refresh-open`.** Named in the original architecture, never implemented
+   (`--refresh` is all-or-nothing). Select stored tenders whose dossier was fetched before
+   it could have settled, per the rule step 2 measures. ⚠️ The original plan's "immutable
+   past `offer_phase_end`" is a hypothesis: the award trail (`announcements`,
+   `contract_items`, `exports`) is by definition written AFTER the offer phase.
+   `ExplicitTenderStatus` (seen: 0, 1, 3, 5) has no decoded meaning yet; decode it from
+   the app bundle before using it.
+
+### Phase 1 — tier A gap: 87k tenders
+
+```bash
+pnpm exec tsx scripts/procurement/ingest_eop_dossier.ts --from-year 2023 --apply
+```
+
+Newest-first and resumable — an interrupted run loses nothing and the next one skips
+every cached subject. Watch the first minutes for `denied`: any at all means a method left
+the anonymous surface, so stop. Re-run once at the end to retry `transport` failures, and
+report the residual from `eop_dossier_failed`.
+
+### Phase 2 — refresh stale rows
+
+`--refresh-open` over the whole store. Covers the ~1,100 2023+ probe samples (cached, so
+Phase 1 skips them, and fetched while young) and any 2020–2022 procedure that was still
+in its award stage in August.
+
+### Phase 3 — tier B, a separate decision
+
+At 137k tenders, ~94k specifications. Runs only on a direct BG exit. It is additive (search
+text) and nothing breaks without it, so it can follow at leisure — but `tender_search_text`
+already advertises document search, and `/api/db/tender-search-coverage` will report the
+specification share honestly whichever way this goes.
+
+### Phase 4 — publish
+
+```bash
+pnpm run db:load:tender-dossier:pg            # local; rebuilds tender_search_text
+pnpm run db:load:subcontractors:pg            # projection over tender_notice — mandatory after every dossier load
+pnpm run test:data                            # dossier + subcontracting gates
+pnpm run db:load:tender-dossier:pg:cloud      # sliced, 5,000 tenderIds per commit (~28 slices)
+pnpm run db:load:subcontractors:pg:cloud
+```
+
+The cloud load is sliced because one transaction exceeds Cloud SQL's `temp_file_limit`;
+an interrupted run is repaired by re-running (CLAUDE.md, „tender_dossier"). Its duration at
+137k is unmeasured — off-peak. Afterwards check `/api/db/tender-search-coverage` and a
+`?q=` search for a 2025 specification term.
+
+### Phase 5 — never let it drift again
+
+- **An incremental run** (`--from-year <current year> --apply` + `--refresh-open`) on a
+  cadence, wired into the `update-procurement` skill after the tenders ingest, so new
+  procedures get a dossier within days. Today nothing runs the crawl at all, which is the
+  real reason 2023→ is empty.
+- **A canary for the route.** `/api/db/tender-document` 502'd every link from the moment
+  the WCF surface died until 2026-11-30, with nothing reporting it. One signed-URL call in
+  `pnpm run watch` (or `pipeline:doctor`) for a known document id would have caught it the
+  same day.
+
+## 4. Decision: where Phase 1 runs
+
+| option | wall clock | cost |
+| --- | --- | --- |
+| **A. Start now on the laptop via the proxy; finish at home** | starts today; whatever is left runs at full speed on return | laptop must stay awake and online; a little home bandwidth (JSON only) |
+| B. Run it ON the Mac mini (`ssh brook@mac`) | ~18 h | needs a checkout + node there, an `--ids-file` flag so the work set needs no Postgres, and an rsync of the ~5 GB store back |
+| C. Wait until back on a BG exit | ~18 h, later | nothing until then |
+
+**Recommended: A**, because the store is resumable and newest-first — every hour through
+the proxy lands the most valuable (newest, eForms) tenders, and nothing is wasted when the
+run moves to a direct exit. Phase 0 runs first either way and is cheap through the proxy.
+B only pays if the trip is long and the gap needs closing before it ends.
