@@ -64,6 +64,9 @@ type Counters = {
   failures: number;
   skipped: number;
   denied: number;
+  /** `<kind> <reason>[ <status>]` → count, so a summary names WHAT failed. A dry
+   *  run writes no failure rows, so without this its failures are unreadable. */
+  failuresBy: Map<string, number>;
 };
 
 const newCounters = (): Counters => ({
@@ -72,6 +75,7 @@ const newCounters = (): Counters => ({
   failures: 0,
   skipped: 0,
   denied: 0,
+  failuresBy: new Map(),
 });
 
 /**
@@ -91,6 +95,8 @@ const record = (
   if (!res.ok) {
     if (res.reason === "denied") c.denied++;
     c.failures++;
+    const key = `${kind} ${res.reason}${res.status ? ` ${res.status}` : ""}`;
+    c.failuresBy.set(key, (c.failuresBy.get(key) ?? 0) + 1);
     store?.putFailure(kind, subjectId, res.reason, res.status, res.detail);
     return;
   }
@@ -252,6 +258,8 @@ const main = async (args: {
         : "") +
       `, ${c.skipped.toLocaleString()} already cached`,
   );
+  for (const [key, n] of [...c.failuresBy].sort((a, b) => b[1] - a[1]))
+    console.log(`  ✗ ${n} × ${key}`);
   const throttled = throttleSummary();
   if (throttled) console.log(throttled);
   if (c.denied)

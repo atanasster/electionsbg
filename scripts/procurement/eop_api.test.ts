@@ -4,6 +4,8 @@ import {
   wcfDate,
   mapPool,
   eopCall,
+  eopUrl,
+  METHOD_CONTROLLER,
   throttleCount,
   throttleSummary,
   __resetThrottleForTests,
@@ -61,8 +63,34 @@ describe("wcfDate", () => {
     );
   });
 
-  test("null for anything that is not a WCF date", () => {
-    for (const v of [null, undefined, "", "2026-08-04", 123, {}])
+  // The REST surface (2026-11) returns the same instant as zoned ISO. A re-fetched
+  // row must load to the IDENTICAL value its WCF-era copy did, or every refresh
+  // reads as a date change.
+  test("parses the zoned ISO form to the same instant as the WCF form", () => {
+    expect(wcfDate("2025-11-14T12:00:00Z")).toBe(
+      wcfDate("/Date(1763121600000)/"),
+    );
+    expect(wcfDate("2025-11-14T14:00:00+02:00")).toBe(
+      "2025-11-14T12:00:00.000Z",
+    );
+    expect(wcfDate("2025-11-14T12:00:00.123Z")).toBe(
+      "2025-11-14T12:00:00.123Z",
+    );
+  });
+
+  test("null for anything that is not a dated instant", () => {
+    // Zone-less ISO names no instant; guessing UTC shifts Sofia dates by 2–3 h.
+    for (const v of [
+      null,
+      undefined,
+      "",
+      "2026-08-04",
+      "2026-08-04T12:00:00",
+      "not a date",
+      "2026-13-45T99:99:99Z",
+      123,
+      {},
+    ])
       expect(wcfDate(v)).toBeNull();
   });
 });
@@ -102,6 +130,60 @@ describe("mapPool", () => {
   });
 });
 
+describe("eopUrl", () => {
+  // The retired WCF surface answered 401 to everything, which eopCall records as
+  // `denied` and never retries — so a wrong URL here fails as data, not as an error.
+  test("tender methods are GETs on the PublishedTenders controller", () => {
+    expect(
+      eopUrl("GetPublishedLots", {
+        tenderId: 169423,
+        ianaTimeZone: "Europe/Sofia",
+      }),
+    ).toBe(
+      "https://service.eop.bg/api/v1/PublishedTenders/GetPublishedLots?tenderId=169423&ianaTimeZone=Europe%2FSofia",
+    );
+  });
+
+  test("buyer profile and document signing use their own controllers", () => {
+    expect(
+      eopUrl("GetPublicBuyerProfileBasicInformation", { organizationId: 7 }),
+    ).toBe(
+      "https://service.eop.bg/api/v1/PublicBuyerProfile/GetPublicBuyerProfileBasicInformation?organizationId=7",
+    );
+    expect(eopUrl("GetSignedUrlByDocumentId", { documentId: 57383160 })).toBe(
+      "https://service.eop.bg/api/v1/DefaultDocument/GetSignedUrlByDocumentId?documentId=57383160",
+    );
+  });
+
+  test("null/undefined params are omitted, not sent as the string 'null'", () => {
+    expect(
+      eopUrl("GetPublishedLots", { tenderId: 1, x: null, y: undefined }),
+    ).toBe(
+      "https://service.eop.bg/api/v1/PublishedTenders/GetPublishedLots?tenderId=1",
+    );
+  });
+
+  test("an unmapped method throws instead of guessing a controller", () => {
+    expect(() => eopUrl("GetEvaluatedOffersByTenderId", {})).toThrow(
+      /METHOD_CONTROLLER/,
+    );
+  });
+
+  test("every method the crawlers call is mapped", () => {
+    for (const m of [
+      "GetPublishedTenderDetails",
+      "GetPublicTenderAnnouncementsByTenderId",
+      "GetPublishedContractListItems",
+      "GetPublishedLots",
+      "GetPublishedTenderExportsByTenderId",
+      "RetrieveTenderAnnouncementDocuments",
+      "GetPublicBuyerProfileBasicInformation",
+      "GetSignedUrlByDocumentId",
+    ])
+      expect(METHOD_CONTROLLER[m]).toBeTruthy();
+  });
+});
+
 // The brake is the headline of the §13.3 fix and is by nature never exercised in
 // normal operation — the register has never throttled us in ~1,700 observed
 // requests. Without these, a regression in it stays invisible until the exact
@@ -115,14 +197,14 @@ describe("eopCall throttling", () => {
 
   test("a 429 yields `throttled`, not a generic `http` failure", async () => {
     vi.stubGlobal("fetch", async () => reply(429));
-    const r = await eopCall("X", {}, { tries: 1 });
+    const r = await eopCall("GetPublishedLots", {}, { tries: 1 });
     expect(r).toMatchObject({ ok: false, reason: "throttled", status: 429 });
     expect(throttleCount()).toBeGreaterThan(0);
   });
 
   test("503 counts as throttling too", async () => {
     vi.stubGlobal("fetch", async () => reply(503));
-    expect(await eopCall("X", {}, { tries: 1 })).toMatchObject({
+    expect(await eopCall("GetPublishedLots", {}, { tries: 1 })).toMatchObject({
       reason: "throttled",
     });
   });
@@ -131,7 +213,7 @@ describe("eopCall throttling", () => {
   // register must still terminate rather than spin forever.
   test("a sustained throttle terminates via its own budget", async () => {
     vi.stubGlobal("fetch", async () => reply(429));
-    const r = await eopCall("X", {}, { tries: 1 });
+    const r = await eopCall("GetPublishedLots", {}, { tries: 1 });
     expect(r).toMatchObject({ ok: false, reason: "throttled" });
     expect(throttleCount()).toBeLessThanOrEqual(10);
   });
@@ -145,7 +227,7 @@ describe("eopCall throttling", () => {
     );
     const t0 = Date.now();
     const r = await eopCall<{ ok: number }>(
-      "X",
+      "GetPublishedLots",
       {},
       { tries: 3, baseDelayMs: 0 },
     );
@@ -159,18 +241,18 @@ describe("eopCall throttling", () => {
     // and a per-call backoff would let B sail through while A waits.
     let n = 0;
     vi.stubGlobal("fetch", async (url: unknown) =>
-      String(url).includes("/A") && ++n === 1
+      String(url).endsWith("/GetPublishedLots") && ++n === 1
         ? reply(429, { "retry-after": "1" })
         : new Response("{}", { status: 200 }),
     );
     const t0 = Date.now();
     const [, bMs] = await Promise.all([
-      eopCall("A", {}, { tries: 2, baseDelayMs: 0 }),
+      eopCall("GetPublishedLots", {}, { tries: 2, baseDelayMs: 0 }),
       // Start B a beat later so A's 429 has certainly landed and set the deadline.
       (async () => {
         await new Promise((r) => setTimeout(r, 50));
         const s = Date.now();
-        await eopCall("B", {}, { tries: 1 });
+        await eopCall("GetPublishedTenderDetails", {}, { tries: 1 });
         return Date.now() - s;
       })(),
     ]);
@@ -186,14 +268,18 @@ describe("eopCall throttling", () => {
       ++n <= 3 ? reply(429) : new Response('{"ok":1}', { status: 200 }),
     );
     // tries: 1 would be exhausted immediately if throttles counted against it.
-    const r = await eopCall<{ ok: number }>("X", {}, { tries: 1 });
+    const r = await eopCall<{ ok: number }>(
+      "GetPublishedLots",
+      {},
+      { tries: 1 },
+    );
     expect(r).toMatchObject({ ok: true });
     expect(throttleCount()).toBe(3);
   });
 
   test("a 401 short-circuits and never engages the brake", async () => {
     vi.stubGlobal("fetch", async () => reply(401));
-    expect(await eopCall("X", {}, { tries: 3 })).toMatchObject({
+    expect(await eopCall("GetPublishedLots", {}, { tries: 3 })).toMatchObject({
       reason: "denied",
     });
     expect(throttleCount()).toBe(0);
@@ -205,7 +291,7 @@ describe("eopCall throttling", () => {
     vi.stubGlobal("fetch", async () =>
       ++n === 1 ? reply(429) : new Response("{}", { status: 200 }),
     );
-    await eopCall("X", {}, { tries: 2, baseDelayMs: 0 });
+    await eopCall("GetPublishedLots", {}, { tries: 2, baseDelayMs: 0 });
     expect(throttleSummary()).toContain("1 time(s)");
   });
 });

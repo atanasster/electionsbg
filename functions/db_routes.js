@@ -2684,16 +2684,19 @@ const DB_ROUTES = {
 
     let signed;
     try {
+      // ЦАИС retired its WCF surface (`POST /NX1Service.svc/<Method>`, now a 401
+      // for every method) for REST GETs on `/api/v1/<Controller>/<Method>` — the
+      // shape app.eop.bg itself calls. scripts/procurement/eop_api.ts holds the map.
       const r = await fetch(
-        "https://service.eop.bg/NX1Service.svc/GetSignedUrlByDocumentId",
+        `https://service.eop.bg/api/v1/DefaultDocument/GetSignedUrlByDocumentId?documentId=${Number(raw)}`,
         {
-          method: "POST",
+          method: "GET",
           headers: {
-            "Content-Type": "application/json",
+            Accept: "application/json",
             Origin: "https://app.eop.bg",
+            Referer: "https://app.eop.bg/",
             "User-Agent": `${SITE_ORIGIN.replace(/^https:\/\//, "")} (procurement/tender-document)`,
           },
-          body: JSON.stringify({ documentId: Number(raw) }),
           signal: AbortSignal.timeout(8000),
         },
       );

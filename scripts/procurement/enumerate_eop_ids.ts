@@ -32,7 +32,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { command, run, optional, option, string, flag, boolean } from "cmd-ts";
 import { allRows } from "../db/lib/pg";
-import { eopCall, mapPool, throttleSummary, wcfDate, IANA_TZ } from "./eop_api";
+import {
+  eopCall,
+  mapPool,
+  throttleSummary,
+  wcfDate,
+  IANA_TZ,
+  EOP_API_VERSION,
+} from "./eop_api";
 import { EopDossierStore } from "./eop_dossier_store";
 import {
   classifyDetails,
@@ -164,7 +171,7 @@ const main = async (args: {
             tenderId,
             JSON.stringify(res.body),
             res.status,
-            "service.eop.bg/NX1Service.svc/v1",
+            EOP_API_VERSION,
           );
         } catch {
           /* same: a locked store must not cost us the walk */

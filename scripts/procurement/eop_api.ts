@@ -1,14 +1,30 @@
-// Anonymous client for the ЦАИС ЕОП WCF JSON service behind app.eop.bg.
+// Anonymous client for the ЦАИС ЕОП JSON service behind app.eop.bg.
 //
-// The service is `https://service.eop.bg/NX1Service.svc/<Method>` — POST, JSON body
-// with NAMED parameters (the signatures are self-describing at /NX1Service.svc/js).
-// Everything here was verified to answer with no session, cookie or token.
+// The service is `https://service.eop.bg/api/v1/<Controller>/<Method>?<params>` —
+// GET, NAMED parameters in the query string. Everything here was verified to answer
+// with no session, cookie or token.
+//
+// ⚠️ THE OLD SURFACE IS GONE, AND IT FAILED AS `denied`, NOT AS AN ERROR. Until
+// 2026-11 this was a WCF service, `POST /NX1Service.svc/<Method>` with a JSON body.
+// That endpoint now answers 401 to every method, from any exit. A 401 is the result
+// this client deliberately does NOT retry (it means "not anonymous"), so both
+// crawlers ran to completion and recorded every subject as a `denied` failure, and
+// the `/api/db/tender-document` route 502'd every link, with nothing else failing.
+// The REST surface is what app.eop.bg itself calls. Find a method's controller in
+// the app's JS chunks: each service class ends `get controller(){return"X"}`, and
+// its calls read `getRequest("Method",{…params})`.
+//
+// ⚠️ THE DATE ENCODING CHANGED WITH IT. WCF serialised dates as `/Date(epochMs)/`;
+// REST returns ISO-8601 with a zone (`2025-11-14T12:00:00Z`) for the same instant.
+// The store holds both vintages, so `wcfDate` below reads both. The body SHAPES did
+// not change: verified key-for-key on tender 169423 across all five tender kinds.
 //
 // ⚠️ THE ANONYMOUS SURFACE IS EXACTLY THE `GetPublic*` / `GetPublished*` PREFIX,
-// plus RetrieveTenderAnnouncementDocuments. 16 other per-tender methods were probed
-// and every one is denied (401 ErrorCode 1, or 403 ErrorCode 2) — including
-// GetEvaluatedOffersByTenderId, so per-bidder scores are NOT available as structured
-// data anywhere. Do not add a method here without probing it first.
+// plus RetrieveTenderAnnouncementDocuments and GetSignedUrlByDocumentId. 16 other
+// per-tender methods were probed and every one is denied (401 ErrorCode 1, or 403
+// ErrorCode 2) — including GetEvaluatedOffersByTenderId, so per-bidder scores are
+// NOT available as structured data anywhere. Do not add a method to
+// `METHOD_CONTROLLER` without probing it first.
 //
 // ⚠️ THE INVARIANT, inherited verbatim from the CR Deeds crawl (which exists because
 // fetch_company_founded silently corrupted its own table by persisting `null` for
@@ -27,19 +43,57 @@
 // Reading only this far is what left the first revision with no 429 handling at all —
 // see the global throttle brake below, which exists for exactly that gap.
 
-const SERVICE = "https://service.eop.bg/NX1Service.svc";
+const SERVICE = "https://service.eop.bg/api/v1";
 const ORIGIN = "https://app.eop.bg";
 
 /** Politeness + identification. The register's robots.txt is `Allow: /`. */
 const HEADERS: Record<string, string> = {
-  "Content-Type": "application/json",
+  Accept: "application/json",
   Origin: ORIGIN,
   Referer: `${ORIGIN}/`,
   "User-Agent": "electionsbg.com data pipeline (procurement/eop-dossier)",
 };
 
-export const EOP_API_VERSION = "service.eop.bg/NX1Service.svc/v1";
+/** Stamped on every stored answer. Bump it when the surface changes, so a row's
+ *  vintage — and therefore its date encoding — is readable from the row. */
+export const EOP_API_VERSION = "service.eop.bg/api/v1";
 export const IANA_TZ = "Europe/Sofia";
+
+/**
+ * Which controller serves each anonymous method. Read from app.eop.bg's own JS
+ * (2026-11-30) and probed. A method missing here is a programming error, not a
+ * register answer, so `eopUrl` throws rather than guessing a controller — a guess
+ * 401s, and a 401 is recorded as `denied` and never retried.
+ */
+export const METHOD_CONTROLLER: Readonly<Record<string, string>> = {
+  GetPublishedTenderDetails: "PublishedTenders",
+  GetPublicTenderAnnouncementsByTenderId: "PublishedTenders",
+  GetPublishedContractListItems: "PublishedTenders",
+  GetPublishedLots: "PublishedTenders",
+  GetPublishedTenderExportsByTenderId: "PublishedTenders",
+  // The app also calls this through `TenderAnnouncement/…`, which answered the same
+  // body on the probe; `PublishedTenders` is the controller of the PUBLIC page.
+  RetrieveTenderAnnouncementDocuments: "PublishedTenders",
+  GetPublicBuyerProfileBasicInformation: "PublicBuyerProfile",
+  GetSignedUrlByDocumentId: "DefaultDocument",
+};
+
+/** The GET URL for one call. Exported for eop_api.test.ts. */
+export const eopUrl = (
+  method: string,
+  params: Record<string, unknown>,
+): string => {
+  const controller = METHOD_CONTROLLER[method];
+  if (!controller)
+    throw new Error(
+      `eop_api: no controller known for "${method}" — probe it and add it to METHOD_CONTROLLER`,
+    );
+  const qs = new URLSearchParams();
+  for (const [k, v] of Object.entries(params))
+    if (v !== undefined && v !== null) qs.set(k, String(v));
+  const q = qs.toString();
+  return `${SERVICE}/${controller}/${method}${q ? `?${q}` : ""}`;
+};
 
 /** Why a call did not produce an answer. Every one of these is retryable EXCEPT
  *  `denied`, which means the method is not on the anonymous surface at all. */
@@ -167,16 +221,15 @@ export const eopCall = async <T = unknown>(
   // was busy — turning a slow run into a failure-manufacturing one. The brake IS the
   // wait; the separate ceiling is what stops an indefinite hang.
   let throttleRetries = 0;
+  // Outside the loop: an unknown method throws here, once, instead of being
+  // mistaken for a transport failure and retried.
+  const url = eopUrl(method, params);
   for (let attempt = 0; attempt < tries; attempt++) {
     if (attempt > 0) await sleep(base * attempt);
     await awaitBrake();
     let res: Response;
     try {
-      res = await fetch(`${SERVICE}/${method}`, {
-        method: "POST",
-        headers: HEADERS,
-        body: JSON.stringify(params),
-      });
+      res = await fetch(url, { method: "GET", headers: HEADERS });
     } catch (e) {
       last = {
         ok: false,
@@ -286,20 +339,36 @@ export const getBuyerProfile = <T = unknown>(organizationId: number) =>
 export const getSignedUrl = <T = unknown>(documentId: number) =>
   eopCall<T>("GetSignedUrlByDocumentId", { documentId });
 
-// ---- WCF date helper ---------------------------------------------------------
+// ---- date helper -------------------------------------------------------------
+
+/** A full ISO-8601 datetime that carries its own zone (`Z` or `±hh:mm`). */
+const ZONED_ISO =
+  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/;
 
 /**
- * The service serialises dates as `/Date(1788555599000)/` (epoch ms, sometimes with
- * a trailing timezone offset). Returns an ISO string, or null for null/unparseable —
- * null here means "the service had no date", which is an answer.
+ * Reads a register date in EITHER encoding the store holds: the WCF form
+ * `/Date(1788555599000)/` (epoch ms, sometimes with a trailing offset that is
+ * presentation only) from the retired NX1Service surface, and the zoned ISO form
+ * `2025-11-14T12:00:00Z` the REST surface returns. Both name an absolute instant;
+ * the result is normalised to `toISOString()`, so a re-fetched row loads to the
+ * identical value its WCF-era copy did.
+ *
+ * A ZONE-LESS string („2026-08-04", „2026-08-04T12:00:00") is refused on purpose:
+ * it names no instant, and guessing UTC would shift every Sofia-local date by 2–3 h
+ * — across midnight for anything stamped late in the day. Null here means "the
+ * service had no usable date", which is an answer.
  */
 export const wcfDate = (v: unknown): string | null => {
   if (typeof v !== "string") return null;
   const m = v.match(/\/Date\((-?\d+)/);
-  if (!m) return null;
-  const ms = Number(m[1]);
-  if (!Number.isFinite(ms)) return null;
-  return new Date(ms).toISOString();
+  if (m) {
+    const ms = Number(m[1]);
+    return Number.isFinite(ms) ? new Date(ms).toISOString() : null;
+  }
+  const t = v.trim();
+  if (!ZONED_ISO.test(t)) return null;
+  const ms = Date.parse(t);
+  return Number.isFinite(ms) ? new Date(ms).toISOString() : null;
 };
 
 // ---- bounded-concurrency map -------------------------------------------------

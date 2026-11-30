@@ -193,6 +193,26 @@ test("tender-document: a CR/LF-bearing URL is refused (header splitting)", async
   assert.equal(r.status, 502);
 });
 
+test("tender-document: signs through the REST surface, not the retired WCF one", async () => {
+  // ЦАИС answers 401 to every `POST /NX1Service.svc/<Method>` since 2026-11, so the
+  // route 502'd every document link with nothing else failing. Pin the URL + verb.
+  let seen;
+  global.fetch = async (url, init) => {
+    seen = { url: String(url), method: init && init.method };
+    return {
+      ok: true,
+      json: async () => ({ Url: "https://storage.eop.bg/user-1/rest" }),
+    };
+  };
+  const r = await document(knownDoc, { id: "737373" });
+  assert.equal(
+    seen.url,
+    "https://service.eop.bg/api/v1/DefaultDocument/GetSignedUrlByDocumentId?documentId=737373",
+  );
+  assert.equal(seen.method, "GET");
+  assert.equal(r.redirect, "https://storage.eop.bg/user-1/rest");
+});
+
 test("tender-document: a register outage is a 502, not a 500", async () => {
   // The page can then offer the app.eop.bg link instead of showing an error.
   global.fetch = async () => {
