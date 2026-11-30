@@ -30,10 +30,7 @@ it.each(["bg", "en"] as const)(
       start: async () => ({ sessionToken: "fixture", questionId: "fixture" }),
       finish: async () => {},
     });
-    const providers = [
-      new HeuristicProvider(),
-      cloud,
-    ];
+    const providers = [new HeuristicProvider(), cloud];
     const text =
       lang === "bg"
         ? "Какъв процент от договорите през 2026 са с 1 участник?"

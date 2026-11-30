@@ -26,10 +26,7 @@ it.each(["bg", "en"] as const)(
       finish: async () => {},
     });
     const responses = [];
-    for (const provider of [
-      new HeuristicProvider(),
-      cloud,
-    ])
+    for (const provider of [new HeuristicProvider(), cloud])
       responses.push(
         await provider.respond(
           lang === "bg"
