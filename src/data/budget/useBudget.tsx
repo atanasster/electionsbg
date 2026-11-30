@@ -60,6 +60,7 @@ import type {
   NzokDrugPackFile,
   NzokDrugReimbursementFile,
   NzokPublicPrivateFile,
+  NzokPreventionFile,
   NzokProcedureNamesFile,
   JudiciaryBudgetFile,
   PersonnelFile,
@@ -787,6 +788,17 @@ export const useNzokDrugPack = (
         )}&nzokCode=${encodeURIComponent(nzokCode ?? "")}`,
       ),
     enabled: !!(nationalNo || nzokCode),
+    staleTime: Infinity,
+  });
+
+// НЗОК prevention breakdown (~3 KB): preventive check-ups, immunisations and
+// the maternal/child programmes, itemised from the annual execution report.
+// Written by scripts/nzok/write_prevention.ts.
+export const useNzokPrevention = () =>
+  useQuery({
+    queryKey: ["budget", "nzok", "prevention"] as const,
+    queryFn: () =>
+      fetchJson<NzokPreventionFile>("/budget/nzok/prevention.json"),
     staleTime: Infinity,
   });
 

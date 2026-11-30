@@ -50,6 +50,7 @@ import { NzokSavingsLeaderboardTile } from "./NzokSavingsLeaderboardTile";
 import { NzokHospitalRiskTile } from "./NzokHospitalRiskTile";
 import { NzokProcurementLensTile } from "./NzokProcurementLensTile";
 import { NzokPublicPrivateBand } from "./NzokPublicPrivateBand";
+import { NzokPreventionTile } from "./NzokPreventionTile";
 import { NzokHospitalMap } from "./NzokHospitalMap";
 import { ChartGhost } from "@/ux/motion/ChartGhost";
 
@@ -262,6 +263,10 @@ export const NzokPack: FC<{ eik: string; scopeWindow: ScopeWindow }> = ({
           executionHistory={executionHistory}
         />
       )}
+
+      {/* Prevention vs hospital care — the itemisation the budget law lacks.
+          Self-fetches prevention.json; self-hides until it exists. */}
+      <NzokPreventionTile />
 
       {/* ── Band 2 · Пари към болниците / Money to hospitals ────────────
           The biggest real flow. Lead with who gets paid, add the time axis

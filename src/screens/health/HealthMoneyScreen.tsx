@@ -33,6 +33,7 @@ import { tidyDots } from "@/lib/tidyDots";
 import { HEALTH_SECTOR_EIKS, MZ_BUDGET_NODE } from "@/lib/healthReferenceData";
 import { NzokActivityTile } from "@/screens/components/procurement/nzok/NzokActivityTile";
 import { NzokPathwayTreeTile } from "@/screens/components/procurement/nzok/NzokPathwayTreeTile";
+import { NzokPreventionTile } from "@/screens/components/procurement/nzok/NzokPreventionTile";
 import { HealthPageFrame } from "./HealthPageFrame";
 import { HealthNote } from "./HealthNote";
 import { healthEntityName, successorOf } from "./healthSectorData";
@@ -299,6 +300,7 @@ export const HealthMoneyScreen: FC = () => {
     >
       <Section id="nzok-budget">
         <NzokBudgetCard />
+        <NzokPreventionTile />
       </Section>
       <Section id="mz-budget">
         <MzBudgetCard />

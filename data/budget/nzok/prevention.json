@@ -1,0 +1,163 @@
+{
+ "generatedAt": "2026-11-30T12:59:40.101Z",
+ "source": {
+  "note": "Годишен отчет за изпълнението на бюджета на НЗОК (strategy.bg), глави ПИМП и СИМП. Касови плащания в хил. лв., превърнати при 1 EUR = 1.95583 BGN. Не включва цената на ваксините (купува ги МЗ), изследванията, назначени при профилактичен преглед, и профилактичните прегледи при специалист на лица с рискови фактори — отчетът не ги отделя."
+ },
+ "years": [
+  {
+   "year": 2023,
+   "reportUrl": "https://strategy.bg/download/1283893",
+   "totalPaymentsEur": 3469711938,
+   "hospitalEur": 1706589581,
+   "primaryCareEur": 229219564,
+   "preventionEur": 57752668,
+   "dispensaryEur": 55042361,
+   "items": [
+    {
+     "id": "adult_checkups",
+     "group": "prevention",
+     "provider": "gp",
+     "amountEur": 32896213,
+     "sourceBgnThousand": 64339.4
+    },
+    {
+     "id": "child_programme",
+     "group": "prevention",
+     "provider": "gp",
+     "amountEur": 16950042,
+     "sourceBgnThousand": 33151.4
+    },
+    {
+     "id": "child_immunisations",
+     "group": "prevention",
+     "provider": "gp",
+     "amountEur": 3710241,
+     "sourceBgnThousand": 7256.6
+    },
+    {
+     "id": "adult_immunisations",
+     "group": "prevention",
+     "provider": "gp",
+     "amountEur": 920990,
+     "sourceBgnThousand": 1801.3
+    },
+    {
+     "id": "maternal_gp",
+     "group": "prevention",
+     "provider": "gp",
+     "amountEur": 13140,
+     "sourceBgnThousand": 25.7
+    },
+    {
+     "id": "maternal_specialist",
+     "group": "prevention",
+     "provider": "specialist",
+     "amountEur": 2764248,
+     "sourceBgnThousand": 5406.4
+    },
+    {
+     "id": "child_specialist",
+     "group": "prevention",
+     "provider": "specialist",
+     "amountEur": 497794,
+     "sourceBgnThousand": 973.6
+    },
+    {
+     "id": "dispensary_gp",
+     "group": "dispensary",
+     "provider": "gp",
+     "amountEur": 48984063,
+     "sourceBgnThousand": 95804.5
+    },
+    {
+     "id": "dispensary_specialist",
+     "group": "dispensary",
+     "provider": "specialist",
+     "amountEur": 6058298,
+     "sourceBgnThousand": 11849
+    }
+   ]
+  },
+  {
+   "year": 2024,
+   "reportUrl": "https://strategy.bg/download/1296943",
+   "totalPaymentsEur": 4100850892,
+   "hospitalEur": 2000682472,
+   "primaryCareEur": 286458435,
+   "preventionEur": 90576889,
+   "dispensaryEur": 82195232,
+   "items": [
+    {
+     "id": "adult_checkups",
+     "group": "prevention",
+     "provider": "gp",
+     "amountEur": 49588052,
+     "sourceBgnThousand": 96985.8
+    },
+    {
+     "id": "child_programme",
+     "group": "prevention",
+     "provider": "gp",
+     "amountEur": 25891412,
+     "sourceBgnThousand": 50639.2
+    },
+    {
+     "id": "child_immunisations",
+     "group": "prevention",
+     "provider": "gp",
+     "amountEur": 5517657,
+     "sourceBgnThousand": 10791.6
+    },
+    {
+     "id": "adult_immunisations",
+     "group": "prevention",
+     "provider": "gp",
+     "amountEur": 1366376,
+     "sourceBgnThousand": 2672.4
+    },
+    {
+     "id": "coverage_bonus",
+     "group": "prevention",
+     "provider": "gp",
+     "amountEur": 4266219,
+     "sourceBgnThousand": 8344
+    },
+    {
+     "id": "maternal_gp",
+     "group": "prevention",
+     "provider": "gp",
+     "amountEur": 24440,
+     "sourceBgnThousand": 47.8
+    },
+    {
+     "id": "maternal_specialist",
+     "group": "prevention",
+     "provider": "specialist",
+     "amountEur": 3243124,
+     "sourceBgnThousand": 6343
+    },
+    {
+     "id": "child_specialist",
+     "group": "prevention",
+     "provider": "specialist",
+     "amountEur": 679609,
+     "sourceBgnThousand": 1329.2
+    },
+    {
+     "id": "dispensary_gp",
+     "group": "dispensary",
+     "provider": "gp",
+     "amountEur": 74160280,
+     "sourceBgnThousand": 145044.9
+    },
+    {
+     "id": "dispensary_specialist",
+     "group": "dispensary",
+     "provider": "specialist",
+     "amountEur": 8034952,
+     "sourceBgnThousand": 15715
+    }
+   ]
+  }
+ ]
+}

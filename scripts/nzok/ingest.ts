@@ -13,6 +13,8 @@
 //               occupancy, cost/patient) from МЗ's ~2-dozen ЕЕОФ XLSX workbooks
 //   --activities clinical-activity corpus (cases + ЗОЛ per КП/АПр/КПр per hospital)
 //               from the nhif.bg monthly activity files — the case-mix denominator
+//   --prevention prevention breakdown (check-ups, immunisations, maternal/child
+//               programmes) from the annual execution report on strategy.bg
 //   (no flag)   all of the above (the default set — no Postgres needed)
 //
 //   --crosswalk OPT-IN ONLY: rebuild the Рег.№ ЛЗ → EIK crosswalk (hospital_eik
@@ -73,6 +75,13 @@ const STEPS: { flag: string; scripts: string[]; label: string }[] = [
     flag: "--procedure-names",
     scripts: ["write_procedure_names.ts"],
     label: "procedure code→name nomenclature (НРД)",
+  },
+  // Annual reports from strategy.bg, cached under raw_data/ after the first
+  // fetch — so a re-run is offline. A new year is a one-line URL addition.
+  {
+    flag: "--prevention",
+    scripts: ["write_prevention.ts"],
+    label: "prevention breakdown (annual execution report)",
   },
 ];
 

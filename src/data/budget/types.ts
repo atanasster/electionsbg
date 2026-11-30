@@ -300,6 +300,55 @@ export interface NzokPublicPrivateHospital {
   // fetch). Keyed by year → total revenue EUR + same-year НЗОК share (2023+).
   series?: Record<string, { rev: number; nzokShare?: number }>;
 }
+// ── НЗОК prevention breakdown (data/budget/nzok/prevention.json) ─────────────
+// What НЗОК actually PAID for prevention, itemised from the annual narrative
+// „Годишен отчет за изпълнението на бюджета на НЗОК" (strategy.bg). The budget
+// law has no prevention line — preventive exams sit inside ПИМП/СИМП — so this
+// is the only source that separates them. Written by
+// scripts/nzok/write_prevention.ts.
+export type NzokPreventionItemId =
+  | "adult_checkups"
+  | "child_programme"
+  | "child_immunisations"
+  | "adult_immunisations"
+  | "maternal_gp"
+  | "coverage_bonus"
+  | "child_specialist"
+  | "maternal_specialist"
+  | "dispensary_gp"
+  | "dispensary_specialist";
+
+export interface NzokPreventionItem {
+  id: NzokPreventionItemId;
+  /** "prevention" = preventive exams + immunisations for healthy people;
+   *  "dispensary" = scheduled follow-up of already-diagnosed chronic patients
+   *  (secondary prevention) — kept apart so neither inflates the other. */
+  group: "prevention" | "dispensary";
+  provider: "gp" | "specialist";
+  amountEur: number;
+  /** The figure exactly as printed in the report, in thousand BGN. */
+  sourceBgnThousand: number;
+}
+
+export interface NzokPreventionYear {
+  year: number;
+  reportUrl: string;
+  /** All health-insurance payments in the year (the denominator). */
+  totalPaymentsEur: number;
+  hospitalEur: number;
+  /** Primary outpatient care (ПИМП) — the container most prevention sits in. */
+  primaryCareEur: number;
+  preventionEur: number;
+  dispensaryEur: number;
+  items: NzokPreventionItem[];
+}
+
+export interface NzokPreventionFile {
+  generatedAt: string;
+  source: { note: string };
+  years: NzokPreventionYear[];
+}
+
 export interface NzokPublicPrivateFile {
   generatedAt: string;
   asOf: string;
