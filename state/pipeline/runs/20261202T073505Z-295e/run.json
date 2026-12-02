@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "session": "20261202T073505Z-295e",
+  "kind": "ingest",
+  "startedAt": "2026-12-02T07:35:05.096Z",
+  "endedAt": "2026-12-02T07:35:08.822Z",
+  "git": {
+    "shaStart": "c22b127ac899afde2dfd1a95b403f03ca5d3dc95",
+    "shaEnd": "c22b127ac899afde2dfd1a95b403f03ca5d3dc95"
+  },
+  "env": {
+    "egress:bg": {
+      "ok": true,
+      "detail": "exit IP country US — met through the BG proxy mac:8118; КЗК, АСП and ГИТ answer only a Bulgarian exit"
+    },
+    "reach:gov-hosts": {
+      "ok": true,
+      "detail": "www.parliament.bg, www.mod.bg answer (exit US)"
+    },
+    "pg-local": {
+      "ok": false,
+      "detail": "nothing listens on 127.0.0.1:5433 — start it with `pnpm run db:pg:up`"
+    },
+    "headed": {
+      "ok": true,
+      "detail": "a display is available for headed Playwright"
+    },
+    "drive:prices": {
+      "ok": true,
+      "detail": "raw_data/prices → /Volumes/Storage/data-bg/raw_data/prices"
+    },
+    "tr-state": {
+      "ok": true,
+      "detail": "raw_data/tr/state.sqlite present"
+    },
+    "bin:pdftotext": {
+      "ok": true,
+      "detail": "pdftotext on PATH"
+    },
+    "bin:unzip": {
+      "ok": true,
+      "detail": "unzip on PATH"
+    },
+    "gemini": {
+      "ok": true,
+      "detail": "GEMINI_API_KEY is set"
+    },
+    "proxy": {
+      "ok": true,
+      "detail": "Cloud SQL proxy answers SELECT 1 on 127.0.0.1:5434"
+    },
+    "bin:gsutil": {
+      "ok": true,
+      "detail": "gsutil on PATH"
+    },
+    "git": {
+      "ok": true,
+      "detail": "on main; 0 tracked file(s) under data/ with uncommitted changes"
+    },
+    "lock": {
+      "ok": true,
+      "detail": "held by this run (session 20261202T073505Z-295e)"
+    },
+    "pending-manifest": {
+      "ok": true,
+      "detail": "an unpublished manifest is 47 h old"
+    },
+    "pg-shm": {
+      "ok": true,
+      "detail": "Postgres /dev/shm size unknown"
+    },
+    "disk": {
+      "ok": true,
+      "detail": "repo volume 53.0 GB free (min 10); Docker VM ? GB free (min 8; `docker builder prune -af` frees space)"
+    }
+  },
+  "units": [
+    {
+      "id": "preflight",
+      "status": "failed",
+      "why": "refused to start: pg-local: nothing listens on 127.0.0.1:5433 — start it with `pnpm run db:pg:up`",
+      "steps": [],
+      "gates": []
+    }
+  ],
+  "needsOperator": [],
+  "needsAgent": [],
+  "findings": [
+    "preflight started local Postgres (error); it was down at the start of the run",
+    "preflight refused: pg-local: nothing listens on 127.0.0.1:5433 — start it with `pnpm run db:pg:up`"
+  ],
+  "publish": {
+    "decision": "n/a",
+    "heldBecause": []
+  },
+  "exitCode": 3,
+  "verdict": "failed"
+}
