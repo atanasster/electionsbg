@@ -30,9 +30,10 @@ CREATE TABLE IF NOT EXISTS nzok_pathway_tariffs (
   price_eur  double precision NOT NULL,
   PRIMARY KEY (procedure, nrd_year)
 );
--- Join key for the activity corpus (procedure) — latest НРД year wins.
-CREATE INDEX IF NOT EXISTS idx_nzok_pathway_tariffs_proc
-  ON nzok_pathway_tariffs (procedure, nrd_year DESC);
+-- Join key for the activity corpus (procedure) is the PRIMARY KEY's leading column. A
+-- separate (procedure, nrd_year DESC) index duplicated it on a ~400-row table; it was
+-- removed 2026-12 (postgres-lock-hygiene-v1, SCHEMA-001) — an existing copy is dropped by
+-- hand with DROP INDEX CONCURRENTLY, not here.
 
 -- The latest tariff per procedure (one НРД year, the most recent loaded).
 CREATE OR REPLACE VIEW nzok_pathway_tariff_latest AS

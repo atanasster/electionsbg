@@ -17,8 +17,10 @@ CREATE TABLE IF NOT EXISTS nzok_drug_quarterly (
   PRIMARY KEY (inn, quarter)
 );
 
--- One molecule's series (picker drill-down) + the leaderboard's per-INN series.
-CREATE INDEX IF NOT EXISTS idx_nzok_drug_q_inn ON nzok_drug_quarterly (inn, quarter);
+-- One molecule's series (picker drill-down) + the leaderboard's per-INN series ride the
+-- PRIMARY KEY (inn, quarter). An identical idx_nzok_drug_q_inn was removed 2026-12
+-- (postgres-lock-hygiene-v1, SCHEMA-001); an existing copy is dropped by hand with
+-- DROP INDEX CONCURRENTLY, not here.
 -- Per-quarter national rollup.
 CREATE INDEX IF NOT EXISTS idx_nzok_drug_q_quarter ON nzok_drug_quarterly (quarter);
 

@@ -57,7 +57,7 @@ test.skipIf(skip)(
       rows.map((r) => r.indexname).sort(),
       [
         "agri_subsidies_pkey",
-        "idx_agri_eik",
+        "idx_agri_eik_nn",
         "idx_agri_eik_total",
         "idx_agri_name_trgm",
         "idx_agri_oblast_total",

@@ -50,8 +50,12 @@ CREATE INDEX IF NOT EXISTS idx_tr_announced_act_uic
   ON tr_announced_act (uic, fiscal_year);
 CREATE INDEX IF NOT EXISTS idx_tr_announced_act_mode_year
   ON tr_announced_act (field_ident, fiscal_year);
-CREATE INDEX IF NOT EXISTS idx_tr_announced_act_announced
-  ON tr_announced_act (announced_at);
+-- No index on announced_at: no query filters or sorts on it (the readers key on uic),
+-- and ~93% of rows hold NULL. The DROP is a tombstone for the old full-column index, a
+-- no-op once it is gone. On a database that still has it, drop it by hand FIRST, or the
+-- next load takes an AccessExclusiveLock on tr_announced_act for it:
+--   DROP INDEX CONCURRENTLY IF EXISTS idx_tr_announced_act_announced;
+DROP INDEX IF EXISTS idx_tr_announced_act_announced;
 CREATE INDEX IF NOT EXISTS idx_tr_announced_act_feed_day
   ON tr_announced_act (first_seen_feed_day);
 

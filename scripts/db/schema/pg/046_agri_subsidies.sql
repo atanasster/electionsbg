@@ -28,7 +28,15 @@ CREATE TABLE IF NOT EXISTS agri_subsidies (
 );
 
 -- Entity join (company/awarder pages) + the SCOPED browse (/company/:eik).
-CREATE INDEX IF NOT EXISTS idx_agri_eik ON agri_subsidies (eik);
+-- Partial: ~84% of rows carry no EIK (natural persons), and every reader filters
+-- `eik = …`, which implies NOT NULL. idx_agri_eik was the full-column predecessor.
+-- The DROP is a tombstone, a no-op once it is gone. On a database that still has it,
+-- run the swap by hand FIRST, or the next load builds the new index and then takes an
+-- AccessExclusiveLock on agri_subsidies for the DROP:
+--   CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_agri_eik_nn ON agri_subsidies (eik) WHERE eik IS NOT NULL;
+--   DROP INDEX CONCURRENTLY IF EXISTS idx_agri_eik;
+CREATE INDEX IF NOT EXISTS idx_agri_eik_nn ON agri_subsidies (eik) WHERE eik IS NOT NULL;
+DROP INDEX IF EXISTS idx_agri_eik;
 -- Scoped browse fast-path: filter eik, then sort by money with a stable tiebreak.
 CREATE INDEX IF NOT EXISTS idx_agri_eik_total
   ON agri_subsidies (eik, total_eur DESC NULLS LAST, id);
