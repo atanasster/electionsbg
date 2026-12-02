@@ -96,6 +96,16 @@ test.skipIf(skipDb)(
         rows[0].ok,
         "app_readonly does not exist after applying roles_readonly.sql",
       );
+
+      // The role-level timeouts (lock hygiene, LOCK-004) — cluster-wide, like the role.
+      const { rows: settings } = await c.query(
+        `SELECT coalesce(array_to_string(s.setconfig, ','), '') AS cfg
+           FROM pg_roles r LEFT JOIN pg_db_role_setting s
+             ON s.setrole = r.oid AND s.setdatabase = 0
+          WHERE r.rolname = 'app_readonly'`,
+      );
+      assert.match(settings[0].cfg, /statement_timeout=15s/);
+      assert.match(settings[0].cfg, /idle_in_transaction_session_timeout=30s/);
     } finally {
       await c.end();
     }

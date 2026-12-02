@@ -267,3 +267,18 @@ describe("waitForPostgres", () => {
     ).rejects.toThrow(/still starting/);
   });
 });
+
+describe("the role-level statement_timeout", () => {
+  it("stays above the /api/db pool's own, so it never cuts a served query short", () => {
+    const role =
+      /ALTER ROLE app_readonly SET statement_timeout = '(\d+)s'/.exec(
+        stripSqlComments(readFileSync(SCHEMA, "utf8")),
+      );
+    const pool = /statement_timeout:\s*(\d+)/.exec(
+      readFileSync(path.join(HERE, "../../functions/index.js"), "utf8"),
+    );
+    expect(role).not.toBeNull();
+    expect(pool).not.toBeNull();
+    expect(Number(role?.[1]) * 1000).toBeGreaterThan(Number(pool?.[1]));
+  });
+});

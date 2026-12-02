@@ -48,3 +48,13 @@ ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
   GRANT SELECT ON TABLES TO app_readonly;
 ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public
   GRANT EXECUTE ON FUNCTIONS TO app_readonly;
+
+-- Bound every session of the serving role (docs/plans/postgres-lock-hygiene-v1.md, LOCK-004).
+-- The `db` function's pool sets its own 10 s statement_timeout, which still wins for
+-- /api/db; these cover every OTHER client that logs in as app_readonly. They bound one
+-- statement and one idle gap inside a transaction — not a whole transaction: a session
+-- issuing short statements back to back inside one transaction is never stopped
+-- (`transaction_timeout` would, but needs PG17 and the serving instance runs PG16).
+-- They apply to NEW sessions only. On Cloud SQL this file is run by hand, never by a loader.
+ALTER ROLE app_readonly SET statement_timeout = '15s';
+ALTER ROLE app_readonly SET idle_in_transaction_session_timeout = '30s';
