@@ -1785,7 +1785,7 @@ var COURT_LEVEL = {
   // Перник
   "000590768": "okrazhen",
   // Сливен
-  // районни (24)
+  // районни (25)
   "831462482": "rayonen",
   // Софийски районен съд
   "000471778": "rayonen",
@@ -1832,8 +1832,10 @@ var COURT_LEVEL = {
   // Лом (tenders only)
   "000291787": "rayonen",
   // Луковит (tenders only)
-  "000025110": "rayonen"
+  "000025110": "rayonen",
   // Разлог (tenders only)
+  "000261737": "rayonen"
+  // Дупница (tenders only; first tender 2026-11-30)
 };
 var JUDICIAL_EIKS = Object.keys(COURT_LEVEL);
 var COURT_COUNT = Object.values(COURT_LEVEL).filter(

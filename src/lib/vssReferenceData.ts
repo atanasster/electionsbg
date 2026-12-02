@@ -4,7 +4,7 @@
 //
 // SCOPE NOTE: `JUDICIAL_BODIES` + `COURT_COUNT` drive the "as a buyer" tile on
 // /judiciary, which links each central body to its `/awarder/<eik>` dashboard.
-// `JUDICIAL_EIKS` (the full 59) is the EIK-set behind the judiciary entry of
+// `JUDICIAL_EIKS` (the full 60) is the EIK-set behind the judiciary entry of
 // `SECTOR_BROWSE_PACKS` (sectorPacks.tsx) — i.e. the `?sector=judiciary` filter on
 // /procurement/contracts and /procurement/tenders. That seam is BUILT and live, so
 // a missing EIK here really does cost that filter a court; see the CORPUS AUDIT
@@ -12,7 +12,7 @@
 // true when this file was written and stopped being true well before 2026-08-19 —
 // it read as „a membership error here is inert", the precise opposite of the truth.)
 //
-// BUNDLE COST: `COURT_COUNT` derives from `COURT_LEVEL`, so the 59-entry map DOES
+// BUNDLE COST: `COURT_COUNT` derives from `COURT_LEVEL`, so the 60-entry map DOES
 // ship (≈1 KB pre-gzip). That is deliberate — a hardcoded court count would
 // silently drift from the corpus, and a kilobyte is cheaper than a wrong number.
 // The literal is quoted as a SYMBOL rather than a number on purpose: this very
@@ -24,7 +24,9 @@
 // proved it: the 2026-07-10 cut missed Районен съд — Разлог (000025110), which
 // published its first tender on 2026-08-13, four weeks later. It was invisible
 // to the hub tile (budget basis — see below) and cost the browse pack's
-// `?sector=judiciary` filter one court.
+// `?sector=judiciary` filter one court. Same shape again 2026-12-02: Районен съд —
+// Дупница (000261737), first tender 2026-11-30 — confirmed by court_load's „РС -
+// Дупница" and its BULSTAT block (000261xxx, beside Община Дупница).
 //
 // TWO GATES NOW COVER IT, and they cover different halves — neither is redundant:
 //
@@ -159,7 +161,7 @@ export const COURT_LEVEL: Record<string, CourtLevel> = {
   "000134056": "okrazhen", // Велико Търново
   "000386833": "okrazhen", // Перник
   "000590768": "okrazhen", // Сливен
-  // районни (24)
+  // районни (25)
   "831462482": "rayonen", // Софийски районен съд
   "000471778": "rayonen", // Пловдив
   "000093759": "rayonen", // Варна
@@ -184,9 +186,10 @@ export const COURT_LEVEL: Record<string, CourtLevel> = {
   "000321038": "rayonen", // Лом (tenders only)
   "000291787": "rayonen", // Луковит (tenders only)
   "000025110": "rayonen", // Разлог (tenders only)
+  "000261737": "rayonen", // Дупница (tenders only; first tender 2026-11-30)
 };
 
-/** The full judicial sector set (59 EIKs) — the `eiks` list for the judiciary
+/** The full judicial sector set (60 EIKs) — the `eiks` list for the judiciary
  *  sector browse pack and the consolidated group roll-up. */
 export const JUDICIAL_EIKS: readonly string[] = Object.keys(COURT_LEVEL);
 
