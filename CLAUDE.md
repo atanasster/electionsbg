@@ -4932,6 +4932,53 @@ Four things about it are easy to get backwards:
   with `nc -z mac 8118`; on the mini, `sudo launchctl kickstart -k system/bg.naiasno.tinyproxy`.
   Under Vitest the executor never probes the real proxy — tests inject `ctx.findBgFallback`.
 
+### `raw_data/` on the external drive — symlinked subtrees
+
+**Most of `raw_data/` lives on `/Volumes/Storage`, not on the system disk.** Thirteen
+gitignored subtrees are symlinks onto `/Volumes/Storage/data-bg/raw_data/<name>`:
+`tr` (17 GB, the TR SQLite state + CR Deeds capture), `procurement` (7.4 GB),
+`officials` (2.5 GB), `agri`, `comdos`, `nzok`, `budget`, `judiciary`,
+`declarations`, `zdoi`, `ngo_funding`, `interreg` (moved 2026-12-02, ~30 GB) and
+`prices` (moved 2026-10-24). Scripts still use `raw_data/<name>/…` paths and need no
+change. Everything git TRACKS (the parliamentary election folders, `polls`, `person`,
+`census_2021`, …) and the small caches stay in the repo.
+
+Four rules:
+
+- ⚠️ **The drive must be mounted.** With `/Volumes/Storage` absent, every symlink is
+  dangling. A loader reading its input then hits ENOENT. A loader that „skips and warns
+  when its gitignored input is absent" (the `db:refresh` convention) **exits 0 having
+  loaded nothing**. Run `ls /Volumes/Storage/data-bg/raw_data` before `db:refresh`, any
+  `db:load:*` or `tr:daily-refresh`. Note `raw_data/prices` holds the only copy of
+  kolkostruva's ZIPs (the site keeps ~14 days), and `raw_data/tr` + `raw_data/procurement`
+  are expensive multi-day crawls, so back that drive up.
+- **`.gitignore` patterns for a symlinked subtree carry NO trailing slash.** A
+  `/raw_data/tr/` pattern matches only a real directory, so git would list the symlink as
+  a new untracked file.
+- **Do not symlink a subtree a script finds by listing `raw_data/`.** A `Dirent` for a
+  symlink answers `isDirectory() === false`. `parse_local_elections.ts` lists the
+  `raw_data/` root that way to discover cycles, which is why the `*_mi` / `*_chmi` folders
+  were NOT moved. `parse_elections.ts` lists it too, and skipping the moved non-election
+  folders there is harmless. Grep for `withFileTypes` over the parent before moving
+  another subtree.
+- **Never move a subtree that has tracked files** (`git ls-files raw_data/<name>` must
+  be empty). Git does not follow a directory symlink, so it would report every tracked
+  file under it as deleted.
+
+Moving another subtree, or bringing one back:
+
+```bash
+d=<name>; cd raw_data
+git ls-files "$d" | head -1                          # must print nothing
+rsync -a "$d/" "/Volumes/Storage/data-bg/raw_data/$d/"
+# compare `find … -type f | wc -l` on both sides, then:
+rm -rf "$d" && ln -s "/Volumes/Storage/data-bg/raw_data/$d" "$d"
+# and drop the trailing slash from its /raw_data/<name>/ line in .gitignore
+```
+
+To restore one, run `rm "$d"` (this removes the link only), then
+`rsync -a "/Volumes/Storage/data-bg/raw_data/$d/" "$d/"`.
+
 ## Testing
 
 Two layers: **Vitest** for unit + component tests (`pnpm run test:unit`), **Playwright** for E2E/SEO/perf smoke (`pnpm test`). Co-locate tests as `*.test.ts(x)` next to the module. Unit tests never touch the network (an unstubbed `fetch` throws in jsdom) or a live DB; the `scripts/db/tests/*.data.test.ts` Postgres gates are the exception and auto-skip when Postgres is down. The `functions/` package keeps its own `node --test` gate (`pnpm run functions:test`). Full convention — what to unit- vs component-test, fixtures, determinism, coverage, CI placement — is in [docs/testing-standards.md](docs/testing-standards.md).

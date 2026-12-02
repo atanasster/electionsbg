@@ -23,11 +23,9 @@ ai/m0/finetune/seed_data.jsonl
 ai/m0/finetune/e5-small-naiasno/
 ai/m0/finetune/*-onnx/
 ai/m0/finetune/recall_embeddings.json
-# Staged-for-deletion build outputs from scripts/prebuild.mjs. The script
-# atomically renames dist/ to dist.old-<timestamp> so the new build can start
-# while a detached process deletes the old tree in the background. If that
-# detached process is interrupted the orphan stays on disk until the next
-# build's sweep — keep it out of git either way.
+# Legacy staged-for-deletion build outputs. scripts/prebuild.mjs used to rename
+# dist/ to dist.old-<timestamp>; it now deletes dist/ in place and keeps no copy.
+# Its --sweep removes any leftovers — keep the name out of git regardless.
 dist.old-*
 .env.*
 *.cache
@@ -63,6 +61,15 @@ functions/.secret.local
 /raw_data/*_chmi/
 /raw_data/*_chmi_nov/
 
+# raw_data/ subtrees that live on the external drive. tr, procurement, officials,
+# agri, comdos, nzok, budget, judiciary, declarations, zdoi, ngo_funding and
+# interreg are SYMLINKS onto /Volumes/Storage/data-bg/raw_data/<name> (moved
+# 2026-12-02 to free ~30 GB on the system disk; prices was moved earlier). Their
+# patterns below therefore carry NO trailing slash, because a slash form matches
+# only a real directory and git would list the symlink as an untracked file. If
+# you move another subtree, drop its slash too. See CLAUDE.md "raw_data/ on the
+# external drive".
+
 # KZP "Колко струва" price feed — raw daily ZIPs (~25 MB/day). raw_data/prices
 # is a SYMLINK onto /Volumes/Storage (no trailing slash below, or git sees the
 # link); kolkostruva.bg keeps only ~14 days, so that drive holds the only copy. The
@@ -94,7 +101,7 @@ functions/.secret.local
 
 # Commerce Registry (TR) raw dump — ~540 MB zip + ~12 GB extracted JSON.
 # Re-fetch with `pnpm exec tsx scripts/declarations/tr/cli.ts --bulk` (or `--incremental`).
-/raw_data/tr/
+/raw_data/tr
 # НЗИС info-app decode + Eurostat trade/coverage caches (vaccines-flow-v1 T1)
 # — regenerable monthly; the irreplaceable series are the committed JSONL
 # under data/health/vaccines/.
@@ -102,22 +109,22 @@ functions/.secret.local
 
 # Комисия по досиетата decision archive (pages + .doc/.pdf decisions, ~2k each).
 # Re-fetch with `pnpm run comdos:crawl`; the parsed corpus under data/comdos/ is committed.
-/raw_data/comdos/
+/raw_data/comdos
 
 # pitay.government.bg ЗДОИ crawl (insait-gap-v1 §3) — gzip'd pages, re-fetched with
 # `pnpm run zdoi:fetch`; the loader re-parses it into zdoi_request.
-/raw_data/zdoi/
+/raw_data/zdoi
 
 # Per-MP declaration XML cache from register.cacbg.bg. Re-fetched on demand by
 # `pnpm run data --declarations`. The processed JSON outputs under
 # public/parliament/declarations/ are committed; this raw cache is not.
-/raw_data/declarations/
+/raw_data/declarations
 
 # Cached XML downloads from register.cacbg.bg for non-MP officials (cabinet,
 # agency heads, regional governors). Re-fetch with
 # `pnpm exec tsx scripts/officials/index.ts`. Processed outputs under data/officials/
 # are committed; this raw cache is not.
-/raw_data/officials/
+/raw_data/officials
 
 # Cached XLSX downloads from external publishers (AZ годишен обзор etc.).
 # Re-fetched on demand by `/update-indicators`. The merged data/indicators.json
@@ -127,20 +134,20 @@ functions/.secret.local
 # Cached АОП OCDS bundles from data.egov.bg (~20 MB each, ~26/year).
 # Re-fetched on demand by `/update-procurement`. The normalized JSON outputs
 # under data/procurement/ are committed; this raw cache is not.
-/raw_data/procurement/
+/raw_data/procurement
 # ВСС annual court-statistics PDFs (5-30 MB each) — regenerable: the
 # update-judiciary skill re-fetches them from vss.justice.bg on demand.
-/raw_data/judiciary/
+/raw_data/judiciary
 
 # keep.eu project-detail JSON cache for the Interreg corpus (~1,930 files).
 # Re-fetched on demand by `pnpm run funds:crawl-interreg`. The normalized
 # outputs under data/funds/interreg/ are committed; this raw cache is not.
-/raw_data/interreg/
+/raw_data/interreg
 
 # Cached EC Financial Transparency System (FTS) yearly datasets (~16-20 MB each).
 # Downloaded on demand for `db:load:ngo-funding:pg`. The matched rows live in the
 # Postgres ngo_funding table; this raw cache is not committed.
-/raw_data/ngo_funding/
+/raw_data/ngo_funding
 
 # Cached ГРАО settlement-population table (t41nm-*.txt).
 # Re-fetched on demand by `/update-grao`. The joined data/grao_population.json
@@ -209,7 +216,7 @@ data/_cache/isun_clean_delivery/
 # Cached budget source artifacts (egov КФП resources, minfin Excel, bulnao
 # PDFs). Re-fetched on demand by `/update-budget`. The normalized JSON outputs
 # under data/budget/ are committed; this raw cache is not.
-/raw_data/budget/
+/raw_data/budget
 
 # Cached fiscal-reserve source artifacts (minfin.bg mreport / BULETIN PDFs +
 # FRA-MM-YYYY-BG.xlsx). Re-fetched on demand by
@@ -285,7 +292,7 @@ data/_cache/isun_clean_delivery/
 # ДФ „Земеделие" subsidies ingest writes straight to Postgres (no JSON output —
 # agri_subsidies + agri_payloads are the source of truth). Only the raw egov CSV
 # download is cached on disk.
-/raw_data/agri/
+/raw_data/agri
 /data/funds/derived/integrity-by-program/
 /data/funds/derived/themes/
 
@@ -430,7 +437,7 @@ cloud-sql-proxy
 # now enumerate /procurement/settlement/{ekatte} straight from Postgres
 # (scripts/db/lib/seo_settlements.ts), so nothing reads the JSON shard anymore.
 /data/procurement/by_settlement/
-/raw_data/nzok/
+/raw_data/nzok
 /raw_data/culture/
 
 # One-shot shard backup taken by dedup_stale_base_keys.ts --apply (993MB).
