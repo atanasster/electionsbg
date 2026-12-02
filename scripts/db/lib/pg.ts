@@ -6,6 +6,7 @@
 import { Pool, type PoolClient } from "pg";
 import { splitSqlStatements } from "./split_sql";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -186,7 +187,52 @@ const warnIfGrantingToAbsentRole = async (
   );
 };
 
+/** 210_ddl_guards.sql — the catalog-guarded `ensure_*` helpers reconciles call. */
+const DDL_GUARDS_FILE = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../schema/pg/210_ddl_guards.sql",
+);
+
+/** The stamp a database carries on `ensure_column`'s COMMENT when it holds THIS file. */
+export const ddlGuardsStamp = (sql: string): string =>
+  `md5:${createHash("md5").update(sql).digest("hex")}`;
+
+/** Memoised per process: one probe, and one apply only when the database is behind. */
+let ddlGuardsReady: Promise<void> | null = null;
+
+/**
+ * Make sure the `ensure_*` helpers (210_ddl_guards.sql) exist, as the file currently defines
+ * them, before any schema file runs — 30-odd loaders never apply 000_search_fns.sql, so they
+ * cannot live there.
+ *
+ * The warm path is one catalog read: the file is re-applied only when the md5 stamped on
+ * `ensure_column`'s COMMENT differs from the file's, so any edit to 210 reaches every
+ * database on its next load. That matters beyond speed: an unconditional
+ * `CREATE OR REPLACE FUNCTION` from two loaders starting together raises "tuple concurrently
+ * updated", so the apply also takes a transaction-scoped advisory lock (the file and its
+ * stamp run as one implicit transaction, which is what scopes it). Neither statement takes
+ * a table lock, so even the cold path cannot block a reader.
+ */
+const ensureDdlGuards = (): Promise<void> =>
+  (ddlGuardsReady ??= (async () => {
+    const sql = fs.readFileSync(DDL_GUARDS_FILE, "utf8");
+    const stamp = ddlGuardsStamp(sql);
+    const pool = getPool();
+    const { rows } = await pool.query(
+      `SELECT obj_description(to_regprocedure('public.ensure_column(text,text,text)'), 'pg_proc') AS stamp`,
+    );
+    if (rows[0].stamp === stamp) return;
+    await pool.query(
+      `SELECT pg_advisory_xact_lock(hashtext('ddl_guards'));\n${sql}\n` +
+        `COMMENT ON FUNCTION ensure_column(text, text, text) IS '${stamp}';`,
+    );
+  })().catch((e) => {
+    ddlGuardsReady = null;
+    throw e;
+  }));
+
 export const exec = async (sql: string): Promise<void> => {
+  await ensureDdlGuards();
   await withClient(async (c) => {
     await c.query("SELECT similarity('', '')");
     await warnIfGrantingToAbsentRole(c, sql);
@@ -213,6 +259,7 @@ export const exec = async (sql: string): Promise<void> => {
  */
 export const execEach = async (sql: string): Promise<void> => {
   const statements = splitSqlStatements(sql);
+  await ensureDdlGuards();
   await withClient(async (c) => {
     await c.query("SELECT similarity('', '')");
     await warnIfGrantingToAbsentRole(c, sql);
