@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-29T08:07:17.165Z",
-  "lastIngest": "2026-11-29T08:07:17.165Z",
+  "generatedAt": "2026-12-02T12:23:06.883Z",
+  "lastIngest": "2026-12-02T12:23:06.883Z",
   "years": [
     "2011",
     "2012",
@@ -210,15 +210,16 @@
     "2026-08",
     "2026-09",
     "2026-10",
-    "2026-11"
+    "2026-11",
+    "2026-12"
   ],
   "totals": {
-    "contracts": 420736,
+    "contracts": 421020,
     "awards": 0,
-    "amendments": 8077,
-    "contractorCount": 30418,
+    "amendments": 8293,
+    "contractorCount": 30433,
     "awarderCount": 4441,
-    "totalEur": 102703507567.25,
+    "totalEur": 102742905460.71,
     "totalOther": {
       "USD": 44823273.410000004,
       "CHF": 12910211.63,
@@ -229,6 +230,41 @@
     }
   },
   "periods": [
+    {
+      "bundleUuid": "c8d1d80f-dc17-4107-9302-d34483d96717",
+      "periodStart": "2026-11-30",
+      "periodEnd": "2026-11-30"
+    },
+    {
+      "bundleUuid": "c8d1d80f-dc17-4107-9302-d34483d96717",
+      "periodStart": "2026-11-28",
+      "periodEnd": "2026-11-28"
+    },
+    {
+      "bundleUuid": "c8d1d80f-dc17-4107-9302-d34483d96717",
+      "periodStart": "2026-11-27",
+      "periodEnd": "2026-11-27"
+    },
+    {
+      "bundleUuid": "c8d1d80f-dc17-4107-9302-d34483d96717",
+      "periodStart": "2026-11-26",
+      "periodEnd": "2026-11-26"
+    },
+    {
+      "bundleUuid": "c8d1d80f-dc17-4107-9302-d34483d96717",
+      "periodStart": "2026-11-25",
+      "periodEnd": "2026-11-25"
+    },
+    {
+      "bundleUuid": "c8d1d80f-dc17-4107-9302-d34483d96717",
+      "periodStart": "2026-11-24",
+      "periodEnd": "2026-11-24"
+    },
+    {
+      "bundleUuid": "c8d1d80f-dc17-4107-9302-d34483d96717",
+      "periodStart": "2026-11-23",
+      "periodEnd": "2026-11-23"
+    },
     {
       "bundleUuid": "c8d1d80f-dc17-4107-9302-d34483d96717",
       "periodStart": "2026-11-22",
@@ -1111,18 +1147,18 @@
     }
   ],
   "crossReference": {
-    "generatedAt": "2026-11-29T08:07:17.104Z",
+    "generatedAt": "2026-12-02T12:23:06.881Z",
     "mpCount": 112,
     "contractorCount": 111,
     "pairCount": 124,
-    "totalPerPairEur": 2820365133.69,
+    "totalPerPairEur": 2820942876.11,
     "totalOtherPerPair": {}
   },
   "officialsCrossReference": {
-    "generatedAt": "2026-11-29T08:07:03.772Z",
+    "generatedAt": "2026-12-02T12:22:51.201Z",
     "officialCount": 836,
     "contractorCount": 465,
     "pairCount": 912,
-    "totalPerCompanyEur": 6877511470.23
+    "totalPerCompanyEur": 6880705934.46
   }
 }

@@ -1,9 +1,9 @@
 {
-  "computedAt": "2026-12-02T10:00:01.089Z",
+  "computedAt": "2026-12-02T12:53:52.846Z",
   "tiles": {
     "procurement": {
       "kind": "eur",
-      "value": 102415074585,
+      "value": 102454361563,
       "basis": "contracts"
     },
     "sectors": {
@@ -50,7 +50,7 @@
     },
     "connections": {
       "kind": "count",
-      "value": 212007,
+      "value": 212032,
       "basis": "edges"
     }
   },
@@ -131,12 +131,12 @@
   "coverage": [
     {
       "id": "contracts",
-      "value": 431639,
+      "value": 432142,
       "to": "/procurement/contracts?pscope=all"
     },
     {
       "id": "tenders",
-      "value": 243281,
+      "value": 243419,
       "to": "/procurement/tenders?pscope=all"
     },
     {

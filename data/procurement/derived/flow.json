@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T07:19:26.156Z",
+  "generatedAt": "2026-12-02T12:21:25.927Z",
   "nodes": [
     {
       "id": "contractor:121699202",
@@ -94,7 +94,7 @@
     {
       "id": "awarder:000695406",
       "type": "awarder",
-      "label": "Министерство на финансите - централен орган за покупки"
+      "label": "Министерство на финансите"
     },
     {
       "id": "awarder:000696327",
@@ -931,7 +931,7 @@
     {
       "source": "contractor:200852966",
       "target": "official:dimitr-ivanov-radev-364ab0",
-      "valueEur": 663125585.35
+      "valueEur": 663164002.02
     },
     {
       "source": "awarder:831913661",
@@ -981,12 +981,12 @@
     {
       "source": "contractor:130800278",
       "target": "official:radoslav-todorov-milenkov-aee1d6",
-      "valueEur": 229480280.42
+      "valueEur": 231846280.42
     },
     {
       "source": "contractor:130800278",
       "target": "official:tanya-zdravkova-georgieva-2cb015",
-      "valueEur": 229480280.42
+      "valueEur": 231846280.42
     },
     {
       "source": "contractor:121396123",
@@ -1086,22 +1086,22 @@
     {
       "source": "contractor:831609046",
       "target": "official:aleksandr-slavchev-aleksandrov-127a85",
-      "valueEur": 195650976.7
+      "valueEur": 195730976.7
     },
     {
       "source": "contractor:831609046",
       "target": "official:ivailo-ivov-epitropov-6342ef",
-      "valueEur": 195650976.7
+      "valueEur": 195730976.7
     },
     {
       "source": "contractor:831609046",
       "target": "official:milena-staikova-tsenova-5c008d",
-      "valueEur": 195650976.7
+      "valueEur": 195730976.7
     },
     {
       "source": "contractor:831609046",
       "target": "official:rozalina-deyanova-georgieva-a0ebce",
-      "valueEur": 195650976.7
+      "valueEur": 195730976.7
     },
     {
       "source": "awarder:000695406",
@@ -1519,14 +1519,14 @@
       "valueEur": 48857225.4
     },
     {
+      "source": "contractor:206117083",
+      "target": "mp:2093",
+      "valueEur": 48468989.01
+    },
+    {
       "source": "awarder:175403856",
       "target": "contractor:121699202",
       "valueEur": 48448467.03
-    },
-    {
-      "source": "contractor:206117083",
-      "target": "mp:2093",
-      "valueEur": 48304689.01
     },
     {
       "source": "contractor:175203485",
