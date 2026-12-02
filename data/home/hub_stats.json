@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-10-31",
+  "computedAt": "2026-11-30",
   "homeMode": "standard",
   "figures": [
     {
@@ -17,9 +17,9 @@
     },
     {
       "id": "inflation_hicp",
-      "value": 5.9,
+      "value": 6,
       "basis": {
-        "period": "2026-10",
+        "period": "2026-11",
         "frequency": "monthly",
         "unit": "pct",
         "adjustment": "unadjusted",
@@ -114,7 +114,7 @@
     },
     "eurostat_prc_hicp_minr": {
       "available": true,
-      "asOf": "2026-10",
+      "asOf": "2026-11",
       "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table",
       "datasetCode": "prc_hicp_minr"
     },

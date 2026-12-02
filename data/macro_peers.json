@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-29T07:30:01.236Z",
+  "fetchedAt": "2026-12-02T09:50:43.695Z",
   "source": {
     "name": "Eurostat",
     "dataset": "gov_10a_main",
@@ -6671,7 +6671,7 @@
             "year": 2011,
             "quarter": 3,
             "period": "2011-Q3",
-            "value": 1.1
+            "value": 1
           },
           {
             "year": 2011,
@@ -6695,7 +6695,7 @@
             "year": 2012,
             "quarter": 3,
             "period": "2012-Q3",
-            "value": -1
+            "value": -0.9
           },
           {
             "year": 2012,
@@ -6803,7 +6803,7 @@
             "year": 2017,
             "quarter": 1,
             "period": "2017-Q1",
-            "value": 4
+            "value": 3.9
           },
           {
             "year": 2017,
@@ -7013,25 +7013,25 @@
             "year": 2025,
             "quarter": 4,
             "period": "2025-Q4",
-            "value": 1.1
+            "value": 1
           },
           {
             "year": 2026,
             "quarter": 1,
             "period": "2026-Q1",
-            "value": 1.9
+            "value": 1.7
           },
           {
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
-            "value": 1.7
+            "value": 1.3
           },
           {
             "year": 2026,
             "quarter": 3,
             "period": "2026-Q3",
-            "value": 1.5
+            "value": 1.4
           }
         ],
         "HR": [
@@ -7565,8 +7565,8 @@
         "quarter": 3,
         "bgValue": 2.5,
         "euAverage": 1.5,
-        "rank": 9,
-        "total": 23,
+        "rank": 10,
+        "total": 24,
         "direction": "higher"
       }
     },
@@ -33803,7 +33803,7 @@
     }
   },
   "wgi": {
-    "fetchedAt": "2026-11-29T07:30:01.231Z",
+    "fetchedAt": "2026-12-02T09:50:43.691Z",
     "latestYear": 2025,
     "source": {
       "name": "World Bank — Worldwide Governance Indicators",

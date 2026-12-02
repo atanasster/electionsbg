@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-11-29",
+  "computedAt": "2026-12-01",
   "thresholds": {
     "basketPids": [
       1,
@@ -33,16 +33,6 @@
   },
   "basketMoves": [
     {
-      "peakDay": "2026-10-29",
-      "startDay": "2026-10-29",
-      "endDay": "2026-10-30",
-      "pctChange": 2.783,
-      "costEur": 15.51,
-      "prevCostEur": 15.09,
-      "cohortCells": 1531,
-      "cohortShare": 0.8755
-    },
-    {
       "peakDay": "2026-11-04",
       "startDay": "2026-11-03",
       "endDay": "2026-11-06",
@@ -71,6 +61,16 @@
       "prevCostEur": 15.773,
       "cohortCells": 1747,
       "cohortShare": 0.9549
+    },
+    {
+      "peakDay": "2026-11-30",
+      "startDay": "2026-11-30",
+      "endDay": "2026-12-01",
+      "pctChange": -2.249,
+      "costEur": 15.773,
+      "prevCostEur": 16.136,
+      "cohortCells": 1743,
+      "cohortShare": 0.9521
     }
   ],
   "promotions": [
@@ -85,24 +85,24 @@
       "chains": 2
     },
     {
-      "slug": "limoni",
-      "title": "ЛИМОНИ",
-      "atOrBelowSince": "2026-11-25",
-      "promoEur": 0.7,
-      "regularEur": 1.75,
-      "discountPct": 60,
-      "stores": 210,
+      "slug": "portokali",
+      "title": "ПОРТОКАЛИ",
+      "atOrBelowSince": "2026-11-28",
+      "promoEur": 0.79,
+      "regularEur": 1.95,
+      "discountPct": 59,
+      "stores": 219,
       "chains": 3
     },
     {
-      "slug": "krave-maslo-frensko-monarch-250-g",
-      "title": "КРАВЕ МАСЛО ФРЕНСКО MONARCH 250 Г",
-      "atOrBelowSince": "2026-11-13",
-      "promoEur": 2.09,
-      "regularEur": 4.18,
-      "discountPct": 50,
-      "stores": 48,
-      "chains": 2
+      "slug": "limoni",
+      "title": "ЛИМОНИ",
+      "atOrBelowSince": "2026-11-25",
+      "promoEur": 0.85,
+      "regularEur": 1.87,
+      "discountPct": 55,
+      "stores": 430,
+      "chains": 4
     }
   ]
 }

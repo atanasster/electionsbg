@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-11-29T23:59:59.999Z",
+  "computedAt": "2026-12-01T23:59:59.999Z",
   "windowDays": 30,
   "events": [
     {
@@ -8,8 +8,8 @@
       "id": "prices:promotion:500g-pasirani-domati-the-chefs",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-11-29T00:00:00.000Z",
-      "firstSeenAt": "2026-11-29T00:00:00.000Z",
+      "occurredAt": "2026-12-01T00:00:00.000Z",
+      "firstSeenAt": "2026-12-01T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -38,11 +38,11 @@
     },
     {
       "schemaVersion": 1,
-      "id": "prices:promotion:limoni",
+      "id": "prices:promotion:portokali",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-11-29T00:00:00.000Z",
-      "firstSeenAt": "2026-11-29T00:00:00.000Z",
+      "occurredAt": "2026-12-01T00:00:00.000Z",
+      "firstSeenAt": "2026-12-01T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -55,19 +55,49 @@
         "complete": false,
         "noteKey": "home_coverage_prices_partial"
       },
-      "route": "/product/limoni",
+      "route": "/product/portokali",
       "factKey": "home_fact_promotion",
       "factArgs": {
-        "title": "ЛИМОНИ",
-        "pct": 60,
-        "promoEur": "0.70",
-        "regularEur": "1.75",
+        "title": "ПОРТОКАЛИ",
+        "pct": 59,
+        "promoEur": "0.79",
+        "regularEur": "1.95",
         "chains": 3
       },
       "backfill": false,
       "verification": "automatic",
-      "materiality": 0.8571428571428571,
+      "materiality": 0.8428571428571429,
       "actionability": 0.85
+    },
+    {
+      "schemaVersion": 1,
+      "id": "parliament:sitting:2026-11-27",
+      "kind": "plenary_sitting",
+      "category": "parliament_elections",
+      "occurredAt": "2026-11-27T00:00:00.000Z",
+      "firstSeenAt": "2026-11-27T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "parliament_votes",
+        "labelKey": "home_source_parliament"
+      },
+      "coverage": {
+        "complete": true
+      },
+      "route": "/votes/2026-11-27",
+      "factKey": "home_fact_plenary_sittings",
+      "factArgs": {
+        "items": 103,
+        "sittings": 12,
+        "windowDays": 30
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 1,
+      "actionability": 0.4
     },
     {
       "schemaVersion": 1,
@@ -100,36 +130,6 @@
       "verification": "automatic",
       "materiality": 0.4,
       "actionability": 0.9
-    },
-    {
-      "schemaVersion": 1,
-      "id": "parliament:sitting:2026-11-26",
-      "kind": "plenary_sitting",
-      "category": "parliament_elections",
-      "occurredAt": "2026-11-26T00:00:00.000Z",
-      "firstSeenAt": "2026-11-26T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "national"
-      },
-      "source": {
-        "id": "parliament_votes",
-        "labelKey": "home_source_parliament"
-      },
-      "coverage": {
-        "complete": true
-      },
-      "route": "/votes/2026-11-26",
-      "factKey": "home_fact_plenary_sittings",
-      "factArgs": {
-        "items": 230,
-        "sittings": 11,
-        "windowDays": 30
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 1,
-      "actionability": 0.4
     },
     {
       "schemaVersion": 1,
@@ -197,11 +197,11 @@
     },
     {
       "schemaVersion": 1,
-      "id": "prices:promotion:krave-maslo-frensko-monarch-250-g",
+      "id": "prices:promotion:limoni",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-11-29T00:00:00.000Z",
-      "firstSeenAt": "2026-11-29T00:00:00.000Z",
+      "occurredAt": "2026-12-01T00:00:00.000Z",
+      "firstSeenAt": "2026-12-01T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -214,19 +214,80 @@
         "complete": false,
         "noteKey": "home_coverage_prices_partial"
       },
-      "route": "/product/krave-maslo-frensko-monarch-250-g",
+      "route": "/product/limoni",
       "factKey": "home_fact_promotion",
       "factArgs": {
-        "title": "КРАВЕ МАСЛО ФРЕНСКО MONARCH 250 Г",
-        "pct": 50,
-        "promoEur": "2.09",
-        "regularEur": "4.18",
-        "chains": 2
+        "title": "ЛИМОНИ",
+        "pct": 55,
+        "promoEur": "0.85",
+        "regularEur": "1.87",
+        "chains": 4
       },
       "backfill": false,
       "verification": "automatic",
-      "materiality": 0.7142857142857143,
+      "materiality": 0.7857142857142857,
       "actionability": 0.85
+    },
+    {
+      "schemaVersion": 1,
+      "id": "macro:cpi_release:prc_hicp_minr:2026-11",
+      "kind": "cpi_released",
+      "category": "prices",
+      "publishedAt": "2026-12-01T10:00:00.000Z",
+      "firstSeenAt": "2026-12-01T00:00:00.000Z",
+      "dateBasis": "published",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "eurostat_hicp",
+        "labelKey": "home_source_eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table"
+      },
+      "coverage": {
+        "complete": true
+      },
+      "route": "/indicators",
+      "factKey": "home_fact_cpi_released",
+      "factArgs": {
+        "period": "2026-11",
+        "pct": "6.0"
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.8,
+      "actionability": 0.3
+    },
+    {
+      "schemaVersion": 1,
+      "id": "prices:basket_moved:2026-11-30",
+      "kind": "basket_moved",
+      "category": "prices",
+      "occurredAt": "2026-11-30T00:00:00.000Z",
+      "firstSeenAt": "2026-11-30T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "prices_grid",
+        "labelKey": "home_source_prices"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_prices_partial"
+      },
+      "route": "/consumption",
+      "factKey": "home_fact_basket_down",
+      "factArgs": {
+        "pct": "2.2",
+        "costEur": "15.77",
+        "days": 7
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.56225,
+      "actionability": 0.5
     },
     {
       "schemaVersion": 1,
@@ -259,36 +320,6 @@
       "verification": "automatic",
       "materiality": 0.4,
       "actionability": 0.9
-    },
-    {
-      "schemaVersion": 1,
-      "id": "macro:cpi_release:prc_hicp_minr:2026-10",
-      "kind": "cpi_released",
-      "category": "prices",
-      "publishedAt": "2026-11-18T10:00:00.000Z",
-      "firstSeenAt": "2026-11-18T00:00:00.000Z",
-      "dateBasis": "published",
-      "scope": {
-        "level": "national"
-      },
-      "source": {
-        "id": "eurostat_hicp",
-        "labelKey": "home_source_eurostat",
-        "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table"
-      },
-      "coverage": {
-        "complete": true
-      },
-      "route": "/indicators",
-      "factKey": "home_fact_cpi_released",
-      "factArgs": {
-        "period": "2026-10",
-        "pct": "5.9"
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.8,
-      "actionability": 0.3
     },
     {
       "schemaVersion": 1,
@@ -827,8 +858,8 @@
     },
     "macro": {
       "available": true,
-      "asOf": "2026-11-18",
-      "observedAt": "2026-11-18",
+      "asOf": "2026-12-01",
+      "observedAt": "2026-12-01",
       "staleAfterDays": 60,
       "stale": false
     },
@@ -841,14 +872,14 @@
     },
     "parliament": {
       "available": true,
-      "asOf": "2026-11-26",
+      "asOf": "2026-11-27",
       "staleAfterDays": 90,
       "stale": false
     },
     "prices": {
       "available": true,
-      "asOf": "2026-11-29",
-      "observedAt": "2026-11-29",
+      "asOf": "2026-12-01",
+      "observedAt": "2026-12-01",
       "staleAfterDays": 5,
       "stale": false
     }

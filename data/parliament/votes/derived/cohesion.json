@@ -1,8 +1,8 @@
 {
-  "computedAt": "2026-11-28T05:52:25.123Z",
+  "computedAt": "2026-12-02T07:48:05.787Z",
   "byNs": {
     "44": {
-      "computedAt": "2026-11-28T05:52:40.349Z",
+      "computedAt": "2026-12-02T07:48:20.740Z",
       "entries": [
         {
           "partyShort": "ВОЛЯ",
@@ -1521,7 +1521,7 @@
       ]
     },
     "45": {
-      "computedAt": "2026-11-28T05:52:40.354Z",
+      "computedAt": "2026-12-02T07:48:20.745Z",
       "entries": [
         {
           "partyShort": "ИТН",
@@ -1786,7 +1786,7 @@
       ]
     },
     "46": {
-      "computedAt": "2026-11-28T05:52:40.367Z",
+      "computedAt": "2026-12-02T07:48:20.757Z",
       "entries": [
         {
           "partyShort": "ИТН",
@@ -2735,7 +2735,7 @@
       ]
     },
     "47": {
-      "computedAt": "2026-11-28T05:52:40.405Z",
+      "computedAt": "2026-12-02T07:48:20.793Z",
       "entries": [
         {
           "partyShort": "ВЪЗРАЖДАНЕ",
@@ -6476,7 +6476,7 @@
       ]
     },
     "48": {
-      "computedAt": "2026-11-28T05:52:40.431Z",
+      "computedAt": "2026-12-02T07:48:20.818Z",
       "entries": [
         {
           "partyShort": "НЕЗ",
@@ -8747,7 +8747,7 @@
       ]
     },
     "49": {
-      "computedAt": "2026-11-28T05:52:40.499Z",
+      "computedAt": "2026-12-02T07:48:20.882Z",
       "entries": [
         {
           "partyShort": "ВЪЗРАЖДАНЕ",
@@ -14065,7 +14065,7 @@
       ]
     },
     "50": {
-      "computedAt": "2026-11-28T05:52:40.510Z",
+      "computedAt": "2026-12-02T07:48:20.894Z",
       "entries": [
         {
           "partyShort": "ВЪЗРАЖДАНЕ",
@@ -15683,7 +15683,7 @@
       ]
     },
     "51": {
-      "computedAt": "2026-11-28T05:52:40.600Z",
+      "computedAt": "2026-12-02T07:48:20.973Z",
       "entries": [
         {
           "partyShort": "НЕЧЛ ПГ",
@@ -24817,47 +24817,47 @@
       ]
     },
     "52": {
-      "computedAt": "2026-11-28T05:52:40.650Z",
+      "computedAt": "2026-12-02T07:48:21.023Z",
       "entries": [
         {
           "partyShort": "ДПС",
-          "itemsCovered": 1791,
-          "meanCohesion": 0.9936916785540062,
+          "itemsCovered": 1887,
+          "meanCohesion": 0.9936887573816184,
           "medianCohesion": 1,
           "membersTracked": 21
         },
         {
           "partyShort": "ВЪЗРАЖДАНЕ",
-          "itemsCovered": 1895,
-          "meanCohesion": 0.9918928447688347,
+          "itemsCovered": 1991,
+          "meanCohesion": 0.9919847828938743,
           "medianCohesion": 1,
           "membersTracked": 12
         },
         {
           "partyShort": "ПП",
-          "itemsCovered": 1909,
-          "meanCohesion": 0.9762916387785434,
+          "itemsCovered": 2004,
+          "meanCohesion": 0.9762571406471113,
           "medianCohesion": 1,
           "membersTracked": 23
         },
         {
           "partyShort": "ПБ",
-          "itemsCovered": 1944,
-          "meanCohesion": 0.9684025854958287,
+          "itemsCovered": 2040,
+          "meanCohesion": 0.9686314966061906,
           "medianCohesion": 1,
           "membersTracked": 143
         },
         {
           "partyShort": "ДБ",
-          "itemsCovered": 1884,
-          "meanCohesion": 0.9676425039883555,
+          "itemsCovered": 1980,
+          "meanCohesion": 0.9680365086049855,
           "medianCohesion": 1,
           "membersTracked": 33
         },
         {
           "partyShort": "ГЕРБ - СДС",
-          "itemsCovered": 1909,
-          "meanCohesion": 0.9374305350408674,
+          "itemsCovered": 2005,
+          "meanCohesion": 0.9385239235829473,
           "medianCohesion": 1,
           "membersTracked": 41
         }
@@ -27310,6 +27310,42 @@
           "partyShort": "ПП",
           "cohesion": 0.9821942544430581,
           "items": 209
+        },
+        {
+          "date": "2026-11-27",
+          "partyShort": "ВЪЗРАЖДАНЕ",
+          "cohesion": 0.9937996031746031,
+          "items": 96
+        },
+        {
+          "date": "2026-11-27",
+          "partyShort": "ГЕРБ - СДС",
+          "cohesion": 0.9602664103207581,
+          "items": 96
+        },
+        {
+          "date": "2026-11-27",
+          "partyShort": "ДБ",
+          "cohesion": 0.9757688492063492,
+          "items": 96
+        },
+        {
+          "date": "2026-11-27",
+          "partyShort": "ДПС",
+          "cohesion": 0.9936342592592592,
+          "items": 96
+        },
+        {
+          "date": "2026-11-27",
+          "partyShort": "ПБ",
+          "cohesion": 0.9732669465910271,
+          "items": 96
+        },
+        {
+          "date": "2026-11-27",
+          "partyShort": "ПП",
+          "cohesion": 0.9755639097744361,
+          "items": 95
         }
       ]
     }

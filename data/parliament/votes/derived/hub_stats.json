@@ -1,12 +1,12 @@
 {
-  "computedAt": "2026-11-28T05:52:25.123Z",
+  "computedAt": "2026-12-02T07:48:05.787Z",
   "byNs": {
     "44": {
       "lastDate": "2021-03-25",
       "coveredFrom": "2020-10-28",
       "coveredTo": "2021-03-25",
       "coverage": "partial",
-      "inRecessDays": 2074,
+      "inRecessDays": 2078,
       "topGroups": [
         {
           "short": "ГЕРБ",
@@ -53,7 +53,7 @@
       "coveredFrom": "2021-04-21",
       "coveredTo": "2021-05-07",
       "coverage": "full",
-      "inRecessDays": 2031,
+      "inRecessDays": 2035,
       "topGroups": [
         {
           "short": "ГЕРБ-СДС",
@@ -100,7 +100,7 @@
       "coveredFrom": "2021-07-21",
       "coveredTo": "2021-09-15",
       "coverage": "full",
-      "inRecessDays": 1900,
+      "inRecessDays": 1904,
       "topGroups": [
         {
           "short": "ИТН",
@@ -147,7 +147,7 @@
       "coveredFrom": "2021-12-03",
       "coveredTo": "2022-07-29",
       "coverage": "full",
-      "inRecessDays": 1583,
+      "inRecessDays": 1587,
       "topGroups": [
         {
           "short": "ПП",
@@ -194,7 +194,7 @@
       "coveredFrom": "2022-10-19",
       "coveredTo": "2023-02-02",
       "coverage": "full",
-      "inRecessDays": 1395,
+      "inRecessDays": 1399,
       "topGroups": [
         {
           "short": "ГЕРБ-СДС",
@@ -241,7 +241,7 @@
       "coveredFrom": "2023-04-12",
       "coveredTo": "2024-06-02",
       "coverage": "full",
-      "inRecessDays": 909,
+      "inRecessDays": 913,
       "topGroups": [
         {
           "short": "ГЕРБ-СДС",
@@ -288,7 +288,7 @@
       "coveredFrom": "2024-06-19",
       "coveredTo": "2024-09-26",
       "coverage": "full",
-      "inRecessDays": 793,
+      "inRecessDays": 797,
       "topGroups": [
         {
           "short": "ГЕРБ-СДС",
@@ -335,7 +335,7 @@
       "coveredFrom": "2024-11-11",
       "coveredTo": "2026-04-01",
       "coverage": "full",
-      "inRecessDays": 241,
+      "inRecessDays": 245,
       "topGroups": [
         {
           "short": "ГЕРБ - СДС",
@@ -378,11 +378,11 @@
       }
     },
     "52": {
-      "lastDate": "2026-11-26",
+      "lastDate": "2026-11-27",
       "coveredFrom": "2026-04-30",
-      "coveredTo": "2026-11-26",
+      "coveredTo": "2026-11-27",
       "coverage": "full",
-      "inRecessDays": 2,
+      "inRecessDays": 5,
       "topGroups": [
         {
           "short": "ПБ",
@@ -408,16 +408,16 @@
       "otherGroups": 1,
       "otherMembers": 12,
       "tiles": {
-        "sessions": 78,
-        "items": 2044,
-        "billsSecondReading": 64,
+        "sessions": 79,
+        "items": 2141,
+        "billsSecondReading": 65,
         "membersVoting": 270,
         "membersProjected": 255,
         "groups": 6,
-        "attendanceWeighted": 0.7070974846294238,
-        "cohesionMean": 0.972558631104406,
+        "attendanceWeighted": 0.7038965084247515,
+        "cohesionMean": 0.9728537682861211,
         "leastUnifiedGroup": "ГЕРБ - СДС",
-        "leastUnifiedValue": 0.9374305350408674
+        "leastUnifiedValue": 0.9385239235829473
       },
       "seeds": {
         "similarity": "5228",
