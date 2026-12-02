@@ -10,8 +10,14 @@ DO $$ DECLARE rel text; BEGIN
  FOREACH rel IN ARRAY ARRAY['vote_item','vote_cast','vote_day','mp_seat','party_dim','council_muni','council_muni_code','council_resolution','council_vote','person','person_role','official_roster','rollcall_query_meta'] LOOP
   IF EXISTS(SELECT 1 FROM pg_class WHERE oid=to_regclass(rel) AND relkind IN ('r','p')) THEN
    INSERT INTO rollcall_query_revisions(resource) VALUES(rel) ON CONFLICT DO NOTHING;
-   EXECUTE format('DROP TRIGGER IF EXISTS rollcall_query_revision ON %I',rel);
-   EXECUTE format('CREATE TRIGGER rollcall_query_revision AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON %I FOR EACH STATEMENT EXECUTE FUNCTION rollcall_query_touch_revision()',rel);
+   -- ensure_trigger (210): a DROP TRIGGER locks the table AccessExclusive, so only a
+   -- missing or changed trigger is (re)created. The expected rendering names the table's real
+   -- schema, which is not public in the test fixtures.
+   PERFORM public.ensure_trigger(rel, 'rollcall_query_revision',
+     format('CREATE TRIGGER rollcall_query_revision AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON %I FOR EACH STATEMENT EXECUTE FUNCTION rollcall_query_touch_revision()',rel),
+     format('CREATE TRIGGER rollcall_query_revision AFTER INSERT OR DELETE OR UPDATE OR TRUNCATE ON %s FOR EACH STATEMENT EXECUTE FUNCTION rollcall_query_touch_revision()',
+        (SELECT format('%I.%I', n.nspname, c.relname) FROM pg_class c
+          JOIN pg_namespace n ON n.oid = c.relnamespace WHERE c.oid = to_regclass(rel))));
   END IF;
  END LOOP;
  IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='app_readonly') THEN

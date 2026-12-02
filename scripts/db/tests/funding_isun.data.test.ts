@@ -5,12 +5,13 @@ import {
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { afterAll, expect, test } from "vitest";
-import { pinLocalDatabase, withClient, end } from "../lib/pg";
+import { pinLocalDatabase, withClient, end, exec } from "../lib/pg";
 const require = createRequire(import.meta.url);
 const { runFundingQuery } = require("../../../functions/funding_query.js");
 pinLocalDatabase();
 afterAll(end);
 test("ISUN independent cohort arithmetic, money evidence, themes, dates and revisions", async () => {
+  await exec("SELECT 1"); // installs the 210 helpers 198 calls, as every loader does
   await withClient(async (c) => {
     await c.query("BEGIN");
     try {

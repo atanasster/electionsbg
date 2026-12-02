@@ -270,11 +270,42 @@ BEGIN
 END
 $fn$;
 
+-- Create trigger p_trigger on p_table from p_ddl unless it already exists with definition
+-- p_expect — `pg_get_triggerdef()`'s rendering, which schema-qualifies the table and lists
+-- the events as INSERT OR DELETE OR UPDATE OR TRUNCATE. Replaces `DROP TRIGGER IF EXISTS …;
+-- CREATE TRIGGER …`, whose DROP takes an AccessExclusiveLock on the TABLE on every apply.
+-- A matching trigger costs a catalog read; a different one is dropped and re-created.
+CREATE OR REPLACE FUNCTION ensure_trigger(p_table text, p_trigger text, p_ddl text, p_expect text)
+RETURNS boolean
+LANGUAGE plpgsql AS $fn$
+DECLARE
+  rel oid := public.ddl_guard_rel(p_table);
+  cur text;
+BEGIN
+  SELECT pg_get_triggerdef(oid) INTO cur FROM pg_trigger
+   WHERE tgrelid = rel AND tgname = p_trigger AND NOT tgisinternal;
+  IF cur = p_expect THEN
+    RETURN false;
+  END IF;
+  IF cur IS NOT NULL THEN
+    EXECUTE format('DROP TRIGGER %I ON %s', p_trigger, rel::regclass);
+  END IF;
+  EXECUTE p_ddl;
+  SELECT pg_get_triggerdef(oid) INTO cur FROM pg_trigger
+   WHERE tgrelid = rel AND tgname = p_trigger AND NOT tgisinternal;
+  IF cur IS DISTINCT FROM p_expect THEN
+    RAISE EXCEPTION 'ensure_trigger: %.% is "%" after its DDL, expected "%"', p_table, p_trigger, cur, p_expect;
+  END IF;
+  RETURN true;
+END
+$fn$;
+
 -- Nothing serving needs these; keep them off the read-only role's surface.
 REVOKE EXECUTE ON FUNCTION
   ddl_guard_rel(text), ddl_guard_has_column(oid, text),
   ensure_column(text, text, text), drop_column_if_present(text, text),
   ensure_constraint(text, text, text, text), drop_constraint_if_present(text, text),
   ensure_column_nullability(text, text, boolean), drop_column_default_if_present(text, text),
-  ensure_column_type(text, text, text, text), ensure_index(text, text, text)
+  ensure_column_type(text, text, text, text), ensure_index(text, text, text),
+  ensure_trigger(text, text, text, text)
 FROM PUBLIC;

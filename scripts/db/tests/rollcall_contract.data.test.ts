@@ -1,9 +1,10 @@
 import { afterAll, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { pinLocalDatabase, withClient, end } from "../lib/pg";
+import { pinLocalDatabase, withClient, end, exec } from "../lib/pg";
 pinLocalDatabase();
 afterAll(end);
 it("revisions are transactional, idempotent and readable without writes", async () => {
+  await exec("SELECT 1"); // installs the 210 helpers 199 calls, as every loader does
   await withClient(async (c) => {
     await c.query("BEGIN");
     try {

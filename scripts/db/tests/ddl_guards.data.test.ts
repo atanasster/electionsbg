@@ -183,6 +183,40 @@ test.skipIf(skipDb)(
 );
 
 test.skipIf(skipDb)(
+  "ensure_trigger re-creates a changed trigger and leaves a matching one alone",
+  async () => {
+    await exec("SELECT 1");
+    await inTx(async (q) => {
+      await q(
+        "CREATE FUNCTION pg_temp.g_tf() RETURNS trigger LANGUAGE plpgsql AS 'BEGIN RETURN NULL; END'",
+      );
+      const ddl = (ev: string) =>
+        `CREATE TRIGGER g_tr AFTER ${ev} ON _g FOR EACH STATEMENT EXECUTE FUNCTION pg_temp.g_tf()`;
+      await q(ddl("INSERT"));
+      const def = async () =>
+        String(
+          (
+            await q(
+              `SELECT pg_get_triggerdef(oid) AS d FROM pg_trigger WHERE tgname = 'g_tr'`,
+            )
+          )[0].d,
+        );
+      const was = await def();
+      const [same] = await q(
+        `SELECT ensure_trigger('_g', 'g_tr', '${ddl("INSERT")}', '${was}') AS ran`,
+      );
+      assert.equal(same.ran, false);
+      const want = was.replace("INSERT", "DELETE");
+      const [changed] = await q(
+        `SELECT ensure_trigger('_g', 'g_tr', '${ddl("DELETE")}', '${want}') AS ran`,
+      );
+      assert.equal(changed.ran, true);
+      assert.equal(await def(), want);
+    });
+  },
+);
+
+test.skipIf(skipDb)(
   "arguments the engine spells differently raise instead of re-running",
   async () => {
     await exec("SELECT 1");

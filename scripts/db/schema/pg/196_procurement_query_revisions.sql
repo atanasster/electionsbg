@@ -16,8 +16,14 @@ DO $$ DECLARE rel text; BEGIN
   FOREACH rel IN ARRAY ARRAY['contracts','tenders','kzk_appeals','kzk_decisions','contract_risk_cache'] LOOP
     IF to_regclass(rel) IS NOT NULL THEN
       INSERT INTO procurement_query_revisions(resource) VALUES(rel) ON CONFLICT DO NOTHING;
-      EXECUTE format('DROP TRIGGER IF EXISTS procurement_query_revision ON %I',rel);
-      EXECUTE format('CREATE TRIGGER procurement_query_revision AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON %I FOR EACH STATEMENT EXECUTE FUNCTION procurement_query_touch_revision()',rel);
+      -- ensure_trigger (210): a DROP TRIGGER locks the table AccessExclusive, so only a
+      -- missing or changed trigger is (re)created. The expected rendering names the table's real
+      -- schema, which is not public in the test fixtures.
+      PERFORM public.ensure_trigger(rel, 'procurement_query_revision',
+        format('CREATE TRIGGER procurement_query_revision AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON %I FOR EACH STATEMENT EXECUTE FUNCTION procurement_query_touch_revision()',rel),
+        format('CREATE TRIGGER procurement_query_revision AFTER INSERT OR DELETE OR UPDATE OR TRUNCATE ON %s FOR EACH STATEMENT EXECUTE FUNCTION procurement_query_touch_revision()',
+        (SELECT format('%I.%I', n.nspname, c.relname) FROM pg_class c
+          JOIN pg_namespace n ON n.oid = c.relnamespace WHERE c.oid = to_regclass(rel))));
     END IF;
   END LOOP;
   IF EXISTS(SELECT 1 FROM pg_roles WHERE rolname='app_readonly') THEN

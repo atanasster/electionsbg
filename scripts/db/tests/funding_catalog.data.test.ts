@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { afterAll, expect, test } from "vitest";
-import { pinLocalDatabase, allRows, withClient, end } from "../lib/pg";
+import { pinLocalDatabase, allRows, withClient, end, exec } from "../lib/pg";
 import { reportSkip } from "../../lib/report_skip";
 pinLocalDatabase();
 const connectionFailure = (e: unknown): boolean =>
@@ -21,6 +21,7 @@ afterAll(end);
 test.skipIf(skip)(
   "funding catalogs publish revision and political evidence atomically with read-only grants",
   async () => {
+    await exec("SELECT 1"); // installs the 210 helpers 198 calls, as every loader does
     await withClient(async (c) => {
       await c.query("BEGIN");
       try {
