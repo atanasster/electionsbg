@@ -36,12 +36,29 @@ test.skipIf(skip)("the phrase still carries the question", async () => {
   // declaration would go unseen — the exact scenario its failure message names.
   //
   // The independent denominator is the word ROOT, which no label change hides.
+  //
+  // ⚠️ MINUS THE eFORMS BT-773 FIELD, which is a DIFFERENT QUESTION and must not
+  // be read as this one. eForms award notices (EF29/EF30/EF38/…, 2023+) print
+  // „Възлагане на подизпълнители(BT-773-Tender) Да|Не" once per TENDER — every
+  // bidder, losers included — and it is the bidder's INTENT at offer stage. The
+  // BG03 completion notice this projection reads says whether subcontractors
+  // actually PARTICIPATED in the contract as performed. Measured 2026-12-01
+  // after the 2023+ dossier backfill: 70,751 notices carry BT-773, and counting
+  // them in the root took this ratio from 69.1% to 46.8% with nothing about the
+  // BG03 form changed. They are excluded by their OWN label, so the denominator
+  // stays independent of the loader's predicate.
   const [r] = await allRows<Record<string, string>>(
     `SELECT (SELECT count(*)::text FROM tender_subcontracting) stored,
             (SELECT count(*)::text FROM tender_notice
               WHERE text ~ 'участват[[:space:] ]+подизпълнители') phrase,
             (SELECT count(*)::text FROM tender_notice
-              WHERE text ILIKE '%подизпълнител%') root`,
+              WHERE text ILIKE '%подизпълнител%'
+                AND text NOT LIKE '%(BT-773-%') root,
+            (SELECT count(*)::text FROM tender_notice
+              WHERE form_type LIKE 'BG03%' AND text ILIKE '%подизпълнител%') bg03,
+            (SELECT count(*)::text FROM tender_notice
+              WHERE form_type LIKE 'BG03%'
+                AND text ~ 'участват[[:space:] ]+подизпълнители') bg03_phrase`,
   );
   const stored = Number(r.stored);
   const phrase = Number(r.phrase);
@@ -51,12 +68,24 @@ test.skipIf(skip)("the phrase still carries the question", async () => {
     stored / phrase > 0.99,
     `only ${stored} of ${phrase} phrase-carrying notices parsed to a declaration`,
   );
+  // The sharp half: on the completion notice itself, the phrase is the field.
+  // A relabel of the BG03 form shows here as a drop from ~100%, whatever the
+  // corpus mix — which the root-wide band below cannot promise.
+  const bg03 = Number(r.bg03);
+  const bg03Phrase = Number(r.bg03_phrase);
+  assert.ok(
+    bg03 > 0 && bg03Phrase / bg03 > 0.99,
+    `only ${bg03Phrase} of ${bg03} BG03 completion notices mentioning ` +
+      `подизпълнител carry „участват подизпълнители" — the form was relabelled; ` +
+      `check parseSubcontractorFacts.`,
+  );
   const share = phrase / root;
   assert.ok(
     share > 0.6 && share < 0.8,
-    `${(share * 100).toFixed(1)}% of notices mentioning подизпълнител carry the ` +
-      `labelled field (was 69.1%). A move this large means the ЗОП form's ` +
-      `wording changed — check parseSubcontractorFacts.`,
+    `${(share * 100).toFixed(1)}% of non-eForms notices mentioning ` +
+      `подизпълнител carry the labelled field (65.0% on 2026-12-01). A move ` +
+      `this large means a form's wording changed — check parseSubcontractorFacts ` +
+      `and whether a new form type prints the question under another label.`,
   );
 });
 
