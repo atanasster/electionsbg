@@ -163,7 +163,16 @@ const monthShardDir = path.join(PROC_DIR, "contracts");
 // compute (percentiles are ROUNDed, masking any last-ULP float drift).
 const buildOrShipNormalcy = async (): Promise<void> => {
   if (!targetIsCloud()) {
-    await exec(readFileSync(PROC_NORMALCY_BUILD_FILE, "utf8"));
+    // This build runs ONLY here (cloud receives the rows by COPY), and it spills
+    // more than the cloud-matching temp_file_limit docker-compose.yml sets
+    // (measured: 53400 at 2,569,247 kB). That limit exists to surface steps that
+    // would fail on Cloud SQL; this one never runs there, so lift it for this
+    // transaction only. exec() sends the file as one implicit transaction, which
+    // is what scopes SET LOCAL.
+    await exec(
+      "SET LOCAL temp_file_limit = -1;\n" +
+        readFileSync(PROC_NORMALCY_BUILD_FILE, "utf8"),
+    );
     return;
   }
   // CLOUD path: pull precomputed rows from local docker (:5433). The COPY

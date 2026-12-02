@@ -2354,7 +2354,11 @@ plus `shared_buffers=1GB`, `maintenance_work_mem=256MB` and `log_lock_waits=on`
 (docs/plans/postgres-lock-hygiene-v1.md, T7). The stock image runs 4 MB and an unlimited
 temp limit. A container created before 2026-12 keeps the old values until
 `docker compose up -d`; check with `SHOW temp_file_limit`. A step that now dies locally
-with 53400 would die on cloud too: fix the step, do not raise the limit.
+with 53400 would die on cloud too: fix the step, do not raise the limit. The one exception is
+a step that runs ONLY locally because its rows are shipped to cloud by COPY — the
+`procurement_normalcy_cache` build in `load_pg.ts` (`shipTable`) spills past the limit and
+lifts it with `SET LOCAL temp_file_limit = -1` for that transaction alone. `tender_normalcy`
+is NOT such a step: it builds in place on cloud, so its limit is real.
 
 The loader now commits one slice of 5,000 tenderIds at a time. **The trade is
 all-or-nothing PUBLICATION, not consistency**: every merge is УНП-scoped and no УНП
