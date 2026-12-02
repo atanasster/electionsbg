@@ -2340,16 +2340,18 @@ pnpm run db:load:tender-dossier:pg:cloud
 
 **⚠️ The publish is SLICED, and the reason is a failure class no local run can
 reproduce.** One transaction for the whole capture exceeds Cloud SQL's
-`temp_file_limit` — **2,569,247 kB there, and `-1` (unlimited) on the local docker
-Postgres until `docker-compose.yml` started setting the cloud value in 2026-12** (a
+`temp_file_limit` — **2,569,247 kB there when this was measured (undated; it read 4,426,256 kB
+on 2026-12-02), and `-1` (unlimited) on the local docker Postgres until `docker-compose.yml`
+started setting the cloud value in 2026-12** (a
 container created before that still runs unlimited until `docker compose up -d`) — and the observed failure was not a clean `53400` either: the first
 attempt died on the limit and the second dropped the connection outright
 (`Connection terminated unexpectedly`). Local was green both times, at the full
 50,283 procedures. Any future bulk publish on this instance wants the same check.
 
 **`docker-compose.yml`'s `command:` now approximates those limits locally** —
-`work_mem=16MB` (read off `db-custom-2-13312` on 2026-10-21) and `temp_file_limit=2569247kB`
-(the figure above; re-read both with `SHOW` on the serving database after a tier change),
+`work_mem=16MB` and `temp_file_limit=4426256kB`, both read with `SHOW` off the serving
+instance on 2026-12-02 (the trial tier it has run on since 2026-11-30; re-read both after a
+tier change),
 plus `shared_buffers=1GB`, `maintenance_work_mem=256MB` and `log_lock_waits=on`
 (docs/plans/postgres-lock-hygiene-v1.md, T7). The stock image runs 4 MB and an unlimited
 temp limit. A container created before 2026-12 keeps the old values until
@@ -2360,7 +2362,8 @@ a step that runs ONLY locally because its rows are shipped to cloud by COPY — 
 lifts it with `SET LOCAL temp_file_limit = -1` for that transaction alone. The local
 `tender_normalcy_cache` build (`load_tenders_pg.ts`) does the same, because it is the source
 the cloud build's 53400 fallback ships from. That build spilled past 2,569,247 kB locally on
-2026-12-02, so the cloud in-place build may now be taking that fallback too.
+2026-12-02 (the limit compose set before it was re-read); whether it fits under cloud's
+4,426,256 kB is unmeasured.
 
 The loader now commits one slice of 5,000 tenderIds at a time. **The trade is
 all-or-nothing PUBLICATION, not consistency**: every merge is УНП-scoped and no УНП
