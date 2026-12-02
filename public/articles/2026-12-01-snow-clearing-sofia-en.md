@@ -23,7 +23,7 @@ We read the documentation of these procedures in the ЦАИС ЕОП procurement
 
 **In short:**
 
-- For the roads outside the city, the last completed contract **paid out €9.66m against a contracted €6.60m** — 46% more, over two winters. Each lot drew a single bid.
+- For the roads outside the city, the last completed contract **paid out €9.66m against an originally contracted €6.60m** — 46% more, over two winters. Part of the gap was declared: on extending the contracts the municipality raised the Vitosha Nature Park lot by €1.16m by amendment. Above the amended value, **€1.91m (+25%)** remains that was never declared as a change. Each lot drew a single bid.
 - For the city streets, the winter share is **about €2.6m a year** on the municipality's own forecast quantities — 6.7% of the street-cleaning contracts. 90% of it is salting.
 - Together that is **about €7.5m per winter**: €4.8m paid on average for the roads outside the city and a €2.6m forecast for the streets.
 - The price for salting one decare (1,000 m²) of city street is **44.99 leva (€23.00) — the same in 2021 and 2025**. For the roads outside the city the 2026 ceiling price is **€62–90 per decare**.
@@ -40,20 +40,20 @@ We read the documentation of these procedures in the ЦАИС ЕОП procurement
 | [00087-2025-0156](/tenders/00087-2025-0156), contracts of 24.11.2025 and 02.03.2026 | municipal roads in Pancharevo and Vitosha; Vitosha Nature Park | ZMBG                   | €0.52m; €1.59m           |
 | [00087-2026-0133](/tenders/00087-2026-0133), bids due 13.10.2026                    | three lots, 5 years                                            | —                      | estimated €30.42m        |
 
-### The 2023–2025 contract: 46% above the contracted value
+### The 2023–2025 contract: 46% above the original value
 
-The 2023 tender is the only one for which we have a **contract-completion notice** — a document in which the municipality itself states how much it paid. The contracts ran for 12 months with an option to renew for another 12, and the contract notice says explicitly that the value of the renewal is **included** in the estimated value. So €6.60m (12.9m leva) is the value for both years together. The contracts were extended by 12 months in October–November 2024 and completed on 1 and 19 December 2025.
+The 2023 tender is the only one for which we have a **contract-completion notice** — a document in which the municipality itself states how much it paid. The contracts ran for 12 months with an option to renew for another 12, and the contract notice says explicitly that the value of the renewal is **included** in the estimated value. So €6.60m (12.9m leva) is the value for both years together. The 12-month extension (from 19.10.2024) was published in July 2024 for two of the lots and on 17.10.2024 for Vitosha Nature Park. The contracts were completed on 1 and 19 December 2025.
 
-| Lot                                       | Contracted value |       Paid | Difference |
-| ----------------------------------------- | ---------------: | ---------: | ---------: |
-| Vitosha Nature Park                       |           €2.32m |     €3.66m |       +58% |
-| National roads – South                    |           €3.32m |     €4.78m |       +44% |
-| Municipal roads in Pancharevo and Vitosha |           €0.97m |     €1.22m |       +27% |
-| **Total**                                 |       **€6.60m** | **€9.66m** |   **+46%** |
+| Lot                                       | Original value | After amendment |       Paid | vs original | vs amended value |
+| ----------------------------------------- | -------------: | --------------: | ---------: | ----------: | ---------------: |
+| Vitosha Nature Park                       |         €2.32m |          €3.47m |     €3.66m |        +58% |              +5% |
+| National roads – South                    |         €3.32m |          €3.32m |     €4.78m |        +44% |             +44% |
+| Municipal roads in Pancharevo and Vitosha |         €0.97m |          €0.97m |     €1.22m |        +27% |             +27% |
+| **Total**                                 |     **€6.60m** |      **€7.76m** | **€9.66m** |    **+46%** |         **+25%** |
 
-The municipality declares all three contracts "completed on time" and "in full", with no penalties owed. The only amendments it lists are the term extension and a change of the contractor's bank account — **no change of prices or of value is declared**. The notices do not explain the difference.
+The municipality declares all three contracts "completed on time" and "in full", with no penalties owed. The amendments are of three kinds. First, the term extension — for two lots with no change of value. Second, for Vitosha Nature Park the extension was declared as "additional services" and **the value was raised by 50% — from 4.53m to 6.80m leva (€2.32m to €3.47m)**. Third, a change of the contractor's bank account. **No other change of prices or value is declared**, so €1.91m of what was paid remains above the declared value — mostly on the national-roads lot. The notices do not explain that difference.
 
-Two things should be said fairly. First, these are **unit-price** contracts: the municipality pays per decare of road salted or cleared, and the contracted value is a forecast — quantities times prices. What is actually paid depends on the winter. Second, the contracts ended a few weeks after the extended term. So the difference on its own does not prove a breach — but it is visible nowhere in the register except in the completion notices.
+Two things should be said fairly. First, these are **unit-price** contracts: the municipality pays per decare of road salted or cleared, and the contracted value is a forecast — quantities times prices. What is actually paid depends on the winter. Second, the contracts ended a few weeks after the extended term. So the difference on its own does not prove a breach — but the part above the amended value is visible nowhere in the register except in the completion notices.
 
 When the contracts were let in 2023, **each of the three lots drew a single bid** — from ZMBG.
 
@@ -108,7 +108,7 @@ Part of the gap can be explained — mountain roads, longer distances to the dep
 
 ## What we do not claim
 
-We do not claim that the gap between contracted and paid value in 2023–2025 is a breach. The contracts are unit-price contracts, and winters differ. We claim only that **the gap exists, that it is €3.07m, and that the municipality declared it itself** in the completion notices.
+We do not claim that the gap between contracted and paid value in 2023–2025 is a breach. The contracts are unit-price contracts, and winters differ. We claim only that **the gap against the original value is €3.07m**, that the municipality declared €1.16m of it by amendment for Vitosha Nature Park, and that the remaining **€1.91m** is visible only in the completion notices the municipality itself published.
 
 We do not know how much was paid for snow on the city streets. The price table is a forecast, and payments under the street-cleaning contracts are not broken down by activity.
 
@@ -116,4 +116,4 @@ For the winters 2020/21–2022/23 we found no separate contract for the roads ou
 
 All of the municipality's tenders are on [Sofia Municipality's buyer page](/awarder/000696327).
 
-[^method]: Sources: ЦАИС ЕОП — contract and award notices (forms F02, F03 and eForms 16, 29, 38), contract-completion notices (BG03), opening decisions (BG05) and tender documentation: "Прогнозни цени" (00087-2021-0218), "Ценово – коригирано" (00087-2025-0113) and "Таблица 2 към методиката" (00087-2026-0133). Leva amounts are converted to euro at 1.95583. The 2025 price-table total (€198.7m) is below the tender's estimated value (€219.6m), so the shares in the table are relative to the price table. Data as of 1 December 2026. Correction, 2 December 2026: after checking against reporting by Capital, Sega and Stolica.bg we corrected the signing dates of the 00087-2025-0156 contracts (we had given the notice dates), the timing of the zones 2 and 5 amendment and the term of the zone 1 negotiation, and added the extension of the 00087-2026-0133 bid deadline.
+[^method]: Sources: ЦАИС ЕОП — contract and award notices (forms F02, F03 and eForms 16, 29, 38), contract-completion notices (BG03), the ЦАИС open data on contract amendments (annexes), opening decisions (BG05) and tender documentation: "Прогнозни цени" (00087-2021-0218), "Ценово – коригирано" (00087-2025-0113) and "Таблица 2 към методиката" (00087-2026-0133). Leva amounts are converted to euro at 1.95583. The 2025 price-table total (€198.7m) is below the tender's estimated value (€219.6m), so the shares in the table are relative to the price table. Data as of 1 December 2026. Correction, 2 December 2026: after checking against reporting by Capital, Sega and Stolica.bg we corrected the signing dates of the 00087-2025-0156 contracts (we had given the notice dates), the timing of the zones 2 and 5 amendment and the term of the zone 1 negotiation, and added the extension of the 00087-2026-0133 bid deadline. Second correction, same day: we had written that no change of value to the 2023 contracts was declared. That is wrong — in the ЦАИС data on an amendment of 17.10.2024 the value of the Vitosha Nature Park lot was raised from 4,530,760 to 6,796,140 leva. We added it to the table and split the gap into declared and undeclared.
