@@ -59,6 +59,30 @@ test("normal build excludes draft bodies and declared assets, preserves source a
     fs.rmSync(f.root, { recursive: true, force: true });
   }
 });
+test("keeps the image pass's webp rewrite of ogImage (reads dist, not public)", () => {
+  // Own fixture: the shared one still carries the launch article as a draft.
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "article-webp-"));
+  const pub = path.join(root, "public"),
+    dist = path.join(root, "dist");
+  try {
+    fs.mkdirSync(path.join(pub, "articles"), { recursive: true });
+    fs.mkdirSync(path.join(dist, "articles"), { recursive: true });
+    const entry = (ogImage) => JSON.stringify([{ slug: "published", ogImage }]);
+    fs.writeFileSync(path.join(pub, "articles/index.json"), entry("/og/x.png"));
+    // What scripts/images/optimize.ts leaves behind: dist rewritten to webp.
+    fs.writeFileSync(
+      path.join(dist, "articles/index.json"),
+      entry("/og/x.webp"),
+    );
+    packageArticles(pub, dist);
+    const out = JSON.parse(
+      fs.readFileSync(path.join(dist, "articles/index.json"), "utf8"),
+    );
+    assert.equal(out[0].ogImage, "/og/x.webp");
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
 test("isolated preview includes only the selected draft and cannot pass production guard", () => {
   const f = fixture();
   try {

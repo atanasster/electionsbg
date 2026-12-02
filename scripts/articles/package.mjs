@@ -17,8 +17,14 @@ const safeSlug = (slug) =>
   typeof slug === "string" && /^[a-z0-9][a-z0-9-]*$/.test(slug);
 
 export function packageArticles(publicDir, distDir, preview = false) {
+  // Read the DIST copy, never public/. This step runs after
+  // scripts/images/optimize.ts, which converts /og/*.png to .webp, deletes the
+  // png and rewrites every reference — including this file's ogImage fields.
+  // Re-reading public/ put the deleted .png paths back, so from 2026-09-10 every
+  // card on /articles whose ogImage was a png rendered as a broken image (the
+  // catch-all answers the missing png with the SPA shell at 200).
   const all = JSON.parse(
-    fs.readFileSync(path.join(publicDir, "articles/index.json"), "utf8"),
+    fs.readFileSync(path.join(distDir, "articles/index.json"), "utf8"),
   );
   const launch = all.find((a) => a.slug === publication.slug);
   if (launch && publication.published === !!launch.draft)

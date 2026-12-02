@@ -9,7 +9,7 @@ keywords:
   - BKS Chistota
   - Sofia street cleaning procurement
 schemaType: NewsArticle
-updatedAt: 2026-12-01
+updatedAt: 2026-12-02
 ---
 
 # What Sofia pays for snow
@@ -37,7 +37,7 @@ We read the documentation of these procedures in the ЦАИС ЕОП procurement
 | [00087-2019-0099](/tenders/00087-2019-0099), contract of 02.12.2019                 | national roads                                                 | ZMBG                   | €4.29m                   |
 | [00087-2023-0081](/tenders/00087-2023-0081), contracts of 11.08.2023                | three lots, 12 months + 12-month renewal                       | ZMBG                   | €6.60m → **€9.66m paid** |
 | contract of 28.11.2025                                                              | National roads South, Samokov–Sofia, Southern Arc              | Sofekostroy EAD        | €4.64m                   |
-| [00087-2025-0156](/tenders/00087-2025-0156), contracts of 11.12.2025 and 23.03.2026 | municipal roads in Pancharevo and Vitosha; Vitosha Nature Park | ZMBG                   | €0.52m; €1.59m           |
+| [00087-2025-0156](/tenders/00087-2025-0156), contracts of 24.11.2025 and 02.03.2026 | municipal roads in Pancharevo and Vitosha; Vitosha Nature Park | ZMBG                   | €0.52m; €1.59m           |
 | [00087-2026-0133](/tenders/00087-2026-0133), bids due 13.10.2026                    | three lots, 5 years                                            | —                      | estimated €30.42m        |
 
 ### The 2023–2025 contract: 46% above the contracted value
@@ -59,9 +59,9 @@ When the contracts were let in 2023, **each of the three lots drew a single bid*
 
 ### Winter 2025/26 and the next one
 
-In winter 2025/26 the National roads – South (including the Samokov road and the Southern Arc) are maintained by the municipal company Sofekostroy EAD, under a contract of 28.11.2025 for €4.64m. The municipal roads in Pancharevo and Vitosha are maintained by ZMBG, under a contract of 11.12.2025. The contract for Vitosha Nature Park was signed on **23.03.2026** — at the end of the winter.
+In winter 2025/26 the National roads – South (including the Samokov road and the Southern Arc) are maintained by the municipal company Sofekostroy EAD, under a contract of 28.11.2025 for €4.64m. The municipal roads in Pancharevo and Vitosha are maintained by ZMBG, under a contract of 24.11.2025. The contract for Vitosha Nature Park was signed on **02.03.2026** — at the end of the winter, after the competition commission (КЗК) and the Supreme Administrative Court (finally on 3.02.2026) upheld the exclusion of the other bidder.
 
-The new tender for the next five years was opened on 28.08.2026 for €30.42m (€6.09m a year, of which €4.12m is for winter work). Bids closed on 13.10.2026. Our data, last updated on 28.11.2026, holds no contract under it.
+The new tender for the next five years was opened on 28.08.2026 for €30.42m (€6.09m a year, of which €4.12m is for winter work). The most expensive lot is National roads – South (€15.1m), followed by Vitosha Nature Park (€12.6m) and the municipal roads (€2.8m). The bid deadline, originally 28.09.2026, was extended to 13.10.2026. Our data, last updated on 28.11.2026, holds no contract under it.
 
 ## 2. City streets — inside the street-cleaning contracts
 
@@ -88,10 +88,10 @@ Note: this is the **municipality's forecast, not a payment**. The zone contracts
 
 The 2025 tender did not produce seven new contracts:
 
-- **zones 2 and 5** — BKS Chistota EOOD, contracts of 04.03.2026. The award notice gives their value as **€0**, because payment is by unit price only. In April 2026 the prices were lowered by an amendment — on a letter from the contractor offering prices below its own bid;
+- **zones 2 and 5** — BKS Chistota EOOD, contracts of 04.03.2026. The award notice gives their value as **€0**, because payment is by unit price only. Right after signing, the prices were lowered by an amendment — on a letter from the contractor offering prices below its own bid (the amendment was published in the register in April 2026);
 - **zone 3** — the lot was cancelled because all bids were unsuitable. It was then let by negotiation without prior notice ([00087-2026-0061](/tenders/00087-2026-0061), estimated €34.46m) to Chista Sofia DZZD;
 - **Lyulin, Krasno Selo and Krasna Polyana** — a contract with the municipal Sofekostroy EAD of 23.12.2025 for €53.84m;
-- **zone 1** — on 27.11.2026 the municipality opened a negotiation without prior notice on grounds of urgency ([00087-2026-0190](/tenders/00087-2026-0190), €10.41m) for 2027. The grounds cite an order of the Sofia regional environmental inspectorate (РИОСВ) of 23.11.2026 and the risk of waste collection and winter maintenance stopping in the city centre.
+- **zone 1** — on 27.11.2026 the municipality opened a negotiation without prior notice on grounds of urgency ([00087-2026-0190](/tenders/00087-2026-0190), €10.41m) for up to 12 months or until a contract under a new tender is signed. Invited are Titan Sofia Tsentar 1 DZZD — the current contractor — and Chista Sofia DZZD. The grounds cite an order of the Sofia regional environmental inspectorate (РИОСВ) of 23.11.2026 and the risk of waste collection and winter maintenance stopping in the city centre.
 
 ## 3. What a decare of snow costs
 
@@ -116,4 +116,4 @@ For the winters 2020/21–2022/23 we found no separate contract for the roads ou
 
 All of the municipality's tenders are on [Sofia Municipality's buyer page](/awarder/000696327).
 
-[^method]: Sources: ЦАИС ЕОП — contract and award notices (forms F02, F03 and eForms 16, 29, 38), contract-completion notices (BG03), opening decisions (BG05) and tender documentation: "Прогнозни цени" (00087-2021-0218), "Ценово – коригирано" (00087-2025-0113) and "Таблица 2 към методиката" (00087-2026-0133). Leva amounts are converted to euro at 1.95583. The 2025 price-table total (€198.7m) is below the tender's estimated value (€219.6m), so the shares in the table are relative to the price table. Data as of 1 December 2026.
+[^method]: Sources: ЦАИС ЕОП — contract and award notices (forms F02, F03 and eForms 16, 29, 38), contract-completion notices (BG03), opening decisions (BG05) and tender documentation: "Прогнозни цени" (00087-2021-0218), "Ценово – коригирано" (00087-2025-0113) and "Таблица 2 към методиката" (00087-2026-0133). Leva amounts are converted to euro at 1.95583. The 2025 price-table total (€198.7m) is below the tender's estimated value (€219.6m), so the shares in the table are relative to the price table. Data as of 1 December 2026. Correction, 2 December 2026: after checking against reporting by Capital, Sega and Stolica.bg we corrected the signing dates of the 00087-2025-0156 contracts (we had given the notice dates), the timing of the zones 2 and 5 amendment and the term of the zone 1 negotiation, and added the extension of the 00087-2026-0133 bid deadline.
