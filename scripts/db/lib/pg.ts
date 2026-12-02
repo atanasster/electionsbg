@@ -231,12 +231,107 @@ const ensureDdlGuards = (): Promise<void> =>
     throw e;
   }));
 
+/** The serving-database lock budget `exec` / `execEach` work under (LOCK-003).
+ *
+ *  It must stay BELOW the `/api/db` pool's own `lock_timeout` (2000 ms in
+ *  functions/index.js): a reader that arrives while this DDL waits queues behind it, so the
+ *  DDL has to give up first or the reader fails with 55P03 anyway. pg_lock_budget.test.ts
+ *  holds the ordering. */
+export const SERVING_LOCK_TIMEOUT = "1s";
+export const LOCK_RETRY_DELAYS_MS = [2_000, 4_000, 8_000, 16_000, 30_000];
+
+type LockBudgetClient = Pick<PoolClient, "query">;
+
+const sleepMs = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Run `run(client)` under a bounded lock wait when `serving` is true.
+ *
+ * A schema apply that queues for an AccessExclusiveLock behind a long reader also queues
+ * EVERY reader that arrives after it — Postgres grants locks in order — so on the serving
+ * database an unbounded wait turns one slow query into a site-wide stall. Here the wait is
+ * capped at `SERVING_LOCK_TIMEOUT`, and a 55P03 retries the whole `run` after
+ * `LOCK_RETRY_DELAYS_MS` (about a minute in all) before throwing: a publish that cannot get
+ * its lock should stop loudly rather than sit in the queue.
+ *
+ * The SET is issued on `client` itself — the connection that runs the SQL. A `lock_timeout`
+ * set through the pool lands on whichever connection the pool hands out, which is the bug
+ * `scopedMatviews.ts` warns about. It is RESET before the client goes back to the pool; on a
+ * throw `withClient` destroys the connection, so the setting cannot leak either way.
+ *
+ * It covers EVERY `exec` / `execEach` call on the serving database, not only schema files:
+ * a TRUNCATE, a plain REFRESH or a `rebuild_*()` call queues readers behind its lock the same
+ * way. A 55P03 re-runs that statement from the start (its transaction has rolled back), and
+ * the final throw stops the loader mid-chain — steps already committed stay committed, as
+ * with any other error there.
+ *
+ * Locally this is a pass-through: a `test:data` run holds long snapshots, and a retry there
+ * would only hide a hung test. `run` must be safe to repeat — `exec`'s file is one implicit
+ * transaction and has rolled back, and `execEach` retries a single idempotent statement.
+ */
+export const runWithLockBudget = async (
+  client: LockBudgetClient,
+  serving: boolean,
+  run: () => Promise<unknown>,
+  {
+    label = "schema apply",
+    delays = LOCK_RETRY_DELAYS_MS,
+    sleep = sleepMs,
+    log = (m: string) => console.warn(m),
+  }: {
+    label?: string;
+    delays?: number[];
+    sleep?: (ms: number) => Promise<unknown>;
+    log?: (m: string) => void;
+  } = {},
+): Promise<void> => {
+  if (!serving) {
+    await run();
+    return;
+  }
+  await client.query(`SET lock_timeout = '${SERVING_LOCK_TIMEOUT}'`);
+  for (let attempt = 0; ; attempt++) {
+    try {
+      await run();
+      break;
+    } catch (e) {
+      const code = (e as { code?: string } | null)?.code;
+      if (code !== "55P03" || attempt >= delays.length) throw e;
+      log(
+        `lock wait (55P03) on ${label}, retry ${attempt + 1}/${delays.length} in ${delays[attempt] / 1000}s`,
+      );
+      await sleep(delays[attempt]);
+    }
+  }
+  await client.query("RESET lock_timeout");
+};
+
+const LOCKING_STATEMENT =
+  /^(ALTER|CREATE|DROP|TRUNCATE|REFRESH|INSERT|UPDATE|DELETE|SELECT ensure_)/i;
+
+/** A short name for a statement or file, for a retry log line: its first DDL/DML line (which
+ *  names the relation), else its first line of code. Comments, `/* … *\/` included, are skipped. */
+export const statementLabel = (stmt: string): string => {
+  const lines = stmt
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .split("\n")
+    .map((l) => l.replace(/--.*$/, "").trim())
+    .filter(Boolean);
+  return (
+    (lines.find((l) => LOCKING_STATEMENT.test(l)) ?? lines[0])?.slice(0, 80) ??
+    "statement"
+  );
+};
+
 export const exec = async (sql: string): Promise<void> => {
   await ensureDdlGuards();
+  const serving = isServingDatabase();
   await withClient(async (c) => {
     await c.query("SELECT similarity('', '')");
     await warnIfGrantingToAbsentRole(c, sql);
-    await c.query(sql);
+    await runWithLockBudget(c, serving, () => c.query(sql), {
+      label: statementLabel(sql),
+    });
   });
 };
 
@@ -260,10 +355,14 @@ export const exec = async (sql: string): Promise<void> => {
 export const execEach = async (sql: string): Promise<void> => {
   const statements = splitSqlStatements(sql);
   await ensureDdlGuards();
+  const serving = isServingDatabase();
   await withClient(async (c) => {
     await c.query("SELECT similarity('', '')");
     await warnIfGrantingToAbsentRole(c, sql);
-    for (const stmt of statements) await c.query(stmt);
+    for (const stmt of statements)
+      await runWithLockBudget(c, serving, () => c.query(stmt), {
+        label: statementLabel(stmt),
+      });
   });
 };
 
