@@ -12,7 +12,8 @@
 -- stable across all feeds. The lot is matched by the "Обособена позиция N" number
 -- parsed out of the (still reliable) title prefix against tenders.lots[].lotId.
 
-ALTER TABLE contracts ADD COLUMN IF NOT EXISTS lot_name text;
+-- Catalog-guarded (210_ddl_guards.sql) — no lock on `contracts` when the column exists.
+SELECT ensure_column('contracts', 'lot_name', 'ALTER TABLE contracts ADD COLUMN lot_name text');
 
 -- Full recompute of contracts.lot_name from the УНП-matched tender's lots[].
 -- Idempotent — safe to re-run after any contracts or tenders reload. Returns the

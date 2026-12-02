@@ -38,11 +38,12 @@
 -- calls it there. It is a no-op re-run on that fresh state, but is NOT valid on an
 -- already-transformed table without a preceding MERGE.
 
-ALTER TABLE contracts ADD COLUMN IF NOT EXISTS joint_kind          text;      -- 'consortium' | 'framework' | NULL
-ALTER TABLE contracts ADD COLUMN IF NOT EXISTS consortium_role     text;      -- 'carrier' | 'member' | NULL
-ALTER TABLE contracts ADD COLUMN IF NOT EXISTS consortium_size     smallint;  -- member count N
-ALTER TABLE contracts ADD COLUMN IF NOT EXISTS consortium_eik      text;      -- carrier EIK (self on carrier; link on members)
-ALTER TABLE contracts ADD COLUMN IF NOT EXISTS consortium_full_eur double precision; -- full joint value (== carrier amount_eur)
+-- Catalog-guarded (210_ddl_guards.sql) — no lock on `contracts` when the column exists.
+SELECT ensure_column('contracts', 'joint_kind',          'ALTER TABLE contracts ADD COLUMN joint_kind text');                    -- 'consortium' | 'framework' | NULL
+SELECT ensure_column('contracts', 'consortium_role',     'ALTER TABLE contracts ADD COLUMN consortium_role text');               -- 'carrier' | 'member' | NULL
+SELECT ensure_column('contracts', 'consortium_size',     'ALTER TABLE contracts ADD COLUMN consortium_size smallint');           -- member count N
+SELECT ensure_column('contracts', 'consortium_eik',      'ALTER TABLE contracts ADD COLUMN consortium_eik text');                -- carrier EIK (self on carrier; link on members)
+SELECT ensure_column('contracts', 'consortium_full_eur', 'ALTER TABLE contracts ADD COLUMN consortium_full_eur double precision'); -- full joint value (== carrier amount_eur)
 
 -- Member-participation lookup ("which joint contracts is firm X part of").
 CREATE INDEX IF NOT EXISTS idx_contracts_consortium_member

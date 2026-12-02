@@ -27,7 +27,11 @@
 -- so this deploys with ZERO downtime — same lock-free discipline as the
 -- contracts MERGE. Population is done by load_pg.ts right after the MERGE (so
 -- new/changed rows stay correct every reload); a standalone apply to a live DB
--- runs the same UPDATE once (see below).
+-- runs the same UPDATE once, but ONLY when it is the apply that adds the column
+-- (see below). So a change to contract_cais_ref()'s rule shipped with
+-- `apply_functions.ts 079_contracts_cais_id.sql` leaves the stored values on the
+-- old rule until the next contracts or tenders load re-runs the UPDATE — run that
+-- UPDATE by hand if it cannot wait.
 
 -- Deterministic derivation, shared by the loader's post-merge UPDATE and any
 -- standalone backfill. IMMUTABLE: same (unp, ocid) → same ref, always.
@@ -43,14 +47,22 @@ AS $$
   END
 $$;
 
-ALTER TABLE contracts ADD COLUMN IF NOT EXISTS cais_id text;
+-- Catalog-guarded (210_ddl_guards.sql), and the backfill rides the SAME branch. This
+-- used to be a bare `ADD COLUMN IF NOT EXISTS` followed by the UPDATE — and `exec()` sends
+-- the file as one transaction, so the AccessExclusiveLock the no-op ALTER takes was held
+-- across a ~1.9 s full scan of `contracts` on EVERY load, past the readers' 2 s
+-- lock_timeout once queueing is added. Now the UPDATE runs only when the column was just
+-- added (a standalone first apply to a live database). On reload it is redundant anyway:
+-- load_pg.ts re-runs the identical UPDATE after the corpus MERGE, outside any DDL lock.
+DO $$
+BEGIN
+  IF ensure_column('contracts', 'cais_id', 'ALTER TABLE contracts ADD COLUMN cais_id text') THEN
+    UPDATE contracts
+       SET cais_id = contract_cais_ref(unp, ocid)
+     WHERE cais_id IS DISTINCT FROM contract_cais_ref(unp, ocid);
+  END IF;
+END
+$$;
 
 -- Join/lookup key for external reconciliation (sigma.unp = contracts.cais_id).
 CREATE INDEX IF NOT EXISTS idx_contracts_cais_id ON contracts(cais_id);
-
--- Populate existing rows (idempotent; RowExclusiveLock — readers never block).
--- On a fresh build the table is empty here and this is a no-op; load_pg.ts
--- re-runs the same UPDATE after the corpus MERGE so new rows are always set.
-UPDATE contracts
-   SET cais_id = contract_cais_ref(unp, ocid)
- WHERE cais_id IS DISTINCT FROM contract_cais_ref(unp, ocid);

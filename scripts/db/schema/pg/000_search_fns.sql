@@ -148,6 +148,8 @@ CREATE OR REPLACE FUNCTION rebuild_contracts_list() RETURNS void AS $fn$
 DECLARE
   cols text := '';
   joins text := '';
+  sql text;
+  sig text;
 BEGIN
   IF to_regclass('public.contracts') IS NULL THEN
     RETURN;
@@ -181,9 +183,29 @@ BEGIN
                  || ', NULL::int AS risk_fired_mask';
   END IF;
 
-  DROP VIEW IF EXISTS contracts_list;
-  EXECUTE 'CREATE VIEW contracts_list AS SELECT c.*' || cols
-       || ' FROM contracts c' || joins;
+  -- Skip the DROP + CREATE when nothing changed (docs/plans/postgres-lock-hygiene-v1.md).
+  -- Five migrations call this on EVERY contracts load, and DROP VIEW takes an
+  -- AccessExclusiveLock on contracts_list — the view the contracts browser reads — so each
+  -- call queued every browser request behind it (55P03 at the pool's 2 s lock_timeout) to
+  -- recreate a byte-identical view. The signature covers BOTH inputs of the view's shape:
+  -- the composed SQL (which optional joins exist) and the current `contracts` column list
+  -- (because `c.*` is frozen at CREATE, a new column must still force a rebuild). It is
+  -- stored as the view's COMMENT, which takes only ShareUpdateExclusiveLock. A view with
+  -- no comment (built before this existed, or by hand) rebuilds once and is stamped.
+  sql := 'CREATE VIEW contracts_list AS SELECT c.*' || cols || ' FROM contracts c' || joins;
+  SELECT md5(sql || '|' || string_agg(attname || ':' || format_type(atttypid, atttypmod),
+                                      ',' ORDER BY attnum))
+    INTO sig
+    FROM pg_attribute
+   WHERE attrelid = 'public.contracts'::regclass AND attnum > 0 AND NOT attisdropped;
+
+  IF to_regclass('public.contracts_list') IS NULL
+     OR obj_description(to_regclass('public.contracts_list'), 'pg_class')
+        IS DISTINCT FROM 'sig:' || sig THEN
+    DROP VIEW IF EXISTS contracts_list;
+    EXECUTE sql;
+    EXECUTE format('COMMENT ON VIEW contracts_list IS %L', 'sig:' || sig);
+  END IF;
   -- Role-guarded. It takes the plpgsql IF rather than the DO $$ … $$ wrapper used at the
   -- top level of a migration only because it is already inside a function body.
   --
@@ -199,7 +221,8 @@ BEGIN
   -- is copied. Do not copy that comment back here.)
   --
   -- The DROP+CREATE above is why the GRANT belongs in the function at all rather than once
-  -- at apply time: a recreated view gets a fresh ACL. roles_readonly.sql's ALTER DEFAULT
+  -- at apply time: a recreated view gets a fresh ACL. It runs on the skip path too (it takes
+  -- no lock on the view), so a REVOKE between two loads is still repaired by the next one. roles_readonly.sql's ALTER DEFAULT
   -- PRIVILEGES normally refills it — which is also why a REVOKE-then-rebuild check CANNOT
   -- tell whether this line works, and why the gate in contracts_list_grant.data.test.ts
   -- suppresses the default first. That backstop only fires when the creating role is the

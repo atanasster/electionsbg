@@ -10,5 +10,6 @@
 --
 -- ALTER-based (001's CREATE TABLE IF NOT EXISTS is a no-op on an existing DB).
 
-ALTER TABLE contracts
-  ADD COLUMN IF NOT EXISTS signing_amount_eur double precision;
+-- Catalog-guarded (210_ddl_guards.sql) — no lock on `contracts` when the column exists.
+SELECT ensure_column('contracts', 'signing_amount_eur',
+  'ALTER TABLE contracts ADD COLUMN signing_amount_eur double precision');

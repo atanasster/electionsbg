@@ -24,7 +24,9 @@
 -- is a source limit, not a defect. Callers must treat a missing tender join as
 -- "unknown", never as "no overrun".
 
-ALTER TABLE contracts ADD COLUMN IF NOT EXISTS unp text;
+-- Catalog-guarded (210_ddl_guards.sql): a bare ADD COLUMN IF NOT EXISTS takes an
+-- AccessExclusiveLock on `contracts` even when the column exists, on every load.
+SELECT ensure_column('contracts', 'unp', 'ALTER TABLE contracts ADD COLUMN unp text');
 
 -- Partial: ~24% of rows have no УНП (pre-2016 legacy, ЕОП rows published without
 -- one), and every consumer joins on a non-null unp.

@@ -31,16 +31,17 @@ CREATE TABLE IF NOT EXISTS awarder_search (
   contracts     bigint NOT NULL DEFAULT 0,
   contracts_eur double precision NOT NULL DEFAULT 0
 );
--- Existing DBs predate the precomputed columns.
-ALTER TABLE awarder_search ADD COLUMN IF NOT EXISTS contracts bigint NOT NULL DEFAULT 0;
-ALTER TABLE awarder_search ADD COLUMN IF NOT EXISTS contracts_eur double precision NOT NULL DEFAULT 0;
+-- Existing DBs predate the precomputed columns. Catalog-guarded (210_ddl_guards.sql): a
+-- bare ADD COLUMN IF NOT EXISTS locks the table even when the column is already there.
+SELECT ensure_column('awarder_search', 'contracts', 'ALTER TABLE awarder_search ADD COLUMN contracts bigint NOT NULL DEFAULT 0');
+SELECT ensure_column('awarder_search', 'contracts_eur', 'ALTER TABLE awarder_search ADD COLUMN contracts_eur double precision NOT NULL DEFAULT 0');
 -- The buy-side twin of contractor_search's own_eur / primary_name — see 006's header for
 -- the measurement and for why NULL means "not computed yet" rather than zero. The failure
 -- shape is identical here: `contracts_eur` is a PER-EIK total repeated on every name
 -- variant (verified — all five spellings of EIK 000689061 carry 2791 / €62,620,984), so a
 -- row matched through a minority alias advertises the whole buyer's money under it.
-ALTER TABLE awarder_search ADD COLUMN IF NOT EXISTS own_eur double precision;
-ALTER TABLE awarder_search ADD COLUMN IF NOT EXISTS primary_name text;
+SELECT ensure_column('awarder_search', 'own_eur', 'ALTER TABLE awarder_search ADD COLUMN own_eur double precision');
+SELECT ensure_column('awarder_search', 'primary_name', 'ALTER TABLE awarder_search ADD COLUMN primary_name text');
 --
 -- ⚠️ ON A WARM DATABASE, DO NOT REACH FOR THE FULL LOADER TO FILL THESE. `db:load:pg:cloud`
 -- reloads `contracts` from the LOCAL shards, so on a cloud database at a different vintage
@@ -68,8 +69,14 @@ CREATE INDEX IF NOT EXISTS idx_awarder_search_eik ON awarder_search (eik);
 -- recomputing the translit chain per row is what the recheck pays for.
 -- The tenders twin (idx_tenders_subj_fts) lives in 009_tenders.sql, applied
 -- by load_tenders_pg — this file must stay contracts-only-safe.
-ALTER TABLE contracts ADD COLUMN IF NOT EXISTS title_fold text
-  GENERATED ALWAYS AS (translit_bg_latin(title)) STORED;
+--
+-- ⚠️ FIRST DEPLOY ONLY, AND OFF-PEAK. Catalog-guarded (210_ddl_guards.sql), so a warm
+-- database takes no lock here. But on a database that LACKS the column, the guarded branch
+-- adds a STORED generated column, which REWRITES `contracts` under an AccessExclusiveLock
+-- for the whole rewrite — every /procurement and contracts-browser read blocks or 55P03s
+-- for its duration. It is the one path in this file that can still do that.
+SELECT ensure_column('contracts', 'title_fold',
+  'ALTER TABLE contracts ADD COLUMN title_fold text GENERATED ALWAYS AS (translit_bg_latin(title)) STORED');
 CREATE INDEX IF NOT EXISTS idx_contracts_title_fts
   ON contracts USING gin (to_tsvector('simple', title_fold));
 -- Trigram twin for the rare-token top-up pass (mid-word matches).

@@ -8,6 +8,12 @@
 // public GRANT SELECT ON TABLES` then grants the fresh view automatically. Measured: a body
 // with the GRANT deleted entirely still reports `true`.
 //
+// And since rebuild_contracts_list() learned to SKIP the DROP + CREATE when the view's
+// stamped signature still matches (docs/plans/postgres-lock-hygiene-v1.md), a warm database
+// takes the skip path, which recreates nothing and so discards no REVOKE either. The first
+// case therefore exercises BOTH paths explicitly: the skip path after a plain REVOKE, then
+// the rebuild path forced by clearing the view's COMMENT.
+//
 // So the first case suppresses that backstop with `ALTER DEFAULT PRIVILEGES … IN SCHEMA
 // public REVOKE …`. `IN SCHEMA public` is load-bearing: without it the ALTER targets a
 // different pg_default_acl row, the backstop stays live, and the test silently goes back to
@@ -102,16 +108,32 @@ test.skipIf(skipRole)(
         );
         await c.query(`DROP VIEW zz_grant_probe`);
 
+        const readable = async (): Promise<boolean> =>
+          (
+            await c.query(
+              `SELECT has_table_privilege('app_readonly', 'contracts_list', 'SELECT') AS ok`,
+            )
+          ).rows[0].ok === true;
+
+        // Stamp the view so the next call is guaranteed to take the SKIP path.
         await c.query(`SELECT rebuild_contracts_list()`);
-        const { rows } = await c.query(
-          `SELECT has_table_privilege('app_readonly', 'contracts_list', 'SELECT') AS ok`,
-        );
-        assert.ok(
-          rows[0].ok,
-          "contracts_list is not readable by app_readonly after rebuild_contracts_list() — " +
-            "the guarded GRANT in 000_search_fns.sql is not granting, so /procurement/contracts " +
-            "would 42501 while the corpus looks perfectly loaded",
-        );
+        for (const path of ["skip", "rebuild"] as const) {
+          if (path === "rebuild")
+            await c.query(`COMMENT ON VIEW contracts_list IS NULL`);
+          await c.query(`REVOKE SELECT ON contracts_list FROM app_readonly`);
+          assert.equal(
+            await readable(),
+            false,
+            "the REVOKE did not take — this assertion cannot discriminate",
+          );
+          await c.query(`SELECT rebuild_contracts_list()`);
+          assert.ok(
+            await readable(),
+            `contracts_list is not readable by app_readonly after rebuild_contracts_list() ` +
+              `on its ${path} path — the guarded GRANT in 000_search_fns.sql is not granting, ` +
+              `so /procurement/contracts would 42501 while the corpus looks perfectly loaded`,
+          );
+        }
       } finally {
         // Undoes the ALTER, the probe view and the view rebuild in one step.
         await c.query("ROLLBACK");
