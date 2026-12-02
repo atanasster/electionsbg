@@ -19,7 +19,27 @@ services:
     # pg_stat_statements → query-level perf visibility (which /api/db queries
     # are actually slow). `CREATE EXTENSION pg_stat_statements` runs in
     # 000_search_fns.sql on every load.
-    command: postgres -c shared_preload_libraries=pg_stat_statements
+    #
+    # The rest approximate the serving Cloud SQL instance so a step that would die
+    # there dies here first — the stock image runs work_mem 4 MB and an UNLIMITED
+    # temp_file_limit, which is how a publish could be green locally and fail on
+    # cloud with 53400. work_mem 16 MB was read off db-custom-2-13312 on
+    # 2026-10-21; temp_file_limit 2,569,247 kB is the figure CLAUDE.md's
+    # tender-dossier note records (undated; other notes put that tier near
+    # 3.6 GB). Re-read both with SHOW on the serving database after a tier change.
+    # This value is the stricter one, so it errs toward failing here first.
+    # shared_buffers is well below cloud's on purpose (a laptop host). log_lock_waits logs any wait past
+    # deadlock_timeout (1 s) — the signal for a reconcile that queued behind a
+    # reader (docs/plans/postgres-lock-hygiene-v1.md). shared_buffers needs a
+    # container restart (`docker compose up -d`; the pgdata volume persists).
+    command: >-
+      postgres
+      -c shared_preload_libraries=pg_stat_statements
+      -c work_mem=16MB
+      -c temp_file_limit=2569247kB
+      -c shared_buffers=1GB
+      -c maintenance_work_mem=256MB
+      -c log_lock_waits=on
     # Docker's default /dev/shm is 64 MB, and Postgres puts every parallel
     # query's and parallel vacuum's dynamic-shared-memory segment there. That is
     # far too small for this repo's workload: `pnpm run test:data` runs ~16
