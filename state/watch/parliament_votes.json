@@ -1,11 +1,17 @@
 {
-  "detail": "no new sessions (max id 11202, 2026-11-26)",
-  "fingerprint": "11202|2026-11-26",
-  "lastChanged": "2026-11-28T05:41:46.135Z",
-  "lastChecked": "2026-11-30T05:44:25.532Z",
+  "detail": "1 new session(s), 1 with roll-call CSV (latest id 11203, 2026-11-27)",
+  "fingerprint": "11203|2026-11-27",
+  "lastChanged": "2026-12-02T07:35:34.034Z",
+  "lastChecked": "2026-12-02T07:35:34.034Z",
   "meta": {
-    "maxId": 11202,
-    "maxDate": "2026-11-26",
-    "newSinceLast": []
+    "maxId": 11203,
+    "maxDate": "2026-11-27",
+    "newSinceLast": [
+      {
+        "id": 11203,
+        "date": "2026-11-27",
+        "hasRollcall": true
+      }
+    ]
   }
 }

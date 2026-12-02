@@ -1,16 +1,16 @@
 {
-  "detail": "16 município(s) wired, 969 session-link(s) total · 3 fetch error(s)",
+  "detail": "16 município(s) wired, 969 session-link(s) total · 4 fetch error(s)",
   "fingerprint": "cf13d0128522c723af11bf31be8d21d09a2c08fec7f72419db18f2d0a4a1777b",
   "lastChanged": "2026-11-30T05:44:25.532Z",
-  "lastChecked": "2026-11-30T05:44:25.532Z",
+  "lastChecked": "2026-12-02T07:35:34.034Z",
   "meta": {
     "counts": {
       "BGS01": 36,
       "DOB28": -1,
       "GAB05": -1,
       "HKV09": 19,
-      "HKV34": 21,
-      "PDV01": 11,
+      "HKV34": -1,
+      "PDV01": 10,
       "PER32": 42,
       "PVN01": 38,
       "RAZ26": 17,
@@ -43,6 +43,7 @@
     "errors": [
       "DOB28",
       "GAB05",
+      "HKV34",
       "SZR01"
     ],
     "heartbeatEpoch": 6929

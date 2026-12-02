@@ -1,11 +1,23 @@
 {
-  "detail": "latest published day 2026-11-28; 10/12 recent days published, hash 5d44201c1fad8589",
-  "fingerprint": "5d44201c1fad8589",
-  "lastChanged": "2026-11-30T05:44:25.532Z",
-  "lastChecked": "2026-11-30T05:44:25.532Z",
+  "detail": "latest published day 2026-12-01; 11/12 recent days published, hash d715b300269c8db8",
+  "fingerprint": "d715b300269c8db8",
+  "lastChanged": "2026-12-02T07:35:34.034Z",
+  "lastChecked": "2026-12-02T07:35:34.034Z",
   "meta": {
-    "latestDay": "2026-11-28",
+    "latestDay": "2026-12-01",
     "days": [
+      {
+        "day": "2026-12-01",
+        "len": 531730
+      },
+      {
+        "day": "2026-11-30",
+        "len": 661958
+      },
+      {
+        "day": "2026-11-29",
+        "len": 2
+      },
       {
         "day": "2026-11-28",
         "len": 18949
@@ -37,14 +49,6 @@
       {
         "day": "2026-11-21",
         "len": 11174
-      },
-      {
-        "day": "2026-11-20",
-        "len": 620374
-      },
-      {
-        "day": "2026-11-19",
-        "len": 601143
       }
     ]
   }
