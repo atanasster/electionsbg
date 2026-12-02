@@ -48,8 +48,7 @@ CREATE TABLE IF NOT EXISTS person_search (
 -- FALSE for the V/N tiers by construction — they are name-fold rows for private owners, who
 -- are not in the declarations register at all. A NULL would read as "unknown" and make the
 -- hub's second group ("no declaration on record") a claim it cannot support.
-ALTER TABLE person_search
-  ADD COLUMN IF NOT EXISTS has_declaration boolean NOT NULL DEFAULT false;
+SELECT ensure_column('person_search', 'has_declaration', 'ALTER TABLE person_search ADD COLUMN has_declaration boolean NOT NULL DEFAULT false');
 
 -- Fuzzy/substring (the %> word-similarity filter the route uses).
 CREATE INDEX IF NOT EXISTS idx_person_search_fold

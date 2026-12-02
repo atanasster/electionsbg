@@ -32,9 +32,9 @@ CREATE TABLE IF NOT EXISTS budget_spending_decree (
 
 -- A warm database keeps the CHECK it was created with; restate it so a new kind
 -- reaches it (CREATE TABLE IF NOT EXISTS cannot).
-ALTER TABLE budget_spending_decree DROP CONSTRAINT IF EXISTS budget_spending_decree_kind_check;
-ALTER TABLE budget_spending_decree ADD CONSTRAINT budget_spending_decree_kind_check
-  CHECK (kind IN ('разходи', 'трансфери', 'разходи/трансфери', 'средства', 'плащания'));
+SELECT ensure_constraint('budget_spending_decree', 'budget_spending_decree_kind_check',
+  'ALTER TABLE budget_spending_decree ADD CONSTRAINT budget_spending_decree_kind_check CHECK (kind IN (''разходи'', ''трансфери'', ''разходи/трансфери'', ''средства'', ''плащания''))',
+  'CHECK ((kind = ANY (ARRAY[''разходи''::text, ''трансфери''::text, ''разходи/трансфери''::text, ''средства''::text, ''плащания''::text])))');
 
 CREATE TABLE IF NOT EXISTS budget_spending_decree_clause (
   id_mat        integer NOT NULL REFERENCES budget_spending_decree (id_mat) ON DELETE CASCADE,

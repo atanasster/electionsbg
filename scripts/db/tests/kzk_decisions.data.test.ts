@@ -261,7 +261,7 @@ test.skipIf(skip)(
       "utf8",
     );
     const alterAt = sql.search(
-      /ALTER\s+TABLE\s+kzk_appeals\s+ADD\s+COLUMN\s+IF\s+NOT\s+EXISTS\s+decision_act_no/i,
+      /ensure_column\(\s*'kzk_appeals',\s*'decision_act_no'/i,
     );
     const viewAt = sql.indexOf("CREATE VIEW kzk_appeals_list");
     assert.ok(

@@ -25,8 +25,8 @@ CREATE TABLE IF NOT EXISTS awarder_seats (
   is_local_hq  boolean
 );
 -- Older DBs: add the columns if the table predates them.
-ALTER TABLE awarder_seats ADD COLUMN IF NOT EXISTS tier text;
-ALTER TABLE awarder_seats ADD COLUMN IF NOT EXISTS is_local_hq boolean;
+SELECT ensure_column('awarder_seats', 'tier', 'ALTER TABLE awarder_seats ADD COLUMN tier text');
+SELECT ensure_column('awarder_seats', 'is_local_hq', 'ALTER TABLE awarder_seats ADD COLUMN is_local_hq boolean');
 CREATE INDEX IF NOT EXISTS idx_awarder_seats_oblast ON awarder_seats(oblast);
 -- by-settlement rollup filters to local-HQ geo-resolved seats + groups by ekatte.
 CREATE INDEX IF NOT EXISTS idx_awarder_seats_local

@@ -16,19 +16,17 @@
 -- backfill starts later; folding them in would print a step change in the national
 -- chart that is an artefact of ingest coverage, not of spending. They are pinned,
 -- and the pinning is asserted by the WHERE clause rather than left implicit.
-
-ALTER TABLE nzok_hospital_payments
-  ADD COLUMN IF NOT EXISTS stream text NOT NULL DEFAULT 'bmp';
+SELECT ensure_column('nzok_hospital_payments', 'stream', 'ALTER TABLE nzok_hospital_payments ADD COLUMN stream text NOT NULL DEFAULT ''bmp''');
 
 -- Widen the PK: one facility reports in one period once PER STREAM.
-ALTER TABLE nzok_hospital_payments DROP CONSTRAINT IF EXISTS nzok_hospital_payments_pkey;
-ALTER TABLE nzok_hospital_payments
-  ADD CONSTRAINT nzok_hospital_payments_pkey PRIMARY KEY (reg_no, period, stream);
+SELECT ensure_constraint('nzok_hospital_payments', 'nzok_hospital_payments_pkey',
+  'ALTER TABLE nzok_hospital_payments ADD CONSTRAINT nzok_hospital_payments_pkey PRIMARY KEY (reg_no, period, stream)',
+  'PRIMARY KEY (reg_no, period, stream)');
 
-ALTER TABLE nzok_hospital_payments DROP CONSTRAINT IF EXISTS nzok_hospital_payments_stream_ck;
-ALTER TABLE nzok_hospital_payments
-  ADD CONSTRAINT nzok_hospital_payments_stream_ck
-  CHECK (stream IN ('bmp', 'drugs', 'devices'));
+
+SELECT ensure_constraint('nzok_hospital_payments', 'nzok_hospital_payments_stream_ck',
+  'ALTER TABLE nzok_hospital_payments ADD CONSTRAINT nzok_hospital_payments_stream_ck CHECK (stream IN (''bmp'', ''drugs'', ''devices''))',
+  'CHECK ((stream = ANY (ARRAY[''bmp''::text, ''drugs''::text, ''devices''::text])))');
 
 -- The 045 indexes stay useful (both lead with a column the new queries still
 -- filter on), but every read now also narrows by stream.

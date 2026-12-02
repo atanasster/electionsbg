@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS ingest_batches (
   mode       text NOT NULL DEFAULT 'detail'
 );
 -- Idempotent upgrade for DBs created before `mode` existed.
-ALTER TABLE ingest_batches ADD COLUMN IF NOT EXISTS mode text NOT NULL DEFAULT 'detail';
+SELECT ensure_column('ingest_batches', 'mode', 'ALTER TABLE ingest_batches ADD COLUMN mode text NOT NULL DEFAULT ''detail''');
 
 -- Generic per-row first-seen changelog for datasets beyond contracts (which keep
 -- their own contract_first_seen + last_ingested_contracts below). Keyed by a

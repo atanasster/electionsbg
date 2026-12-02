@@ -64,8 +64,7 @@ CREATE TABLE IF NOT EXISTS tr_company_place (
 -- every run, so without this line the column would land on a fresh clone and on nothing
 -- else. Same rule 003's header states at length; 142 has the worked example for a TYPE
 -- change, which IF NOT EXISTS cannot do.
-ALTER TABLE tr_company_place
-  ADD COLUMN IF NOT EXISTS person_link_n int NOT NULL DEFAULT 0;
+SELECT ensure_column('tr_company_place', 'person_link_n', 'ALTER TABLE tr_company_place ADD COLUMN person_link_n int NOT NULL DEFAULT 0');
 
 -- RANKING INDEXES. The tile's order is politically-linked first, then public
 -- money, then name — so the top-N is an index scan of exactly N rows instead of

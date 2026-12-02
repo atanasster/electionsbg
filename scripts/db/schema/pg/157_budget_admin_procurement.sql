@@ -114,8 +114,7 @@ CREATE TABLE IF NOT EXISTS budget_admin_procurement (
 
 -- Reconcile for a warm database: CREATE TABLE IF NOT EXISTS is a no-op, so a
 -- new column reaches only a fresh one without this.
-ALTER TABLE budget_admin_procurement
-  ADD COLUMN IF NOT EXISTS eik_node_count int NOT NULL DEFAULT 1;
+SELECT ensure_column('budget_admin_procurement', 'eik_node_count', 'ALTER TABLE budget_admin_procurement ADD COLUMN eik_node_count int NOT NULL DEFAULT 1');
 
 COMMENT ON TABLE budget_admin_procurement IS
   'Per spending unit × fiscal year: contracts awarded, and how many of the '

@@ -40,8 +40,8 @@ CREATE TABLE IF NOT EXISTS contractor_search (
 -- not re-run since this migration carries no values; a `NOT NULL DEFAULT 0` would make
 -- every row look like a 0%-share alias and suppress the entire dropdown's money. Consumers
 -- must treat NULL as "no opinion" and show the figure.
-ALTER TABLE contractor_search ADD COLUMN IF NOT EXISTS own_eur double precision;
-ALTER TABLE contractor_search ADD COLUMN IF NOT EXISTS primary_name text;
+SELECT ensure_column('contractor_search', 'own_eur', 'ALTER TABLE contractor_search ADD COLUMN own_eur double precision');
+SELECT ensure_column('contractor_search', 'primary_name', 'ALTER TABLE contractor_search ADD COLUMN primary_name text');
 --
 -- ⚠️ ON A WARM DATABASE, DO NOT REACH FOR THE FULL LOADER TO FILL THESE. `db:load:pg:cloud`
 -- reloads `contracts` from the LOCAL shards, so on a cloud database at a different vintage

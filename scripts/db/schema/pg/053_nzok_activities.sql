@@ -72,8 +72,8 @@ CREATE TABLE IF NOT EXISTS nzok_activities (
   PRIMARY KEY (period, entity_key, procedure)
 );
 -- Idempotent adds for DBs created by an earlier revision of this migration.
-ALTER TABLE nzok_activities ADD COLUMN IF NOT EXISTS beds double precision;
-ALTER TABLE nzok_activities ADD COLUMN IF NOT EXISTS entity_key text;
+SELECT ensure_column('nzok_activities', 'beds', 'ALTER TABLE nzok_activities ADD COLUMN beds double precision');
+SELECT ensure_column('nzok_activities', 'entity_key', 'ALTER TABLE nzok_activities ADD COLUMN entity_key text');
 -- Re-key from the old name-grain PK (period, facility_fold, procedure). The
 -- loader TRUNCATEs and reloads, so there is nothing to migrate in place — but the
 -- CONSTRAINT must be swapped before the reload or the insert fails on the old

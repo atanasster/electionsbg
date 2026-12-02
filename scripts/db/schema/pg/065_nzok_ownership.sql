@@ -19,13 +19,12 @@
 
 SET check_function_bodies = false;
 
-ALTER TABLE nzok_hospital_payments
-  ADD COLUMN IF NOT EXISTS ownership text;
+SELECT ensure_column('nzok_hospital_payments', 'ownership', 'ALTER TABLE nzok_hospital_payments ADD COLUMN ownership text');
 
-ALTER TABLE nzok_hospital_payments DROP CONSTRAINT IF EXISTS nzok_hospital_payments_ownership_ck;
-ALTER TABLE nzok_hospital_payments
-  ADD CONSTRAINT nzok_hospital_payments_ownership_ck
-  CHECK (ownership IS NULL OR ownership IN ('state', 'municipal', 'private'));
+
+SELECT ensure_constraint('nzok_hospital_payments', 'nzok_hospital_payments_ownership_ck',
+  'ALTER TABLE nzok_hospital_payments ADD CONSTRAINT nzok_hospital_payments_ownership_ck CHECK (ownership IS NULL OR ownership IN (''state'', ''municipal'', ''private''))',
+  'CHECK (((ownership IS NULL) OR (ownership = ANY (ARRAY[''state''::text, ''municipal''::text, ''private''::text]))))');
 
 -- 050's nzok_hospital_payments_latest_rows view is `SELECT h.*`, whose column list
 -- Postgres FROZE at view-creation time — before this migration added `ownership`.

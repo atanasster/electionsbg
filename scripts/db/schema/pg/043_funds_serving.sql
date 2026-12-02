@@ -34,15 +34,15 @@ CREATE TABLE IF NOT EXISTS fund_payloads (
 );
 
 -- 2. Per-project DETAIL columns (populated by load_funds_pg from by-contract) ----
-ALTER TABLE fund_projects ADD COLUMN IF NOT EXISTS org_kind      text;
-ALTER TABLE fund_projects ADD COLUMN IF NOT EXISTS org_form      text;
-ALTER TABLE fund_projects ADD COLUMN IF NOT EXISTS hq_address    text;
-ALTER TABLE fund_projects ADD COLUMN IF NOT EXISTS location_json jsonb;
+SELECT ensure_column('fund_projects', 'org_kind', 'ALTER TABLE fund_projects ADD COLUMN org_kind text');
+SELECT ensure_column('fund_projects', 'org_form', 'ALTER TABLE fund_projects ADD COLUMN org_form text');
+SELECT ensure_column('fund_projects', 'hq_address', 'ALTER TABLE fund_projects ADD COLUMN hq_address text');
+SELECT ensure_column('fund_projects', 'location_json', 'ALTER TABLE fund_projects ADD COLUMN location_json jsonb');
 
 -- Optional per-beneficiary sub-unit list (~10 EIKs where a parent org + its
 -- sub-units — райони / клонове / териториални поделения — share one EIK and are
 -- aggregated into one row; the source file then carries a `subUnits` array).
-ALTER TABLE fund_beneficiaries ADD COLUMN IF NOT EXISTS sub_units jsonb;
+SELECT ensure_column('fund_beneficiaries', 'sub_units', 'ALTER TABLE fund_beneficiaries ADD COLUMN sub_units jsonb');
 
 -- Money-sort index for the fund_projects browse (functions/db_table.js). The
 -- registry's DEFAULT sort is `total_eur DESC NULLS LAST`; a SCOPED browse

@@ -39,13 +39,11 @@
 --                                  (role, place_code)
 -- The DROP is idempotent and runs on every db:resolve:persons, which is what applies this
 -- file — so a database that never had the column and one that still does both converge.
-
-ALTER TABLE person_role
-  ADD COLUMN IF NOT EXISTS place_kind text,
-  ADD COLUMN IF NOT EXISTS place_code text,
-  -- NOT a label: the source's OWN institution text, kept only when no dictionary resolves
-  -- it (see below). Everything that DOES resolve is named by the join in 082.
-  ADD COLUMN IF NOT EXISTS place_raw  text;
+SELECT ensure_column('person_role', 'place_kind', 'ALTER TABLE person_role ADD COLUMN place_kind text');
+SELECT ensure_column('person_role', 'place_code', 'ALTER TABLE person_role ADD COLUMN place_code text');
+-- NOT a label: the source's OWN institution text, kept only when no dictionary resolves
+-- it (see below). Everything that DOES resolve is named by the join in 082.
+SELECT ensure_column('person_role', 'place_raw', 'ALTER TABLE person_role ADD COLUMN place_raw text');
 
 -- The materialised labels ARE RETIRED, here, in this file. place_dim (117) +
 -- judicial_body (116) are the dictionary 082_person_api.sql joins, so
@@ -60,9 +58,8 @@ ALTER TABLE person_role
 -- ~43 entries are typos ("Роайонен съд - Пловдив") or genuinely ambiguous ("Върховна
 -- прокуратура" — ВКП or ПРБ). The dictionary refuses to guess a body for them, that text
 -- exists nowhere else, and the declaration's own words beat a blank badge.
-ALTER TABLE person_role
-  DROP COLUMN IF EXISTS place_label,
-  DROP COLUMN IF EXISTS place_label_en;
+SELECT drop_column_if_present('person_role', 'place_label');
+SELECT drop_column_if_present('person_role', 'place_label_en');
 
 -- place_raw is the FALLBACK, never a second label: if a place resolved, its name comes from
 -- the dictionary. Enforced rather than merely intended, because the failure is silent —
@@ -89,17 +86,16 @@ END $$;
 -- roles carried their община before this, so the кмет на кметство of с. Безмер published
 -- as "Тунджа" — a place he does not govern, and an office (кмет на община) that belongs to
 -- somebody else. See docs/plans/village-mayor-attribution-v1.md §T2.
-ALTER TABLE person_role DROP CONSTRAINT IF EXISTS person_role_place_kind;
-ALTER TABLE person_role ADD CONSTRAINT person_role_place_kind
-  CHECK (place_kind IS NULL
-         OR place_kind IN ('mir', 'obshtina', 'judicial', 'settlement'));
+SELECT ensure_constraint('person_role', 'person_role_place_kind',
+  'ALTER TABLE person_role ADD CONSTRAINT person_role_place_kind CHECK (place_kind IS NULL OR place_kind IN (''mir'', ''obshtina'', ''judicial'', ''settlement''))',
+  'CHECK (((place_kind IS NULL) OR (place_kind = ANY (ARRAY[''mir''::text, ''obshtina''::text, ''judicial''::text, ''settlement''::text]))))');
 
 -- Never a kind without a code, never a code without a kind. Consumers get ONE check
 -- instead of two, and the 394 magistrate roles with no court / the 16,124 candidacies
 -- with no МИР land in one unambiguous state rather than a half-filled one.
-ALTER TABLE person_role DROP CONSTRAINT IF EXISTS person_role_place_pair;
-ALTER TABLE person_role ADD CONSTRAINT person_role_place_pair
-  CHECK ((place_kind IS NULL) = (place_code IS NULL));
+SELECT ensure_constraint('person_role', 'person_role_place_pair',
+  'ALTER TABLE person_role ADD CONSTRAINT person_role_place_pair CHECK ((place_kind IS NULL) = (place_code IS NULL))',
+  'CHECK (((place_kind IS NULL) = (place_code IS NULL)))');
 
 -- Pre-provisioned for the "who holds office in place X" lookup that T4/T5 open up, and
 -- shaped `(place_code, source)` because that is what such a query filters on.

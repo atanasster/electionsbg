@@ -116,8 +116,8 @@ END $$;
 -- db:resolve:persons) — an amended CREATE would never touch the existing table. The loader
 -- (load_place_dim_pg.ts) self-applies THIS file before its TRUNCATE+COPY, so these columns
 -- (and the widened kind check below) land before the new column values / oblast rows do.
-ALTER TABLE place_dim ADD COLUMN IF NOT EXISTS loc             text;
-ALTER TABLE place_dim ADD COLUMN IF NOT EXISTS settlement_type text;
+SELECT ensure_column('place_dim', 'loc', 'ALTER TABLE place_dim ADD COLUMN loc text');
+SELECT ensure_column('place_dim', 'settlement_type', 'ALTER TABLE place_dim ADD COLUMN settlement_type text');
 --   nuts3            the NUTS3 region a settlement sits in, from settlements.json.
 --                    Here rather than derived, because it is the ONLY place the
 --                    repo can answer "is this settlement inside a programme's
@@ -125,7 +125,7 @@ ALTER TABLE place_dim ADD COLUMN IF NOT EXISTS settlement_type text;
 --                    JSON off disk without it, and `oblast_code` cannot stand in
 --                    (Пловдив's settlements.json row carries the shard code
 --                    PDV-00, which this table already normalises to PDV).
-ALTER TABLE place_dim ADD COLUMN IF NOT EXISTS nuts3 text;
+SELECT ensure_column('place_dim', 'nuts3', 'ALTER TABLE place_dim ADD COLUMN nuts3 text');
 
 -- seat_ekatte — the EKATTE of the settlement a município is administered FROM, on
 -- `kind = 'obshtina'` rows only. Added 2026-08-21 for json-retirement-v2 Tier 4a.
@@ -141,7 +141,7 @@ ALTER TABLE place_dim ADD COLUMN IF NOT EXISTS nuts3 text;
 --     is ambiguous for 2. Not a crosswalk, a coincidence that mostly holds.
 -- It comes from data/municipalities.json's own `ekatte` field, which is exactly what
 -- scripts/myarea/build_alerts.ts looks municipal awarders up by.
-ALTER TABLE place_dim ADD COLUMN IF NOT EXISTS seat_ekatte text;
+SELECT ensure_column('place_dim', 'seat_ekatte', 'ALTER TABLE place_dim ADD COLUMN seat_ekatte text');
 
 COMMENT ON COLUMN place_dim.seat_ekatte IS
   'EKATTE of the settlement this município is administered from (obshtina rows only). '
@@ -157,10 +157,12 @@ CREATE INDEX IF NOT EXISTS idx_place_dim_nuts3
 
 -- Widen the kind check to admit kind='oblast'. The inline CHECK above already lists it for a
 -- COLD bootstrap; this guarded swap is what migrates an EXISTING table (where CREATE TABLE IF
--- NOT EXISTS was a no-op and the old 3-value check is still in force). Postgres has no
--- ADD CONSTRAINT IF NOT EXISTS, so: drop whatever kind-only check exists (by definition, NOT
--- the multi-column place_dim_sofia_aliases one, which also mentions `kind`), then add the
--- named 4-value check if absent. Idempotent — re-applied on every db:resolve:persons.
+-- NOT EXISTS was a no-op and the old 3-value check is still in force): drop any OTHER
+-- kind-only check (by definition, NOT the multi-column place_dim_sofia_aliases one, which
+-- also mentions `kind`), then `ensure_constraint` (210) the named 4-value check — which
+-- re-adds it only when its stored definition differs. The loop skips the target by name:
+-- matching it too would drop and re-add it, under an AccessExclusiveLock on place_dim, on
+-- every db:resolve:persons.
 DO $$
 DECLARE cn text;
 BEGIN
@@ -178,16 +180,11 @@ BEGIN
          OR pg_get_constraintdef(c.oid) LIKE '%kind = ANY%'
        )
        AND pg_get_constraintdef(c.oid) NOT LIKE '%shard_code%'
+       AND c.conname <> 'place_dim_kind_check'
   LOOP
     EXECUTE format('ALTER TABLE place_dim DROP CONSTRAINT %I', cn);
   END LOOP;
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint c
-      JOIN pg_class t ON t.oid = c.conrelid
-     WHERE t.relname = 'place_dim' AND c.conname = 'place_dim_kind_check'
-  ) THEN
-    ALTER TABLE place_dim
-      ADD CONSTRAINT place_dim_kind_check
-      CHECK (kind IN ('settlement', 'obshtina', 'mir', 'oblast'));
-  END IF;
 END $$;
+SELECT ensure_constraint('place_dim', 'place_dim_kind_check',
+  'ALTER TABLE place_dim ADD CONSTRAINT place_dim_kind_check CHECK (kind IN (''settlement'', ''obshtina'', ''mir'', ''oblast''))',
+  'CHECK ((kind = ANY (ARRAY[''settlement''::text, ''obshtina''::text, ''mir''::text, ''oblast''::text])))');

@@ -105,11 +105,11 @@ CREATE INDEX IF NOT EXISTS idx_declaration_year ON declaration (register_year);
 -- CREATE above is a no-op then). Added nullable because ADD COLUMN NOT NULL fails
 -- against a table that still holds rows; the loader always fills it, so a fresh DB
 -- keeps the CREATE's NOT NULL and a retrofitted one is populated on the next load.
-ALTER TABLE declaration ADD COLUMN IF NOT EXISTS declaration_year int;
+SELECT ensure_column('declaration', 'declaration_year', 'ALTER TABLE declaration ADD COLUMN declaration_year int');
 -- Same retrofit for the per-filing job fields: CREATE TABLE IF NOT EXISTS is a no-op on a
 -- warm database, so without these the columns reach a fresh clone and nowhere else.
-ALTER TABLE declaration ADD COLUMN IF NOT EXISTS filed_institution text;
-ALTER TABLE declaration ADD COLUMN IF NOT EXISTS filed_position text;
+SELECT ensure_column('declaration', 'filed_institution', 'ALTER TABLE declaration ADD COLUMN filed_institution text');
+SELECT ensure_column('declaration', 'filed_position', 'ALTER TABLE declaration ADD COLUMN filed_position text');
 
 -- ---------------------------------------------------------------------------
 -- declared_label(filed, listed) — the ONE definition of "which label does a reader see".
@@ -415,11 +415,12 @@ CREATE TABLE IF NOT EXISTS declaration_stake (
 -- no-op on a database that already has the table, so neither new column would ever
 -- reach one — and the loader's COPY, which names them, fails with 42703. Restating
 -- them is the idempotent form.
-ALTER TABLE declaration_stake ADD COLUMN IF NOT EXISTS stake_kind text;
-ALTER TABLE declaration_stake ADD COLUMN IF NOT EXISTS item_type  text;
-ALTER TABLE declaration_stake DROP CONSTRAINT IF EXISTS declaration_stake_stake_kind_check;
-ALTER TABLE declaration_stake ADD CONSTRAINT declaration_stake_stake_kind_check
-  CHECK (stake_kind IN ('share', 'role', 'sole_trader'));
+SELECT ensure_column('declaration_stake', 'stake_kind', 'ALTER TABLE declaration_stake ADD COLUMN stake_kind text');
+SELECT ensure_column('declaration_stake', 'item_type', 'ALTER TABLE declaration_stake ADD COLUMN item_type text');
+
+SELECT ensure_constraint('declaration_stake', 'declaration_stake_stake_kind_check',
+  'ALTER TABLE declaration_stake ADD CONSTRAINT declaration_stake_stake_kind_check CHECK (stake_kind IN (''share'', ''role'', ''sole_trader''))',
+  'CHECK ((stake_kind = ANY (ARRAY[''share''::text, ''role''::text, ''sole_trader''::text])))');
 -- Forward declaration for the T3.8 company join — empty until uic is resolved.
 CREATE INDEX IF NOT EXISTS idx_declaration_stake_uic
   ON declaration_stake (uic) WHERE uic IS NOT NULL;
@@ -459,14 +460,11 @@ CREATE TABLE IF NOT EXISTS declaration_event (
 -- CREATE TABLE IF NOT EXISTS above is a no-op on a database that already has the
 -- table, so a widened CHECK never reaches it — and the loader then fails the
 -- whole declarations COPY with a constraint violation on the first interests
--- row. Restate it explicitly. DROP … IF EXISTS + ADD is the idempotent form;
--- the ADD re-validates the existing rows, which is cheap at this table's size
--- and is the point (it proves nothing already stored falls outside the list).
-ALTER TABLE declaration_event DROP CONSTRAINT IF EXISTS declaration_event_kind_check;
-ALTER TABLE declaration_event ADD CONSTRAINT declaration_event_kind_check
-  CHECK (kind IN ('disposal_property', 'disposal_vehicle',
-                  'third_party_expense', 'guarantee',
-                  'interest_contract', 'related_person', 'early_repayment'));
+-- row. `ensure_constraint` (210) restates it: the constraint is re-added (and the
+-- stored rows re-validated) only when its definition differs from the one written here.
+SELECT ensure_constraint('declaration_event', 'declaration_event_kind_check',
+  'ALTER TABLE declaration_event ADD CONSTRAINT declaration_event_kind_check CHECK (kind IN (''disposal_property'', ''disposal_vehicle'', ''third_party_expense'', ''guarantee'', ''interest_contract'', ''related_person'', ''early_repayment''))',
+  'CHECK ((kind = ANY (ARRAY[''disposal_property''::text, ''disposal_vehicle''::text, ''third_party_expense''::text, ''guarantee''::text, ''interest_contract''::text, ''related_person''::text, ''early_repayment''::text])))');
 CREATE INDEX IF NOT EXISTS idx_declaration_event_kind
   ON declaration_event (kind);
 
@@ -475,13 +473,13 @@ CREATE INDEX IF NOT EXISTS idx_declaration_event_kind
 -- Backfilling it is NOT possible in SQL: the provenance exists only in the source XML, so
 -- warm rows stay NULL until scripts/declarations/rebuild_all_from_cache.ts re-parses the
 -- corpus and the loader re-COPYs it. See docs/plans/declaration-foreign-assets-v1.md.
-ALTER TABLE declaration_asset ADD COLUMN IF NOT EXISTS table_num text;
+SELECT ensure_column('declaration_asset', 'table_num', 'ALTER TABLE declaration_asset ADD COLUMN table_num text');
 
 -- Same reconcile, same reason, for value_basis — and with the same caveat: no SQL can
 -- backfill it, because whether a figure came from the declarant's Равностойност cell or from
 -- the peg is only recoverable by re-parsing the source XML. Warm rows stay NULL until
 -- scripts/declarations/backfill_asset_fx.ts has run and the loader has re-COPYed.
-ALTER TABLE declaration_asset ADD COLUMN IF NOT EXISTS value_basis text;
+SELECT ensure_column('declaration_asset', 'value_basis', 'ALTER TABLE declaration_asset ADD COLUMN value_basis text');
 
 -- Same reconcile, same reason, for the held-place columns. No SQL can backfill these either:
 -- the „В страната" / „В чужбина" cells exist only in the source XML, and the shards written
@@ -489,10 +487,10 @@ ALTER TABLE declaration_asset ADD COLUMN IF NOT EXISTS value_basis text;
 -- no such question", NOT as domestic — until scripts/declarations/backfill_asset_held_abroad.ts
 -- has re-parsed the corpus and the loader has re-COPYed it. The whole change is therefore
 -- INERT until that backfill runs. See docs/plans/declaration-held-abroad-v1.md.
-ALTER TABLE declaration_asset ADD COLUMN IF NOT EXISTS held_scope text;
-ALTER TABLE declaration_asset ADD COLUMN IF NOT EXISTS held_country text;
-ALTER TABLE declaration_asset ADD COLUMN IF NOT EXISTS held_raw_in_country text;
-ALTER TABLE declaration_asset ADD COLUMN IF NOT EXISTS held_raw_abroad text;
+SELECT ensure_column('declaration_asset', 'held_scope', 'ALTER TABLE declaration_asset ADD COLUMN held_scope text');
+SELECT ensure_column('declaration_asset', 'held_country', 'ALTER TABLE declaration_asset ADD COLUMN held_country text');
+SELECT ensure_column('declaration_asset', 'held_raw_in_country', 'ALTER TABLE declaration_asset ADD COLUMN held_raw_in_country text');
+SELECT ensure_column('declaration_asset', 'held_raw_abroad', 'ALTER TABLE declaration_asset ADD COLUMN held_raw_abroad text');
 
 -- Partial: 4.05% of money rows are abroad and they are the whole point of the column, so the
 -- index only carries them. Domestic rows are answered by the count difference.

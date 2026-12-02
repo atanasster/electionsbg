@@ -192,29 +192,29 @@ CREATE TABLE IF NOT EXISTS council_vote (
 -- first later edit that adds a column. Note what they cannot restore: a
 -- column acquired through ADD COLUMN gets no FK, CHECK or PK — those need a
 -- hand-written guarded ALTER, and the CHECK below is the worked example.
-ALTER TABLE council_muni ADD COLUMN IF NOT EXISTS roster_code      text;
-ALTER TABLE council_muni ADD COLUMN IF NOT EXISTS name             text;
-ALTER TABLE council_muni ADD COLUMN IF NOT EXISTS last_ingest      timestamptz;
-ALTER TABLE council_muni ADD COLUMN IF NOT EXISTS resolution_count int NOT NULL DEFAULT 0;
-ALTER TABLE council_muni ADD COLUMN IF NOT EXISTS named_vote_count int NOT NULL DEFAULT 0;
-ALTER TABLE council_muni ADD COLUMN IF NOT EXISTS has_named_votes  boolean NOT NULL DEFAULT false;
+SELECT ensure_column('council_muni', 'roster_code', 'ALTER TABLE council_muni ADD COLUMN roster_code text');
+SELECT ensure_column('council_muni', 'name', 'ALTER TABLE council_muni ADD COLUMN name text');
+SELECT ensure_column('council_muni', 'last_ingest', 'ALTER TABLE council_muni ADD COLUMN last_ingest timestamptz');
+SELECT ensure_column('council_muni', 'resolution_count', 'ALTER TABLE council_muni ADD COLUMN resolution_count int NOT NULL DEFAULT 0');
+SELECT ensure_column('council_muni', 'named_vote_count', 'ALTER TABLE council_muni ADD COLUMN named_vote_count int NOT NULL DEFAULT 0');
+SELECT ensure_column('council_muni', 'has_named_votes', 'ALTER TABLE council_muni ADD COLUMN has_named_votes boolean NOT NULL DEFAULT false');
 
-ALTER TABLE council_resolution ADD COLUMN IF NOT EXISTS obshtina_code   text;
-ALTER TABLE council_resolution ADD COLUMN IF NOT EXISTS decided_on      date;
-ALTER TABLE council_resolution ADD COLUMN IF NOT EXISTS session         text;
-ALTER TABLE council_resolution ADD COLUMN IF NOT EXISTS number          text;
-ALTER TABLE council_resolution ADD COLUMN IF NOT EXISTS title           text;
-ALTER TABLE council_resolution ADD COLUMN IF NOT EXISTS summary_bg      text;
-ALTER TABLE council_resolution ADD COLUMN IF NOT EXISTS summary_en      text;
-ALTER TABLE council_resolution ADD COLUMN IF NOT EXISTS result          text;
-ALTER TABLE council_resolution ADD COLUMN IF NOT EXISTS tally_for       int;
-ALTER TABLE council_resolution ADD COLUMN IF NOT EXISTS tally_against   int;
-ALTER TABLE council_resolution ADD COLUMN IF NOT EXISTS tally_abstain   int;
-ALTER TABLE council_resolution ADD COLUMN IF NOT EXISTS tally_method    text;
-ALTER TABLE council_resolution ADD COLUMN IF NOT EXISTS has_named_votes boolean NOT NULL DEFAULT false;
-ALTER TABLE council_resolution ADD COLUMN IF NOT EXISTS source_url      text;
-ALTER TABLE council_resolution ADD COLUMN IF NOT EXISTS first_seen_at   timestamptz NOT NULL DEFAULT now();
-ALTER TABLE council_resolution ADD COLUMN IF NOT EXISTS last_seen_at    timestamptz NOT NULL DEFAULT now();
+SELECT ensure_column('council_resolution', 'obshtina_code', 'ALTER TABLE council_resolution ADD COLUMN obshtina_code text');
+SELECT ensure_column('council_resolution', 'decided_on', 'ALTER TABLE council_resolution ADD COLUMN decided_on date');
+SELECT ensure_column('council_resolution', 'session', 'ALTER TABLE council_resolution ADD COLUMN session text');
+SELECT ensure_column('council_resolution', 'number', 'ALTER TABLE council_resolution ADD COLUMN number text');
+SELECT ensure_column('council_resolution', 'title', 'ALTER TABLE council_resolution ADD COLUMN title text');
+SELECT ensure_column('council_resolution', 'summary_bg', 'ALTER TABLE council_resolution ADD COLUMN summary_bg text');
+SELECT ensure_column('council_resolution', 'summary_en', 'ALTER TABLE council_resolution ADD COLUMN summary_en text');
+SELECT ensure_column('council_resolution', 'result', 'ALTER TABLE council_resolution ADD COLUMN result text');
+SELECT ensure_column('council_resolution', 'tally_for', 'ALTER TABLE council_resolution ADD COLUMN tally_for int');
+SELECT ensure_column('council_resolution', 'tally_against', 'ALTER TABLE council_resolution ADD COLUMN tally_against int');
+SELECT ensure_column('council_resolution', 'tally_abstain', 'ALTER TABLE council_resolution ADD COLUMN tally_abstain int');
+SELECT ensure_column('council_resolution', 'tally_method', 'ALTER TABLE council_resolution ADD COLUMN tally_method text');
+SELECT ensure_column('council_resolution', 'has_named_votes', 'ALTER TABLE council_resolution ADD COLUMN has_named_votes boolean NOT NULL DEFAULT false');
+SELECT ensure_column('council_resolution', 'source_url', 'ALTER TABLE council_resolution ADD COLUMN source_url text');
+SELECT ensure_column('council_resolution', 'first_seen_at', 'ALTER TABLE council_resolution ADD COLUMN first_seen_at timestamptz NOT NULL DEFAULT now()');
+SELECT ensure_column('council_resolution', 'last_seen_at', 'ALTER TABLE council_resolution ADD COLUMN last_seen_at timestamptz NOT NULL DEFAULT now()');
 
 -- Guarded, NOT VALID so it costs nothing on a populated table: a warm database
 -- that acquired `vote` via ADD COLUMN would otherwise carry no CHECK at all.
@@ -228,9 +228,9 @@ BEGIN
   END IF;
 END $$;
 
-ALTER TABLE council_vote ADD COLUMN IF NOT EXISTS councillor text;
-ALTER TABLE council_vote ADD COLUMN IF NOT EXISTS vote       text;
-ALTER TABLE council_vote ADD COLUMN IF NOT EXISTS person_id  bigint;
+SELECT ensure_column('council_vote', 'councillor', 'ALTER TABLE council_vote ADD COLUMN councillor text');
+SELECT ensure_column('council_vote', 'vote', 'ALTER TABLE council_vote ADD COLUMN vote text');
+SELECT ensure_column('council_vote', 'person_id', 'ALTER TABLE council_vote ADD COLUMN person_id bigint');
 
 -- ---------------------------------------------------------------------------
 -- Indexes

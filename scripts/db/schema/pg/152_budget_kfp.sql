@@ -193,33 +193,29 @@ CREATE INDEX IF NOT EXISTS idx_budget_kfp_obs_series_period
 -- nothing else — the quiet schema drift that trades a loud failure for an
 -- invisible one (003's lesson). Keep the two lists in step; a TYPE change still
 -- needs a hand-written ALTER (142 has a worked example).
-ALTER TABLE budget_fiscal_year
-  ADD COLUMN IF NOT EXISTS first_period        text,
-  ADD COLUMN IF NOT EXISTS last_period         text,
-  ADD COLUMN IF NOT EXISTS gdp_eur             double precision,
-  ADD COLUMN IF NOT EXISTS source_denomination text,
-  ADD COLUMN IF NOT EXISTS projection_basis    int,
-  ADD COLUMN IF NOT EXISTS population          int,
-  ADD COLUMN IF NOT EXISTS population_basis    text;
+SELECT ensure_column('budget_fiscal_year', 'first_period', 'ALTER TABLE budget_fiscal_year ADD COLUMN first_period text');
+SELECT ensure_column('budget_fiscal_year', 'last_period', 'ALTER TABLE budget_fiscal_year ADD COLUMN last_period text');
+SELECT ensure_column('budget_fiscal_year', 'gdp_eur', 'ALTER TABLE budget_fiscal_year ADD COLUMN gdp_eur double precision');
+SELECT ensure_column('budget_fiscal_year', 'source_denomination', 'ALTER TABLE budget_fiscal_year ADD COLUMN source_denomination text');
+SELECT ensure_column('budget_fiscal_year', 'projection_basis', 'ALTER TABLE budget_fiscal_year ADD COLUMN projection_basis int');
+SELECT ensure_column('budget_fiscal_year', 'population', 'ALTER TABLE budget_fiscal_year ADD COLUMN population int');
+SELECT ensure_column('budget_fiscal_year', 'population_basis', 'ALTER TABLE budget_fiscal_year ADD COLUMN population_basis text');
 
-ALTER TABLE budget_kfp_observation
-  ADD COLUMN IF NOT EXISTS executed_eur double precision,
-  ADD COLUMN IF NOT EXISTS planned_eur  double precision,
-  ADD COLUMN IF NOT EXISTS source_ref   jsonb;
+SELECT ensure_column('budget_kfp_observation', 'executed_eur', 'ALTER TABLE budget_kfp_observation ADD COLUMN executed_eur double precision');
+SELECT ensure_column('budget_kfp_observation', 'planned_eur', 'ALTER TABLE budget_kfp_observation ADD COLUMN planned_eur double precision');
+SELECT ensure_column('budget_kfp_observation', 'source_ref', 'ALTER TABLE budget_kfp_observation ADD COLUMN source_ref jsonb');
 
-ALTER TABLE budget_kfp_snapshot_line
-  ADD COLUMN IF NOT EXISTS label_bg       text,
-  ADD COLUMN IF NOT EXISTS label_en       text,
-  ADD COLUMN IF NOT EXISTS group_label_bg text,
-  ADD COLUMN IF NOT EXISTS group_label_en text,
-  ADD COLUMN IF NOT EXISTS executed_eur   double precision,
-  ADD COLUMN IF NOT EXISTS planned_eur    double precision;
+SELECT ensure_column('budget_kfp_snapshot_line', 'label_bg', 'ALTER TABLE budget_kfp_snapshot_line ADD COLUMN label_bg text');
+SELECT ensure_column('budget_kfp_snapshot_line', 'label_en', 'ALTER TABLE budget_kfp_snapshot_line ADD COLUMN label_en text');
+SELECT ensure_column('budget_kfp_snapshot_line', 'group_label_bg', 'ALTER TABLE budget_kfp_snapshot_line ADD COLUMN group_label_bg text');
+SELECT ensure_column('budget_kfp_snapshot_line', 'group_label_en', 'ALTER TABLE budget_kfp_snapshot_line ADD COLUMN group_label_en text');
+SELECT ensure_column('budget_kfp_snapshot_line', 'executed_eur', 'ALTER TABLE budget_kfp_snapshot_line ADD COLUMN executed_eur double precision');
+SELECT ensure_column('budget_kfp_snapshot_line', 'planned_eur', 'ALTER TABLE budget_kfp_snapshot_line ADD COLUMN planned_eur double precision');
 
-ALTER TABLE budget_kfp_snapshot_section
-  ADD COLUMN IF NOT EXISTS label_bg     text,
-  ADD COLUMN IF NOT EXISTS label_en     text,
-  ADD COLUMN IF NOT EXISTS executed_eur double precision,
-  ADD COLUMN IF NOT EXISTS planned_eur  double precision;
+SELECT ensure_column('budget_kfp_snapshot_section', 'label_bg', 'ALTER TABLE budget_kfp_snapshot_section ADD COLUMN label_bg text');
+SELECT ensure_column('budget_kfp_snapshot_section', 'label_en', 'ALTER TABLE budget_kfp_snapshot_section ADD COLUMN label_en text');
+SELECT ensure_column('budget_kfp_snapshot_section', 'executed_eur', 'ALTER TABLE budget_kfp_snapshot_section ADD COLUMN executed_eur double precision');
+SELECT ensure_column('budget_kfp_snapshot_section', 'planned_eur', 'ALTER TABLE budget_kfp_snapshot_section ADD COLUMN planned_eur double precision');
 
 -- ADD CONSTRAINT has no IF NOT EXISTS, so each is guarded on pg_constraint
 -- rather than making a re-apply fail.

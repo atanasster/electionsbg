@@ -66,7 +66,7 @@ CREATE TABLE IF NOT EXISTS kzk_decisions (
 );
 
 -- Idempotent for a database created before the column existed.
-ALTER TABLE kzk_decisions ADD COLUMN IF NOT EXISTS kind text;
+SELECT ensure_column('kzk_decisions', 'kind', 'ALTER TABLE kzk_decisions ADD COLUMN kind text');
 
 -- The gate reads max(decision_date); the matcher scans by year. Both want this.
 CREATE INDEX IF NOT EXISTS idx_kzk_decisions_date

@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS zdoi_request (
 );
 
 -- Warm databases: the first cut declared applicant_type NOT NULL.
-ALTER TABLE zdoi_request ALTER COLUMN applicant_type DROP NOT NULL;
+SELECT ensure_column_nullability('zdoi_request', 'applicant_type', false);
 
 CREATE TABLE IF NOT EXISTS zdoi_event (
   app_id  integer NOT NULL REFERENCES zdoi_request(app_id) ON DELETE CASCADE,

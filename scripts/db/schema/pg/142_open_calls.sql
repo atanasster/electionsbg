@@ -164,45 +164,40 @@ END $$;
 -- adding the source/audience enums here left them unenforced on an already-created table,
 -- and `INSERT … source='nope'` still succeeded.)
 --
--- DROP-then-ADD rather than `ADD CONSTRAINT IF NOT EXISTS`, which Postgres does not support
--- for CHECKs. Idempotent, and it converges a warm database onto the same shape a cold one
--- gets from the CREATE TABLE above.
-DO $$
-DECLARE
-  c text;
-BEGIN
-  FOREACH c IN ARRAY ARRAY[
-    'open_calls_enrichment_check', 'open_calls_kind_check',
-    'open_calls_date_precision_check', 'open_calls_exact_has_close',
-    'open_calls_indicative_no_close', 'open_calls_money_needs_review',
-    'open_calls_money_needs_provenance', 'open_calls_source_known',
-    'open_calls_audience_known'
-  ] LOOP
-    EXECUTE format('ALTER TABLE open_calls DROP CONSTRAINT IF EXISTS %I', c);
-  END LOOP;
-END $$;
+-- Each `ensure_constraint` below compares the stored definition with the engine's rendering
+-- (pg_get_constraintdef) and drops + re-adds ONLY when they differ — so an edited CHECK still
+-- converges a warm database onto the CREATE TABLE shape above, while an unchanged one takes no
+-- lock. (This used to be an unconditional DROP-then-ADD loop, which held an
+-- AccessExclusiveLock on open_calls on every load — docs/plans/postgres-lock-hygiene-v1.md.)
+--
+-- `open_calls_money_needs_review` is a retired name the old loop also dropped; it is dropped
+-- where it still exists and never re-added.
+SELECT drop_constraint_if_present('open_calls', 'open_calls_money_needs_review');
 
-ALTER TABLE open_calls
-  ADD CONSTRAINT open_calls_kind_check
-    CHECK (kind IN ('call', 'consultation')),
-  ADD CONSTRAINT open_calls_date_precision_check
-    CHECK (date_precision IN ('exact', 'indicative')),
-  ADD CONSTRAINT open_calls_enrichment_check
-    CHECK (enrichment IN ('none', 'source', 'auto', 'reviewed')),
-  ADD CONSTRAINT open_calls_exact_has_close
-    CHECK (date_precision <> 'exact' OR closes_at IS NOT NULL),
-  ADD CONSTRAINT open_calls_indicative_no_close
-    CHECK (date_precision <> 'indicative'
-           OR (closes_at IS NULL AND period_label IS NOT NULL)),
-  ADD CONSTRAINT open_calls_money_needs_provenance
-    CHECK (enrichment IN ('source', 'reviewed')
-           OR (budget_eur IS NULL AND aid_rate_pct IS NULL
-               AND grant_min_eur IS NULL AND grant_max_eur IS NULL)),
-  ADD CONSTRAINT open_calls_source_known
-    CHECK (source IN ('isun', 'sp2023', 'ahu', 'az', 'interreg')),
-  ADD CONSTRAINT open_calls_audience_known
-    CHECK (audience <@ ARRAY['business','farmer','municipality','ngo','individual',
-                             'school','institution','unknown']::text[]);
+SELECT ensure_constraint('open_calls', 'open_calls_kind_check',
+  'ALTER TABLE open_calls ADD CONSTRAINT open_calls_kind_check CHECK (kind IN (''call'', ''consultation''))',
+  'CHECK ((kind = ANY (ARRAY[''call''::text, ''consultation''::text])))');
+SELECT ensure_constraint('open_calls', 'open_calls_date_precision_check',
+  'ALTER TABLE open_calls ADD CONSTRAINT open_calls_date_precision_check CHECK (date_precision IN (''exact'', ''indicative''))',
+  'CHECK ((date_precision = ANY (ARRAY[''exact''::text, ''indicative''::text])))');
+SELECT ensure_constraint('open_calls', 'open_calls_enrichment_check',
+  'ALTER TABLE open_calls ADD CONSTRAINT open_calls_enrichment_check CHECK (enrichment IN (''none'', ''source'', ''auto'', ''reviewed''))',
+  'CHECK ((enrichment = ANY (ARRAY[''none''::text, ''source''::text, ''auto''::text, ''reviewed''::text])))');
+SELECT ensure_constraint('open_calls', 'open_calls_exact_has_close',
+  'ALTER TABLE open_calls ADD CONSTRAINT open_calls_exact_has_close CHECK (date_precision <> ''exact'' OR closes_at IS NOT NULL)',
+  'CHECK (((date_precision <> ''exact''::text) OR (closes_at IS NOT NULL)))');
+SELECT ensure_constraint('open_calls', 'open_calls_indicative_no_close',
+  'ALTER TABLE open_calls ADD CONSTRAINT open_calls_indicative_no_close CHECK (date_precision <> ''indicative'' OR (closes_at IS NULL AND period_label IS NOT NULL))',
+  'CHECK (((date_precision <> ''indicative''::text) OR ((closes_at IS NULL) AND (period_label IS NOT NULL))))');
+SELECT ensure_constraint('open_calls', 'open_calls_money_needs_provenance',
+  'ALTER TABLE open_calls ADD CONSTRAINT open_calls_money_needs_provenance CHECK (enrichment IN (''source'', ''reviewed'') OR (budget_eur IS NULL AND aid_rate_pct IS NULL AND grant_min_eur IS NULL AND grant_max_eur IS NULL))',
+  'CHECK (((enrichment = ANY (ARRAY[''source''::text, ''reviewed''::text])) OR ((budget_eur IS NULL) AND (aid_rate_pct IS NULL) AND (grant_min_eur IS NULL) AND (grant_max_eur IS NULL))))');
+SELECT ensure_constraint('open_calls', 'open_calls_source_known',
+  'ALTER TABLE open_calls ADD CONSTRAINT open_calls_source_known CHECK (source IN (''isun'', ''sp2023'', ''ahu'', ''az'', ''interreg''))',
+  'CHECK ((source = ANY (ARRAY[''isun''::text, ''sp2023''::text, ''ahu''::text, ''az''::text, ''interreg''::text])))');
+SELECT ensure_constraint('open_calls', 'open_calls_audience_known',
+  'ALTER TABLE open_calls ADD CONSTRAINT open_calls_audience_known CHECK (audience <@ ARRAY[''business'',''farmer'',''municipality'',''ngo'',''individual'', ''school'',''institution'',''unknown'']::text[])',
+  'CHECK ((audience <@ ARRAY[''business''::text, ''farmer''::text, ''municipality''::text, ''ngo''::text, ''individual''::text, ''school''::text, ''institution''::text, ''unknown''::text]))');
 
 -- Soonest-deadline-first is the useful order and the browse table's default sort.
 CREATE INDEX IF NOT EXISTS idx_open_calls_close ON open_calls (closes_at);

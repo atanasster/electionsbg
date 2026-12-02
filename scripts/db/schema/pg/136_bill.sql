@@ -48,10 +48,10 @@ CREATE INDEX IF NOT EXISTS idx_bill_ns ON bill (ns);
 -- and WHERE it was promulgated, never WHICH vote adopted it: final_item stays NULL (header).
 -- NULL here is „no matched promulgation", not „not adopted" — only the current assembly is
 -- reachable through the API, and stems with typos stay unmatched.
-ALTER TABLE bill ADD COLUMN IF NOT EXISTS adopted_on date;
-ALTER TABLE bill ADD COLUMN IF NOT EXISTS dv_issue text;
-ALTER TABLE bill ADD COLUMN IF NOT EXISTS dv_year smallint;
-ALTER TABLE bill ADD COLUMN IF NOT EXISTS parliament_bill_ids integer[];
+SELECT ensure_column('bill', 'adopted_on', 'ALTER TABLE bill ADD COLUMN adopted_on date');
+SELECT ensure_column('bill', 'dv_issue', 'ALTER TABLE bill ADD COLUMN dv_issue text');
+SELECT ensure_column('bill', 'dv_year', 'ALTER TABLE bill ADD COLUMN dv_year smallint');
+SELECT ensure_column('bill', 'parliament_bill_ids', 'ALTER TABLE bill ADD COLUMN parliament_bill_ids integer[]');
 
 -- 134 declares vote_item.bill_id without the constraint, because bill did not exist yet.
 -- Added here, and idempotently: exec() sends a migration as one implicit transaction, so a

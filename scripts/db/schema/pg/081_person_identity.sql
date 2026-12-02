@@ -115,8 +115,8 @@ CREATE TABLE IF NOT EXISTS person (
 );
 -- CREATE TABLE IF NOT EXISTS won't add identity_confidence to an already-built person table, so
 -- ALTER it in (S4). Idempotent.
-ALTER TABLE person ADD COLUMN IF NOT EXISTS identity_confidence text NOT NULL DEFAULT 'resolved';
-ALTER TABLE person ADD COLUMN IF NOT EXISTS fold_people_n integer;
+SELECT ensure_column('person', 'identity_confidence', 'ALTER TABLE person ADD COLUMN identity_confidence text NOT NULL DEFAULT ''resolved''');
+SELECT ensure_column('person', 'fold_people_n', 'ALTER TABLE person ADD COLUMN fold_people_n integer');
 -- Guarded on the constraint's DEFINITION, not on its existence. Both halves matter:
 --
 --   • Guarding on EXISTENCE (what this file did before 'shared_name') leaves a warm database
@@ -474,10 +474,10 @@ CREATE TABLE IF NOT EXISTS person_link_override (
 -- Self-healing for a DB created before ref-level targeting existed: add the ref columns and
 -- relax the historical NOT NULL on the fold columns (both idempotent — the resolver re-applies
 -- this file every run).
-ALTER TABLE person_link_override ADD COLUMN IF NOT EXISTS ref_a text;
-ALTER TABLE person_link_override ADD COLUMN IF NOT EXISTS ref_b text;
-ALTER TABLE person_link_override ALTER COLUMN fold_a DROP NOT NULL;
-ALTER TABLE person_link_override ALTER COLUMN fold_b DROP NOT NULL;
+SELECT ensure_column('person_link_override', 'ref_a', 'ALTER TABLE person_link_override ADD COLUMN ref_a text');
+SELECT ensure_column('person_link_override', 'ref_b', 'ALTER TABLE person_link_override ADD COLUMN ref_b text');
+SELECT ensure_column_nullability('person_link_override', 'fold_a', false);
+SELECT ensure_column_nullability('person_link_override', 'fold_b', false);
 DO $$
 BEGIN
   IF NOT EXISTS (
@@ -498,7 +498,15 @@ BEGIN
       ) NOT VALID;
   END IF;
 END $$;
-ALTER TABLE person_link_override VALIDATE CONSTRAINT person_link_override_shape;
+-- VALIDATE only while the constraint is still NOT VALID: on a validated one it re-takes a
+-- ShareUpdateExclusiveLock on every apply for nothing.
+DO $$ BEGIN
+  IF EXISTS (SELECT 1 FROM pg_constraint
+              WHERE conrelid = 'person_link_override'::regclass
+                AND conname = 'person_link_override_shape' AND NOT convalidated) THEN
+    ALTER TABLE person_link_override VALIDATE CONSTRAINT person_link_override_shape;
+  END IF;
+END $$;
 CREATE INDEX IF NOT EXISTS idx_person_link_override_folds
   ON person_link_override (fold_a, fold_b);
 CREATE INDEX IF NOT EXISTS idx_person_link_override_ref

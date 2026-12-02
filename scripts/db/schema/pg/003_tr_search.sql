@@ -62,8 +62,8 @@
 -- `CREATE TABLE IF NOT EXISTS` is a no-op on a warm database, so on its own it
 -- would silently never apply a new column — trading a loud data loss for a quiet
 -- schema drift, which is not a trade worth making. Each column is therefore also
--- listed in the RECONCILE block below the table definitions as
--- `ADD COLUMN IF NOT EXISTS`, which is what actually reaches a warm database.
+-- listed in the RECONCILE block below the table definitions as a catalog-guarded
+-- `ensure_column(…)` call, which is what actually reaches a warm database.
 -- tr_search_shape.test.ts fails when the two lists disagree, so the duplication
 -- is machine-enforced rather than remembered.
 --
@@ -145,48 +145,52 @@ CREATE TABLE IF NOT EXISTS tr_person_roles (
 --
 -- One line per column above, in the same order. See the header: the CREATEs are
 -- no-ops once the tables exist, so without these a new column would land on a
--- fresh clone and on nothing else. Keep the two lists in step —
+-- fresh clone and on nothing else. Catalog-guarded (210_ddl_guards.sql): a bare
+-- `ADD COLUMN IF NOT EXISTS` takes an AccessExclusiveLock on the table even when the
+-- column is already there, so 34 of them locked tr_companies / tr_officers /
+-- tr_person_roles on every TR load. ensure_column reads the catalog first and runs the
+-- ALTER only when the column is genuinely absent. Keep the two lists in step —
 -- tr_search_shape.test.ts is the gate, and it also checks that a column declared
 -- GENERATED above is declared GENERATED here.
 -- ───────────────────────────────────────────────────────────────────────────
 
-ALTER TABLE tr_companies ADD COLUMN IF NOT EXISTS uic            text;
-ALTER TABLE tr_companies ADD COLUMN IF NOT EXISTS name           text;
-ALTER TABLE tr_companies ADD COLUMN IF NOT EXISTS legal_form     text;
-ALTER TABLE tr_companies ADD COLUMN IF NOT EXISTS seat           text;
-ALTER TABLE tr_companies ADD COLUMN IF NOT EXISTS subject_of_activity text;
-ALTER TABLE tr_companies ADD COLUMN IF NOT EXISTS status         text;
-ALTER TABLE tr_companies ADD COLUMN IF NOT EXISTS funds_amount   numeric;
-ALTER TABLE tr_companies ADD COLUMN IF NOT EXISTS funds_currency text;
-ALTER TABLE tr_companies ADD COLUMN IF NOT EXISTS last_updated   timestamptz;
-ALTER TABLE tr_companies ADD COLUMN IF NOT EXISTS name_fold      text GENERATED ALWAYS AS (translit_bg_latin(name)) STORED;
-ALTER TABLE tr_companies ADD COLUMN IF NOT EXISTS entity_class   text GENERATED ALWAYS AS (tr_entity_class(legal_form)) STORED;
-ALTER TABLE tr_companies ADD COLUMN IF NOT EXISTS ngo_type       text GENERATED ALWAYS AS (tr_ngo_type(name, legal_form)) STORED;
+SELECT ensure_column('tr_companies', 'uic',            'ALTER TABLE tr_companies ADD COLUMN uic text');
+SELECT ensure_column('tr_companies', 'name',           'ALTER TABLE tr_companies ADD COLUMN name text');
+SELECT ensure_column('tr_companies', 'legal_form',     'ALTER TABLE tr_companies ADD COLUMN legal_form text');
+SELECT ensure_column('tr_companies', 'seat',           'ALTER TABLE tr_companies ADD COLUMN seat text');
+SELECT ensure_column('tr_companies', 'subject_of_activity', 'ALTER TABLE tr_companies ADD COLUMN subject_of_activity text');
+SELECT ensure_column('tr_companies', 'status',         'ALTER TABLE tr_companies ADD COLUMN status text');
+SELECT ensure_column('tr_companies', 'funds_amount',   'ALTER TABLE tr_companies ADD COLUMN funds_amount numeric');
+SELECT ensure_column('tr_companies', 'funds_currency', 'ALTER TABLE tr_companies ADD COLUMN funds_currency text');
+SELECT ensure_column('tr_companies', 'last_updated',   'ALTER TABLE tr_companies ADD COLUMN last_updated timestamptz');
+SELECT ensure_column('tr_companies', 'name_fold',      'ALTER TABLE tr_companies ADD COLUMN name_fold text GENERATED ALWAYS AS (translit_bg_latin(name)) STORED');
+SELECT ensure_column('tr_companies', 'entity_class',   'ALTER TABLE tr_companies ADD COLUMN entity_class text GENERATED ALWAYS AS (tr_entity_class(legal_form)) STORED');
+SELECT ensure_column('tr_companies', 'ngo_type',       'ALTER TABLE tr_companies ADD COLUMN ngo_type text GENERATED ALWAYS AS (tr_ngo_type(name, legal_form)) STORED');
 
-ALTER TABLE ngo_details ADD COLUMN IF NOT EXISTS uic             text;
-ALTER TABLE ngo_details ADD COLUMN IF NOT EXISTS public_benefit  boolean;
-ALTER TABLE ngo_details ADD COLUMN IF NOT EXISTS private_benefit boolean;
-ALTER TABLE ngo_details ADD COLUMN IF NOT EXISTS objectives      text;
-ALTER TABLE ngo_details ADD COLUMN IF NOT EXISTS means           text;
+SELECT ensure_column('ngo_details', 'uic',             'ALTER TABLE ngo_details ADD COLUMN uic text');
+SELECT ensure_column('ngo_details', 'public_benefit',  'ALTER TABLE ngo_details ADD COLUMN public_benefit boolean');
+SELECT ensure_column('ngo_details', 'private_benefit', 'ALTER TABLE ngo_details ADD COLUMN private_benefit boolean');
+SELECT ensure_column('ngo_details', 'objectives',      'ALTER TABLE ngo_details ADD COLUMN objectives text');
+SELECT ensure_column('ngo_details', 'means',           'ALTER TABLE ngo_details ADD COLUMN means text');
 
-ALTER TABLE tr_officers ADD COLUMN IF NOT EXISTS uic        text;
-ALTER TABLE tr_officers ADD COLUMN IF NOT EXISTS name       text;
-ALTER TABLE tr_officers ADD COLUMN IF NOT EXISTS roles      text;
-ALTER TABLE tr_officers ADD COLUMN IF NOT EXISTS active     integer;
-ALTER TABLE tr_officers ADD COLUMN IF NOT EXISTS changed_at timestamptz;
-ALTER TABLE tr_officers ADD COLUMN IF NOT EXISTS name_fold  text GENERATED ALWAYS AS (translit_bg_latin(name)) STORED;
+SELECT ensure_column('tr_officers', 'uic',        'ALTER TABLE tr_officers ADD COLUMN uic text');
+SELECT ensure_column('tr_officers', 'name',       'ALTER TABLE tr_officers ADD COLUMN name text');
+SELECT ensure_column('tr_officers', 'roles',      'ALTER TABLE tr_officers ADD COLUMN roles text');
+SELECT ensure_column('tr_officers', 'active',     'ALTER TABLE tr_officers ADD COLUMN active integer');
+SELECT ensure_column('tr_officers', 'changed_at', 'ALTER TABLE tr_officers ADD COLUMN changed_at timestamptz');
+SELECT ensure_column('tr_officers', 'name_fold',  'ALTER TABLE tr_officers ADD COLUMN name_fold text GENERATED ALWAYS AS (translit_bg_latin(name)) STORED');
 
-ALTER TABLE tr_person_roles ADD COLUMN IF NOT EXISTS uic            text;
-ALTER TABLE tr_person_roles ADD COLUMN IF NOT EXISTS name           text;
-ALTER TABLE tr_person_roles ADD COLUMN IF NOT EXISTS role           text;
-ALTER TABLE tr_person_roles ADD COLUMN IF NOT EXISTS country        text;
-ALTER TABLE tr_person_roles ADD COLUMN IF NOT EXISTS share          numeric;
-ALTER TABLE tr_person_roles ADD COLUMN IF NOT EXISTS share_amount   numeric;
-ALTER TABLE tr_person_roles ADD COLUMN IF NOT EXISTS share_currency text;
-ALTER TABLE tr_person_roles ADD COLUMN IF NOT EXISTS added_at       timestamptz;
-ALTER TABLE tr_person_roles ADD COLUMN IF NOT EXISTS erased_at      timestamptz;
-ALTER TABLE tr_person_roles ADD COLUMN IF NOT EXISTS position_label text;
-ALTER TABLE tr_person_roles ADD COLUMN IF NOT EXISTS name_fold      text GENERATED ALWAYS AS (translit_bg_latin(name)) STORED;
+SELECT ensure_column('tr_person_roles', 'uic',            'ALTER TABLE tr_person_roles ADD COLUMN uic text');
+SELECT ensure_column('tr_person_roles', 'name',           'ALTER TABLE tr_person_roles ADD COLUMN name text');
+SELECT ensure_column('tr_person_roles', 'role',           'ALTER TABLE tr_person_roles ADD COLUMN role text');
+SELECT ensure_column('tr_person_roles', 'country',        'ALTER TABLE tr_person_roles ADD COLUMN country text');
+SELECT ensure_column('tr_person_roles', 'share',          'ALTER TABLE tr_person_roles ADD COLUMN share numeric');
+SELECT ensure_column('tr_person_roles', 'share_amount',   'ALTER TABLE tr_person_roles ADD COLUMN share_amount numeric');
+SELECT ensure_column('tr_person_roles', 'share_currency', 'ALTER TABLE tr_person_roles ADD COLUMN share_currency text');
+SELECT ensure_column('tr_person_roles', 'added_at',       'ALTER TABLE tr_person_roles ADD COLUMN added_at timestamptz');
+SELECT ensure_column('tr_person_roles', 'erased_at',      'ALTER TABLE tr_person_roles ADD COLUMN erased_at timestamptz');
+SELECT ensure_column('tr_person_roles', 'position_label', 'ALTER TABLE tr_person_roles ADD COLUMN position_label text');
+SELECT ensure_column('tr_person_roles', 'name_fold',      'ALTER TABLE tr_person_roles ADD COLUMN name_fold text GENERATED ALWAYS AS (translit_bg_latin(name)) STORED');
 
 -- ───────────────────────────────────────────────────────────────────────────
 -- OWNERSHIP SHARE — the ONE definition of what percentage of a company a

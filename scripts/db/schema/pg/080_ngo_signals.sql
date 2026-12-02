@@ -90,9 +90,9 @@ CREATE TABLE IF NOT EXISTS official_roster (
   sitting boolean
 );
 -- Older databases predate the columns; the loader writes them on every run.
-ALTER TABLE official_roster ADD COLUMN IF NOT EXISTS obshtina text;
-ALTER TABLE official_roster ADD COLUMN IF NOT EXISTS district text;
-ALTER TABLE official_roster ADD COLUMN IF NOT EXISTS sitting boolean;
+SELECT ensure_column('official_roster', 'obshtina', 'ALTER TABLE official_roster ADD COLUMN obshtina text');
+SELECT ensure_column('official_roster', 'district', 'ALTER TABLE official_roster ADD COLUMN district text');
+SELECT ensure_column('official_roster', 'sitting', 'ALTER TABLE official_roster ADD COLUMN sitting boolean');
 CREATE INDEX IF NOT EXISTS idx_official_roster_fold
   ON official_roster (translit_bg_latin(name));
 
@@ -120,7 +120,7 @@ CREATE TABLE IF NOT EXISTS ngo_board_links (
 );
 -- Backfill the column on an already-created table (IF NOT EXISTS above is a no-op
 -- when the table predates this column).
-ALTER TABLE ngo_board_links ADD COLUMN IF NOT EXISTS position text;
+SELECT ensure_column('ngo_board_links', 'position', 'ALTER TABLE ngo_board_links ADD COLUMN position text');
 CREATE INDEX IF NOT EXISTS idx_ngo_board_links_eik ON ngo_board_links (eik);
 
 -- Rebuild the whole table from the current officers + rosters. TRUNCATE+INSERT so

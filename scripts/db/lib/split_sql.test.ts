@@ -95,7 +95,8 @@ describe("the real file execEach is pointed at", () => {
 
   test("splits into individually-idempotent index DDL", () => {
     const stmts = splitSqlStatements(sql);
-    assert.ok(stmts.length >= 8, `expected ≥8 statements, got ${stmts.length}`);
+    // Four ensure_index rebuilds + one plain CREATE INDEX.
+    assert.ok(stmts.length >= 5, `expected ≥5 statements, got ${stmts.length}`);
     for (const s of stmts) {
       const head = s
         .replace(/\/\*[\s\S]*?\*\//g, "")
@@ -103,7 +104,7 @@ describe("the real file execEach is pointed at", () => {
         .trim();
       assert.match(
         head,
-        /^(DROP INDEX IF EXISTS|CREATE INDEX IF NOT EXISTS|ANALYZE|SET|COMMENT)/i,
+        /^(SELECT ensure_index\(|DROP INDEX IF EXISTS|CREATE INDEX IF NOT EXISTS|ANALYZE|SET|COMMENT)/i,
         `statement is not idempotent DDL — per-statement execution would not be safe:\n${head.slice(0, 120)}`,
       );
     }

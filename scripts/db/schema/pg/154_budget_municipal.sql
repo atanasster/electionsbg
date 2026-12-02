@@ -174,45 +174,41 @@ COMMENT ON TABLE budget_muni_execution IS
 -- `CREATE TABLE IF NOT EXISTS` is a no-op once the table exists, so every
 -- nullable column above is repeated here or a new one reaches a fresh clone and
 -- nothing else (003's lesson). A TYPE change still needs a hand-written ALTER.
-ALTER TABLE budget_muni_transfer
-  ADD COLUMN IF NOT EXISTS ekatte              text,
-  ADD COLUMN IF NOT EXISTS name_bg             text,
-  ADD COLUMN IF NOT EXISTS delegated_eur       double precision,
-  ADD COLUMN IF NOT EXISTS equalization_eur    double precision,
-  ADD COLUMN IF NOT EXISTS capital_eur         double precision,
-  ADD COLUMN IF NOT EXISTS winter_eur          double precision,
-  ADD COLUMN IF NOT EXISTS other_targeted_eur  double precision,
-  ADD COLUMN IF NOT EXISTS total_eur           double precision,
-  ADD COLUMN IF NOT EXISTS source_denomination text;
+SELECT ensure_column('budget_muni_transfer', 'ekatte', 'ALTER TABLE budget_muni_transfer ADD COLUMN ekatte text');
+SELECT ensure_column('budget_muni_transfer', 'name_bg', 'ALTER TABLE budget_muni_transfer ADD COLUMN name_bg text');
+SELECT ensure_column('budget_muni_transfer', 'delegated_eur', 'ALTER TABLE budget_muni_transfer ADD COLUMN delegated_eur double precision');
+SELECT ensure_column('budget_muni_transfer', 'equalization_eur', 'ALTER TABLE budget_muni_transfer ADD COLUMN equalization_eur double precision');
+SELECT ensure_column('budget_muni_transfer', 'capital_eur', 'ALTER TABLE budget_muni_transfer ADD COLUMN capital_eur double precision');
+SELECT ensure_column('budget_muni_transfer', 'winter_eur', 'ALTER TABLE budget_muni_transfer ADD COLUMN winter_eur double precision');
+SELECT ensure_column('budget_muni_transfer', 'other_targeted_eur', 'ALTER TABLE budget_muni_transfer ADD COLUMN other_targeted_eur double precision');
+SELECT ensure_column('budget_muni_transfer', 'total_eur', 'ALTER TABLE budget_muni_transfer ADD COLUMN total_eur double precision');
+SELECT ensure_column('budget_muni_transfer', 'source_denomination', 'ALTER TABLE budget_muni_transfer ADD COLUMN source_denomination text');
 
-ALTER TABLE budget_muni_ipop_project
-  ADD COLUMN IF NOT EXISTS stalled       boolean NOT NULL DEFAULT false,
-  ADD COLUMN IF NOT EXISTS description   text,
-  ADD COLUMN IF NOT EXISTS agreement_eur double precision,
-  ADD COLUMN IF NOT EXISTS submitted_eur double precision,
-  ADD COLUMN IF NOT EXISTS awaiting_eur  double precision,
-  ADD COLUMN IF NOT EXISTS paid_eur      double precision,
-  ADD COLUMN IF NOT EXISTS mrrb_paid_eur double precision,
-  ADD COLUMN IF NOT EXISTS bbr_paid_eur  double precision,
-  ADD COLUMN IF NOT EXISTS paid_pct      double precision;
+SELECT ensure_column('budget_muni_ipop_project', 'stalled', 'ALTER TABLE budget_muni_ipop_project ADD COLUMN stalled boolean NOT NULL DEFAULT false');
+SELECT ensure_column('budget_muni_ipop_project', 'description', 'ALTER TABLE budget_muni_ipop_project ADD COLUMN description text');
+SELECT ensure_column('budget_muni_ipop_project', 'agreement_eur', 'ALTER TABLE budget_muni_ipop_project ADD COLUMN agreement_eur double precision');
+SELECT ensure_column('budget_muni_ipop_project', 'submitted_eur', 'ALTER TABLE budget_muni_ipop_project ADD COLUMN submitted_eur double precision');
+SELECT ensure_column('budget_muni_ipop_project', 'awaiting_eur', 'ALTER TABLE budget_muni_ipop_project ADD COLUMN awaiting_eur double precision');
+SELECT ensure_column('budget_muni_ipop_project', 'paid_eur', 'ALTER TABLE budget_muni_ipop_project ADD COLUMN paid_eur double precision');
+SELECT ensure_column('budget_muni_ipop_project', 'mrrb_paid_eur', 'ALTER TABLE budget_muni_ipop_project ADD COLUMN mrrb_paid_eur double precision');
+SELECT ensure_column('budget_muni_ipop_project', 'bbr_paid_eur', 'ALTER TABLE budget_muni_ipop_project ADD COLUMN bbr_paid_eur double precision');
+SELECT ensure_column('budget_muni_ipop_project', 'paid_pct', 'ALTER TABLE budget_muni_ipop_project ADD COLUMN paid_pct double precision');
 
-ALTER TABLE budget_muni_capital_project
-  ADD COLUMN IF NOT EXISTS name_bg             text,
-  ADD COLUMN IF NOT EXISTS settlement          text,
-  ADD COLUMN IF NOT EXISTS state_subsidy_eur   double precision,
-  ADD COLUMN IF NOT EXISTS own_funds_eur       double precision,
-  ADD COLUMN IF NOT EXISTS debt_eur            double precision,
-  ADD COLUMN IF NOT EXISTS eu_funds_eur        double precision,
-  ADD COLUMN IF NOT EXISTS other_eur           double precision,
-  ADD COLUMN IF NOT EXISTS carry_over_eur      double precision,
-  ADD COLUMN IF NOT EXISTS total_eur           double precision,
-  ADD COLUMN IF NOT EXISTS source_denomination text;
+SELECT ensure_column('budget_muni_capital_project', 'name_bg', 'ALTER TABLE budget_muni_capital_project ADD COLUMN name_bg text');
+SELECT ensure_column('budget_muni_capital_project', 'settlement', 'ALTER TABLE budget_muni_capital_project ADD COLUMN settlement text');
+SELECT ensure_column('budget_muni_capital_project', 'state_subsidy_eur', 'ALTER TABLE budget_muni_capital_project ADD COLUMN state_subsidy_eur double precision');
+SELECT ensure_column('budget_muni_capital_project', 'own_funds_eur', 'ALTER TABLE budget_muni_capital_project ADD COLUMN own_funds_eur double precision');
+SELECT ensure_column('budget_muni_capital_project', 'debt_eur', 'ALTER TABLE budget_muni_capital_project ADD COLUMN debt_eur double precision');
+SELECT ensure_column('budget_muni_capital_project', 'eu_funds_eur', 'ALTER TABLE budget_muni_capital_project ADD COLUMN eu_funds_eur double precision');
+SELECT ensure_column('budget_muni_capital_project', 'other_eur', 'ALTER TABLE budget_muni_capital_project ADD COLUMN other_eur double precision');
+SELECT ensure_column('budget_muni_capital_project', 'carry_over_eur', 'ALTER TABLE budget_muni_capital_project ADD COLUMN carry_over_eur double precision');
+SELECT ensure_column('budget_muni_capital_project', 'total_eur', 'ALTER TABLE budget_muni_capital_project ADD COLUMN total_eur double precision');
+SELECT ensure_column('budget_muni_capital_project', 'source_denomination', 'ALTER TABLE budget_muni_capital_project ADD COLUMN source_denomination text');
 
-ALTER TABLE budget_muni_execution
-  ADD COLUMN IF NOT EXISTS name_bg             text,
-  ADD COLUMN IF NOT EXISTS planned_eur         double precision,
-  ADD COLUMN IF NOT EXISTS executed_eur        double precision,
-  ADD COLUMN IF NOT EXISTS source_denomination text;
+SELECT ensure_column('budget_muni_execution', 'name_bg', 'ALTER TABLE budget_muni_execution ADD COLUMN name_bg text');
+SELECT ensure_column('budget_muni_execution', 'planned_eur', 'ALTER TABLE budget_muni_execution ADD COLUMN planned_eur double precision');
+SELECT ensure_column('budget_muni_execution', 'executed_eur', 'ALTER TABLE budget_muni_execution ADD COLUMN executed_eur double precision');
+SELECT ensure_column('budget_muni_execution', 'source_denomination', 'ALTER TABLE budget_muni_execution ADD COLUMN source_denomination text');
 
 DO $$ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'budget_muni_execution_kind') THEN

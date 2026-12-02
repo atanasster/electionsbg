@@ -131,9 +131,9 @@ CREATE TABLE IF NOT EXISTS contract_risk_cache (
   fired_mask     int  NOT NULL
 );
 -- Migrating from the jsonb shape: drop the old column if an earlier apply made it.
-ALTER TABLE contract_risk_cache DROP COLUMN IF EXISTS components;
-ALTER TABLE contract_risk_cache ADD COLUMN IF NOT EXISTS available_mask int NOT NULL DEFAULT 0;
-ALTER TABLE contract_risk_cache ADD COLUMN IF NOT EXISTS fired_mask     int NOT NULL DEFAULT 0;
+SELECT drop_column_if_present('contract_risk_cache', 'components');
+SELECT ensure_column('contract_risk_cache', 'available_mask', 'ALTER TABLE contract_risk_cache ADD COLUMN available_mask int NOT NULL DEFAULT 0');
+SELECT ensure_column('contract_risk_cache', 'fired_mask', 'ALTER TABLE contract_risk_cache ADD COLUMN fired_mask int NOT NULL DEFAULT 0');
 
 -- Decode a mask to the check names, so SQL consumers and ad-hoc queries do not
 -- each hard-code the bit order above.

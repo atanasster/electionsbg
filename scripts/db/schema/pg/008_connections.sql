@@ -28,8 +28,7 @@ CREATE TABLE IF NOT EXISTS company_politicians (
   relations  jsonb NOT NULL DEFAULT '[]'::jsonb
 );
 -- Upgrade path for DBs created before the relations column existed.
-ALTER TABLE company_politicians
-  ADD COLUMN IF NOT EXISTS relations jsonb NOT NULL DEFAULT '[]'::jsonb;
+SELECT ensure_column('company_politicians', 'relations', 'ALTER TABLE company_politicians ADD COLUMN relations jsonb NOT NULL DEFAULT ''[]''::jsonb');
 
 -- ⚠️ THE REAL IDENTITY, beside the URL string. `ref` is an app ROUTE, and five sites in
 -- load_graph_pg.ts plus 112's `ref LIKE '/candidate/mp-%'` recover a person from it by regex —
@@ -44,8 +43,7 @@ ALTER TABLE company_politicians
 -- NULLABLE because a database whose company_politicians predates this column has no way to
 -- fill it until the next db:load:tr:pg. A consumer must therefore treat NULL as „not resolved
 -- here", never as „no such person" — the same rule person_id carries everywhere else.
-ALTER TABLE company_politicians
-  ADD COLUMN IF NOT EXISTS person_id bigint;
+SELECT ensure_column('company_politicians', 'person_id', 'ALTER TABLE company_politicians ADD COLUMN person_id bigint');
 CREATE INDEX IF NOT EXISTS idx_company_politicians_person
   ON company_politicians (person_id) WHERE person_id IS NOT NULL;
 

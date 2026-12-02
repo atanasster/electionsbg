@@ -148,6 +148,41 @@ test.skipIf(skipDb)(
 );
 
 test.skipIf(skipDb)(
+  "ensure_index rebuilds a changed definition and leaves a matching one alone",
+  async () => {
+    await exec("SELECT 1");
+    await inTx(async (q) => {
+      await q("CREATE INDEX g_ix ON _g (a)");
+      const def = async () =>
+        String((await q(`SELECT pg_get_indexdef('g_ix'::regclass) AS d`))[0].d);
+      const was = await def();
+      const [same] = await q(
+        `SELECT ensure_index('g_ix', 'CREATE INDEX g_ix ON _g (a)', '${was}') AS ran`,
+      );
+      assert.equal(same.ran, false);
+      const want = was.replace("(a)", "(b)");
+      const [changed] = await q(
+        `SELECT ensure_index('g_ix', 'CREATE INDEX g_ix ON _g (b)', '${want}') AS ran`,
+      );
+      assert.equal(changed.ran, true);
+      assert.equal(await def(), want);
+      // Built under a temporary name and renamed into place: nothing left behind.
+      const [left] = await q(`SELECT to_regclass('g_ix__next') AS r`);
+      assert.equal(left.r, null);
+    });
+    // p_expect must be pg_get_indexdef's rendering (schema-qualified, `USING btree`).
+    await assert.rejects(
+      inTx(async (q) =>
+        q(
+          `SELECT ensure_index('g_ix', 'CREATE INDEX g_ix ON _g (a)', 'CREATE INDEX g_ix ON _g (a)')`,
+        ),
+      ),
+      /ensure_index/,
+    );
+  },
+);
+
+test.skipIf(skipDb)(
   "arguments the engine spells differently raise instead of re-running",
   async () => {
     await exec("SELECT 1");

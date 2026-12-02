@@ -67,15 +67,15 @@ CREATE TABLE IF NOT EXISTS ds_announcement (
 
 -- Warm databases: the two counts were NOT NULL (a no-document decision stored 0,
 -- i.e. „announced nobody"). CREATE TABLE IF NOT EXISTS cannot relax them.
-ALTER TABLE ds_decision ALTER COLUMN deceased DROP NOT NULL;
-ALTER TABLE ds_decision ALTER COLUMN deceased DROP DEFAULT;
-ALTER TABLE ds_decision ALTER COLUMN person_count DROP NOT NULL;
+SELECT ensure_column_nullability('ds_decision', 'deceased', false);
+SELECT drop_column_default_if_present('ds_decision', 'deceased');
+SELECT ensure_column_nullability('ds_decision', 'person_count', false);
 UPDATE ds_decision SET deceased = NULL, person_count = NULL
  WHERE NOT has_document AND (deceased IS NOT NULL OR person_count IS NOT NULL);
 -- A decision's counts are known exactly when its document is.
-ALTER TABLE ds_decision DROP CONSTRAINT IF EXISTS ds_decision_counts_need_document;
-ALTER TABLE ds_decision ADD CONSTRAINT ds_decision_counts_need_document
-  CHECK (has_document = (person_count IS NOT NULL AND deceased IS NOT NULL));
+SELECT ensure_constraint('ds_decision', 'ds_decision_counts_need_document',
+  'ALTER TABLE ds_decision ADD CONSTRAINT ds_decision_counts_need_document CHECK (has_document = (person_count IS NOT NULL AND deceased IS NOT NULL))',
+  'CHECK ((has_document = ((person_count IS NOT NULL) AND (deceased IS NOT NULL))))');
 
 COMMENT ON TABLE ds_announcement IS
   'A person the Комисия по досиетата ANNOUNCED in a decision. Established affiliation '

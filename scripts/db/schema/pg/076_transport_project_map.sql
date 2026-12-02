@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS transport_project_link (
   PRIMARY KEY (key, a_town, b_town)
 );
 -- Warm databases predate the column (CREATE TABLE IF NOT EXISTS is a no-op there).
-ALTER TABLE transport_project_link ADD COLUMN IF NOT EXISTS scope text;
+SELECT ensure_column('transport_project_link', 'scope', 'ALTER TABLE transport_project_link ADD COLUMN scope text');
 CREATE INDEX IF NOT EXISTS idx_transport_project_link_key ON transport_project_link (key);
 DO $$ BEGIN
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'app_readonly') THEN

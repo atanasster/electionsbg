@@ -41,28 +41,27 @@
 -- These three come from the document and from nowhere else: the register's index carries no
 -- declaration type, and its directory (`register_dir`) is not one — the ИВСС files some
 -- ANNUAL declarations into the `-1` „change" directory.
-ALTER TABLE magistrate_filing
-  -- annual | entry | exit | post-exit | interests | unknown.
-  -- ⚠️ `unknown` IS AN ANSWER — 34.6% of sampled filings state no kind at all (older forms
-  -- whose marker row the ИВСС does not print). It must never be rounded to `annual`: doing
-  -- so reads an entry filing's whole-estate snapshot as one year's acquisitions.
-  ADD COLUMN IF NOT EXISTS kind text,
-  -- The calendar year the filing COVERS. NULL where the form leaves it blank, which is the
-  -- document's own answer on 38.9% of filings — entry/exit filings are anchored to a DATE by
-  -- design, and plenty of annuals simply are not filled in. Nothing may substitute
-  -- `magistrate_filing.year`, which is the year the filing was LODGED and differs by one on
-  -- every annual.
-  ADD COLUMN IF NOT EXISTS period_year int,
-  -- „3.0" for the current form, NULL for pre-v3.0. Decides whether the tables were readable:
-  -- the older form has the SAME twelve columns in a DIFFERENT ORDER, so the parser refuses it
-  -- rather than publishing every value under the wrong heading.
-  ADD COLUMN IF NOT EXISTS form_version text,
-  -- Why a table could not be read, when it could not — `form-version`, `no-header`,
-  -- `column-count`. A refusal is a FACT about the document and is stored, so a surface can
-  -- say „not readable" instead of „nothing declared". Those are different claims about a
-  -- named judge and only one of them is true.
-  ADD COLUMN IF NOT EXISTS table1_refused text,
-  ADD COLUMN IF NOT EXISTS table2_refused text;
+-- annual | entry | exit | post-exit | interests | unknown.
+-- ⚠️ `unknown` IS AN ANSWER — 34.6% of sampled filings state no kind at all (older forms
+-- whose marker row the ИВСС does not print). It must never be rounded to `annual`: doing
+-- so reads an entry filing's whole-estate snapshot as one year's acquisitions.
+SELECT ensure_column('magistrate_filing', 'kind', 'ALTER TABLE magistrate_filing ADD COLUMN kind text');
+-- The calendar year the filing COVERS. NULL where the form leaves it blank, which is the
+-- document's own answer on 38.9% of filings — entry/exit filings are anchored to a DATE by
+-- design, and plenty of annuals simply are not filled in. Nothing may substitute
+-- `magistrate_filing.year`, which is the year the filing was LODGED and differs by one on
+-- every annual.
+SELECT ensure_column('magistrate_filing', 'period_year', 'ALTER TABLE magistrate_filing ADD COLUMN period_year int');
+-- „3.0" for the current form, NULL for pre-v3.0. Decides whether the tables were readable:
+-- the older form has the SAME twelve columns in a DIFFERENT ORDER, so the parser refuses it
+-- rather than publishing every value under the wrong heading.
+SELECT ensure_column('magistrate_filing', 'form_version', 'ALTER TABLE magistrate_filing ADD COLUMN form_version text');
+-- Why a table could not be read, when it could not — `form-version`, `no-header`,
+-- `column-count`. A refusal is a FACT about the document and is stored, so a surface can
+-- say „not readable" instead of „nothing declared". Those are different claims about a
+-- named judge and only one of them is true.
+SELECT ensure_column('magistrate_filing', 'table1_refused', 'ALTER TABLE magistrate_filing ADD COLUMN table1_refused text');
+SELECT ensure_column('magistrate_filing', 'table2_refused', 'ALTER TABLE magistrate_filing ADD COLUMN table2_refused text');
 
 CREATE TABLE IF NOT EXISTS magistrate_filing_asset (
   -- The filing this row was parsed from. Keyed on the register's own URL, the same key
@@ -132,9 +131,7 @@ CREATE TABLE IF NOT EXISTS magistrate_filing_asset (
 -- the Сметна палата corpus. Any future surface that AGGREGATES these prices (a total, a
 -- ranking, an average) must exclude or flag pre-1999 acquisitions first; rendering a single
 -- row as the document wrote it is honest, summing it is not.
-ALTER TABLE magistrate_filing_asset
-  ADD COLUMN IF NOT EXISTS price_currency text
-    CHECK (price_currency IN ('BGN', 'EUR'));
+SELECT ensure_column('magistrate_filing_asset', 'price_currency', 'ALTER TABLE magistrate_filing_asset ADD COLUMN price_currency text CHECK (price_currency IN (''BGN'', ''EUR''))');
 CREATE INDEX IF NOT EXISTS idx_mfa_magistrate
   ON magistrate_filing_asset (magistrate_name, table_num);
 

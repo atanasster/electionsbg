@@ -47,8 +47,8 @@ CREATE TABLE IF NOT EXISTS company_founded (
 -- Repeated below as ALTERs so re-applying 033 over a table created before the
 -- columns existed is still a no-op (these files are idempotent full re-applies,
 -- not a sequential migration chain).
-ALTER TABLE company_founded ADD COLUMN IF NOT EXISTS http_status int;
-ALTER TABLE company_founded ADD COLUMN IF NOT EXISTS attempts    int;
+SELECT ensure_column('company_founded', 'http_status', 'ALTER TABLE company_founded ADD COLUMN http_status int');
+SELECT ensure_column('company_founded', 'attempts', 'ALTER TABLE company_founded ADD COLUMN attempts int');
 DO $$ BEGIN
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'app_readonly') THEN
     GRANT SELECT ON company_founded TO app_readonly;

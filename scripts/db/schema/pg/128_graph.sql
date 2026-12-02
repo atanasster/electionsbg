@@ -64,8 +64,8 @@ CREATE TABLE IF NOT EXISTS graph_company_node (
 );
 -- Additive columns for DBs whose graph_company_node predates them (the table is TRUNCATEd, not dropped,
 -- by the loader, so CREATE TABLE IF NOT EXISTS alone would not add them). Idempotent.
-ALTER TABLE graph_company_node ADD COLUMN IF NOT EXISTS public_officer_count int NOT NULL DEFAULT 0;
-ALTER TABLE graph_company_node ADD COLUMN IF NOT EXISTS coowner_count        int NOT NULL DEFAULT 0;
+SELECT ensure_column('graph_company_node', 'public_officer_count', 'ALTER TABLE graph_company_node ADD COLUMN public_officer_count int NOT NULL DEFAULT 0');
+SELECT ensure_column('graph_company_node', 'coowner_count', 'ALTER TABLE graph_company_node ADD COLUMN coowner_count int NOT NULL DEFAULT 0');
 CREATE INDEX IF NOT EXISTS idx_graph_company_money
   ON graph_company_node (public_money_eur DESC NULLS LAST, eik);
 
@@ -101,8 +101,8 @@ CREATE TABLE IF NOT EXISTS graph_person_node (
   party_color         text
 );
 -- Additive columns for DBs whose graph_person_node predates them (TRUNCATEd, not dropped). Idempotent.
-ALTER TABLE graph_person_node ADD COLUMN IF NOT EXISTS party       text;
-ALTER TABLE graph_person_node ADD COLUMN IF NOT EXISTS party_color text;
+SELECT ensure_column('graph_person_node', 'party', 'ALTER TABLE graph_person_node ADD COLUMN party text');
+SELECT ensure_column('graph_person_node', 'party_color', 'ALTER TABLE graph_person_node ADD COLUMN party_color text');
 CREATE INDEX IF NOT EXISTS idx_graph_person_slug ON graph_person_node (slug);
 -- The global down-sample ranks by money then degree; index the composite.
 CREATE INDEX IF NOT EXISTS idx_graph_person_rank

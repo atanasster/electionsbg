@@ -168,20 +168,19 @@ COMMENT ON COLUMN municipal_fiscal.in_recovery_procedure IS
 -- reaches a fresh clone and nothing else — the quiet schema drift that trades
 -- a loud failure for an invisible one. Keep the two lists in step; a TYPE
 -- change still needs a hand-written ALTER (142 has a worked example).
-ALTER TABLE municipal_fiscal
-  ADD COLUMN IF NOT EXISTS own_revenue_avg3y_eur       double precision,
-  ADD COLUMN IF NOT EXISTS currency                    text,
-  ADD COLUMN IF NOT EXISTS ind_revenue_share_pct       double precision,
-  ADD COLUMN IF NOT EXISTS ind_local_coverage_pct      double precision,
-  ADD COLUMN IF NOT EXISTS ind_balance_share_pct       double precision,
-  ADD COLUMN IF NOT EXISTS ind_debt_to_own_revenue_pct double precision,
-  ADD COLUMN IF NOT EXISTS ind_debt_per_capita         double precision,
-  ADD COLUMN IF NOT EXISTS ind_arrears_to_own_rev_pct  double precision,
-  ADD COLUMN IF NOT EXISTS ind_population_per_employee double precision,
-  ADD COLUMN IF NOT EXISTS ind_wage_share_pct          double precision,
-  ADD COLUMN IF NOT EXISTS ind_capital_share_pct       double precision,
-  ADD COLUMN IF NOT EXISTS criteria_evaluable          smallint[],
-  ADD COLUMN IF NOT EXISTS suppressed_fields           text[];
+SELECT ensure_column('municipal_fiscal', 'own_revenue_avg3y_eur', 'ALTER TABLE municipal_fiscal ADD COLUMN own_revenue_avg3y_eur double precision');
+SELECT ensure_column('municipal_fiscal', 'currency', 'ALTER TABLE municipal_fiscal ADD COLUMN currency text');
+SELECT ensure_column('municipal_fiscal', 'ind_revenue_share_pct', 'ALTER TABLE municipal_fiscal ADD COLUMN ind_revenue_share_pct double precision');
+SELECT ensure_column('municipal_fiscal', 'ind_local_coverage_pct', 'ALTER TABLE municipal_fiscal ADD COLUMN ind_local_coverage_pct double precision');
+SELECT ensure_column('municipal_fiscal', 'ind_balance_share_pct', 'ALTER TABLE municipal_fiscal ADD COLUMN ind_balance_share_pct double precision');
+SELECT ensure_column('municipal_fiscal', 'ind_debt_to_own_revenue_pct', 'ALTER TABLE municipal_fiscal ADD COLUMN ind_debt_to_own_revenue_pct double precision');
+SELECT ensure_column('municipal_fiscal', 'ind_debt_per_capita', 'ALTER TABLE municipal_fiscal ADD COLUMN ind_debt_per_capita double precision');
+SELECT ensure_column('municipal_fiscal', 'ind_arrears_to_own_rev_pct', 'ALTER TABLE municipal_fiscal ADD COLUMN ind_arrears_to_own_rev_pct double precision');
+SELECT ensure_column('municipal_fiscal', 'ind_population_per_employee', 'ALTER TABLE municipal_fiscal ADD COLUMN ind_population_per_employee double precision');
+SELECT ensure_column('municipal_fiscal', 'ind_wage_share_pct', 'ALTER TABLE municipal_fiscal ADD COLUMN ind_wage_share_pct double precision');
+SELECT ensure_column('municipal_fiscal', 'ind_capital_share_pct', 'ALTER TABLE municipal_fiscal ADD COLUMN ind_capital_share_pct double precision');
+SELECT ensure_column('municipal_fiscal', 'criteria_evaluable', 'ALTER TABLE municipal_fiscal ADD COLUMN criteria_evaluable smallint[]');
+SELECT ensure_column('municipal_fiscal', 'suppressed_fields', 'ALTER TABLE municipal_fiscal ADD COLUMN suppressed_fields text[]');
 
 -- The constraints are added separately: ADD CONSTRAINT has no IF NOT EXISTS,
 -- so each is guarded on pg_constraint rather than making a re-apply fail.

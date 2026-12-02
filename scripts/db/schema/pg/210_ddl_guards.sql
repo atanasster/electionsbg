@@ -222,11 +222,59 @@ BEGIN
 END
 $fn$;
 
+-- Build index p_index from p_ddl unless it already exists with definition p_expect —
+-- `pg_get_indexdef()`'s rendering, which always schema-qualifies the table
+-- (`CREATE INDEX i ON public.t USING btree (c)`). Replaces the `DROP INDEX IF EXISTS i;
+-- CREATE INDEX IF NOT EXISTS i …` idiom, which re-built the index — under an
+-- AccessExclusiveLock on the TABLE — on every apply just so that an edited definition would
+-- reach a warm database. A missing index is built; a matching one costs a catalog read.
+-- p_expect is required: without it there is no way to tell "edited" from "unchanged", which
+-- is the whole decision.
+--
+-- A DIFFERENT index is rebuilt under a temporary name first (ShareLock — readers pass
+-- through), and only then dropped and renamed into place. Dropping first would hold the
+-- DROP's AccessExclusiveLock for the whole build, since the function is one statement and
+-- so one transaction; this way the AccessExclusiveLock is taken at the end and released
+-- at commit. p_ddl must name p_index exactly once, as the index being created.
+CREATE OR REPLACE FUNCTION ensure_index(p_index text, p_ddl text, p_expect text)
+RETURNS boolean
+LANGUAGE plpgsql AS $fn$
+DECLARE
+  idx oid := to_regclass(p_index);
+  cur text;
+  tmp text := left(p_index, 58) || '__next';
+  tmp_ddl text;
+BEGIN
+  IF idx IS NULL THEN
+    EXECUTE p_ddl;
+  ELSE
+    cur := pg_get_indexdef(idx);
+    IF cur = p_expect THEN
+      RETURN false;
+    END IF;
+    tmp_ddl := regexp_replace(p_ddl, '\m' || p_index || '\M', tmp);
+    IF tmp_ddl = p_ddl THEN
+      RAISE EXCEPTION 'ensure_index: DDL for % does not name it: %', p_index, p_ddl;
+    END IF;
+    EXECUTE format('DROP INDEX IF EXISTS %I', tmp);
+    EXECUTE tmp_ddl;
+    EXECUTE format('DROP INDEX %s', idx::regclass);
+    EXECUTE format('ALTER INDEX %I RENAME TO %I', tmp, p_index);
+  END IF;
+  idx := to_regclass(p_index);
+  cur := CASE WHEN idx IS NULL THEN NULL ELSE pg_get_indexdef(idx) END;
+  IF cur IS DISTINCT FROM p_expect THEN
+    RAISE EXCEPTION 'ensure_index: % is "%" after its DDL, expected "%"', p_index, cur, p_expect;
+  END IF;
+  RETURN true;
+END
+$fn$;
+
 -- Nothing serving needs these; keep them off the read-only role's surface.
 REVOKE EXECUTE ON FUNCTION
   ddl_guard_rel(text), ddl_guard_has_column(oid, text),
   ensure_column(text, text, text), drop_column_if_present(text, text),
   ensure_constraint(text, text, text, text), drop_constraint_if_present(text, text),
   ensure_column_nullability(text, text, boolean), drop_column_default_if_present(text, text),
-  ensure_column_type(text, text, text, text)
+  ensure_column_type(text, text, text, text), ensure_index(text, text, text)
 FROM PUBLIC;

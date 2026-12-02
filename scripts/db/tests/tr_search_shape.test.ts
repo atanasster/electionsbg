@@ -8,8 +8,10 @@
 // What that costs: `CREATE TABLE IF NOT EXISTS` is a no-op on a warm database, so the CREATEs
 // alone would trade a loud data loss for a quiet SCHEMA DRIFT — a new column would land on a
 // fresh clone and on nothing else, which is the same class of defect wearing different
-// clothes. The reconcile block at the foot of 003 (`ADD COLUMN IF NOT EXISTS`) is what
-// actually reaches a warm database, and this file is what keeps the two lists in step.
+// clothes. The reconcile block at the foot of 003 (catalog-guarded `ensure_column(…)` calls,
+// 210_ddl_guards.sql — a bare `ADD COLUMN IF NOT EXISTS` locks the table even when it has
+// nothing to do) is what actually reaches a warm database, and this file is what keeps the
+// two lists in step.
 //
 // Deliberately a PURE TEXT test with no database: it has to fail on the machine of whoever
 // edits the DDL, before any load, and the drift it catches is between two halves of one file.
@@ -76,19 +78,26 @@ const createdCols = (table: string): Col[] => {
     }));
 };
 
-/** Column list of the `ALTER TABLE <table> ADD COLUMN IF NOT EXISTS …` reconcile block. */
+/** Every `ensure_column('<table>', '<col>', 'ALTER TABLE <t> ADD COLUMN <c> <rest>')` call. */
+const ENSURE_COLUMN =
+  /ensure_column\(\s*'([a-z0-9_]+)'\s*,\s*'([a-z0-9_]+)'\s*,\s*'ALTER\s+TABLE\s+([a-z0-9_]+)\s+ADD\s+COLUMN\s+([a-z0-9_]+)([^']*)'\s*\)/gi;
+
+const ensureCalls = [...code.matchAll(ENSURE_COLUMN)].map((m) => ({
+  table: m[1] as string,
+  column: m[2] as string,
+  ddlTable: m[3] as string,
+  ddlColumn: m[4] as string,
+  rest: m[5] as string,
+}));
+
+/** Column list of the reconcile block for one table. */
 const reconciledCols = (table: string): Col[] =>
-  [
-    ...code.matchAll(
-      new RegExp(
-        `ALTER\\s+TABLE\\s+${table}\\s+ADD\\s+COLUMN\\s+IF\\s+NOT\\s+EXISTS\\s+([a-z0-9_]+)([^;]*);`,
-        "gi",
-      ),
-    ),
-  ].map((m) => ({
-    name: m[1] as string,
-    generated: /\bGENERATED\b/i.test(m[2] as string),
-  }));
+  ensureCalls
+    .filter((c) => c.table === table)
+    .map((c) => ({
+      name: c.column,
+      generated: /\bGENERATED\b/i.test(c.rest),
+    }));
 
 const TABLES = [
   "tr_companies",
@@ -121,15 +130,15 @@ test("every 003 column is in BOTH the CREATE and the reconcile block", () => {
     assert.deepStrictEqual(
       reconciled.map((c) => c.name),
       created.map((c) => c.name),
-      `${table}: the CREATE and the ADD COLUMN IF NOT EXISTS reconcile block disagree. ` +
+      `${table}: the CREATE and the ensure_column reconcile block disagree. ` +
         `The CREATE is a no-op on a warm database, so a column missing from the reconcile ` +
         `block reaches a fresh clone and NOTHING else — silently. Add the matching ` +
-        `ALTER TABLE ${table} ADD COLUMN IF NOT EXISTS … line (same order, no NOT NULL / ` +
+        `SELECT ensure_column('${table}', …) line (same order, no NOT NULL / ` +
         `PRIMARY KEY — see 003's header for why).`,
     );
 
     // A generated column reconciled as a plain one is worse than missing: it exists, so
-    // IF NOT EXISTS never fires again, and it holds NULL for ever on that database.
+    // the guard never fires again, and it holds NULL for ever on that database.
     for (const [i, c] of created.entries())
       assert.equal(
         reconciled[i]?.generated,
@@ -140,16 +149,27 @@ test("every 003 column is in BOTH the CREATE and the reconcile block", () => {
   }
 });
 
+test("each ensure_column guards the same table and column its ALTER adds", () => {
+  // The guard reads (table, column) and the DDL is opaque text to it: a copy-paste that
+  // guards one column and adds another runs the ALTER on every load (ensure_column's
+  // post-check then raises, aborting the TR load), so catch it here instead.
+  assert.ok(ensureCalls.length > 0, "parsed no ensure_column calls out of 003");
+  for (const c of ensureCalls)
+    assert.deepStrictEqual(
+      [c.ddlTable, c.ddlColumn],
+      [c.table, c.column],
+      `ensure_column('${c.table}', '${c.column}', …) runs DDL for ${c.ddlTable}.${c.ddlColumn}`,
+    );
+});
+
 test("the reconcile block declares no constraint the ALTER cannot apply", () => {
   // NOT NULL / PRIMARY KEY on a genuinely-new column of a populated 1M-row table aborts the
   // ALTER, and exec() sends a migration as one implicit transaction — so the whole file rolls
   // back and every TR load fails. The constraints belong on the CREATE, for fresh databases.
-  for (const m of code.matchAll(
-    /ALTER\s+TABLE\s+[a-z0-9_]+\s+ADD\s+COLUMN\s+IF\s+NOT\s+EXISTS\s+([a-z0-9_]+)([^;]*);/gi,
-  ))
+  for (const c of ensureCalls)
     assert.ok(
-      !/\b(NOT\s+NULL|PRIMARY\s+KEY|UNIQUE|REFERENCES)\b/i.test(m[2] as string),
-      `003's reconcile line for ${m[1]} carries a constraint. On a warm, populated table ` +
+      !/\b(NOT\s+NULL|PRIMARY\s+KEY|UNIQUE|REFERENCES)\b/i.test(c.rest),
+      `003's reconcile line for ${c.column} carries a constraint. On a warm, populated table ` +
         `that ALTER throws and rolls back the whole migration, failing every TR load.`,
     );
 });

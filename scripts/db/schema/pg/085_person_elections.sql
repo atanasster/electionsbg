@@ -89,16 +89,12 @@ CREATE TABLE IF NOT EXISTS person_election_stats (
   PRIMARY KEY (person_id, election_date)
 );
 -- Back-compat for an already-migrated DB (the CREATE TABLE above no-ops via IF NOT EXISTS).
-ALTER TABLE person_election_stats ADD COLUMN IF NOT EXISTS party_nick  text;
-ALTER TABLE person_election_stats ADD COLUMN IF NOT EXISTS party_color text;
-ALTER TABLE person_election_stats
-  ADD COLUMN IF NOT EXISTS donated_monetary_eur    double precision NOT NULL DEFAULT 0;
-ALTER TABLE person_election_stats
-  ADD COLUMN IF NOT EXISTS donated_nonmonetary_eur double precision NOT NULL DEFAULT 0;
-ALTER TABLE person_election_stats
-  ADD COLUMN IF NOT EXISTS donation_count          int              NOT NULL DEFAULT 0;
-ALTER TABLE person_election_stats
-  ADD COLUMN IF NOT EXISTS donations jsonb NOT NULL DEFAULT '[]'::jsonb;
+SELECT ensure_column('person_election_stats', 'party_nick', 'ALTER TABLE person_election_stats ADD COLUMN party_nick text');
+SELECT ensure_column('person_election_stats', 'party_color', 'ALTER TABLE person_election_stats ADD COLUMN party_color text');
+SELECT ensure_column('person_election_stats', 'donated_monetary_eur', 'ALTER TABLE person_election_stats ADD COLUMN donated_monetary_eur double precision NOT NULL DEFAULT 0');
+SELECT ensure_column('person_election_stats', 'donated_nonmonetary_eur', 'ALTER TABLE person_election_stats ADD COLUMN donated_nonmonetary_eur double precision NOT NULL DEFAULT 0');
+SELECT ensure_column('person_election_stats', 'donation_count', 'ALTER TABLE person_election_stats ADD COLUMN donation_count int NOT NULL DEFAULT 0');
+SELECT ensure_column('person_election_stats', 'donations', 'ALTER TABLE person_election_stats ADD COLUMN donations jsonb NOT NULL DEFAULT ''[]''::jsonb');
 CREATE INDEX IF NOT EXISTS idx_person_election_stats_person
   ON person_election_stats (person_id);
 

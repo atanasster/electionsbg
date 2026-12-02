@@ -58,11 +58,10 @@ CREATE TABLE IF NOT EXISTS magistrate (
 -- LANGUAGE sql, whose body is validated at CREATE time. Ordered the other way it raises
 -- 42703, and since exec() sends this file as ONE transaction that rolls back the whole
 -- migration, on every database except the one that wrote it. (Measured: it did.)
--- Unguarded and idempotent, unlike the SET NOT NULL at the foot: adding a NULLable column
+-- Needs no data guard, unlike the SET NOT NULL at the foot: adding a NULLable column
 -- cannot fail on existing rows.
-ALTER TABLE magistrate ADD COLUMN IF NOT EXISTS source_url text;
-ALTER TABLE magistrate
-  ADD COLUMN IF NOT EXISTS filings_name_ambiguous boolean NOT NULL DEFAULT false;
+SELECT ensure_column('magistrate', 'source_url', 'ALTER TABLE magistrate ADD COLUMN source_url text');
+SELECT ensure_column('magistrate', 'filings_name_ambiguous', 'ALTER TABLE magistrate ADD COLUMN filings_name_ambiguous boolean NOT NULL DEFAULT false');
 -- The same count as `real_estate_count`, from the STRUCTURED reader instead of the original
 -- heuristic — and it is here rather than beside the asset table because this file's
 -- `magistrate_by_name()` reads it, so 185 could not own it without a magistrates-only reload
@@ -98,7 +97,7 @@ ALTER TABLE magistrate
 -- silent is the exact false claim the card exists to end. The consequence to plan for is that
 -- a magistrates reload makes the count DISAPPEAR site-wide until the asset loader re-runs —
 -- visibly absent rather than quietly wrong, which is the right way round.
-ALTER TABLE magistrate ADD COLUMN IF NOT EXISTS real_estate_count_parsed int;
+SELECT ensure_column('magistrate', 'real_estate_count_parsed', 'ALTER TABLE magistrate ADD COLUMN real_estate_count_parsed int');
 
 CREATE INDEX IF NOT EXISTS idx_magistrate_name_norm ON magistrate (name_norm);
 -- The /judiciary tile is ranked by declared-company count.
@@ -210,7 +209,7 @@ CREATE INDEX IF NOT EXISTS idx_magistrate_filing_mag
 -- ONE transaction — so db:refresh aborts at the magistrates step on any machine that has not
 -- run the crawl. (Measured: it does.) Both files declare it IF NOT EXISTS, so whichever runs
 -- first wins and the other is a no-op. 185 owns the column's meaning and documents it.
-ALTER TABLE magistrate_filing ADD COLUMN IF NOT EXISTS kind text;
+SELECT ensure_column('magistrate_filing', 'kind', 'ALTER TABLE magistrate_filing ADD COLUMN kind text');
 
 -- Filings of one magistrate, newest first.
 CREATE OR REPLACE FUNCTION magistrate_filings_json(p_name text)
@@ -429,6 +428,7 @@ DO $$ BEGIN
   IF EXISTS (SELECT 1 FROM magistrate WHERE decl_year IS NULL) THEN
     RAISE WARNING 'magistrate.decl_year holds NULLs — NOT NULL not applied. Every current-bench count silently drops those rows (decl_year = max(...) is NULL-false). Reload with db:load:magistrates:pg, then re-apply this file.';
   ELSE
-    ALTER TABLE magistrate ALTER COLUMN decl_year SET NOT NULL;
+    -- Guarded (210): an unconditional SET NOT NULL locks magistrate on every apply.
+    PERFORM ensure_column_nullability('magistrate', 'decl_year', true);
   END IF;
 END $$;

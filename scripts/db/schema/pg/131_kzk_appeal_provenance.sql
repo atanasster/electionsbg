@@ -29,9 +29,7 @@
 -- blank two matviews the risk index reads until they were refreshed.
 --
 -- Applied by scripts/procurement/kzk_rejoin.ts and by the T4 crawler. Idempotent.
-
-ALTER TABLE kzk_appeals
-  ADD COLUMN IF NOT EXISTS decision_act_no text;
+SELECT ensure_column('kzk_appeals', 'decision_act_no', 'ALTER TABLE kzk_appeals ADD COLUMN decision_act_no text');
 
 -- The audit direction: given an act, which complaints did it resolve. Partial —
 -- most rows have no outcome, and the ones that do are the only ones worth indexing.

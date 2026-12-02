@@ -112,9 +112,7 @@ CREATE TABLE IF NOT EXISTS price_products (
 -- AccessExclusiveLock for the duration. Measured locally at 124,120 rows: ~1 s. execEach
 -- commits it on its own; do NOT fold this file into an `exec`-applied path, where the lock
 -- would be held for the whole migration including the multi-million-row price_last_seen seed.
-ALTER TABLE price_products
-  ADD COLUMN IF NOT EXISTS title_fold text
-    GENERATED ALWAYS AS (translit_bg_latin(title)) STORED;
+SELECT ensure_column('price_products', 'title_fold', 'ALTER TABLE price_products ADD COLUMN title_fold text GENERATED ALWAYS AS (translit_bg_latin(title)) STORED');
 
 -- A chain's own listing. chain_code is chain-internal, NOT a barcode:
 -- code '000006' is three unrelated products at three chains. Never join on it.
@@ -241,8 +239,7 @@ CREATE TABLE IF NOT EXISTS price_product_days (
   PRIMARY KEY (product_id, day)
 );
 -- Backfill column for DBs created before the promo series was added.
-ALTER TABLE price_product_days
-  ADD COLUMN IF NOT EXISTS min_promo_eur double precision;
+SELECT ensure_column('price_product_days', 'min_promo_eur', 'ALTER TABLE price_product_days ADD COLUMN min_promo_eur double precision');
 
 -- Hand-authored merge/split corrections, mirrored from
 -- data/prices/product_overrides.json. Human review beats a better regex.
@@ -295,7 +292,7 @@ CREATE INDEX IF NOT EXISTS price_skus_product    ON price_skus (product_id);
 CREATE INDEX IF NOT EXISTS price_skus_eik        ON price_skus (eik);
 CREATE INDEX IF NOT EXISTS price_stores_ekatte   ON price_stores (ekatte);
 CREATE INDEX IF NOT EXISTS price_products_pid    ON price_products (pid);
--- ⚠️ `DESC NULLS LAST`, and the DROP above it, are BOTH load-bearing.
+-- ⚠️ `DESC NULLS LAST`, and the definition check below, are BOTH load-bearing.
 --
 -- db_table.js's buildOrder emits `chain_count DESC NULLS LAST` for the `price_products`
 -- default sort, while a plain `DESC` index is NULLS FIRST — and Postgres bridges neither
@@ -308,15 +305,15 @@ CREATE INDEX IF NOT EXISTS price_products_pid    ON price_products (pid);
 -- The partial predicate stays: the browser's own fixed filter is `chain_count >= 1`, which
 -- Postgres proves implies `chain_count > 0`, so the index is still a candidate for it.
 --
--- The DROP is required because this file is applied to WARM databases and
--- `CREATE INDEX IF NOT EXISTS` is a no-op against an existing name — editing the definition
--- alone would reach a fresh clone and nowhere else. (Cheap here: 048 is applied with
--- execEach, so the DROP commits on its own and the rebuild takes a ~1 s ShareLock on a
--- 118k-row table. Do NOT fold this pattern into an `exec`-applied file, where the lock
--- would be held for the whole migration.)
+-- `ensure_index` (210) is what lets an edited definition reach a WARM database:
+-- `CREATE INDEX IF NOT EXISTS` is a no-op against an existing name, so editing the
+-- definition alone would reach a fresh clone and nowhere else. It rebuilds only when the
+-- stored definition differs — an unconditional DROP here took an AccessExclusiveLock on
+-- price_products on every apply.
 -- Gate: scripts/db/tests/db_table_sort_indexes.data.test.ts.
-DROP INDEX IF EXISTS price_products_browse;
-CREATE INDEX IF NOT EXISTS price_products_browse ON price_products (chain_count DESC NULLS LAST, product_id) WHERE chain_count > 0;
+SELECT ensure_index('price_products_browse',
+  'CREATE INDEX price_products_browse ON price_products (chain_count DESC NULLS LAST, product_id) WHERE chain_count > 0',
+  'CREATE INDEX price_products_browse ON public.price_products USING btree (chain_count DESC NULLS LAST, product_id) WHERE (chain_count > 0)');
 CREATE INDEX IF NOT EXISTS price_products_since   ON price_products (pct_since_euro) WHERE chain_count > 1 AND pct_since_euro IS NOT NULL;
 CREATE INDEX IF NOT EXISTS price_products_trgm   ON price_products USING gin (title gin_trgm_ops);
 -- The fold's own trigram index. BOTH are needed and neither replaces the other: the RAW one

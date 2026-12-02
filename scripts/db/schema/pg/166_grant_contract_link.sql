@@ -193,35 +193,32 @@ COMMENT ON FUNCTION grant_link_confidence(boolean, text) IS
 -- Deleting is safe because the table is a PURE DERIVATION with a loader in
 -- `db:refresh`: the next `db:load:grant-links:pg` refills it. An empty table
 -- fails this migration's gate loudly, with the loader named in the message.
-ALTER TABLE grant_contract_link
-  ADD COLUMN IF NOT EXISTS code_verbatim boolean,
-  ADD COLUMN IF NOT EXISTS buyer_basis   text;
-ALTER TABLE grant_contract_link
-  DROP CONSTRAINT IF EXISTS grant_contract_link_confidence,
-  DROP CONSTRAINT IF EXISTS grant_contract_link_buyer_basis,
-  DROP CONSTRAINT IF EXISTS grant_contract_link_confidence_derived;
+SELECT ensure_column('grant_contract_link', 'code_verbatim', 'ALTER TABLE grant_contract_link ADD COLUMN code_verbatim boolean');
+SELECT ensure_column('grant_contract_link', 'buyer_basis', 'ALTER TABLE grant_contract_link ADD COLUMN buyer_basis text');
+
 DELETE FROM grant_contract_link
  WHERE code_verbatim IS NULL
     OR buyer_basis IS NULL
     OR buyer_basis NOT IN ('beneficiary', 'other_buyer', 'unknown')
     OR confidence IS DISTINCT FROM grant_link_confidence(code_verbatim, buyer_basis);
-ALTER TABLE grant_contract_link
-  ALTER COLUMN code_verbatim SET NOT NULL,
-  ALTER COLUMN buyer_basis   SET NOT NULL;
+SELECT ensure_column_nullability('grant_contract_link', 'code_verbatim', true);
+SELECT ensure_column_nullability('grant_contract_link', 'buyer_basis', true);
 
-ALTER TABLE grant_contract_link
-  ADD CONSTRAINT grant_contract_link_confidence
-    CHECK (confidence IN ('code_and_buyer', 'code_only')),
-  ADD CONSTRAINT grant_contract_link_buyer_basis
-    CHECK (buyer_basis IN ('beneficiary', 'other_buyer', 'unknown')),
-  -- ⚠️ THE DERIVATION IS ENFORCED BY THE DATABASE, not merely by the loader.
-  -- „An exact code match is not an exact attribution" is the defect this table
-  -- shipped; a CHECK is what makes the conflation unrepresentable rather than
-  -- discouraged (§16's „model it so the inversion is unreachable"). A second
-  -- extraction arm that wants a third tier must change `grant_link_confidence`,
-  -- which is the point at which someone has to think about it.
-  ADD CONSTRAINT grant_contract_link_confidence_derived
-    CHECK (confidence = grant_link_confidence(code_verbatim, buyer_basis));
+SELECT ensure_constraint('grant_contract_link', 'grant_contract_link_confidence',
+  'ALTER TABLE grant_contract_link ADD CONSTRAINT grant_contract_link_confidence CHECK (confidence IN (''code_and_buyer'', ''code_only''))',
+  'CHECK ((confidence = ANY (ARRAY[''code_and_buyer''::text, ''code_only''::text])))');
+SELECT ensure_constraint('grant_contract_link', 'grant_contract_link_buyer_basis',
+  'ALTER TABLE grant_contract_link ADD CONSTRAINT grant_contract_link_buyer_basis CHECK (buyer_basis IN (''beneficiary'', ''other_buyer'', ''unknown''))',
+  'CHECK ((buyer_basis = ANY (ARRAY[''beneficiary''::text, ''other_buyer''::text, ''unknown''::text])))');
+-- ⚠️ THE DERIVATION IS ENFORCED BY THE DATABASE, not merely by the loader.
+-- „An exact code match is not an exact attribution" is the defect this table
+-- shipped; a CHECK is what makes the conflation unrepresentable rather than
+-- discouraged (§16's „model it so the inversion is unreachable"). A second
+-- extraction arm that wants a third tier must change `grant_link_confidence`,
+-- which is the point at which someone has to think about it.
+SELECT ensure_constraint('grant_contract_link', 'grant_contract_link_confidence_derived',
+  'ALTER TABLE grant_contract_link ADD CONSTRAINT grant_contract_link_confidence_derived CHECK (confidence = grant_link_confidence(code_verbatim, buyer_basis))',
+  'CHECK ((confidence = grant_link_confidence(code_verbatim, buyer_basis)))');
 
 COMMENT ON TABLE grant_contract_link IS
   'ПИИ code (fund_projects.contract_number) → the tender/contract whose text names it. An extraction from free text: a row claims the CODE APPEARS, never that money flowed. Only confidence = ''code_and_buyer'' is an attribution — ''code_only'' means the code resolved and nothing corroborated it. RRF slice only — cite grant_contract_link_coverage().';

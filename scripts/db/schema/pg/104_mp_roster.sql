@@ -135,7 +135,7 @@ CREATE INDEX IF NOT EXISTS idx_mp_car_mp ON mp_car (mp_id);
 -- Self-healing for a database created before these columns existed. `CREATE TABLE IF NOT
 -- EXISTS` above is a no-op on a warm database, so every new column needs a line here or it
 -- reaches a fresh clone and nothing else — the drift 003 documents.
-ALTER TABLE mp_profile ADD COLUMN IF NOT EXISTS seated_region_code text;
-ALTER TABLE mp_profile ADD COLUMN IF NOT EXISTS seated_region_name text;
-ALTER TABLE mp_profile ADD COLUMN IF NOT EXISTS elected_with text;
-ALTER TABLE mp_car ADD COLUMN IF NOT EXISTS holder_name text;
+SELECT ensure_column('mp_profile', 'seated_region_code', 'ALTER TABLE mp_profile ADD COLUMN seated_region_code text');
+SELECT ensure_column('mp_profile', 'seated_region_name', 'ALTER TABLE mp_profile ADD COLUMN seated_region_name text');
+SELECT ensure_column('mp_profile', 'elected_with', 'ALTER TABLE mp_profile ADD COLUMN elected_with text');
+SELECT ensure_column('mp_car', 'holder_name', 'ALTER TABLE mp_car ADD COLUMN holder_name text');

@@ -65,19 +65,20 @@ CREATE TABLE IF NOT EXISTS kzk_appeals (
 -- that has not yet rejoined raises 42703 on the view — and since exec() sends the
 -- file as ONE implicit transaction, the whole migration rolls back and the loader
 -- aborts. Idempotent, so 131 remains the column's documented owner.
-ALTER TABLE kzk_appeals ADD COLUMN IF NOT EXISTS decision_act_no text;
+SELECT ensure_column('kzk_appeals', 'decision_act_no', 'ALTER TABLE kzk_appeals ADD COLUMN decision_act_no text');
 
 CREATE INDEX IF NOT EXISTS idx_kzk_appeals_unp    ON kzk_appeals(unp);
 CREATE INDEX IF NOT EXISTS idx_kzk_appeals_buyer  ON kzk_appeals(buyer_eik);
 -- Match the serving sorts (tender_appeals / kzk_recent_appeals order by
 -- complaint_date DESC NULLS LAST, complaint_no DESC) so the index can serve them
--- — a plain DESC index (NULLS FIRST) cannot. DROP first to replace the old shape.
+-- — a plain DESC index (NULLS FIRST) cannot. ensure_index (210) replaces an older shape
+-- and leaves a matching one alone.
 -- NB: the DbDataTable appeals browse appends `complaint_no ASC` (buildOrder), so
 -- its sort still needs a Sort node — this index targets the jsonb functions, not
 -- the browser (harmless at ~8k rows).
-DROP INDEX IF EXISTS idx_kzk_appeals_date;
-CREATE INDEX IF NOT EXISTS idx_kzk_appeals_date
-  ON kzk_appeals(complaint_date DESC NULLS LAST, complaint_no DESC);
+SELECT ensure_index('idx_kzk_appeals_date',
+  'CREATE INDEX idx_kzk_appeals_date ON kzk_appeals(complaint_date DESC NULLS LAST, complaint_no DESC)',
+  'CREATE INDEX idx_kzk_appeals_date ON public.kzk_appeals USING btree (complaint_date DESC NULLS LAST, complaint_no DESC)');
 DO $$ BEGIN
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'app_readonly') THEN
     GRANT SELECT ON kzk_appeals TO app_readonly;

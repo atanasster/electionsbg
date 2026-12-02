@@ -260,17 +260,15 @@ CREATE INDEX IF NOT EXISTS idx_budget_document_year
   ON budget_document (fiscal_year, kind);
 
 -- ── RECONCILE for warm databases (see 152's note) ─────────────────────────
-ALTER TABLE budget_admin_node
-  ADD COLUMN IF NOT EXISTS eik text;
+SELECT ensure_column('budget_admin_node', 'eik', 'ALTER TABLE budget_admin_node ADD COLUMN eik text');
 
-ALTER TABLE budget_admin_fact
-  ADD COLUMN IF NOT EXISTS planned_eur     double precision,
-  ADD COLUMN IF NOT EXISTS planned_law_eur double precision,
-  ADD COLUMN IF NOT EXISTS amended_eur     double precision,
-  ADD COLUMN IF NOT EXISTS executed_eur    double precision,
-  ADD COLUMN IF NOT EXISTS variance_eur    double precision,
-  ADD COLUMN IF NOT EXISTS variance_pct    double precision,
-  ADD COLUMN IF NOT EXISTS amendment_trail jsonb;
+SELECT ensure_column('budget_admin_fact', 'planned_eur', 'ALTER TABLE budget_admin_fact ADD COLUMN planned_eur double precision');
+SELECT ensure_column('budget_admin_fact', 'planned_law_eur', 'ALTER TABLE budget_admin_fact ADD COLUMN planned_law_eur double precision');
+SELECT ensure_column('budget_admin_fact', 'amended_eur', 'ALTER TABLE budget_admin_fact ADD COLUMN amended_eur double precision');
+SELECT ensure_column('budget_admin_fact', 'executed_eur', 'ALTER TABLE budget_admin_fact ADD COLUMN executed_eur double precision');
+SELECT ensure_column('budget_admin_fact', 'variance_eur', 'ALTER TABLE budget_admin_fact ADD COLUMN variance_eur double precision');
+SELECT ensure_column('budget_admin_fact', 'variance_pct', 'ALTER TABLE budget_admin_fact ADD COLUMN variance_pct double precision');
+SELECT ensure_column('budget_admin_fact', 'amendment_trail', 'ALTER TABLE budget_admin_fact ADD COLUMN amendment_trail jsonb');
 
 -- ⚠️ This COMMENT lives BELOW its ALTER, not beside the CREATE TABLE, and the
 -- order is load-bearing. `CREATE TABLE IF NOT EXISTS` is a no-op on a warm
@@ -289,48 +287,43 @@ COMMENT ON COLUMN budget_admin_fact.planned_law_eur IS
   'diverges — МОСВ 2024, EUR 60,325,488 vs 104,230,071 (+72.8%). '
   'See scripts/budget/reconcile.ts and src/data/budget/ministrySeries.ts.';
 
-ALTER TABLE budget_program_fact
-  ADD COLUMN IF NOT EXISTS node_id      text,
-  ADD COLUMN IF NOT EXISTS name_bg      text,
-  ADD COLUMN IF NOT EXISTS name_en      text,
-  ADD COLUMN IF NOT EXISTS planned_eur  double precision,
-  ADD COLUMN IF NOT EXISTS amended_eur  double precision,
-  ADD COLUMN IF NOT EXISTS executed_eur double precision;
+SELECT ensure_column('budget_program_fact', 'node_id', 'ALTER TABLE budget_program_fact ADD COLUMN node_id text');
+SELECT ensure_column('budget_program_fact', 'name_bg', 'ALTER TABLE budget_program_fact ADD COLUMN name_bg text');
+SELECT ensure_column('budget_program_fact', 'name_en', 'ALTER TABLE budget_program_fact ADD COLUMN name_en text');
+SELECT ensure_column('budget_program_fact', 'planned_eur', 'ALTER TABLE budget_program_fact ADD COLUMN planned_eur double precision');
+SELECT ensure_column('budget_program_fact', 'amended_eur', 'ALTER TABLE budget_program_fact ADD COLUMN amended_eur double precision');
+SELECT ensure_column('budget_program_fact', 'executed_eur', 'ALTER TABLE budget_program_fact ADD COLUMN executed_eur double precision');
 
-ALTER TABLE budget_personnel
-  ADD COLUMN IF NOT EXISTS positions_total  int,
-  ADD COLUMN IF NOT EXISTS positions_filled int,
-  ADD COLUMN IF NOT EXISTS positions_vacant int,
-  ADD COLUMN IF NOT EXISTS nsi_headcount    int,
-  ADD COLUMN IF NOT EXISTS payroll_eur      double precision;
+SELECT ensure_column('budget_personnel', 'positions_total', 'ALTER TABLE budget_personnel ADD COLUMN positions_total int');
+SELECT ensure_column('budget_personnel', 'positions_filled', 'ALTER TABLE budget_personnel ADD COLUMN positions_filled int');
+SELECT ensure_column('budget_personnel', 'positions_vacant', 'ALTER TABLE budget_personnel ADD COLUMN positions_vacant int');
+SELECT ensure_column('budget_personnel', 'nsi_headcount', 'ALTER TABLE budget_personnel ADD COLUMN nsi_headcount int');
+SELECT ensure_column('budget_personnel', 'payroll_eur', 'ALTER TABLE budget_personnel ADD COLUMN payroll_eur double precision');
 
-ALTER TABLE budget_cofog
-  ADD COLUMN IF NOT EXISTS name_bg      text,
-  ADD COLUMN IF NOT EXISTS name_en      text,
-  ADD COLUMN IF NOT EXISTS pct_of_total double precision;
+SELECT ensure_column('budget_cofog', 'name_bg', 'ALTER TABLE budget_cofog ADD COLUMN name_bg text');
+SELECT ensure_column('budget_cofog', 'name_en', 'ALTER TABLE budget_cofog ADD COLUMN name_en text');
+SELECT ensure_column('budget_cofog', 'pct_of_total', 'ALTER TABLE budget_cofog ADD COLUMN pct_of_total double precision');
 
-ALTER TABLE budget_document
-  ADD COLUMN IF NOT EXISTS title_en           text,
-  ADD COLUMN IF NOT EXISTS published_on       date,
-  ADD COLUMN IF NOT EXISTS dv_issue           text,
-  ADD COLUMN IF NOT EXISTS url                text,
-  ADD COLUMN IF NOT EXISTS obs_category       text,
-  ADD COLUMN IF NOT EXISTS adopted_by_item_id bigint;
+SELECT ensure_column('budget_document', 'title_en', 'ALTER TABLE budget_document ADD COLUMN title_en text');
+SELECT ensure_column('budget_document', 'published_on', 'ALTER TABLE budget_document ADD COLUMN published_on date');
+SELECT ensure_column('budget_document', 'dv_issue', 'ALTER TABLE budget_document ADD COLUMN dv_issue text');
+SELECT ensure_column('budget_document', 'url', 'ALTER TABLE budget_document ADD COLUMN url text');
+SELECT ensure_column('budget_document', 'obs_category', 'ALTER TABLE budget_document ADD COLUMN obs_category text');
+SELECT ensure_column('budget_document', 'adopted_by_item_id', 'ALTER TABLE budget_document ADD COLUMN adopted_by_item_id bigint');
 
 -- T9.8. `CREATE TABLE IF NOT EXISTS` is a no-op on a warm database, so the
 -- columns above reach a fresh clone and nothing else. Every column is written
 -- twice in this file on purpose; tr_search_shape.test.ts documents the same
 -- rule for 003.
-ALTER TABLE budget_personnel
-  ADD COLUMN IF NOT EXISTS positions_central           int,
-  ADD COLUMN IF NOT EXISTS positions_territorial       int,
-  ADD COLUMN IF NOT EXISTS positions_municipal         int,
-  ADD COLUMN IF NOT EXISTS positions_municipal_own_rev int,
-  ADD COLUMN IF NOT EXISTS positions_vacant_over_6m    int,
-  ADD COLUMN IF NOT EXISTS structures_central          int,
-  ADD COLUMN IF NOT EXISTS structures_territorial      int,
-  ADD COLUMN IF NOT EXISTS headcount_executed          int,
-  ADD COLUMN IF NOT EXISTS avg_cost_per_fte_eur        double precision;
+SELECT ensure_column('budget_personnel', 'positions_central', 'ALTER TABLE budget_personnel ADD COLUMN positions_central int');
+SELECT ensure_column('budget_personnel', 'positions_territorial', 'ALTER TABLE budget_personnel ADD COLUMN positions_territorial int');
+SELECT ensure_column('budget_personnel', 'positions_municipal', 'ALTER TABLE budget_personnel ADD COLUMN positions_municipal int');
+SELECT ensure_column('budget_personnel', 'positions_municipal_own_rev', 'ALTER TABLE budget_personnel ADD COLUMN positions_municipal_own_rev int');
+SELECT ensure_column('budget_personnel', 'positions_vacant_over_6m', 'ALTER TABLE budget_personnel ADD COLUMN positions_vacant_over_6m int');
+SELECT ensure_column('budget_personnel', 'structures_central', 'ALTER TABLE budget_personnel ADD COLUMN structures_central int');
+SELECT ensure_column('budget_personnel', 'structures_territorial', 'ALTER TABLE budget_personnel ADD COLUMN structures_territorial int');
+SELECT ensure_column('budget_personnel', 'headcount_executed', 'ALTER TABLE budget_personnel ADD COLUMN headcount_executed int');
+SELECT ensure_column('budget_personnel', 'avg_cost_per_fte_eur', 'ALTER TABLE budget_personnel ADD COLUMN avg_cost_per_fte_eur double precision');
 
 -- COMMENTS BELOW THE ALTER, never above it. `exec()` sends this file as ONE
 -- transaction, so a COMMENT on a column that does not exist yet aborts the
