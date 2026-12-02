@@ -114,7 +114,14 @@ const TENDER_NORMALCY_BUILD_FILE = path.join(
 // confirmed over a run or two.
 const buildOrShipTenderNormalcy = async (): Promise<void> => {
   if (!targetIsCloud()) {
-    await exec(readFileSync(TENDER_NORMALCY_BUILD_FILE, "utf8"));
+    // The local build is the SOURCE the cloud fallback below ships from, so it must
+    // complete even when it spills past the cloud-matching temp_file_limit that
+    // docker-compose.yml sets (measured 2026-12-02: 53400 at 2,569,247 kB). Lift it
+    // for this transaction only; the cloud in-place build keeps its own limit.
+    await exec(
+      "SET LOCAL temp_file_limit = -1;\n" +
+        readFileSync(TENDER_NORMALCY_BUILD_FILE, "utf8"),
+    );
     return;
   }
   try {

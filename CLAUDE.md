@@ -2357,8 +2357,10 @@ temp limit. A container created before 2026-12 keeps the old values until
 with 53400 would die on cloud too: fix the step, do not raise the limit. The one exception is
 a step that runs ONLY locally because its rows are shipped to cloud by COPY — the
 `procurement_normalcy_cache` build in `load_pg.ts` (`shipTable`) spills past the limit and
-lifts it with `SET LOCAL temp_file_limit = -1` for that transaction alone. `tender_normalcy`
-is NOT such a step: it builds in place on cloud, so its limit is real.
+lifts it with `SET LOCAL temp_file_limit = -1` for that transaction alone. The local
+`tender_normalcy_cache` build (`load_tenders_pg.ts`) does the same, because it is the source
+the cloud build's 53400 fallback ships from. That build spilled past 2,569,247 kB locally on
+2026-12-02, so the cloud in-place build may now be taking that fallback too.
 
 The loader now commits one slice of 5,000 tenderIds at a time. **The trade is
 all-or-nothing PUBLICATION, not consistency**: every merge is УНП-scoped and no УНП
