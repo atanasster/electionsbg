@@ -2340,11 +2340,21 @@ pnpm run db:load:tender-dossier:pg:cloud
 
 **⚠️ The publish is SLICED, and the reason is a failure class no local run can
 reproduce.** One transaction for the whole capture exceeds Cloud SQL's
-`temp_file_limit` — **2,569,247 kB there, `-1` (unlimited) on the local docker
-Postgres** — and the observed failure was not a clean `53400` either: the first
+`temp_file_limit` — **2,569,247 kB there, and `-1` (unlimited) on the local docker
+Postgres until `docker-compose.yml` started setting the cloud value in 2026-12** (a
+container created before that still runs unlimited until `docker compose up -d`) — and the observed failure was not a clean `53400` either: the first
 attempt died on the limit and the second dropped the connection outright
 (`Connection terminated unexpectedly`). Local was green both times, at the full
 50,283 procedures. Any future bulk publish on this instance wants the same check.
+
+**`docker-compose.yml`'s `command:` now approximates those limits locally** —
+`work_mem=16MB` (read off `db-custom-2-13312` on 2026-10-21) and `temp_file_limit=2569247kB`
+(the figure above; re-read both with `SHOW` on the serving database after a tier change),
+plus `shared_buffers=1GB`, `maintenance_work_mem=256MB` and `log_lock_waits=on`
+(docs/plans/postgres-lock-hygiene-v1.md, T7). The stock image runs 4 MB and an unlimited
+temp limit. A container created before 2026-12 keeps the old values until
+`docker compose up -d`; check with `SHOW temp_file_limit`. A step that now dies locally
+with 53400 would die on cloud too: fix the step, do not raise the limit.
 
 The loader now commits one slice of 5,000 tenderIds at a time. **The trade is
 all-or-nothing PUBLICATION, not consistency**: every merge is УНП-scoped and no УНП
@@ -4718,6 +4728,50 @@ CHECK that fails open on NULL looks identical to a correct one in review),
 `person_role_bridge_freshness` (drift), and `resolve_persons_bridge_columns.test.ts` — the
 copyRows list, static over the source, and the only one that needs no Postgres.
 
+### A no-op `IF NOT EXISTS` still locks
+
+There is no migration ledger: loaders re-apply their schema files on every run, so every
+reconcile statement in a loader-applied file runs against the warm serving database each
+time. **`ALTER TABLE … ADD COLUMN IF NOT EXISTS` takes its AccessExclusiveLock BEFORE it
+finds the column already there**, and so do `DROP/ADD CONSTRAINT`, `SET NOT NULL`, `DROP
+DEFAULT` and `DROP INDEX`. Each is a no-op that still queues behind every running reader
+and blocks every reader behind itself. `exec()` sends a file as one transaction, so the
+lock is held to the end of the file.
+
+The rule: **a reconcile on a table that may already exist goes through the catalog-guarded
+helpers in `210_ddl_guards.sql`** — `ensure_column`, `ensure_constraint` (with the
+`pg_get_constraintdef` rendering as `p_expect`), `ensure_column_nullability`,
+`ensure_column_type`, `drop_column_if_present`, `drop_constraint_if_present`,
+`drop_column_default_if_present`, `ensure_index` (with the `pg_get_indexdef` rendering) and
+`ensure_trigger` (`pg_get_triggerdef`). Each reads the catalog first and issues DDL only when
+the shape differs; `ensure_index` builds a changed index under a temporary name and swaps it
+in at the end. `exec()`/`execEach()`
+install them once per process, so any loader-applied file may call them. A tombstone `DROP …
+IF EXISTS` of something already gone takes no lock and stays allowed. `CREATE OR REPLACE
+VIEW` and matview rebuilds still lock by design.
+
+Three things back the rule up:
+
+- **The runner belt.** On the serving database (`isServingDatabase()`), `exec()`/`execEach()`
+  run each statement under `lock_timeout = '1s'` — below the `/api/db` readers' own 2 s, so
+  the DDL gives up before the readers queued behind it do — and retry 55P03 five times with
+  backoff (2–30 s), then throw. A publish that cannot get its lock in about a minute stops loudly
+  instead of queueing every reader behind it. Local runs are unchanged.
+- **The static gate**, `scripts/db/schema/ddl_guard.test.ts` (no Postgres, runs in CI), fails
+  on a top-level `ALTER TABLE` unless an earlier statement in the same file created that
+  table with a plain `CREATE TABLE` (not `IF NOT EXISTS`), and on a `DROP INDEX` the file
+  re-creates. The file set is derived from the loaders (`ddl_guard_scan.ts`).
+- **The dynamic gate**, `scripts/db/tests/warm_reapply_locks.data.test.ts`, re-applies each
+  loader file to the warm local database in a rolled-back transaction and fails on any
+  AccessExclusiveLock on a pre-existing table or matview. It sees inside `DO` blocks, which
+  the static gate cannot. It SKIPS every file with a top-level rebuild statement (matview
+  CREATE/REFRESH, `DROP TABLE`, `TRUNCATE`, `INSERT INTO` — `rebuildsByDesign`), so a `DO`-block
+  ALTER in such a file is checked by neither gate: review those by hand.
+
+A file that must lock by design goes in `AE_BY_DESIGN` (`ddl_guard_scan.ts`) with a reason;
+both gates skip it.
+Background, the audit and the measurements are in `docs/plans/postgres-lock-hygiene-v1.md`.
+
 ### The visibility map a TRUNCATE-reload throws away — and the one cloud repair it needs
 
 A loader that rebuilds a table with `TRUNCATE` + `INSERT`/`COPY` inside ONE transaction leaves
@@ -4872,6 +4926,7 @@ to 67145792 bytes`. **Since 2026-08-25 `docker-compose.yml` sets `shm_size: 1gb`
   load-dependent, and it lands on whichever test was unlucky. A container created before that
   commit still has 64 MB; `docker compose up -d` recreates it (the `pgdata` named volume
   persists, so no reload is needed) and `docker exec electionsbg-pg df -h /dev/shm` confirms.
+
 - **A VACUUM run while any long transaction is open marks NOTHING and still reports success.**
   It is the same held-back-horizon mechanism that defeats autovacuum. Measured on a standalone
   `db:load:nzok-activities:pg` with a concurrent `db:resolve:persons` 15 minutes into one
