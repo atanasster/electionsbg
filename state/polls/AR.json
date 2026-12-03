@@ -8017,8 +8017,8 @@
         "exclusions": [
           {
             "race": "parliamentary",
-            "reason": "Not an electoral poll: household savings and second-pillar pension sub-fund survey (no vote-intention question)",
-            "reviewedAt": "2026-11-19"
+            "reason": "Household savings / second-pillar pension sub-fund survey (with Таралеж) — no electoral question",
+            "reviewedAt": "2026-12-03"
           }
         ]
       }
@@ -8055,14 +8055,11 @@
             "pollId": "ar-2026-11-30",
             "race": "parliamentary",
             "extractedAt": "2026-12-03T08:43:00.057Z",
-            "draftHash": "ef539e09d7372bd1396ae8efa54f7a52b38365600ad3c1a9e006487b22eeef27",
-            "refused": [
-              "share:ДБ",
-              "share:ДПС",
-              "share:БСП",
-              "share:ДБ",
-              "share:ДПС"
-            ]
+            "draftHash": "f8126a6c545610cfbe0595e08325feee87f74b0239faad986c42a1c4f0635a67",
+            "refused": [],
+            "reviewedAt": "2026-12-03T14:58:37.990Z",
+            "acceptedAt": "2026-12-03T14:58:37.990Z",
+            "acceptedDraftHash": "f8126a6c545610cfbe0595e08325feee87f74b0239faad986c42a1c4f0635a67"
           }
         ]
       }
