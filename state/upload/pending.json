@@ -1,7 +1,7 @@
 {
-  "session": "20261203T054116Z-5bd4",
+  "session": "20261203T092235Z-81c0",
   "createdAt": "2026-12-03T06:08:35.950Z",
-  "commit": "12e56d1dfe070e6cec6e193b49346491a6d8c6c5",
+  "commit": "d79fef4a69a05fb8c726a2ff8fc3c10ba09d6cee",
   "skills": [
     "update-rollcall",
     "tr-daily-refresh",
@@ -13,7 +13,10 @@
     "fiscal_council_bg",
     "update-prices",
     "update-council-minutes",
-    "eurostat_tourism"
+    "eurostat_tourism",
+    "update-procurement",
+    "update-budget",
+    "update-culture"
   ],
   "paths": [
     "parliament/votes",
@@ -38,7 +41,17 @@
     "home/flyover.json",
     "home/hub_stats.json",
     "home/price_events.json",
-    "home/feed.json"
+    "home/feed.json",
+    "procurement/roads.json",
+    "procurement/derived/mp_party.json",
+    "procurement/derived/sector_stats.json",
+    "culture/derived/hub_stats.json",
+    "culture/derived/fund_sources.json",
+    "governance/declarations_hub_stats.json",
+    "water/derived/hub_stats.json",
+    "water/flood_maintenance.json",
+    "budget",
+    "culture"
   ],
   "cloudCommands": [
     "pnpm run db:load:rollcall:pg:cloud",
@@ -63,6 +76,27 @@
     "pnpm run db:load:vaccines:pg:cloud",
     "pnpm run prices:ingest:cloud",
     "pnpm run db:load:council:pg:cloud",
-    "pnpm run myarea:alerts:cloud"
+    "pnpm run myarea:alerts:cloud",
+    "pnpm run db:load:pg:cloud",
+    "pnpm run db:load:tenders:pg:cloud",
+    "pnpm run db:load:awarder-seats:pg:cloud",
+    "pnpm run proc:verify-seats:cloud",
+    "pnpm run db:load:annexes:pg:cloud",
+    "pnpm run db:load:nzok-hospital-map:pg:cloud",
+    "pnpm run db:load:water-operator-map:pg:cloud",
+    "pnpm run db:load:mvr-directorate-map:pg:cloud",
+    "pnpm run db:load:transport-project-map:pg:cloud",
+    "pnpm run db:load:transport-facility-map:pg:cloud",
+    "pnpm run db:load:employer-links:pg:cloud",
+    "pnpm run db:load:procurement-scopes:pg:cloud",
+    "pnpm run db:load:ted:pg:cloud",
+    "pnpm run db:load:adfi:pg:cloud",
+    "pnpm run db:load:budget:pg:cloud",
+    "pnpm run db:load:budget-muni:pg:cloud",
+    "pnpm run db:load:budget-hub:pg:cloud",
+    "pnpm run db:load:budget-named:pg:cloud",
+    "pnpm run db:load:budget-decrees:pg:cloud",
+    "pnpm run db:load:tender-dossier:pg:cloud --incremental",
+    "pnpm run db:load:subcontractors:pg:cloud"
   ]
 }
