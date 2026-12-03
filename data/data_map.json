@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "generatedAt": "2026-12-03T08:41:04.317Z",
+  "generatedAt": "2026-12-03T09:56:47.245Z",
   "nodes": [
     {
       "id": "src:water",
@@ -7733,8 +7733,8 @@
         {
           "node": "ds:connections",
           "text": {
-            "bg": "Този ЕИК е ключът към Търговския регистър — 19 254 изпълнителя се намират там като фирми със собственици и управители.",
-            "en": "That company number is the key into the Commerce Registry — 19,254 contractors are found there as companies with owners and directors."
+            "bg": "Този ЕИК е ключът към Търговския регистър — 19 255 изпълнителя се намират там като фирми със собственици и управители.",
+            "en": "That company number is the key into the Commerce Registry — 19,255 contractors are found there as companies with owners and directors."
           }
         },
         {
@@ -7897,7 +7897,7 @@
         "bg": "кой изпълнител на обществени поръчки е фирма от Търговския регистър",
         "en": "which procurement contractors are companies in the Commerce Registry"
       },
-      "overlap": 19254,
+      "overlap": 19255,
       "query": "contractors-in-the-registry"
     },
     {
