@@ -160,6 +160,34 @@ const parseSection = (html: string): YearEntry[] => {
   return out;
 };
 
+const GFOPP = "https://gfopp.bulnao.government.bg";
+const LINK_ONLY_RE = /<a[^>]+href="https:\/\/gfopp\.bulnao\.government\.bg\/?"/;
+
+/** Years for a link-only page: the previous index's years, plus every later
+ *  year whose filing deadline (31 March of the following year) has passed. */
+const deriveYearsFromPrevious = (sectionId: string, now: Date): YearEntry[] => {
+  if (!fs.existsSync(INDEX_FILE)) return [];
+  const prev = JSON.parse(fs.readFileSync(INDEX_FILE, "utf8")) as {
+    sections?: Array<{ id: string; years?: YearEntry[] }>;
+  };
+  const prevYears = prev.sections?.find((x) => x.id === sectionId)?.years ?? [];
+  if (prevYears.length === 0) return [];
+  const byYear = new Map(prevYears.map((y) => [y.year, y]));
+  // Deadline for year Y is 31 March of Y+1, so Y is due once now ≥ 1 April Y+1.
+  const lastDue =
+    now.getUTCMonth() >= 3
+      ? now.getUTCFullYear() - 1
+      : now.getUTCFullYear() - 2;
+  const newest = Math.max(...byYear.keys());
+  for (let y = newest + 1; y <= lastDue; y++)
+    byYear.set(y, {
+      year: y,
+      label: `Годишни финансови отчети на политическите партии за ${y} г.`,
+      externalUrl: `${GFOPP}/?year=${y}`,
+    });
+  return [...byYear.values()].sort((a, b) => b.year - a.year);
+};
+
 const ingestSection = async (s: SectionConfig): Promise<SectionResult> => {
   if ("notImplemented" in s && s.notImplemented) {
     console.log(`· ${s.label}: not implemented (skipped, see SKILL.md)`);
@@ -175,8 +203,25 @@ const ingestSection = async (s: SectionConfig): Promise<SectionResult> => {
 
   console.log(`→ ${s.label} (${s.url})`);
   const html = await fetchHtml(s.url);
-  const years = parseSection(html);
+  let years = parseSection(html);
+  let note: string | undefined;
   console.log(`  parsed ${years.length} year(s) (minimum ${s.minimumYears})`);
+
+  // Since 2026-12 the bulnao page no longer lists the years: it is one link,
+  // „КЪМ ОТЧЕТИ НА ПОЛИТИЧЕСКИ ПАРТИИ" → gfopp.bulnao.government.bg, whose
+  // landing takes `/?year=YYYY`. Recognise THAT shape specifically (zero
+  // year entries AND a link to gfopp) and derive the catalogue from the
+  // previous index instead of throwing. Any other zero-year page still
+  // fails loudly below. scrape_reports.ts's newest-year canary is what
+  // verifies a derived year actually exists on gfopp.
+  if (years.length === 0 && LINK_ONLY_RE.test(html)) {
+    years = deriveYearsFromPrevious(s.id, new Date());
+    note =
+      "bulnao page is a link to gfopp only (no year list since 2026-12); years carried forward from the previous index and extended to the last year whose statutory deadline (31 March) has passed.";
+    console.log(
+      `  link-only page → ${years.length} year(s) derived from the previous index`,
+    );
+  }
 
   if (years.length < s.minimumYears) {
     throw new Error(
@@ -192,6 +237,7 @@ const ingestSection = async (s: SectionConfig): Promise<SectionResult> => {
     url: s.url,
     status: "ok",
     years,
+    ...(note ? { note } : {}),
   };
 };
 
