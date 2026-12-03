@@ -12,6 +12,11 @@
 //
 // Cadence: weekly. The annex publishes once per fiscal year (March of T-1)
 // — weekly probes are cheap enough that we don't bother throttling.
+//
+// ⚠ FY2026 HAS NO ANNEX, and that is the law, not a gap. ЗДБРБ 2026 (ДВ бр. 69
+// от 2026-07-31) carries no Приложение № 3: its чл. 113, ал. 1 has the Council
+// of Ministers SELECT projects from the 2025 annex by act (РМС). So there is no
+// 2026 PDF to add here; the 2026 selection lives in that РМС, not in ДВ's law.
 
 import { createHash } from "crypto";
 import type { WatchSource, Fingerprint, WatchState } from "../types";
@@ -36,10 +41,14 @@ const probe = async (url: string): Promise<string> => {
       redirect: "follow",
     });
     if (res.status !== 200) return `status:${res.status}`;
+    // Size + Last-Modified identify a re-upload. The ETag is NOT part of the
+    // signature: dv.parliament.bg's weak ETag embeds a millisecond mtime that
+    // jitters between edge nodes for the SAME file (…718000 vs …718803 on
+    // 2026-11-26 → 2026-12-03, same size and Last-Modified), which flipped this
+    // source with nothing changed and queued a needless operator item.
     const len = res.headers.get("content-length") ?? "?";
     const mod = res.headers.get("last-modified") ?? "?";
-    const etag = res.headers.get("etag") ?? "?";
-    return `${len}|${mod}|${etag}`;
+    return `${len}|${mod}`;
   } catch (e) {
     return `err:${(e as Error).message.slice(0, 40)}`;
   }
