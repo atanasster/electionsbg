@@ -1,32 +1,32 @@
 {
-  "generatedAt": "2026-11-26T20:33:09.615Z",
-  "totalContracted": 46170602166.48,
+  "generatedAt": "2026-12-03T06:19:41.365Z",
+  "totalContracted": 46417902440.04,
   "topN": 6,
   "nodes": [
     {
       "id": "fund:RRP",
       "kind": "fund",
       "label": "RRP (ПВУ)",
-      "totalEur": 17937451263.19
+      "totalEur": 17936018129.31
     },
     {
       "id": "prog:2021BG-RRP",
       "kind": "programme",
       "label": "Национален план за възстановяване и устойчивост",
-      "totalEur": 17937451263.19,
+      "totalEur": 17936018129.31,
       "bucket": "RRP (ПВУ) RRP"
     },
     {
       "id": "fund:ERDF",
       "kind": "fund",
       "label": "ERDF",
-      "totalEur": 14398917147.2
+      "totalEur": 14423534864.13
     },
     {
       "id": "prog:2021BG16FFPR003",
       "kind": "programme",
       "label": "Програма \"Развитие на регионите\" 2021-2027",
-      "totalEur": 4324701947.77,
+      "totalEur": 4350209094.19,
       "bucket": "ERDF 2021-27"
     },
     {
@@ -54,7 +54,7 @@
       "id": "prog:2021BG16RFPR001",
       "kind": "programme",
       "label": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "totalEur": 1684658870.77,
+      "totalEur": 1683769441.28,
       "bucket": "ERDF 2021-27"
     },
     {
@@ -88,20 +88,27 @@
       "id": "fund:EAFRD",
       "kind": "fund",
       "label": "EAFRD",
-      "totalEur": 2072188440.5
+      "totalEur": 2072188440.47
     },
     {
       "id": "prog:2014BG06RDNP001",
       "kind": "programme",
       "label": "Програма за развитие на селските райони",
-      "totalEur": 2072188440.5,
+      "totalEur": 2072188440.47,
       "bucket": "EAFRD 2014-20"
     },
     {
       "id": "fund:ESF",
       "kind": "fund",
       "label": "ESF",
-      "totalEur": 3943063915.2
+      "totalEur": 4068064491.86
+    },
+    {
+      "id": "prog:2021BG05SFPR002",
+      "kind": "programme",
+      "label": "Програма \"Развитие на човешките ресурси\" 2021-2027",
+      "totalEur": 1581752731.02,
+      "bucket": "ESF 2021-27"
     },
     {
       "id": "prog:2014BG05M9OP001",
@@ -111,31 +118,24 @@
       "bucket": "ESF 2014-20"
     },
     {
-      "id": "prog:2021BG05SFPR002",
-      "kind": "programme",
-      "label": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "totalEur": 1457460158.28,
-      "bucket": "ESF 2021-27"
-    },
-    {
       "id": "prog:2021BG05SFPR001",
       "kind": "programme",
       "label": "Програма \"Образование\" 2021-2027",
-      "totalEur": 780894190.39,
+      "totalEur": 781285707.51,
       "bucket": "ESF 2021-27"
     },
     {
       "id": "prog:2021BG05SFPR003",
       "kind": "programme",
       "label": "Програма \"Храни и основно материално подпомагане\" 2021-2027",
-      "totalEur": 230207770.11,
+      "totalEur": 230524256.91,
       "bucket": "ESF 2021-27"
     },
     {
       "id": "fund:Other",
       "kind": "fund",
       "label": "Other",
-      "totalEur": 1798810621.7
+      "totalEur": 1798810621.71
     },
     {
       "id": "prog:2014BG05M2OP001",
@@ -148,7 +148,7 @@
       "id": "prog:2021BG65BVPR001",
       "kind": "programme",
       "label": "Програма на Република България по Инструмента за финансова подкрепа за управлението на границите и визовата политика",
-      "totalEur": 373575475.38,
+      "totalEur": 373575475.39,
       "bucket": "Other 2021-27"
     },
     {
@@ -183,7 +183,7 @@
       "id": "fund:EMFF",
       "kind": "fund",
       "label": "EMFF",
-      "totalEur": 229745380.88
+      "totalEur": 232804546.59
     },
     {
       "id": "prog:2014BG14MFOP001",
@@ -196,7 +196,7 @@
       "id": "prog:2021BG14MFPR001",
       "kind": "programme",
       "label": "Програма за морско дело, рибарство и аквакултури 2021-2027 г.",
-      "totalEur": 84183675.6,
+      "totalEur": 87242841.31,
       "bucket": "EMFF 2021-27"
     }
   ],
@@ -204,12 +204,12 @@
     {
       "source": "fund:RRP",
       "target": "prog:2021BG-RRP",
-      "value": 17937451263.19
+      "value": 17936018129.31
     },
     {
       "source": "fund:ERDF",
       "target": "prog:2021BG16FFPR003",
-      "value": 4324701947.77
+      "value": 4350209094.19
     },
     {
       "source": "fund:ERDF",
@@ -229,7 +229,7 @@
     {
       "source": "fund:ERDF",
       "target": "prog:2021BG16RFPR001",
-      "value": 1684658870.77
+      "value": 1683769441.28
     },
     {
       "source": "fund:ERDF",
@@ -249,7 +249,12 @@
     {
       "source": "fund:EAFRD",
       "target": "prog:2014BG06RDNP001",
-      "value": 2072188440.5
+      "value": 2072188440.47
+    },
+    {
+      "source": "fund:ESF",
+      "target": "prog:2021BG05SFPR002",
+      "value": 1581752731.02
     },
     {
       "source": "fund:ESF",
@@ -258,18 +263,13 @@
     },
     {
       "source": "fund:ESF",
-      "target": "prog:2021BG05SFPR002",
-      "value": 1457460158.28
-    },
-    {
-      "source": "fund:ESF",
       "target": "prog:2021BG05SFPR001",
-      "value": 780894190.39
+      "value": 781285707.51
     },
     {
       "source": "fund:ESF",
       "target": "prog:2021BG05SFPR003",
-      "value": 230207770.11
+      "value": 230524256.91
     },
     {
       "source": "fund:Other",
@@ -279,7 +279,7 @@
     {
       "source": "fund:Other",
       "target": "prog:2021BG65BVPR001",
-      "value": 373575475.38
+      "value": 373575475.39
     },
     {
       "source": "fund:Other",
@@ -309,7 +309,7 @@
     {
       "source": "fund:EMFF",
       "target": "prog:2021BG14MFPR001",
-      "value": 84183675.6
+      "value": 87242841.31
     }
   ]
 }

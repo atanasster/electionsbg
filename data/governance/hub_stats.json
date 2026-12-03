@@ -1,5 +1,5 @@
 {
-  "computedAt": "2026-12-02T12:53:52.846Z",
+  "computedAt": "2026-12-03T08:41:04.984Z",
   "tiles": {
     "procurement": {
       "kind": "eur",
@@ -29,13 +29,13 @@
     },
     "council": {
       "kind": "count",
-      "value": 5961,
+      "value": 6060,
       "basis": "resolutions",
       "extra": 16
     },
     "funds": {
       "kind": "eur",
-      "value": 46170602166,
+      "value": 46417902440,
       "basis": "contracted"
     },
     "municipal-finance": {
@@ -122,9 +122,9 @@
     "52": {
       "parliament": {
         "kind": "count",
-        "value": 79,
+        "value": 81,
         "basis": "sessions",
-        "extra": 2141
+        "extra": 2162
       }
     }
   },
@@ -146,7 +146,7 @@
     },
     {
       "id": "fundsProjects",
-      "value": 83400,
+      "value": 84706,
       "to": "/funds/beneficiaries"
     }
   ],

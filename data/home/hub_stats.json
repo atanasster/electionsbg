@@ -31,7 +31,7 @@
       "id": "unemployment_sa",
       "value": 3.4,
       "basis": {
-        "period": "2026-09",
+        "period": "2026-10",
         "frequency": "monthly",
         "unit": "pct",
         "adjustment": "seasonally_adjusted",
@@ -71,7 +71,7 @@
     },
     "funds": {
       "tileId": "funds",
-      "value": 46170602166,
+      "value": 46417902440,
       "unit": "eur",
       "basisKey": "home_basis_funds_contracted",
       "to": "/funds",
@@ -120,7 +120,7 @@
     },
     "eurostat_une_rt_m": {
       "available": true,
-      "asOf": "2026-09",
+      "asOf": "2026-10",
       "sourceUrl": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table",
       "datasetCode": "une_rt_m"
     },

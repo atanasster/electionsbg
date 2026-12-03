@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T20:33:09.614Z",
+  "generatedAt": "2026-12-03T06:19:41.365Z",
   "programmes": [
     {
       "period": "RRP",
@@ -9,8 +9,8 @@
       "programCode": "2021BG-RRP",
       "programName": "Национален план за възстановяване и устойчивост",
       "contractCount": 14813,
-      "totalEur": 17937451263.19,
-      "paidEur": 5502578740.58
+      "totalEur": 17936018129.31,
+      "paidEur": 5553062248.09
     },
     {
       "period": "2021-27",
@@ -19,9 +19,9 @@
       "fundLabel": "ERDF",
       "programCode": "2021BG16FFPR003",
       "programName": "Програма \"Развитие на регионите\" 2021-2027",
-      "contractCount": 769,
-      "totalEur": 4324701947.77,
-      "paidEur": 933258384.16
+      "contractCount": 771,
+      "totalEur": 4350209094.19,
+      "paidEur": 983062537.06
     },
     {
       "period": "2014-20",
@@ -64,7 +64,7 @@
       "programCode": "2014BG06RDNP001",
       "programName": "Програма за развитие на селските райони",
       "contractCount": 12151,
-      "totalEur": 2072188440.5,
+      "totalEur": 2072188440.47,
       "paidEur": 1294713611.06
     },
     {
@@ -97,8 +97,8 @@
       "programCode": "2021BG16RFPR001",
       "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
       "contractCount": 7123,
-      "totalEur": 1684658870.77,
-      "paidEur": 454647898.36
+      "totalEur": 1683769441.28,
+      "paidEur": 461490699.96
     },
     {
       "period": "2014-20",
@@ -110,6 +110,17 @@
       "contractCount": 824,
       "totalEur": 1613787415.72,
       "paidEur": 1549330403.07
+    },
+    {
+      "period": "2021-27",
+      "fundType": "ESF",
+      "bucket": "ESF 2021-27",
+      "fundLabel": "ESF",
+      "programCode": "2021BG05SFPR002",
+      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
+      "contractCount": 2127,
+      "totalEur": 1581752731.02,
+      "paidEur": 915487167.89
     },
     {
       "period": "2014-20",
@@ -127,22 +138,11 @@
       "fundType": "ESF",
       "bucket": "ESF 2021-27",
       "fundLabel": "ESF",
-      "programCode": "2021BG05SFPR002",
-      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "contractCount": 2121,
-      "totalEur": 1457460158.28,
-      "paidEur": 888008268.89
-    },
-    {
-      "period": "2021-27",
-      "fundType": "ESF",
-      "bucket": "ESF 2021-27",
-      "fundLabel": "ESF",
       "programCode": "2021BG05SFPR001",
       "programName": "Програма \"Образование\" 2021-2027",
-      "contractCount": 665,
-      "totalEur": 780894190.39,
-      "paidEur": 342492952.87
+      "contractCount": 669,
+      "totalEur": 781285707.51,
+      "paidEur": 343539723.99
     },
     {
       "period": "2014-20",
@@ -163,8 +163,8 @@
       "programCode": "2021BG16RFPR002",
       "programName": "Програма \"Научни изследвания, иновации и дигитализация за интелигентна трансформация\"",
       "contractCount": 193,
-      "totalEur": 515736932.67,
-      "paidEur": 198666854.18
+      "totalEur": 515729411.57,
+      "paidEur": 200295909.99
     },
     {
       "period": "2021-27",
@@ -174,8 +174,8 @@
       "programCode": "2021BG65BVPR001",
       "programName": "Програма на Република България по Инструмента за финансова подкрепа за управлението на границите и визовата политика",
       "contractCount": 64,
-      "totalEur": 373575475.38,
-      "paidEur": 146277781.14
+      "totalEur": 373575475.39,
+      "paidEur": 146331917.5
     },
     {
       "period": "2014-20",
@@ -196,7 +196,7 @@
       "programCode": "2021BG05SFPR003",
       "programName": "Програма \"Храни и основно материално подпомагане\" 2021-2027",
       "contractCount": 251,
-      "totalEur": 230207770.11,
+      "totalEur": 230524256.91,
       "paidEur": 188865949.96
     },
     {
@@ -252,7 +252,7 @@
       "programName": "Програма \"Техническа помощ\" 2021-2027",
       "contractCount": 83,
       "totalEur": 98833543.39,
-      "paidEur": 39171270.35
+      "paidEur": 39132346.9
     },
     {
       "period": "2021-27",
@@ -272,9 +272,20 @@
       "fundLabel": "EMFF",
       "programCode": "2021BG14MFPR001",
       "programName": "Програма за морско дело, рибарство и аквакултури 2021-2027 г.",
-      "contractCount": 171,
-      "totalEur": 84183675.6,
-      "paidEur": 22438822.23
+      "contractCount": 207,
+      "totalEur": 87242841.31,
+      "paidEur": 22525903.73
+    },
+    {
+      "period": "2014-20",
+      "fundType": "Other",
+      "bucket": "Other 2014-20",
+      "fundLabel": "Other",
+      "programCode": "BG-000695114",
+      "programName": "Министерство на образованието и науката",
+      "contractCount": 1142,
+      "totalEur": 77706983.26,
+      "paidEur": 37016.63
     },
     {
       "period": "2021-27",
@@ -285,7 +296,7 @@
       "programName": "Стратегически план за развитие на земеделието и селските райони на Република България - ПОДХОД ВОМР",
       "contractCount": 97,
       "totalEur": 68912985.98,
-      "paidEur": 6588785.91
+      "paidEur": 6597609.59
     },
     {
       "period": "2021-27",
@@ -347,6 +358,17 @@
       "fundType": "Other",
       "bucket": "Other 2014-20",
       "fundLabel": "Other",
+      "programCode": "BNSF",
+      "programName": "Фонд Научни Изследвания",
+      "contractCount": 306,
+      "totalEur": 24397076.33,
+      "paidEur": 0
+    },
+    {
+      "period": "2014-20",
+      "fundType": "Other",
+      "bucket": "Other 2014-20",
+      "fundLabel": "Other",
       "programCode": "2014BG65AMNP001",
       "programName": "Фонд \"Убежище, миграция и интеграция\"",
       "contractCount": 59,
@@ -385,17 +407,6 @@
       "contractCount": 22,
       "totalEur": 17470534.76,
       "paidEur": 16473295.32
-    },
-    {
-      "period": "2014-20",
-      "fundType": "Other",
-      "bucket": "Other 2014-20",
-      "fundLabel": "Other",
-      "programCode": "BNSF",
-      "programName": "Фонд Научни Изследвания",
-      "contractCount": 233,
-      "totalEur": 13522276.33,
-      "paidEur": 0
     },
     {
       "period": "2014-20",
@@ -468,11 +479,33 @@
       "fundType": "Other",
       "bucket": "Other 2014-20",
       "fundLabel": "Other",
+      "programCode": "MT",
+      "programName": "Министерство на туризма",
+      "contractCount": 21,
+      "totalEur": 4073265.25,
+      "paidEur": 0
+    },
+    {
+      "period": "2014-20",
+      "fundType": "Other",
+      "bucket": "Other 2014-20",
+      "fundLabel": "Other",
       "programCode": "HEALTH",
       "programName": "Програма за профилактика и промоция на здравето",
       "contractCount": 1,
       "totalEur": 3984850.06,
       "paidEur": 0
+    },
+    {
+      "period": "2014-20",
+      "fundType": "Other",
+      "bucket": "Other 2014-20",
+      "fundLabel": "Other",
+      "programCode": "MIG",
+      "programName": "Министерство на иновациите и растежа",
+      "contractCount": 22,
+      "totalEur": 3408420.75,
+      "paidEur": 1430259.25
     },
     {
       "period": "2014-20",
@@ -505,7 +538,7 @@
       "programName": "Програма за научни изследвания и иновации",
       "contractCount": 12,
       "totalEur": 1103191.48,
-      "paidEur": 0
+      "paidEur": 110319.6
     },
     {
       "period": "2014-20",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T20:33:09.615Z",
+  "generatedAt": "2026-12-03T06:19:41.365Z",
   "byPeriod": {
     "2007-13": {
       "contractedEur": 0,
@@ -8,36 +8,36 @@
       "contractCount": 0
     },
     "2014-20": {
-      "contractedEur": 13924417556.96,
-      "paidEur": 10864211527.05,
-      "absorptionPct": 78.02,
-      "contractCount": 56713
+      "contractedEur": 14020481026.19,
+      "paidEur": 10865789122.53,
+      "absorptionPct": 77.5,
+      "contractCount": 57971
     },
     "2021-27": {
-      "contractedEur": 14308733346.33,
-      "paidEur": 4327976988.32,
-      "absorptionPct": 30.25,
-      "contractCount": 11874
+      "contractedEur": 14461403284.54,
+      "paidEur": 4414889786.84,
+      "absorptionPct": 30.53,
+      "contractCount": 11922
     },
     "RRP": {
-      "contractedEur": 17937451263.19,
-      "paidEur": 5502578740.58,
-      "absorptionPct": 30.68,
+      "contractedEur": 17936018129.31,
+      "paidEur": 5553062248.09,
+      "absorptionPct": 30.96,
       "contractCount": 14813
     }
   },
   "byFundType": {
     "RRP": {
-      "contractedEur": 17937451263.19,
-      "paidEur": 5502578740.58,
-      "absorptionPct": 30.68,
+      "contractedEur": 17936018129.31,
+      "paidEur": 5553062248.09,
+      "absorptionPct": 30.96,
       "contractCount": 14813
     },
     "ERDF": {
-      "contractedEur": 14914654079.87,
-      "paidEur": 5847520295.91,
-      "absorptionPct": 39.21,
-      "contractCount": 44501
+      "contractedEur": 14939264275.7,
+      "paidEur": 5905796306.22,
+      "absorptionPct": 39.53,
+      "contractCount": 44503
     },
     "CF": {
       "contractedEur": 4688752847.7,
@@ -46,28 +46,28 @@
       "contractCount": 471
     },
     "EAFRD": {
-      "contractedEur": 2072188440.5,
+      "contractedEur": 2072188440.47,
       "paidEur": 1294713611.06,
       "absorptionPct": 62.48,
       "contractCount": 12151
     },
     "ESF": {
-      "contractedEur": 3943063915.2,
-      "paidEur": 2794922229.65,
-      "absorptionPct": 70.88,
-      "contractCount": 7440
+      "contractedEur": 4068064491.86,
+      "paidEur": 2823447899.77,
+      "absorptionPct": 69.41,
+      "contractCount": 7450
     },
     "Other": {
-      "contractedEur": 2384746239.14,
-      "paidEur": 1768924290.46,
-      "absorptionPct": 74.18,
-      "contractCount": 2710
+      "contractedEur": 2480809708.41,
+      "paidEur": 1770525922.53,
+      "absorptionPct": 71.37,
+      "contractCount": 3968
     },
     "EMFF": {
-      "contractedEur": 229745380.88,
-      "paidEur": 115288989.8,
-      "absorptionPct": 50.18,
-      "contractCount": 1314
+      "contractedEur": 232804546.59,
+      "paidEur": 115376071.3,
+      "absorptionPct": 49.56,
+      "contractCount": 1350
     }
   },
   "byBucket": [
@@ -75,19 +75,19 @@
       "bucket": "RRP (ПВУ) RRP",
       "period": "RRP",
       "fundType": "RRP",
-      "contractedEur": 17937451263.19,
-      "paidEur": 5502578740.58,
-      "absorptionPct": 30.68,
+      "contractedEur": 17936018129.31,
+      "paidEur": 5553062248.09,
+      "absorptionPct": 30.96,
       "contractCount": 14813
     },
     {
       "bucket": "ERDF 2021-27",
       "period": "2021-27",
       "fundType": "ERDF",
-      "contractedEur": 11071971966.62,
-      "paidEur": 2635998610.29,
-      "absorptionPct": 23.81,
-      "contractCount": 8345
+      "contractedEur": 11096582162.45,
+      "paidEur": 2694274620.6,
+      "absorptionPct": 24.28,
+      "contractCount": 8347
     },
     {
       "bucket": "CF 2014-20",
@@ -111,16 +111,16 @@
       "bucket": "ESF 2021-27",
       "period": "2021-27",
       "fundType": "ESF",
-      "contractedEur": 2468562118.78,
-      "paidEur": 1419367171.72,
-      "absorptionPct": 57.5,
-      "contractCount": 3037
+      "contractedEur": 2593562695.44,
+      "paidEur": 1447892841.84,
+      "absorptionPct": 55.83,
+      "contractCount": 3047
     },
     {
       "bucket": "EAFRD 2014-20",
       "period": "2014-20",
       "fundType": "EAFRD",
-      "contractedEur": 2072188440.5,
+      "contractedEur": 2072188440.47,
       "paidEur": 1294713611.06,
       "absorptionPct": 62.48,
       "contractCount": 12151
@@ -129,10 +129,10 @@
       "bucket": "Other 2014-20",
       "period": "2014-20",
       "fundType": "Other",
-      "contractedEur": 1700730653.81,
-      "paidEur": 1518751906.38,
-      "absorptionPct": 89.3,
-      "contractCount": 2389
+      "contractedEur": 1796794123.07,
+      "paidEur": 1520329501.86,
+      "absorptionPct": 84.61,
+      "contractCount": 3647
     },
     {
       "bucket": "ESF 2014-20",
@@ -147,9 +147,9 @@
       "bucket": "Other 2021-27",
       "period": "2021-27",
       "fundType": "Other",
-      "contractedEur": 684015585.33,
-      "paidEur": 250172384.08,
-      "absorptionPct": 36.57,
+      "contractedEur": 684015585.34,
+      "paidEur": 250196420.67,
+      "absorptionPct": 36.58,
       "contractCount": 321
     },
     {
@@ -165,10 +165,10 @@
       "bucket": "EMFF 2021-27",
       "period": "2021-27",
       "fundType": "EMFF",
-      "contractedEur": 84183675.6,
-      "paidEur": 22438822.23,
-      "absorptionPct": 26.65,
-      "contractCount": 171
+      "contractedEur": 87242841.31,
+      "paidEur": 22525903.73,
+      "absorptionPct": 25.82,
+      "contractCount": 207
     }
   ],
   "byProgramme": [
@@ -177,9 +177,9 @@
       "programName": "Национален план за възстановяване и устойчивост",
       "period": "RRP",
       "fundType": "RRP",
-      "contractedEur": 17937451263.19,
-      "paidEur": 5502578740.58,
-      "absorptionPct": 30.68,
+      "contractedEur": 17936018129.31,
+      "paidEur": 5553062248.09,
+      "absorptionPct": 30.96,
       "contractCount": 14813
     },
     {
@@ -187,10 +187,10 @@
       "programName": "Програма \"Развитие на регионите\" 2021-2027",
       "period": "2021-27",
       "fundType": "ERDF",
-      "contractedEur": 4324701947.77,
-      "paidEur": 933258384.16,
-      "absorptionPct": 21.58,
-      "contractCount": 769
+      "contractedEur": 4350209094.19,
+      "paidEur": 983062537.06,
+      "absorptionPct": 22.6,
+      "contractCount": 771
     },
     {
       "programCode": "2014BG16M1OP001",
@@ -227,7 +227,7 @@
       "programName": "Програма за развитие на селските райони",
       "period": "2014-20",
       "fundType": "EAFRD",
-      "contractedEur": 2072188440.5,
+      "contractedEur": 2072188440.47,
       "paidEur": 1294713611.06,
       "absorptionPct": 62.48,
       "contractCount": 12151
@@ -257,9 +257,9 @@
       "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
       "period": "2021-27",
       "fundType": "ERDF",
-      "contractedEur": 1684658870.77,
-      "paidEur": 454647898.36,
-      "absorptionPct": 26.99,
+      "contractedEur": 1683769441.28,
+      "paidEur": 461490699.96,
+      "absorptionPct": 27.41,
       "contractCount": 7123
     },
     {
@@ -273,6 +273,16 @@
       "contractCount": 824
     },
     {
+      "programCode": "2021BG05SFPR002",
+      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
+      "period": "2021-27",
+      "fundType": "ESF",
+      "contractedEur": 1581752731.02,
+      "paidEur": 915487167.89,
+      "absorptionPct": 57.88,
+      "contractCount": 2127
+    },
+    {
       "programCode": "2014BG05M9OP001",
       "programName": "Развитие на човешките ресурси",
       "period": "2014-20",
@@ -283,24 +293,14 @@
       "contractCount": 4403
     },
     {
-      "programCode": "2021BG05SFPR002",
-      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "period": "2021-27",
-      "fundType": "ESF",
-      "contractedEur": 1457460158.28,
-      "paidEur": 888008268.89,
-      "absorptionPct": 60.93,
-      "contractCount": 2121
-    },
-    {
       "programCode": "2021BG05SFPR001",
       "programName": "Програма \"Образование\" 2021-2027",
       "period": "2021-27",
       "fundType": "ESF",
-      "contractedEur": 780894190.39,
-      "paidEur": 342492952.87,
-      "absorptionPct": 43.86,
-      "contractCount": 665
+      "contractedEur": 781285707.51,
+      "paidEur": 343539723.99,
+      "absorptionPct": 43.97,
+      "contractCount": 669
     },
     {
       "programCode": "2014BG05M2OP001",
@@ -317,9 +317,9 @@
       "programName": "Програма \"Научни изследвания, иновации и дигитализация за интелигентна трансформация\"",
       "period": "2021-27",
       "fundType": "ERDF",
-      "contractedEur": 515736932.67,
-      "paidEur": 198666854.18,
-      "absorptionPct": 38.52,
+      "contractedEur": 515729411.57,
+      "paidEur": 200295909.99,
+      "absorptionPct": 38.84,
       "contractCount": 193
     },
     {
@@ -327,9 +327,9 @@
       "programName": "Програма на Република България по Инструмента за финансова подкрепа за управлението на границите и визовата политика",
       "period": "2021-27",
       "fundType": "Other",
-      "contractedEur": 373575475.38,
-      "paidEur": 146277781.14,
-      "absorptionPct": 39.16,
+      "contractedEur": 373575475.39,
+      "paidEur": 146331917.5,
+      "absorptionPct": 39.17,
       "contractCount": 64
     },
     {
@@ -347,9 +347,9 @@
       "programName": "Програма \"Храни и основно материално подпомагане\" 2021-2027",
       "period": "2021-27",
       "fundType": "ESF",
-      "contractedEur": 230207770.11,
+      "contractedEur": 230524256.91,
       "paidEur": 188865949.96,
-      "absorptionPct": 82.04,
+      "absorptionPct": 81.93,
       "contractCount": 251
     },
     {
@@ -398,8 +398,8 @@
       "period": "2021-27",
       "fundType": "Other",
       "contractedEur": 98833543.39,
-      "paidEur": 39171270.35,
-      "absorptionPct": 39.63,
+      "paidEur": 39132346.9,
+      "absorptionPct": 39.59,
       "contractCount": 83
     },
     {
@@ -417,10 +417,20 @@
       "programName": "Програма за морско дело, рибарство и аквакултури 2021-2027 г.",
       "period": "2021-27",
       "fundType": "EMFF",
-      "contractedEur": 84183675.6,
-      "paidEur": 22438822.23,
-      "absorptionPct": 26.65,
-      "contractCount": 171
+      "contractedEur": 87242841.31,
+      "paidEur": 22525903.73,
+      "absorptionPct": 25.82,
+      "contractCount": 207
+    },
+    {
+      "programCode": "BG-000695114",
+      "programName": "Министерство на образованието и науката",
+      "period": "2014-20",
+      "fundType": "Other",
+      "contractedEur": 77706983.26,
+      "paidEur": 37016.63,
+      "absorptionPct": 0.05,
+      "contractCount": 1142
     },
     {
       "programCode": "2023BG06AFSP001",
@@ -428,8 +438,8 @@
       "period": "2021-27",
       "fundType": "Other",
       "contractedEur": 68912985.98,
-      "paidEur": 6588785.91,
-      "absorptionPct": 9.56,
+      "paidEur": 6597609.59,
+      "absorptionPct": 9.57,
       "contractCount": 97
     },
     {
@@ -483,6 +493,16 @@
       "contractCount": 1
     },
     {
+      "programCode": "BNSF",
+      "programName": "Фонд Научни Изследвания",
+      "period": "2014-20",
+      "fundType": "Other",
+      "contractedEur": 24397076.33,
+      "paidEur": 0,
+      "absorptionPct": 0,
+      "contractCount": 306
+    },
+    {
       "programCode": "2014BG65AMNP001",
       "programName": "Фонд \"Убежище, миграция и интеграция\"",
       "period": "2014-20",
@@ -521,16 +541,6 @@
       "paidEur": 16473295.32,
       "absorptionPct": 94.29,
       "contractCount": 22
-    },
-    {
-      "programCode": "BNSF",
-      "programName": "Фонд Научни Изследвания",
-      "period": "2014-20",
-      "fundType": "Other",
-      "contractedEur": 13522276.33,
-      "paidEur": 0,
-      "absorptionPct": 0,
-      "contractCount": 233
     },
     {
       "programCode": "BGENVIRONMENT",
@@ -593,6 +603,16 @@
       "contractCount": 1
     },
     {
+      "programCode": "MT",
+      "programName": "Министерство на туризма",
+      "period": "2014-20",
+      "fundType": "Other",
+      "contractedEur": 4073265.25,
+      "paidEur": 0,
+      "absorptionPct": 0,
+      "contractCount": 21
+    },
+    {
       "programCode": "HEALTH",
       "programName": "Програма за профилактика и промоция на здравето",
       "period": "2014-20",
@@ -601,6 +621,16 @@
       "paidEur": 0,
       "absorptionPct": 0,
       "contractCount": 1
+    },
+    {
+      "programCode": "MIG",
+      "programName": "Министерство на иновациите и растежа",
+      "period": "2014-20",
+      "fundType": "Other",
+      "contractedEur": 3408420.75,
+      "paidEur": 1430259.25,
+      "absorptionPct": 41.96,
+      "contractCount": 22
     },
     {
       "programCode": "DF",
@@ -628,8 +658,8 @@
       "period": "2014-20",
       "fundType": "Other",
       "contractedEur": 1103191.48,
-      "paidEur": 0,
-      "absorptionPct": 0,
+      "paidEur": 110319.6,
+      "absorptionPct": 10,
       "contractCount": 12
     },
     {

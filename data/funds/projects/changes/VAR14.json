@@ -1,40 +1,52 @@
 {
   "obshtina": "VAR14",
-  "generatedAt": "2026-11-26T20:32:47.349Z",
+  "generatedAt": "2026-12-03T06:19:22.026Z",
   "changes": [
     {
-      "contractNumber": "BG-RRP-11.018-0020",
-      "title": "Дом за резидентна грижа за пълнолетни лица с интелектуални затруднения",
+      "contractNumber": "BG-176789478-2023-01-0019",
+      "title": "Девня - Популяризиране на туризма в общината",
+      "type": "new",
+      "totalEur": 204107.72,
+      "paidEur": 0,
+      "status": "Сключен",
+      "programCode": "MT",
+      "programName": "Министерство на туризма",
+      "beneficiaryName": "Община Девня",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG05SFPR002-1.035-0020",
+      "title": "Повишаване готовността за преодоляване и овладяване на бедствия, пожари и извънредни ситуации в област Варна",
+      "type": "modified",
+      "changedFields": [
+        "paidEur"
+      ],
+      "prevTotalEur": 426149.97,
+      "totalEur": 426149.97,
+      "paidEur": 150113.67,
+      "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG05SFPR002",
+      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
+      "beneficiaryName": "Регионална дирекция \"Пожарна безопасност и защита на населението\" - Варна",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG05SFPR002-1.004-2417",
+      "title": "Адаптрана работна среда в \"Бултекс 99\" ЕООД",
       "type": "modified",
       "changedFields": [
         "totalEur",
         "grantEur",
         "status"
       ],
-      "prevTotalEur": 939135.09,
-      "totalEur": 924912.14,
-      "paidEur": 924912.14,
+      "prevTotalEur": 136150.06,
+      "totalEur": 132444.43,
+      "paidEur": 105955.32,
       "status": "Приключен (към датата на приключване)",
-      "programCode": "2021BG-RRP",
-      "programName": "Национален план за възстановяване и устойчивост",
-      "beneficiaryName": "Община Девня",
-      "detectedAt": "2026-11-26"
-    },
-    {
-      "contractNumber": "BG16RFPR001-2.004-0108",
-      "title": "„Повишаване на енергийната ефективност и устойчивост чрез нова компресорна инсталация с оползотворяване на топлината в МОНТАЖИ ПРОБГ ООД“",
-      "type": "modified",
-      "changedFields": [
-        "durationMonths"
-      ],
-      "prevTotalEur": 71595.55,
-      "totalEur": 71595.55,
-      "paidEur": 18614.84,
-      "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG16RFPR001",
-      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "\"Монтажи пробг\" ООД",
-      "detectedAt": "2026-11-26"
+      "programCode": "2021BG05SFPR002",
+      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
+      "beneficiaryName": "Бултекс 99 ЕООД",
+      "detectedAt": "2026-12-03"
     }
   ]
 }

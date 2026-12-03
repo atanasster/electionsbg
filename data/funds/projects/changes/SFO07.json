@@ -1,41 +1,50 @@
 {
   "obshtina": "SFO07",
-  "generatedAt": "2026-11-26T20:32:47.349Z",
+  "generatedAt": "2026-12-03T06:19:22.026Z",
   "changes": [
     {
-      "contractNumber": "BG05SFPR002-1.012-0456",
-      "title": "Устойчива заетост в Стрелец Груп ЕООД",
+      "contractNumber": "BG-131304835-2024-01-0001",
+      "title": "Свръх-бърза Корелативна Метрология: Интегриране на Интерферометър с фазово отместване и Сканиращ Сондов Микроскоп",
+      "type": "new",
+      "totalEur": 99979.05,
+      "paidEur": 7876.19,
+      "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "MIG",
+      "programName": "Министерство на иновациите и растежа",
+      "beneficiaryName": "АМГ Технолоджи ООД",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG16FFPR003-2.006-0140",
+      "title": "Зелен и социален Югозападен регион",
       "type": "modified",
       "changedFields": [
         "paidEur"
       ],
-      "prevTotalEur": 135819.63,
-      "totalEur": 135819.63,
-      "paidEur": 127530.21,
+      "prevTotalEur": 22405825.33,
+      "totalEur": 22405825.33,
+      "paidEur": 7834018.44,
+      "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG16FFPR003",
+      "programName": "Програма \"Развитие на регионите\" 2021-2027",
+      "beneficiaryName": "Община Ботевград",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG05SFPR002-2.012-0058",
+      "title": "Иновативни здравно-социални услуги в община Ботевград",
+      "type": "modified",
+      "changedFields": [
+        "paidEur"
+      ],
+      "prevTotalEur": 418779.12,
+      "totalEur": 418779.12,
+      "paidEur": 278054.36,
       "status": "В изпълнение (от дата на стартиране)",
       "programCode": "2021BG05SFPR002",
       "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "beneficiaryName": "Стрелец груп ЕООД",
-      "detectedAt": "2026-11-26"
-    },
-    {
-      "contractNumber": "BG16RFPR001-1.004-2237",
-      "title": "Подобряване на производствения процес на ГРАВЮРА ЕООД",
-      "type": "modified",
-      "changedFields": [
-        "totalEur",
-        "grantEur",
-        "paidEur",
-        "status"
-      ],
-      "prevTotalEur": 99533.19,
-      "totalEur": 97934.08,
-      "paidEur": 61208.81,
-      "status": "Приключен (към датата на приключване)",
-      "programCode": "2021BG16RFPR001",
-      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "Гравюра ЕООД",
-      "detectedAt": "2026-11-26"
+      "beneficiaryName": "Община Ботевград",
+      "detectedAt": "2026-12-03"
     }
   ]
 }

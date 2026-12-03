@@ -32,6 +32,35 @@
       }
     ]
   },
+  "doc-d-r-desislava-kalcheva-bylgaria-triabva-da-obosnove-dobre-biudgeta-za-da-izbegne-globata-ot-briuksel": {
+    "verdict": "none",
+    "triagedAt": "2026-12-03T08:07:45.119Z",
+    "source": "https://www.fiscal-council.bg/bg/publikacii/doc-d-r-desislava-kalcheva-bylgaria-triabva-da-obosnove-dobre-biudgeta-za-da-izbegne-globata-ot-briuksel",
+    "model": "gemini-3.7-flash",
+    "measures": [
+      {
+        "summary": "Desislava Kalcheva highlights the need for public administration optimization, digitalization, and greater use of artificial intelligence.",
+        "quote": "Според Калчева са необходими оптимизация на държавната администрация, дигитализация и по-широко използване на изкуствения интелект.",
+        "lever": "scoreAdminCut",
+        "affects": false,
+        "reason": "This is general commentary advocating public administration optimization without any quantified fiscal effect or statutory parameter change."
+      },
+      {
+        "summary": "Risks are highlighted concerning the collection of planned budget revenues, particularly from the windfall profits tax.",
+        "quote": "Съществуват и рискове при изпълнението на планираните бюджетни приходи, особено от данъка върху свръхпечалбите.",
+        "lever": "scoreCollectionRealism",
+        "affects": false,
+        "reason": "This is a qualitative statement pointing out revenue risks without providing a concrete quantification or parameter change."
+      },
+      {
+        "summary": "Bulgaria could avoid an EU fine of EUR 25.8 million by presenting sound budget arguments and expenditure reduction measures.",
+        "quote": "България може да избегне глоба от 25,8 млн. евро, ако представи убедителна бюджетна аргументация и надеждни мерки за ограничаване на разходите.",
+        "lever": null,
+        "affects": false,
+        "reason": "The potential fine from Brussels is an external compliance penalty rather than a domestic budget simulator lever."
+      }
+    ]
+  },
   "doklad-za-publichnite-razhodi-vyv-vryzka-s-ekspertnite-reshenia-za-uvrejdane": {
     "verdict": "none",
     "triagedAt": "2026-11-23T02:39:46.318Z",
@@ -76,9 +105,59 @@
     "verdict": "pre-ledger",
     "triagedAt": "2026-11-23T02:39:45.113Z"
   },
+  "fiskalen-deficit-za-mesec-noemvri-kato-procent-ot-bvp": {
+    "verdict": "unverified",
+    "triagedAt": "2026-12-03T08:07:45.119Z",
+    "source": "https://www.fiscal-council.bg/bg/publikacii/fiskalen-deficit-za-mesec-noemvri-kato-procent-ot-bvp",
+    "model": "gemini-3.7-flash",
+    "measures": []
+  },
   "fiskalniat-syvet-uchastva-v-seminar-za-upravlenieto-na-publichnite-investicii": {
     "verdict": "pre-ledger",
     "triagedAt": "2026-11-23T02:39:45.113Z"
+  },
+  "kolko-fiskalna-korekcia-e-nujna-prez-2027-2029": {
+    "verdict": "none",
+    "triagedAt": "2026-12-03T08:07:45.119Z",
+    "source": "https://www.fiscal-council.bg/uploads/analizi/%D0%90%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%20%D0%BD%D0%B0%20%D0%A4%D0%A1%20-%20%D0%9A%D0%BE%D0%BB%D0%BA%D0%BE%20%D1%84%D0%B8%D1%81%D0%BA%D0%B0%D0%BB%D0%BD%D0%B0%20%D0%BA%D0%BE%D1%80%D0%B5%D0%BA%D1%86%D0%B8%D1%8F%20%D0%B5%20%D0%BD%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BF%D1%80%D0%B5%D0%B7%202027-2029%20-%2027.11.2026.pdf",
+    "model": "gemini-3.7-flash",
+    "measures": [
+      {
+        "summary": "The Ministry of Finance's baseline for 2027 relies on 800 million euros in revenues from a temporary windfall profit tax.",
+        "quote": "Освен това разчетът на МФ за 2027 г. зависи от пълното постъпване на данъка свръхпечалба (800 млн. евро) и на останалите приходни мерки.",
+        "lever": null,
+        "affects": false,
+        "reason": "The windfall profit tax is a temporary tax not modeled by any simulator lever, and the text merely reports the government's baseline revenue assumption."
+      },
+      {
+        "summary": "Permanent fiscal consolidation measures of 1.1 to 1.4% of GDP are estimated to be required in 2027 under EU fiscal rules.",
+        "quote": "През 2027 г. са нужни 1,1–1,4% от БВП допълнителни трайни мерки (1,5–2,0 млрд. евро).",
+        "lever": "scoreSpendingChange",
+        "affects": false,
+        "reason": "This is an aggregate fiscal adjustment target under EU fiscal surveillance scenarios rather than a costed change to a specific spending program or lever."
+      },
+      {
+        "summary": "The deviation from the net expenditure path remains at 1.2% of GDP at the end of 2027 even after accounting for defense spending flexibility.",
+        "quote": "В края на 2027 г. остават 1,2% от БВП дори след гъвкавостта за отбрана.",
+        "lever": "scoreDefenseTarget",
+        "affects": false,
+        "reason": "The text references EU fiscal governance flexibility for defense expenditure rather than specifying or costing a defense spending target."
+      },
+      {
+        "summary": "Successful and lasting fiscal consolidation should be oriented primarily around spending cuts rather than revenue measures.",
+        "quote": "Изследванията на ОИСР върху епизодите на консолидация в страните членки показват, че успешните и трайни корекции се основават предимно на съкращаване на разходите.",
+        "lever": "scoreSpendingChange",
+        "affects": false,
+        "reason": "This is general analytical commentary citing OECD empirical studies rather than a quantified parameter change to a fiscal lever."
+      },
+      {
+        "summary": "The Ministry of Finance's projected deficit reduction for 2028 relies on spending ceilings unsupported by concrete measures.",
+        "quote": "Тази разлика от около 1,3 пр.п. през 2028 г. е корекция чрез тавани на разходите, без конкретни мерки зад тях.",
+        "lever": "scoreSpendingChange",
+        "affects": false,
+        "reason": "The report notes that spending ceilings in the medium-term budget lack concrete policy measures, providing no actionable lever parameter or costing."
+      }
+    ]
   },
   "liubomir-dacov-bylgarinyt-e-razumen-kogato-glasuva-s-portfeila-si-daite-mu-izbor": {
     "verdict": "pre-ledger",
@@ -91,6 +170,35 @@
   "liubomir-dacov-ustoichivo-e-kogato-pravish-strukturni-reformi": {
     "verdict": "pre-ledger",
     "triagedAt": "2026-11-23T02:39:45.113Z"
+  },
+  "prof-bogomil-manov-20-25-procenta-ot-horata-na-minimalna-pensia-ne-ia-zaslujavat": {
+    "verdict": "none",
+    "triagedAt": "2026-12-03T08:07:45.119Z",
+    "source": "https://www.fiscal-council.bg/bg/publikacii/prof-bogomil-manov-20-25-procenta-ot-horata-na-minimalna-pensia-ne-ia-zaslujavat",
+    "model": "gemini-3.7-flash",
+    "measures": [
+      {
+        "summary": "The Fiscal Council estimates potential revenue from the windfall profits tax at approximately 211 million euros compared to 800 million euros projected in the draft budget.",
+        "quote": "При заложени 800 млн. евро Фискалният съвет оценява възможните постъпления на около 211 млн. евро.",
+        "lever": "scoreCollectionRealism",
+        "affects": false,
+        "reason": "This is an assessment of revenue over-forecasting for an unmodeled windfall tax rather than a quantified parameter change for the simulator's collection realism lever."
+      },
+      {
+        "summary": "The social security system faces a deficit requiring nearly 7 billion euros in additional funding, primarily from the state budget.",
+        "quote": "Експертът обърна внимание и на сериозния недостиг в осигурителната система, който изисква близо 7 млрд. евро допълнително финансиране, основно от държавния бюджет.",
+        "lever": null,
+        "affects": false,
+        "reason": "This notes the aggregate transfer needed by the public pension system rather than costing a discrete policy measure."
+      },
+      {
+        "summary": "Around 930,000 pensioners receive minimum or social pensions, partly without sufficient contribution history.",
+        "quote": "Според него около 930 хил. души получават минимални или социални пенсии, като част от тях нямат достатъчен осигурителен принос.",
+        "lever": "scorePensionFloorRaise",
+        "affects": false,
+        "reason": "This provides descriptive statistics on pension recipients without proposing or costing a change to the statutory minimum pension level."
+      }
+    ]
   },
   "prof-bogomil-manov-za-da-ima-efektivnost-pensionnite-fondove-triabva-da-se-boriat-za-znachitelno-po-visoka-dohodnost": {
     "verdict": "pre-ledger",

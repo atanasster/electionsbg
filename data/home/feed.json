@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-12-01T23:59:59.999Z",
+  "computedAt": "2026-12-02T23:59:59.999Z",
   "windowDays": 30,
   "events": [
     {
@@ -8,8 +8,8 @@
       "id": "prices:promotion:500g-pasirani-domati-the-chefs",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-01T00:00:00.000Z",
-      "firstSeenAt": "2026-12-01T00:00:00.000Z",
+      "occurredAt": "2026-12-02T00:00:00.000Z",
+      "firstSeenAt": "2026-12-02T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -38,11 +38,41 @@
     },
     {
       "schemaVersion": 1,
-      "id": "prices:promotion:portokali",
+      "id": "parliament:sitting:2026-12-02",
+      "kind": "plenary_sitting",
+      "category": "parliament_elections",
+      "occurredAt": "2026-12-02T00:00:00.000Z",
+      "firstSeenAt": "2026-12-02T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "parliament_votes",
+        "labelKey": "home_source_parliament"
+      },
+      "coverage": {
+        "complete": true
+      },
+      "route": "/votes/2026-12-02",
+      "factKey": "home_fact_plenary_sittings",
+      "factArgs": {
+        "items": 16,
+        "sittings": 14,
+        "windowDays": 30
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 1,
+      "actionability": 0.4
+    },
+    {
+      "schemaVersion": 1,
+      "id": "prices:promotion:yabalki-zlatna-prevazhodna",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-01T00:00:00.000Z",
-      "firstSeenAt": "2026-12-01T00:00:00.000Z",
+      "occurredAt": "2026-12-02T00:00:00.000Z",
+      "firstSeenAt": "2026-12-02T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -55,49 +85,51 @@
         "complete": false,
         "noteKey": "home_coverage_prices_partial"
       },
-      "route": "/product/portokali",
+      "route": "/product/yabalki-zlatna-prevazhodna",
       "factKey": "home_fact_promotion",
       "factArgs": {
-        "title": "ПОРТОКАЛИ",
-        "pct": 59,
-        "promoEur": "0.79",
-        "regularEur": "1.95",
-        "chains": 3
+        "title": "ЯБЪЛКИ ЗЛАТНА ПРЕВЪЗХОДНА",
+        "pct": 61,
+        "promoEur": "0.60",
+        "regularEur": "1.52",
+        "chains": 2
       },
       "backfill": false,
       "verification": "automatic",
-      "materiality": 0.8428571428571429,
+      "materiality": 0.8714285714285714,
       "actionability": 0.85
     },
     {
       "schemaVersion": 1,
-      "id": "parliament:sitting:2026-11-27",
-      "kind": "plenary_sitting",
-      "category": "parliament_elections",
-      "occurredAt": "2026-11-27T00:00:00.000Z",
-      "firstSeenAt": "2026-11-27T00:00:00.000Z",
+      "id": "council:resolution:VTR01-2026-prot50-r1189",
+      "kind": "council_resolution",
+      "category": "local",
+      "occurredAt": "2026-12-02T00:00:00.000Z",
+      "firstSeenAt": "2026-12-02T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
-        "level": "national"
+        "level": "municipality",
+        "id": "VTR01"
       },
       "source": {
-        "id": "parliament_votes",
-        "labelKey": "home_source_parliament"
+        "id": "council_minutes",
+        "labelKey": "home_source_council"
       },
       "coverage": {
-        "complete": true
+        "complete": false,
+        "noteKey": "home_coverage_council_partial"
       },
-      "route": "/votes/2026-11-27",
-      "factKey": "home_fact_plenary_sittings",
+      "route": "/council/resolution/VTR01-2026-prot50-r1189",
+      "factKey": "home_fact_council_resolution",
       "factArgs": {
-        "items": 103,
-        "sittings": 12,
-        "windowDays": 30
+        "title": "Информация за касовото изпълнение на Бюджета на Община Велико Търново към 30.09.2026 г., Вх.№ 3086/11.11.2026 г.",
+        "council": "VTR01",
+        "number": "1189"
       },
       "backfill": false,
       "verification": "automatic",
-      "materiality": 1,
-      "actionability": 0.4
+      "materiality": 0.51,
+      "actionability": 0.3
     },
     {
       "schemaVersion": 1,
@@ -133,38 +165,6 @@
     },
     {
       "schemaVersion": 1,
-      "id": "council:resolution:RAZ26-2026-prot40-r598",
-      "kind": "council_resolution",
-      "category": "local",
-      "occurredAt": "2026-11-24T00:00:00.000Z",
-      "firstSeenAt": "2026-11-24T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "municipality",
-        "id": "RAZ26"
-      },
-      "source": {
-        "id": "council_minutes",
-        "labelKey": "home_source_council"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_council_partial"
-      },
-      "route": "/council/resolution/RAZ26-2026-prot40-r598",
-      "factKey": "home_fact_council_resolution",
-      "factArgs": {
-        "title": "статута на общинските мери и пасища се съдържа в чл. 25, ал. 1 от Закона за собствеността и ползването на земеделските з",
-        "council": "RAZ26",
-        "number": "598"
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.45,
-      "actionability": 0.3
-    },
-    {
-      "schemaVersion": 1,
       "id": "funds:call_opened:isun:6d4f5ea2-9058-49f3-8957-af38e0ac2f59",
       "kind": "call_opened",
       "category": "funds",
@@ -197,11 +197,11 @@
     },
     {
       "schemaVersion": 1,
-      "id": "prices:promotion:limoni",
+      "id": "prices:promotion:portokali",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-01T00:00:00.000Z",
-      "firstSeenAt": "2026-12-01T00:00:00.000Z",
+      "occurredAt": "2026-12-02T00:00:00.000Z",
+      "firstSeenAt": "2026-12-02T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -214,18 +214,18 @@
         "complete": false,
         "noteKey": "home_coverage_prices_partial"
       },
-      "route": "/product/limoni",
+      "route": "/product/portokali",
       "factKey": "home_fact_promotion",
       "factArgs": {
-        "title": "ЛИМОНИ",
-        "pct": 55,
-        "promoEur": "0.85",
-        "regularEur": "1.87",
-        "chains": 4
+        "title": "ПОРТОКАЛИ",
+        "pct": 59,
+        "promoEur": "0.79",
+        "regularEur": "1.95",
+        "chains": 3
       },
       "backfill": false,
       "verification": "automatic",
-      "materiality": 0.7857142857142857,
+      "materiality": 0.8428571428571429,
       "actionability": 0.85
     },
     {
@@ -288,6 +288,358 @@
       "verification": "automatic",
       "materiality": 0.56225,
       "actionability": 0.5
+    },
+    {
+      "schemaVersion": 1,
+      "id": "council:resolution:VTR01-2026-prot50-r1190",
+      "kind": "council_resolution",
+      "category": "local",
+      "occurredAt": "2026-12-02T00:00:00.000Z",
+      "firstSeenAt": "2026-12-02T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "municipality",
+        "id": "VTR01"
+      },
+      "source": {
+        "id": "council_minutes",
+        "labelKey": "home_source_council"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_council_partial"
+      },
+      "route": "/council/resolution/VTR01-2026-prot50-r1190",
+      "factKey": "home_fact_council_resolution",
+      "factArgs": {
+        "title": "Частично предсрочно погасяване на главница по Договор за кредит, сключен с „Фонд за органите на местното самоуправление ",
+        "council": "VTR01",
+        "number": "1190"
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.51,
+      "actionability": 0.3
+    },
+    {
+      "schemaVersion": 1,
+      "id": "council:resolution:VTR01-2026-prot50-r1191",
+      "kind": "council_resolution",
+      "category": "local",
+      "occurredAt": "2026-12-02T00:00:00.000Z",
+      "firstSeenAt": "2026-12-02T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "municipality",
+        "id": "VTR01"
+      },
+      "source": {
+        "id": "council_minutes",
+        "labelKey": "home_source_council"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_council_partial"
+      },
+      "route": "/council/resolution/VTR01-2026-prot50-r1191",
+      "factKey": "home_fact_council_resolution",
+      "factArgs": {
+        "title": "Промени по приходната и разходната част на Бюджета към 31.10.2026 година на Община Велико Търново, Вх.№ 3088/11.11.2026г",
+        "council": "VTR01",
+        "number": "1191"
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.5,
+      "actionability": 0.3
+    },
+    {
+      "schemaVersion": 1,
+      "id": "council:resolution:VTR01-2026-prot50-r1193",
+      "kind": "council_resolution",
+      "category": "local",
+      "occurredAt": "2026-12-02T00:00:00.000Z",
+      "firstSeenAt": "2026-12-02T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "municipality",
+        "id": "VTR01"
+      },
+      "source": {
+        "id": "council_minutes",
+        "labelKey": "home_source_council"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_council_partial"
+      },
+      "route": "/council/resolution/VTR01-2026-prot50-r1193",
+      "factKey": "home_fact_council_resolution",
+      "factArgs": {
+        "title": "Даване на съгласие за извършване на разход от „Специализирана болница за активно лечение на пневмо – фтизиатрични заболя",
+        "council": "VTR01",
+        "number": "1193"
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.5,
+      "actionability": 0.3
+    },
+    {
+      "schemaVersion": 1,
+      "id": "council:resolution:VTR01-2026-prot50-r1194",
+      "kind": "council_resolution",
+      "category": "local",
+      "occurredAt": "2026-12-02T00:00:00.000Z",
+      "firstSeenAt": "2026-12-02T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "municipality",
+        "id": "VTR01"
+      },
+      "source": {
+        "id": "council_minutes",
+        "labelKey": "home_source_council"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_council_partial"
+      },
+      "route": "/council/resolution/VTR01-2026-prot50-r1194",
+      "factKey": "home_fact_council_resolution",
+      "factArgs": {
+        "title": "Даване на съгласие за извършване на разход от „Специализирана болница за активно лечение на пневмо – фтизиатрични заболя",
+        "council": "VTR01",
+        "number": "1194"
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.5,
+      "actionability": 0.3
+    },
+    {
+      "schemaVersion": 1,
+      "id": "council:resolution:VTR01-2026-prot50-r1195",
+      "kind": "council_resolution",
+      "category": "local",
+      "occurredAt": "2026-12-02T00:00:00.000Z",
+      "firstSeenAt": "2026-12-02T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "municipality",
+        "id": "VTR01"
+      },
+      "source": {
+        "id": "council_minutes",
+        "labelKey": "home_source_council"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_council_partial"
+      },
+      "route": "/council/resolution/VTR01-2026-prot50-r1195",
+      "factKey": "home_fact_council_resolution",
+      "factArgs": {
+        "title": "Приемане анализ на правното състояние, начална цена и определяне метод на приватизация за продажба на общински нежилищен",
+        "council": "VTR01",
+        "number": "1195"
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.5,
+      "actionability": 0.3
+    },
+    {
+      "schemaVersion": 1,
+      "id": "council:resolution:VTR01-2026-prot50-r1196",
+      "kind": "council_resolution",
+      "category": "local",
+      "occurredAt": "2026-12-02T00:00:00.000Z",
+      "firstSeenAt": "2026-12-02T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "municipality",
+        "id": "VTR01"
+      },
+      "source": {
+        "id": "council_minutes",
+        "labelKey": "home_source_council"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_council_partial"
+      },
+      "route": "/council/resolution/VTR01-2026-prot50-r1196",
+      "factKey": "home_fact_council_resolution",
+      "factArgs": {
+        "title": "Приемане анализ на правното състояние, начална цена и определяне метод на приватизация за продажба на общински нежилищен",
+        "council": "VTR01",
+        "number": "1196"
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.5,
+      "actionability": 0.3
+    },
+    {
+      "schemaVersion": 1,
+      "id": "council:resolution:VTR01-2026-prot50-r1197",
+      "kind": "council_resolution",
+      "category": "local",
+      "occurredAt": "2026-12-02T00:00:00.000Z",
+      "firstSeenAt": "2026-12-02T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "municipality",
+        "id": "VTR01"
+      },
+      "source": {
+        "id": "council_minutes",
+        "labelKey": "home_source_council"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_council_partial"
+      },
+      "route": "/council/resolution/VTR01-2026-prot50-r1197",
+      "factKey": "home_fact_council_resolution",
+      "factArgs": {
+        "title": "Приемане анализ на правното състояние, начална цена и определяне метод на приватизация за продажба на общински нежилищен",
+        "council": "VTR01",
+        "number": "1197"
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.5,
+      "actionability": 0.3
+    },
+    {
+      "schemaVersion": 1,
+      "id": "council:resolution:VTR01-2026-prot50-r1198",
+      "kind": "council_resolution",
+      "category": "local",
+      "occurredAt": "2026-12-02T00:00:00.000Z",
+      "firstSeenAt": "2026-12-02T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "municipality",
+        "id": "VTR01"
+      },
+      "source": {
+        "id": "council_minutes",
+        "labelKey": "home_source_council"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_council_partial"
+      },
+      "route": "/council/resolution/VTR01-2026-prot50-r1198",
+      "factKey": "home_fact_council_resolution",
+      "factArgs": {
+        "title": "Приемане анализ на правното състояние, начална цена и определяне метод на приватизация за продажба на общински нежилищен",
+        "council": "VTR01",
+        "number": "1198"
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.5,
+      "actionability": 0.3
+    },
+    {
+      "schemaVersion": 1,
+      "id": "council:resolution:VTR01-2026-prot50-r1199",
+      "kind": "council_resolution",
+      "category": "local",
+      "occurredAt": "2026-12-02T00:00:00.000Z",
+      "firstSeenAt": "2026-12-02T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "municipality",
+        "id": "VTR01"
+      },
+      "source": {
+        "id": "council_minutes",
+        "labelKey": "home_source_council"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_council_partial"
+      },
+      "route": "/council/resolution/VTR01-2026-prot50-r1199",
+      "factKey": "home_fact_council_resolution",
+      "factArgs": {
+        "title": "Учредяване право на строеж върху общинска земя, гр. Велико Търново, Вх.№ 2803/15.07.2026 г. с допълнение с Вх.№3082/11.1",
+        "council": "VTR01",
+        "number": "1199"
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.5,
+      "actionability": 0.3
+    },
+    {
+      "schemaVersion": 1,
+      "id": "council:resolution:VTR01-2026-prot50-r1200",
+      "kind": "council_resolution",
+      "category": "local",
+      "occurredAt": "2026-12-02T00:00:00.000Z",
+      "firstSeenAt": "2026-12-02T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "municipality",
+        "id": "VTR01"
+      },
+      "source": {
+        "id": "council_minutes",
+        "labelKey": "home_source_council"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_council_partial"
+      },
+      "route": "/council/resolution/VTR01-2026-prot50-r1200",
+      "factKey": "home_fact_council_resolution",
+      "factArgs": {
+        "title": "Безвъзмездно прехвърляне на собственост по чл.54 от Закона за държавната собственост, гр. Дебелец, Вх.№ 3081/11.11.2026 ",
+        "council": "VTR01",
+        "number": "1200"
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.5,
+      "actionability": 0.3
+    },
+    {
+      "schemaVersion": 1,
+      "id": "council:resolution:VTR01-2026-prot50-r1201",
+      "kind": "council_resolution",
+      "category": "local",
+      "occurredAt": "2026-12-02T00:00:00.000Z",
+      "firstSeenAt": "2026-12-02T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "municipality",
+        "id": "VTR01"
+      },
+      "source": {
+        "id": "council_minutes",
+        "labelKey": "home_source_council"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_council_partial"
+      },
+      "route": "/council/resolution/VTR01-2026-prot50-r1201",
+      "factKey": "home_fact_council_resolution",
+      "factArgs": {
+        "title": "Отдаване под наем на част от имот публична общинска собственост, гр. Велико Търново, Вх.№ 3078/11.11.2026 г.",
+        "council": "VTR01",
+        "number": "1201"
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.5,
+      "actionability": 0.3
     },
     {
       "schemaVersion": 1,
@@ -385,70 +737,6 @@
     },
     {
       "schemaVersion": 1,
-      "id": "council:resolution:RAZ26-2026-prot40-r588",
-      "kind": "council_resolution",
-      "category": "local",
-      "occurredAt": "2026-11-24T00:00:00.000Z",
-      "firstSeenAt": "2026-11-24T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "municipality",
-        "id": "RAZ26"
-      },
-      "source": {
-        "id": "council_minutes",
-        "labelKey": "home_source_council"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_council_partial"
-      },
-      "route": "/council/resolution/RAZ26-2026-prot40-r588",
-      "factKey": "home_fact_council_resolution",
-      "factArgs": {
-        "title": "отлагане произнасянето по докладната. Това предложение е подкрепено със: 7 гласа „ЗА“, без „против“, и без „въздържали с",
-        "council": "RAZ26",
-        "number": "588"
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.2,
-      "actionability": 0.3
-    },
-    {
-      "schemaVersion": 1,
-      "id": "council:resolution:VAR01-2026-prot42-r1319",
-      "kind": "council_resolution",
-      "category": "local",
-      "occurredAt": "2026-11-23T00:00:00.000Z",
-      "firstSeenAt": "2026-11-23T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "municipality",
-        "id": "VAR01"
-      },
-      "source": {
-        "id": "council_minutes",
-        "labelKey": "home_source_council"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_council_partial"
-      },
-      "route": "/council/resolution/VAR01-2026-prot42-r1319",
-      "factKey": "home_fact_council_resolution",
-      "factArgs": {
-        "title": "Разглеждане на предложения за решения от ПК „Собственост и стопанство” относно: (1) – приемане на „Годишна програма за у",
-        "council": "VAR01",
-        "number": "1319"
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.2,
-      "actionability": 0.3
-    },
-    {
-      "schemaVersion": 1,
       "id": "debt:domestic_auction:BG-2026-11-09-218",
       "kind": "debt_auction",
       "category": "budget_debt",
@@ -540,294 +828,6 @@
       "verification": "automatic",
       "materiality": 0.6705,
       "actionability": 0.5
-    },
-    {
-      "schemaVersion": 1,
-      "id": "council:resolution:PDV01-2026-prot18-r422",
-      "kind": "council_resolution",
-      "category": "local",
-      "occurredAt": "2026-11-12T00:00:00.000Z",
-      "firstSeenAt": "2026-11-12T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "municipality",
-        "id": "PDV01"
-      },
-      "source": {
-        "id": "council_minutes",
-        "labelKey": "home_source_council"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_council_partial"
-      },
-      "route": "/council/resolution/PDV01-2026-prot18-r422",
-      "factKey": "home_fact_council_resolution",
-      "factArgs": {
-        "title": "Обявяване на недвижим имот – общинска собственост, находящ се в гр. Пловдив, представляващ поземлен имот с идентификатор",
-        "council": "PDV01",
-        "number": "422"
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.2,
-      "actionability": 0.3
-    },
-    {
-      "schemaVersion": 1,
-      "id": "council:resolution:PDV01-2026-prot18-r423",
-      "kind": "council_resolution",
-      "category": "local",
-      "occurredAt": "2026-11-12T00:00:00.000Z",
-      "firstSeenAt": "2026-11-12T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "municipality",
-        "id": "PDV01"
-      },
-      "source": {
-        "id": "council_minutes",
-        "labelKey": "home_source_council"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_council_partial"
-      },
-      "route": "/council/resolution/PDV01-2026-prot18-r423",
-      "factKey": "home_fact_council_resolution",
-      "factArgs": {
-        "title": "Определяне на участник, спечелил публично оповестен конкурс за отдаване под наем на недвижим имот – публична общинска со",
-        "council": "PDV01",
-        "number": "423"
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.2,
-      "actionability": 0.3
-    },
-    {
-      "schemaVersion": 1,
-      "id": "council:resolution:PDV01-2026-prot18-r424",
-      "kind": "council_resolution",
-      "category": "local",
-      "occurredAt": "2026-11-12T00:00:00.000Z",
-      "firstSeenAt": "2026-11-12T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "municipality",
-        "id": "PDV01"
-      },
-      "source": {
-        "id": "council_minutes",
-        "labelKey": "home_source_council"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_council_partial"
-      },
-      "route": "/council/resolution/PDV01-2026-prot18-r424",
-      "factKey": "home_fact_council_resolution",
-      "factArgs": {
-        "title": "Участие на Община Пловдив в Шестнадесетото издание на проекта „Народните будители и Аз“ през учебната 2025/2026 година, ",
-        "council": "PDV01",
-        "number": "424"
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.2,
-      "actionability": 0.3
-    },
-    {
-      "schemaVersion": 1,
-      "id": "council:resolution:PDV01-2026-prot18-r425",
-      "kind": "council_resolution",
-      "category": "local",
-      "occurredAt": "2026-11-12T00:00:00.000Z",
-      "firstSeenAt": "2026-11-12T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "municipality",
-        "id": "PDV01"
-      },
-      "source": {
-        "id": "council_minutes",
-        "labelKey": "home_source_council"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_council_partial"
-      },
-      "route": "/council/resolution/PDV01-2026-prot18-r425",
-      "factKey": "home_fact_council_resolution",
-      "factArgs": {
-        "title": "Подписване на Меморандум за сътрудничество между Община Пловдив и Фондация „Българо-италианска фондация „РИМ“ за срок от",
-        "council": "PDV01",
-        "number": "425"
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.2,
-      "actionability": 0.3
-    },
-    {
-      "schemaVersion": 1,
-      "id": "council:resolution:PDV01-2026-prot18-r426",
-      "kind": "council_resolution",
-      "category": "local",
-      "occurredAt": "2026-11-12T00:00:00.000Z",
-      "firstSeenAt": "2026-11-12T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "municipality",
-        "id": "PDV01"
-      },
-      "source": {
-        "id": "council_minutes",
-        "labelKey": "home_source_council"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_council_partial"
-      },
-      "route": "/council/resolution/PDV01-2026-prot18-r426",
-      "factKey": "home_fact_council_resolution",
-      "factArgs": {
-        "title": "Удължаване на срок за усвояване на поет дългосрочен общински дълг поет за финансиране на Проект „Стадион „Локомотив“ ПО ",
-        "council": "PDV01",
-        "number": "426"
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.2,
-      "actionability": 0.3
-    },
-    {
-      "schemaVersion": 1,
-      "id": "council:resolution:PDV01-2026-prot18-r427",
-      "kind": "council_resolution",
-      "category": "local",
-      "occurredAt": "2026-11-12T00:00:00.000Z",
-      "firstSeenAt": "2026-11-12T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "municipality",
-        "id": "PDV01"
-      },
-      "source": {
-        "id": "council_minutes",
-        "labelKey": "home_source_council"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_council_partial"
-      },
-      "route": "/council/resolution/PDV01-2026-prot18-r427",
-      "factKey": "home_fact_council_resolution",
-      "factArgs": {
-        "title": "Приемане на Наредба за изменение и допълнение на Наредбата за реда за придобиване, управление и разпореждане с общинско ",
-        "council": "PDV01",
-        "number": "427"
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.2,
-      "actionability": 0.3
-    },
-    {
-      "schemaVersion": 1,
-      "id": "council:resolution:PDV01-2026-prot18-r428",
-      "kind": "council_resolution",
-      "category": "local",
-      "occurredAt": "2026-11-12T00:00:00.000Z",
-      "firstSeenAt": "2026-11-12T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "municipality",
-        "id": "PDV01"
-      },
-      "source": {
-        "id": "council_minutes",
-        "labelKey": "home_source_council"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_council_partial"
-      },
-      "route": "/council/resolution/PDV01-2026-prot18-r428",
-      "factKey": "home_fact_council_resolution",
-      "factArgs": {
-        "title": "Вземане на решение за отдаване под наем, за срок от 10 (десет) години, на недвижим имот – частна общинска собственост, н",
-        "council": "PDV01",
-        "number": "428"
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.2,
-      "actionability": 0.3
-    },
-    {
-      "schemaVersion": 1,
-      "id": "council:resolution:PDV01-2026-prot18-r429",
-      "kind": "council_resolution",
-      "category": "local",
-      "occurredAt": "2026-11-12T00:00:00.000Z",
-      "firstSeenAt": "2026-11-12T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "municipality",
-        "id": "PDV01"
-      },
-      "source": {
-        "id": "council_minutes",
-        "labelKey": "home_source_council"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_council_partial"
-      },
-      "route": "/council/resolution/PDV01-2026-prot18-r429",
-      "factKey": "home_fact_council_resolution",
-      "factArgs": {
-        "title": "Вземане на решение за настаняване в общинско жилище от фонд „Ведомствен“ на тричленното семейство на М. Д. П. ПО ПРЕДЛОЖ",
-        "council": "PDV01",
-        "number": "429"
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.2,
-      "actionability": 0.3
-    },
-    {
-      "schemaVersion": 1,
-      "id": "council:resolution:PDV01-2026-prot18-r430",
-      "kind": "council_resolution",
-      "category": "local",
-      "occurredAt": "2026-11-12T00:00:00.000Z",
-      "firstSeenAt": "2026-11-12T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "municipality",
-        "id": "PDV01"
-      },
-      "source": {
-        "id": "council_minutes",
-        "labelKey": "home_source_council"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_council_partial"
-      },
-      "route": "/council/resolution/PDV01-2026-prot18-r430",
-      "factKey": "home_fact_council_resolution",
-      "factArgs": {
-        "title": "Вземане на решение за продажба на недвижим имот – частна общинска собственост, находящ се в гр. Пловдив, ЖР „Тракия“, бл",
-        "council": "PDV01",
-        "number": "430"
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.2,
-      "actionability": 0.3
     }
   ],
   "sourceCoverage": {
@@ -839,7 +839,7 @@
     },
     "council": {
       "available": true,
-      "asOf": "2026-11-24",
+      "asOf": "2026-12-02",
       "staleAfterDays": 45,
       "stale": false
     },
@@ -872,14 +872,14 @@
     },
     "parliament": {
       "available": true,
-      "asOf": "2026-11-27",
+      "asOf": "2026-12-02",
       "staleAfterDays": 90,
       "stale": false
     },
     "prices": {
       "available": true,
-      "asOf": "2026-12-01",
-      "observedAt": "2026-12-01",
+      "asOf": "2026-12-02",
+      "observedAt": "2026-12-02",
       "staleAfterDays": 5,
       "stale": false
     }

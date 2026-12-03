@@ -1,38 +1,151 @@
 {
   "obshtina": "SZR12",
-  "generatedAt": "2026-11-26T20:32:47.349Z",
+  "generatedAt": "2026-12-03T06:19:22.026Z",
   "changes": [
     {
-      "contractNumber": "BG05SFPR001-1.007-0001",
-      "title": "\"Гласове на промяната - грамотност, работа, достойнство\"",
+      "contractNumber": "BG-131304835-2022-01-0080",
+      "title": "Разработка на единна платформа и цифрово работно пространство с използване на ML (MACHINE LEARNING) и AI (ARTIFICIAL INTELLIGENCE) за подпомагане на оперативните решения при експлоатация на електро-механични съоръжения на малки ВЕЦ.",
+      "type": "new",
+      "totalEur": 168969.3,
+      "paidEur": 121867.03,
+      "status": "Приключен (към датата на приключване)",
+      "programCode": "MIG",
+      "programName": "Министерство на иновациите и растежа",
+      "beneficiaryName": "Давид холдинг АД",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG16FFPR003-4.013-0001",
+      "title": "Създаване на Център за върхови постижения в отбранителни технологии и решения с двойно предназначение (CEDAR)",
       "type": "modified",
       "changedFields": [
         "paidEur"
       ],
-      "prevTotalEur": 169772.62,
-      "totalEur": 169772.62,
-      "paidEur": 112064.45,
+      "prevTotalEur": 43467021.95,
+      "totalEur": 43467021.95,
+      "paidEur": 1135002.01,
       "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG05SFPR001",
-      "programName": "Програма \"Образование\" 2021-2027",
-      "beneficiaryName": "Основно училище \"Свети Свети Кирил и Методий\"",
-      "detectedAt": "2026-11-26"
+      "programCode": "2021BG16FFPR003",
+      "programName": "Програма \"Развитие на регионите\" 2021-2027",
+      "beneficiaryName": "ЦВП-КАЗАНЛЪК ЕООД",
+      "detectedAt": "2026-12-03"
     },
     {
-      "contractNumber": "BG16RFPR001-1.012-0927",
-      "title": "Дигитализация на предприятията",
+      "contractNumber": "BG16FFPR003-4.006-0012",
+      "title": "Производствени инвестиции в М+С Хидравлик АД",
       "type": "modified",
       "changedFields": [
-        "durationMonths"
+        "paidEur"
       ],
-      "prevTotalEur": 13383.57,
-      "totalEur": 13383.57,
-      "paidEur": 0,
+      "prevTotalEur": 18596409.16,
+      "totalEur": 18596409.16,
+      "paidEur": 5652320.29,
       "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG16FFPR003",
+      "programName": "Програма \"Развитие на регионите\" 2021-2027",
+      "beneficiaryName": "М + с хидравлик АД",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG16FFPR003-2.006-0059",
+      "title": "Устойчив социално-икономически растеж, подобрена инвестиционна среда и съхранена идентичност на региона",
+      "type": "modified",
+      "changedFields": [
+        "paidEur"
+      ],
+      "prevTotalEur": 11623983.51,
+      "totalEur": 11623983.51,
+      "paidEur": 5083521.28,
+      "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG16FFPR003",
+      "programName": "Програма \"Развитие на регионите\" 2021-2027",
+      "beneficiaryName": "Община Казанлък",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG-RRP-11.010-0052",
+      "title": "Реформиране на Дом за стари хора, гр. Казанлък, бул. \"Александър Батенберг\" № 220",
+      "type": "modified",
+      "changedFields": [
+        "paidEur"
+      ],
+      "prevTotalEur": 1258857.94,
+      "totalEur": 1258857.94,
+      "paidEur": 1246190.97,
+      "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG-RRP",
+      "programName": "Национален план за възстановяване и устойчивост",
+      "beneficiaryName": "Община Казанлък",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG16RFPR001-1.001-0404",
+      "title": "Създаване и тестване на прототип на система за адаптивно автоматично управление на режима на работа на машина за управляемо хоризонтално сондиране, базирана на изкуствен интелект",
+      "type": "modified",
+      "changedFields": [
+        "paidEur",
+        "status"
+      ],
+      "prevTotalEur": 340126.43,
+      "totalEur": 340126.43,
+      "paidEur": 204075.86,
+      "status": "Приключен (към датата на приключване)",
       "programCode": "2021BG16RFPR001",
       "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "\"КЗ - Тунинг\" ЕООД",
-      "detectedAt": "2026-11-26"
+      "beneficiaryName": "Трент Сълюшънс ЕООД",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG16RFPR001-1.001-0158",
+      "title": "Разработване на серия твърдосплавна монолитна фреза в \"ЮМТ\" АД",
+      "type": "modified",
+      "changedFields": [
+        "totalEur",
+        "grantEur",
+        "paidEur",
+        "status"
+      ],
+      "prevTotalEur": 398806.35,
+      "totalEur": 248274.67,
+      "paidEur": 124137.35,
+      "status": "Приключен (към датата на приключване)",
+      "programCode": "2021BG16RFPR001",
+      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
+      "beneficiaryName": "ЮМТ АД",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG16FFPR003-2.006-0060",
+      "title": "Устойчив социално-икономически растеж, подобрена инвестиционна среда и съхранена идентичност на региона",
+      "type": "modified",
+      "changedFields": [
+        "paidEur"
+      ],
+      "prevTotalEur": 200669.79,
+      "totalEur": 200669.79,
+      "paidEur": 160535.83,
+      "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG16FFPR003",
+      "programName": "Програма \"Развитие на регионите\" 2021-2027",
+      "beneficiaryName": "Технически колеж – София при Технически университет - София",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG16RFPR001-2.004-0095",
+      "title": "Подобряване на енергийната ефективност на \"КРЕС-Д\" ЕООД",
+      "type": "modified",
+      "changedFields": [
+        "paidEur",
+        "status"
+      ],
+      "prevTotalEur": 69719,
+      "totalEur": 69719,
+      "paidEur": 45317.35,
+      "status": "Приключен (към датата на приключване)",
+      "programCode": "2021BG16RFPR001",
+      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
+      "beneficiaryName": "КРЕС-Д ЕООД",
+      "detectedAt": "2026-12-03"
     }
   ]
 }

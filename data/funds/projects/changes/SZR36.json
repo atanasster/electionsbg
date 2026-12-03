@@ -1,34 +1,41 @@
 {
   "obshtina": "SZR36",
-  "generatedAt": "2026-11-26T20:32:47.349Z",
+  "generatedAt": "2026-12-03T06:19:22.026Z",
   "changes": [
     {
-      "contractNumber": "BG05SFPR002-2.016-0158",
-      "title": "ПОДКРЕПА ЗА УЯЗВИМИ И МАРГИНАЛИЗИРАНИ ОБЩНОСТИ В ОБЩИНА ЧИРПАН",
-      "type": "new",
-      "totalEur": 192429.2,
-      "paidEur": 0,
-      "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG05SFPR002",
-      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "beneficiaryName": "Сдружение Гражданско общество Сдружение",
-      "detectedAt": "2026-11-26"
-    },
-    {
-      "contractNumber": "BG-RRP-4.033-0040",
-      "title": "„Проект Чирпан – комбиниран проект за изграждане на ЛСС с инсталирана мощност от 2,4 MW към нова фотоволтаична производствена мощност от 4.95 MW“",
+      "contractNumber": "BG-RRP-4.020-0185",
+      "title": "Внедряване на мерки за енергийна ефективност на Исторически музей, гр. Чирпан",
       "type": "modified",
       "changedFields": [
-        "paidEur"
+        "durationMonths"
       ],
-      "prevTotalEur": 1823778.14,
-      "totalEur": 1823778.14,
-      "paidEur": 911449.96,
+      "prevTotalEur": 572595.3,
+      "totalEur": 572595.3,
+      "paidEur": 342436.99,
       "status": "В изпълнение (от дата на стартиране)",
       "programCode": "2021BG-RRP",
       "programName": "Национален план за възстановяване и устойчивост",
-      "beneficiaryName": "„Грийн СИС кънстракшън“ АД",
-      "detectedAt": "2026-11-26"
+      "beneficiaryName": "Община Чирпан",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG16RFPR001-1.001-0353",
+      "title": "Разработване на иновативен хидравличен хващач за роботизирани индустриални системи",
+      "type": "modified",
+      "changedFields": [
+        "totalEur",
+        "grantEur",
+        "paidEur",
+        "status"
+      ],
+      "prevTotalEur": 510985.11,
+      "totalEur": 507839.84,
+      "paidEur": 253919.92,
+      "status": "Приключен (към датата на приключване)",
+      "programCode": "2021BG16RFPR001",
+      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
+      "beneficiaryName": "Системно интегриране ЕООД",
+      "detectedAt": "2026-12-03"
     }
   ]
 }

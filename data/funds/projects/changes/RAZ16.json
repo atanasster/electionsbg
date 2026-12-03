@@ -1,23 +1,56 @@
 {
   "obshtina": "RAZ16",
-  "generatedAt": "2026-11-26T20:32:47.349Z",
+  "generatedAt": "2026-12-03T06:19:22.026Z",
   "changes": [
     {
-      "contractNumber": "BG16RFPR001-1.004-2860",
-      "title": "Подкрепа за семейно предприятие ВИКИНГ ХОУМ ООД",
+      "contractNumber": "BG-RRP-11.010-0068",
+      "title": "\"Основен ремонт, реконструкция, доставка на оборудване и обзавеждане и осигуряване на достъпна среда с оглед реформиране на Дом за стари хора с. Тертер, общ. Кубрат.\"",
       "type": "modified",
       "changedFields": [
-        "paidEur",
+        "paidEur"
+      ],
+      "prevTotalEur": 2512111.55,
+      "totalEur": 2512111.55,
+      "paidEur": 2375691.44,
+      "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG-RRP",
+      "programName": "Национален план за възстановяване и устойчивост",
+      "beneficiaryName": "Община Кубрат",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG05SFPR002-2.012-0008",
+      "title": "Иновативни здравно-социални услуги в община Кубрат",
+      "type": "modified",
+      "changedFields": [
+        "paidEur"
+      ],
+      "prevTotalEur": 281864.1,
+      "totalEur": 281864.1,
+      "paidEur": 225491.28,
+      "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG05SFPR002",
+      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
+      "beneficiaryName": "Община Кубрат",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG-RRP-1.024-1182",
+      "title": "Изграждане на дигитален клуб в Народно Читалище \"СТЕФАН КАРАДЖА-1928\" в с. Бисерци",
+      "type": "modified",
+      "changedFields": [
+        "totalEur",
+        "grantEur",
         "status"
       ],
-      "prevTotalEur": 34068.59,
-      "totalEur": 34068.59,
-      "paidEur": 25551.44,
+      "prevTotalEur": 14316.17,
+      "totalEur": 9177.65,
+      "paidEur": 10300.13,
       "status": "Приключен (към датата на приключване)",
-      "programCode": "2021BG16RFPR001",
-      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "Викинг хоум ООД",
-      "detectedAt": "2026-11-26"
+      "programCode": "2021BG-RRP",
+      "programName": "Национален план за възстановяване и устойчивост",
+      "beneficiaryName": "Народно Читалище \"Стефан КАРАДЖА-1928\"",
+      "detectedAt": "2026-12-03"
     }
   ]
 }

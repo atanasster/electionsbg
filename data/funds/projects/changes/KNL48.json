@@ -1,34 +1,26 @@
 {
   "obshtina": "KNL48",
-  "generatedAt": "2026-11-26T20:32:47.349Z",
+  "generatedAt": "2026-12-03T06:19:22.026Z",
   "changes": [
     {
-      "contractNumber": "BG16FFPR003-4.011-0057",
-      "title": "Зелена енергия за собствени нужди",
-      "type": "new",
-      "totalEur": 207571.5,
-      "paidEur": 0,
+      "contractNumber": "BG16FFPR003-4.014-0007",
+      "title": "Подобряване на енергийната ефективност на съдебна сграда на Районен съд – Дупница",
+      "type": "modified",
+      "changedFields": [
+        "paidEur"
+      ],
+      "prevTotalEur": 589852.24,
+      "totalEur": 589852.24,
+      "paidEur": 206448.28,
       "status": "В изпълнение (от дата на стартиране)",
       "programCode": "2021BG16FFPR003",
       "programName": "Програма \"Развитие на регионите\" 2021-2027",
-      "beneficiaryName": "М и м травел ООД",
-      "detectedAt": "2026-11-26"
+      "beneficiaryName": "Районен СЪД - дупница",
+      "detectedAt": "2026-12-03"
     },
     {
-      "contractNumber": "BG16FFPR003-4.011-0051",
-      "title": "Изграждане на фотоволтаично съоръжение с батерии за собствени нужди на \"ТЕХНОЛИФТ\" ЕООД",
-      "type": "new",
-      "totalEur": 178823,
-      "paidEur": 0,
-      "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG16FFPR003",
-      "programName": "Програма \"Развитие на регионите\" 2021-2027",
-      "beneficiaryName": "Технолифт ЕООД",
-      "detectedAt": "2026-11-26"
-    },
-    {
-      "contractNumber": "BG16RFPR001-2.004-1666",
-      "title": "Повишаване на енергийната ефективност на \"Зем Холд 2012\" ЕООД",
+      "contractNumber": "BG16RFPR001-2.004-1537",
+      "title": "Повишаване на енергийната ефективност на \"СТАД - БЛИЗНАКОВ\" ЕООД",
       "type": "modified",
       "changedFields": [
         "durationMonths"
@@ -39,24 +31,8 @@
       "status": "В изпълнение (от дата на стартиране)",
       "programCode": "2021BG16RFPR001",
       "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "\"Зем Холд 2012\" ЕООД",
-      "detectedAt": "2026-11-26"
-    },
-    {
-      "contractNumber": "BG16RFPR001-1.012-0863",
-      "title": "Дигитализация на предприятията",
-      "type": "modified",
-      "changedFields": [
-        "durationMonths"
-      ],
-      "prevTotalEur": 24916.27,
-      "totalEur": 24916.27,
-      "paidEur": 0,
-      "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG16RFPR001",
-      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "АЙ СИ ЕС 1 ООД",
-      "detectedAt": "2026-11-26"
+      "beneficiaryName": "\"Стад - Близнаков\" ЕООД",
+      "detectedAt": "2026-12-03"
     }
   ]
 }

@@ -1,38 +1,87 @@
 {
   "obshtina": "KRZ16",
-  "generatedAt": "2026-11-26T20:32:47.349Z",
+  "generatedAt": "2026-12-03T06:19:22.026Z",
   "changes": [
     {
-      "contractNumber": "BG05SFPR001-1.004-0066",
-      "title": "Единни в многообразието!",
-      "type": "modified",
-      "changedFields": [
-        "paidEur"
-      ],
-      "prevTotalEur": 234891.68,
-      "totalEur": 234891.68,
-      "paidEur": 130135.64,
+      "contractNumber": "BG14MFPR001-2.016-0030",
+      "title": "Осигуряване на компенсации на \"Аквамаш\" ЕООД, гр. Кърджали, заето с производство на аквакултури за пропуснатите доходи и допълнителните разходи, произтичащи от кризата в Близкия Изток",
+      "type": "new",
+      "totalEur": 23288.92,
+      "paidEur": 0,
       "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG05SFPR001",
-      "programName": "Програма \"Образование\" 2021-2027",
-      "beneficiaryName": "Община Джебел",
-      "detectedAt": "2026-11-26"
+      "programCode": "2021BG14MFPR001",
+      "programName": "Програма за морско дело, рибарство и аквакултури 2021-2027 г.",
+      "beneficiaryName": "Аквамаш ООД",
+      "detectedAt": "2026-12-03"
     },
     {
-      "contractNumber": "BG05SFPR002-1.004-1241",
-      "title": "Адаптирана работна среда в Тони - 73 - Тони Тончев ЕООД",
+      "contractNumber": "BG05SFPR002-1.035-0024",
+      "title": "Повишаване готовността на област Кърджали за предотвратяване и овладяване на бедствия, пожари и извънредни ситуации",
       "type": "modified",
       "changedFields": [
         "paidEur"
       ],
-      "prevTotalEur": 27541.3,
-      "totalEur": 27541.3,
-      "paidEur": 27398.34,
+      "prevTotalEur": 217606.68,
+      "totalEur": 217606.68,
+      "paidEur": 109853.13,
       "status": "В изпълнение (от дата на стартиране)",
       "programCode": "2021BG05SFPR002",
       "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "beneficiaryName": "Тони - 73 - тони Тончев ЕООД",
-      "detectedAt": "2026-11-26"
+      "beneficiaryName": "Регионална дирекция \"Пожарна безопасност и защита на населението\" - Кърджали",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG16RFPR001-2.004-1606",
+      "title": "Подобряване на енергийната ефективност в предприятието на „РЕХ\" ООД",
+      "type": "modified",
+      "changedFields": [
+        "totalEur"
+      ],
+      "prevTotalEur": 101003.62,
+      "totalEur": 102536.52,
+      "paidEur": 0,
+      "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG16RFPR001",
+      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
+      "beneficiaryName": "„РЕХ“ ЕООД",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG05SFPR002-1.004-2413",
+      "title": "Постигане на адаптирана работна среда в \"Крон Секюрити\" ООД",
+      "type": "modified",
+      "changedFields": [
+        "totalEur",
+        "grantEur",
+        "status"
+      ],
+      "prevTotalEur": 149684.09,
+      "totalEur": 89758.52,
+      "paidEur": 71806.82,
+      "status": "Приключен (към датата на приключване)",
+      "programCode": "2021BG05SFPR002",
+      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
+      "beneficiaryName": "Крон секюрити ООД",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG16RFPR001-1.004-1940",
+      "title": "Конкурентоспособност и устойчивост в СИДИЕС 9 ЕООД",
+      "type": "modified",
+      "changedFields": [
+        "totalEur",
+        "grantEur",
+        "paidEur",
+        "status"
+      ],
+      "prevTotalEur": 34389.49,
+      "totalEur": 34366.93,
+      "paidEur": 25775.2,
+      "status": "Приключен (към датата на приключване)",
+      "programCode": "2021BG16RFPR001",
+      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
+      "beneficiaryName": "Сидиес 9 ЕООД",
+      "detectedAt": "2026-12-03"
     }
   ]
 }

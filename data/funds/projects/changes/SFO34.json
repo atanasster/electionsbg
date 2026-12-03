@@ -1,30 +1,22 @@
 {
   "obshtina": "SFO34",
-  "generatedAt": "2026-11-26T20:32:47.349Z",
+  "generatedAt": "2026-12-03T06:19:22.026Z",
   "changes": [
     {
-      "contractNumber": "BG16RFPR001-6.001-0118",
-      "title": "Модернизация и разширяване на производствения капацитет на НИКИ Ротор Авиейшън ООД за производство на изделия с двойна употреба",
-      "type": "new",
-      "totalEur": 660000,
-      "paidEur": 0,
+      "contractNumber": "BG05SFPR002-2.012-0205",
+      "title": "Иновативни здравно-социални услуги в община Правец",
+      "type": "modified",
+      "changedFields": [
+        "paidEur"
+      ],
+      "prevTotalEur": 101055.31,
+      "totalEur": 101055.31,
+      "paidEur": 80844.24,
       "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG16RFPR001",
-      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "Ники Ротор Авиейшън ООД",
-      "detectedAt": "2026-11-26"
-    },
-    {
-      "contractNumber": "BG05SFPR001-1.010-0320",
-      "title": "Без хейт в училище",
-      "type": "new",
-      "totalEur": 167681.75,
-      "paidEur": 0,
-      "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG05SFPR001",
-      "programName": "Програма \"Образование\" 2021-2027",
-      "beneficiaryName": "Основно училище \"Васил Левски\"",
-      "detectedAt": "2026-11-26"
+      "programCode": "2021BG05SFPR002",
+      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
+      "beneficiaryName": "Община Правец",
+      "detectedAt": "2026-12-03"
     }
   ]
 }

@@ -1,30 +1,22 @@
 {
   "obshtina": "SZR22",
-  "generatedAt": "2026-11-26T20:32:47.349Z",
+  "generatedAt": "2026-12-03T06:19:22.026Z",
   "changes": [
     {
-      "contractNumber": "BG16FFPR003-4.011-0008",
-      "title": "Изграждане на фотоволтаична централа с инсталирана мощност 198,88 kW, комбинирана с батерии 800 kW / 1856 kWh за производство на електроенергия",
-      "type": "new",
-      "totalEur": 468204.8,
-      "paidEur": 0,
+      "contractNumber": "BG05SFPR002-2.012-0150",
+      "title": "Иновативни здравно-социални услуги в община Мъглиж",
+      "type": "modified",
+      "changedFields": [
+        "durationMonths"
+      ],
+      "prevTotalEur": 199319.65,
+      "totalEur": 199319.65,
+      "paidEur": 156742.78,
       "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG16FFPR003",
-      "programName": "Програма \"Развитие на регионите\" 2021-2027",
-      "beneficiaryName": "КОСАРА-Р ЕООД",
-      "detectedAt": "2026-11-26"
-    },
-    {
-      "contractNumber": "BG05SFPR001-1.010-0288",
-      "title": "Спирала на доброто",
-      "type": "new",
-      "totalEur": 166068.32,
-      "paidEur": 0,
-      "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG05SFPR001",
-      "programName": "Програма \"Образование\" 2021-2027",
-      "beneficiaryName": "ОУ \"Св.св.Кирил и Методий\"",
-      "detectedAt": "2026-11-26"
+      "programCode": "2021BG05SFPR002",
+      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
+      "beneficiaryName": "Община Мъглиж",
+      "detectedAt": "2026-12-03"
     }
   ]
 }

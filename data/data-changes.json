@@ -1,8 +1,77 @@
 {
-  "updatedAt": "2026-12-02T12:48:05.915Z",
+  "updatedAt": "2026-12-03T08:40:17.965Z",
   "entries": [
     {
-      "timestamp": "2026-12-02T12:48:05.915Z",
+      "timestamp": "2026-12-03T08:40:17.965Z",
+      "date": "2026-12-03",
+      "skill": "eurostat_tourism",
+      "summary": "1 step(s) ok",
+      "source": "Eurostat tourism (BG): nights by month & country of origin (tour_occ_nim, tour_occ_ninraw)"
+    },
+    {
+      "timestamp": "2026-12-03T08:40:14.100Z",
+      "date": "2026-12-03",
+      "skill": "update-council-minutes",
+      "summary": "3 step(s) ok",
+      "source": "Council resolutions + vote tallies"
+    },
+    {
+      "timestamp": "2026-12-03T08:14:57.623Z",
+      "date": "2026-12-03",
+      "skill": "update-prices",
+      "summary": "КЗП retail prices refreshed through 2026-12-02 (+1 daily archive; 1,095,219 store rows, 167 settlements, 60 chains)",
+      "source": "КЗП Колко струва (retail prices)",
+      "key": "2026-12-02"
+    },
+    {
+      "timestamp": "2026-12-03T08:07:44.595Z",
+      "date": "2026-12-03",
+      "skill": "update-vaccines",
+      "summary": "3 step(s) ok",
+      "source": "НЗИС — имунизации от началото на годината (his.bg); НЗИС — имунизации по месец, област, възраст (info-app)"
+    },
+    {
+      "timestamp": "2026-12-03T08:07:36.203Z",
+      "date": "2026-12-03",
+      "skill": "update-macro",
+      "summary": "6 step(s) ok",
+      "source": "Eurostat macro (BG): 31 datasets",
+      "links": [
+        {
+          "to": "/demographics",
+          "labelKey": "data_changes_link_demographics"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-03T06:22:46.512Z",
+      "date": "2026-12-03",
+      "skill": "update-funds",
+      "summary": "14 step(s) ok",
+      "source": "ИСУН EU funds (beneficiaries); ИСУН EU funds (projects); ИСУН 2020 — приключени без финансова корекция (2020.eufunds.bg)"
+    },
+    {
+      "timestamp": "2026-12-03T06:15:27.623Z",
+      "date": "2026-12-03",
+      "skill": "update-kzk-appeals",
+      "summary": "3 step(s) ok",
+      "source": "КЗК procurement-appeals register (жалби по ЗОП)"
+    },
+    {
+      "timestamp": "2026-12-03T06:08:35.947Z",
+      "date": "2026-12-03",
+      "skill": "update-rollcall",
+      "summary": "4 step(s) ok",
+      "source": "Parliament roll-call votes",
+      "links": [
+        {
+          "to": "/connections",
+          "labelKey": "data_changes_link_parliament"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-02T17:51:08.221Z",
       "date": "2026-12-02",
       "skill": "update-persons",
       "summary": "Профилите на публичните лица преизчислени — 64 549 лица, 125 243 длъжности",

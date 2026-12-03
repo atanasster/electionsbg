@@ -1,22 +1,57 @@
 {
   "obshtina": "PVN37",
-  "generatedAt": "2026-11-26T20:32:47.349Z",
+  "generatedAt": "2026-12-03T06:19:22.026Z",
   "changes": [
     {
-      "contractNumber": "BG05SFPR002-1.004-1576",
-      "title": "Адаптирана работна среда в Черноморска Газова Компания ЕООД",
+      "contractNumber": "BG-RRP-13.009-0224",
+      "title": "Инсталиране на фотоволтаични системи (ФЕЦ) в 3 броя сгради на съществуващи социални услуги, делегирана от държавата дейност в община Червен бряг и закупуване на електрически автомобил, включително свързана зарядна станция за предоставяне на социални услуги",
+      "type": "modified",
+      "changedFields": [
+        "totalEur",
+        "grantEur",
+        "status"
+      ],
+      "prevTotalEur": 177476.39,
+      "totalEur": 170281.77,
+      "paidEur": 170281.77,
+      "status": "Приключен (към датата на приключване)",
+      "programCode": "2021BG-RRP",
+      "programName": "Национален план за възстановяване и устойчивост",
+      "beneficiaryName": "Община Червен бряг",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG16RFPR001-2.004-1160",
+      "title": "Енергийна ефективност в Треа 44 ЕООД.",
+      "type": "modified",
+      "changedFields": [
+        "paidEur",
+        "status"
+      ],
+      "prevTotalEur": 100961.84,
+      "totalEur": 100961.84,
+      "paidEur": 50480.92,
+      "status": "Приключен (към датата на приключване)",
+      "programCode": "2021BG16RFPR001",
+      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
+      "beneficiaryName": "Треа 44 ЕООД",
+      "detectedAt": "2026-12-03"
+    },
+    {
+      "contractNumber": "BG16RFPR001-1.012-0148",
+      "title": "Дигитализация на предприятията",
       "type": "modified",
       "changedFields": [
         "paidEur"
       ],
-      "prevTotalEur": 157011.2,
-      "totalEur": 157011.2,
-      "paidEur": 122007.62,
-      "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG05SFPR002",
-      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "beneficiaryName": "Черноморска Газова компания ЕООД",
-      "detectedAt": "2026-11-26"
+      "prevTotalEur": 37568.19,
+      "totalEur": 37568.19,
+      "paidEur": 25546.37,
+      "status": "Приключен (към датата на приключване)",
+      "programCode": "2021BG16RFPR001",
+      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
+      "beneficiaryName": "в и Х секюрити ЕООД",
+      "detectedAt": "2026-12-03"
     }
   ]
 }

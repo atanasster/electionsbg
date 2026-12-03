@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-12-01",
+  "computedAt": "2026-12-02",
   "thresholds": {
     "basketPids": [
       1,
@@ -85,24 +85,24 @@
       "chains": 2
     },
     {
+      "slug": "yabalki-zlatna-prevazhodna",
+      "title": "ЯБЪЛКИ ЗЛАТНА ПРЕВЪЗХОДНА",
+      "atOrBelowSince": "2026-12-02",
+      "promoEur": 0.6,
+      "regularEur": 1.52,
+      "discountPct": 61,
+      "stores": 82,
+      "chains": 2
+    },
+    {
       "slug": "portokali",
       "title": "ПОРТОКАЛИ",
       "atOrBelowSince": "2026-11-28",
       "promoEur": 0.79,
       "regularEur": 1.95,
       "discountPct": 59,
-      "stores": 219,
+      "stores": 218,
       "chains": 3
-    },
-    {
-      "slug": "limoni",
-      "title": "ЛИМОНИ",
-      "atOrBelowSince": "2026-11-25",
-      "promoEur": 0.85,
-      "regularEur": 1.87,
-      "discountPct": 55,
-      "stores": 430,
-      "chains": 4
     }
   ]
 }
