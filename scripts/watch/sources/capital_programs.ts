@@ -48,6 +48,8 @@
 //     every news post. See UNWATCHABLE below — Vidin is a manual re-check.
 
 import { createHash } from "crypto";
+import fs from "fs";
+import path from "path";
 import type { WatchSource, Fingerprint, WatchState } from "../types";
 
 const UA =
@@ -346,6 +348,24 @@ const UNWATCHABLE: ReadonlySet<string> = new Set([
   "2025/vidin",
 ]);
 
+const isFailure = (sig: string): boolean =>
+  sig.startsWith("err:") || sig.startsWith("status:");
+
+/** The signatures this source stored last run — the carry-forward basis for a
+ *  URL that does not answer now. Missing or unreadable state reads as none. */
+const readPreviousSignatures = (): Record<string, string> => {
+  try {
+    const raw = fs.readFileSync(
+      path.join(process.cwd(), "state", "watch", "capital_programs.json"),
+      "utf8",
+    );
+    const st = JSON.parse(raw) as { meta?: { signatures?: Record<string, string> } };
+    return st.meta?.signatures ?? {};
+  } catch {
+    return {};
+  }
+};
+
 const probe = async (url: string): Promise<string> => {
   try {
     const res = await fetch(url, {
@@ -378,6 +398,8 @@ export const capitalPrograms: WatchSource = {
       .sort((a, b) => a - b);
     const signatures: Record<string, string> = {};
     const skipped: string[] = [];
+    const unreachable: string[] = [];
+    const previous = readPreviousSignatures();
     for (const year of years) {
       const byMuni = CAPITAL_PROGRAM_URLS[year];
       for (const m of Object.keys(byMuni) as Municipality[]) {
@@ -389,7 +411,19 @@ export const capitalPrograms: WatchSource = {
           skipped.push(k);
           continue;
         }
-        signatures[k] = await probe(url);
+        const sig = await probe(url);
+        // An unreachable host is not a changed programme. Carry the last good
+        // signature forward so a WAF 403 or a dropped connection cannot flip
+        // the source — measured 2026-12-03, varna.bg began answering 403 to
+        // the probe for three unchanged PDFs and queued a needless operator
+        // item. A real re-upload still needs a 200 with a new size/mtime.
+        const last = previous[k];
+        if (isFailure(sig) && last && !isFailure(last)) {
+          signatures[k] = last;
+          unreachable.push(k);
+        } else {
+          signatures[k] = sig;
+        }
       }
     }
     const sortedKeys = Object.keys(signatures).sort();
@@ -403,10 +437,19 @@ export const capitalPrograms: WatchSource = {
       skipped.length > 0
         ? ` · ${skipped.length} manual (${skipped.sort().join(", ")})`
         : "";
+    const unreachableNote =
+      unreachable.length > 0
+        ? ` · ${unreachable.length} unreachable, last signature kept (${unreachable.sort().join(", ")})`
+        : "";
     return {
       value,
-      detail: `${sortedKeys.length} programme(s) tracked across ${years.length} year(s) · latest ${latest} (${muniCount} муни)${skippedNote} · hash ${value}`,
-      meta: { signatures, latestYear: latest, skipped: skipped.sort() },
+      detail: `${sortedKeys.length} programme(s) tracked across ${years.length} year(s) · latest ${latest} (${muniCount} муни)${skippedNote}${unreachableNote} · hash ${value}`,
+      meta: {
+        signatures,
+        latestYear: latest,
+        skipped: skipped.sort(),
+        unreachable: unreachable.sort(),
+      },
     };
   },
 
