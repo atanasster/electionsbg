@@ -1,6 +1,6 @@
 {
   "fiscalYear": 2026,
-  "generatedAt": "2026-11-26T22:05:16.451Z",
+  "generatedAt": "2026-12-03T09:32:34.756Z",
   "obshtinaCode": "RAZ29",
   "municipalityName": "Самуил",
   "oblastCode": "RAZ",
@@ -11,14 +11,14 @@
     "oblastCode": "RAZ",
     "oblastName": "Разград",
     "projectCount": 4,
-    "stalledCount": 0,
-    "agreementEur": 1713901.98,
+    "stalledCount": 1,
+    "agreementEur": 2545210.98,
     "submittedEur": 552987.94,
     "awaitingEur": 0,
     "paidEur": 902683.8799999999,
     "mrrbPaidEur": 597142.15,
     "bbrPaidEur": 305541.73,
-    "paidPct": 52.67
+    "paidPct": 35.47
   },
   "projects": [
     {
@@ -38,6 +38,22 @@
       "stalled": false
     },
     {
+      "id": "OP-24.001-2084",
+      "description": "Ремонтно-възстановителни работи за напорен тръбопровод от дълбок сондаж Р-137Х в землището на с. Желязковец до водоема на с. Самуил",
+      "oblastCode": "RAZ",
+      "oblastName": "Разград",
+      "obshtinaCode": "RAZ29",
+      "municipalityName": "Самуил",
+      "agreementEur": 831309.47,
+      "submittedEur": 0,
+      "awaitingEur": 0,
+      "paidEur": 0,
+      "mrrbPaidEur": 0,
+      "bbrPaidEur": 0,
+      "paidPct": 0,
+      "stalled": true
+    },
+    {
       "id": "OP-24.001-1043",
       "description": "Рехабилитация на път RAZ 2144 /III – 2005, Ножарово – Здравец/Владимировци – Кара Михал – Голяма вода/III – 7002/ в участъка от края с. Кара Михал до началото на с. Голяма вода, с дължина до 2000 м",
       "oblastCode": "RAZ",
@@ -51,22 +67,6 @@
       "mrrbPaidEur": 0,
       "bbrPaidEur": 134929.69,
       "paidPct": 19.52,
-      "stalled": false
-    },
-    {
-      "id": "OP-24.001-2084",
-      "description": "Ремонтно-възстановителни работи за напорен тръбопровод от дълбок сондаж Р-137Х в землището на с. Желязковец до водоема на с. Самуил",
-      "oblastCode": "RAZ",
-      "oblastName": "Разград",
-      "obshtinaCode": "RAZ29",
-      "municipalityName": "Самуил",
-      "agreementEur": 0.47,
-      "submittedEur": 0,
-      "awaitingEur": 0,
-      "paidEur": 0,
-      "mrrbPaidEur": 0,
-      "bbrPaidEur": 0,
-      "paidPct": 0,
       "stalled": false
     },
     {

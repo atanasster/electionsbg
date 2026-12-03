@@ -335,39 +335,39 @@
     {
       "actual": {
         "balance": {
-          "amount": -3286418238,
-          "amountEur": -3286418238,
+          "amount": -4188490642,
+          "amountEur": -4188490642,
           "currency": "EUR"
         },
         "euContribution": {
-          "amount": 858247893,
-          "amountEur": 858247893,
+          "amount": 992382488,
+          "amountEur": 992382488,
           "currency": "EUR"
         },
         "expenditure": {
-          "amount": 22180569064,
-          "amountEur": 22180569064,
+          "amount": 25172857433,
+          "amountEur": 25172857433,
           "currency": "EUR"
         },
         "financing": {
-          "amount": 3286418235,
-          "amountEur": 3286418235,
+          "amount": 4188490643,
+          "amountEur": 4188490643,
           "currency": "EUR"
         },
         "revenue": {
-          "amount": 19752398719,
-          "amountEur": 19752398719,
+          "amount": 21976749279,
+          "amountEur": 21976749279,
           "currency": "EUR"
         }
       },
-      "asOf": "2026-09-30",
+      "asOf": "2026-10-31",
       "complete": false,
       "currency": "EUR",
       "firstPeriod": "2026-01",
       "fiscalYear": 2026,
       "gdpEur": 128808674466,
-      "lastPeriod": "2026-09",
-      "monthsAvailable": 9,
+      "lastPeriod": "2026-10",
+      "monthsAvailable": 10,
       "planned": {
         "balance": {
           "amount": -7319804000,
@@ -397,44 +397,44 @@
       },
       "projected": {
         "balance": {
-          "amount": -3939713759,
-          "amountEur": -3939713759,
+          "amount": -4792587856,
+          "amountEur": -4792587856,
           "currency": "EUR"
         },
         "euContribution": {
-          "amount": 1187556965,
-          "amountEur": 1187556965,
+          "amount": 1245456559,
+          "amountEur": 1245456559,
           "currency": "EUR"
         },
         "expenditure": {
-          "amount": 30229921671,
-          "amountEur": 30229921671,
+          "amount": 30790380725,
+          "amountEur": 30790380725,
           "currency": "EUR"
         },
         "financing": {
-          "amount": 3939713759,
-          "amountEur": 3939713759,
+          "amount": 4792587856,
+          "amountEur": 4792587856,
           "currency": "EUR"
         },
         "revenue": {
-          "amount": 27477764877,
-          "amountEur": 27477764877,
+          "amount": 27243249428,
+          "amountEur": 27243249428,
           "currency": "EUR"
         }
       },
       "projectionBasis": 2025
     }
   ],
-  "generatedAt": "2026-11-07T03:11:33.037Z",
+  "generatedAt": "2026-12-03T09:32:29.012Z",
   "kfp": {
     "cadences": [
       "monthly"
     ],
     "firstPeriod": "2021-06",
-    "lastPeriod": "2026-09",
-    "observationCount": 315
+    "lastPeriod": "2026-10",
+    "observationCount": 320
   },
-  "lastIngest": "2026-11-07T03:11:33.037Z",
+  "lastIngest": "2026-12-03T09:32:29.012Z",
   "personnel": {
     "ministryCountByYear": {
       "2022": 1,
@@ -640,7 +640,8 @@
         "2026-06",
         "2026-07",
         "2026-08",
-        "2026-09"
+        "2026-09",
+        "2026-10"
       ],
       "stages": [
         "execution",

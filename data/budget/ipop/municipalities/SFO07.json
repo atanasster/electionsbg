@@ -1,6 +1,6 @@
 {
   "fiscalYear": 2026,
-  "generatedAt": "2026-11-26T22:05:16.456Z",
+  "generatedAt": "2026-12-03T09:32:34.762Z",
   "obshtinaCode": "SFO07",
   "municipalityName": "Ботевград",
   "oblastCode": "SFO",
@@ -12,13 +12,13 @@
     "oblastName": "София област",
     "projectCount": 14,
     "stalledCount": 4,
-    "agreementEur": 43690163.89,
+    "agreementEur": 39052125.519999996,
     "submittedEur": 0,
     "awaitingEur": 434338.48,
     "paidEur": 11721953.79,
     "mrrbPaidEur": 10725666.280000001,
     "bbrPaidEur": 996287.51,
-    "paidPct": 26.83
+    "paidPct": 30.02
   },
   "projects": [
     {
@@ -102,38 +102,6 @@
       "stalled": false
     },
     {
-      "id": "OP-24.001-1337",
-      "description": "Рехабилитация на общински път SFO 1093 /I-1 (Новачене – Ботевград) Новачене – Боженица/",
-      "oblastCode": "SFO",
-      "oblastName": "София област",
-      "obshtinaCode": "SFO07",
-      "municipalityName": "Ботевград",
-      "agreementEur": 2747171.28,
-      "submittedEur": 0,
-      "awaitingEur": 0,
-      "paidEur": 1252666.41,
-      "mrrbPaidEur": 1252666.41,
-      "bbrPaidEur": 0,
-      "paidPct": 45.6,
-      "stalled": false
-    },
-    {
-      "id": "OP-24.001-1339",
-      "description": "Рехабилитация и обновяване на пешеходна зона в централна градска част на гр. Ботевград – Етап 1",
-      "oblastCode": "SFO",
-      "oblastName": "София област",
-      "obshtinaCode": "SFO07",
-      "municipalityName": "Ботевград",
-      "agreementEur": 1671157.51,
-      "submittedEur": 0,
-      "awaitingEur": 434338.48,
-      "paidEur": 866435.17,
-      "mrrbPaidEur": 238475.17,
-      "bbrPaidEur": 627960,
-      "paidPct": 51.85,
-      "stalled": false
-    },
-    {
       "id": "OP-24.001-3020",
       "description": "Улични мрежи и съоръжения (УМС) – Югоизточен обход на ж.к. Васил Левски и УМС – Вътрешноквартални улици в ж.к. Васил Левски за реализация на част от уличната мрежа на гр. Ботевград, община Ботевград, област Софийска",
       "oblastCode": "SFO",
@@ -150,22 +118,6 @@
       "stalled": true
     },
     {
-      "id": "OP-24.001-1340",
-      "description": "Преустройство, реконструкция и промяна на предназначението на част от сградата на \"Младежки дом\" – гр. Ботевград – промяна в хода на строителството по чл. 154 от ЗУТ",
-      "oblastCode": "SFO",
-      "oblastName": "София област",
-      "obshtinaCode": "SFO07",
-      "municipalityName": "Ботевград",
-      "agreementEur": 762847.49,
-      "submittedEur": 0,
-      "awaitingEur": 0,
-      "paidEur": 131594.1,
-      "mrrbPaidEur": 131594.1,
-      "bbrPaidEur": 0,
-      "paidPct": 17.25,
-      "stalled": false
-    },
-    {
       "id": "OP-24.001-3021",
       "description": "Ремонт на ул. \"Гурко\" от о.т. 20 през о.т. 19, о.т. 174 до о.т. 457а., гр. Ботевград",
       "oblastCode": "SFO",
@@ -180,6 +132,54 @@
       "bbrPaidEur": 0,
       "paidPct": 0,
       "stalled": true
+    },
+    {
+      "id": "OP-24.001-1340",
+      "description": "Преустройство, реконструкция и промяна на предназначението на част от сградата на \"Младежки дом\" – гр. Ботевград – промяна в хода на строителството по чл. 154 от ЗУТ",
+      "oblastCode": "SFO",
+      "oblastName": "София област",
+      "obshtinaCode": "SFO07",
+      "municipalityName": "Ботевград",
+      "agreementEur": 352577.58,
+      "submittedEur": 0,
+      "awaitingEur": 0,
+      "paidEur": 131594.1,
+      "mrrbPaidEur": 131594.1,
+      "bbrPaidEur": 0,
+      "paidPct": 37.32,
+      "stalled": false
+    },
+    {
+      "id": "OP-24.001-1339",
+      "description": "Рехабилитация и обновяване на пешеходна зона в централна градска част на гр. Ботевград – Етап 1",
+      "oblastCode": "SFO",
+      "oblastName": "София област",
+      "obshtinaCode": "SFO07",
+      "municipalityName": "Ботевград",
+      "agreementEur": 190560.33,
+      "submittedEur": 0,
+      "awaitingEur": 434338.48,
+      "paidEur": 866435.17,
+      "mrrbPaidEur": 238475.17,
+      "bbrPaidEur": 627960,
+      "paidPct": 454.68,
+      "stalled": false
+    },
+    {
+      "id": "OP-24.001-1337",
+      "description": "Рехабилитация на общински път SFO 1093 /I-1 (Новачене – Ботевград) Новачене – Боженица/",
+      "oblastCode": "SFO",
+      "oblastName": "София област",
+      "obshtinaCode": "SFO07",
+      "municipalityName": "Ботевград",
+      "agreementEur": 0,
+      "submittedEur": 0,
+      "awaitingEur": 0,
+      "paidEur": 1252666.41,
+      "mrrbPaidEur": 1252666.41,
+      "bbrPaidEur": 0,
+      "paidPct": 0,
+      "stalled": false
     },
     {
       "id": "OP-25.001-0634",

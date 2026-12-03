@@ -1,7 +1,7 @@
 {
   "constituentBudget": "state",
   "country": "BG",
-  "generatedAt": "2026-11-07T03:11:11.918Z",
+  "generatedAt": "2026-12-03T09:32:08.225Z",
   "observations": [
     {
       "asOf": "2021-06-30",
@@ -7127,6 +7127,121 @@
         "rowLabel": "I. Приходи, Помощи и дарения",
         "sheet": "e6228758-55a2-43cc-acaf-f875e7f42b7b"
       }
+    },
+    {
+      "asOf": "2026-10-31",
+      "cadence": "monthly",
+      "constituentBudget": "state",
+      "executed": {
+        "amount": -4188490642,
+        "amountEur": -4188490642,
+        "currency": "EUR"
+      },
+      "fiscalYear": 2026,
+      "period": "2026-10",
+      "planned": {
+        "amount": -7319804000,
+        "amountEur": -7319804000,
+        "currency": "EUR"
+      },
+      "series": "balance",
+      "sourceRef": {
+        "documentId": "kfp-egov",
+        "rowLabel": "IV. Бюджетно салдо (дефицит \"-\" / излишък \"+\") = /I-II-III/",
+        "sheet": "2a1ffd8a-cc7a-4eff-86bd-c902e32e6a57"
+      }
+    },
+    {
+      "asOf": "2026-10-31",
+      "cadence": "monthly",
+      "constituentBudget": "state",
+      "executed": {
+        "amount": 992382488,
+        "amountEur": 992382488,
+        "currency": "EUR"
+      },
+      "fiscalYear": 2026,
+      "period": "2026-10",
+      "planned": {
+        "amount": 1282158200,
+        "amountEur": 1282158200,
+        "currency": "EUR"
+      },
+      "series": "euContribution",
+      "sourceRef": {
+        "documentId": "kfp-egov",
+        "rowLabel": "III. Вноска в общия бюджет на ЕС",
+        "sheet": "2a1ffd8a-cc7a-4eff-86bd-c902e32e6a57"
+      }
+    },
+    {
+      "asOf": "2026-10-31",
+      "cadence": "monthly",
+      "constituentBudget": "state",
+      "executed": {
+        "amount": 25172857433,
+        "amountEur": 25172857433,
+        "currency": "EUR"
+      },
+      "fiscalYear": 2026,
+      "period": "2026-10",
+      "planned": {
+        "amount": 34498492900,
+        "amountEur": 34498492900,
+        "currency": "EUR"
+      },
+      "series": "expenditure",
+      "sourceRef": {
+        "documentId": "kfp-egov",
+        "rowLabel": "II. Разходи и трансфери",
+        "sheet": "2a1ffd8a-cc7a-4eff-86bd-c902e32e6a57"
+      }
+    },
+    {
+      "asOf": "2026-10-31",
+      "cadence": "monthly",
+      "constituentBudget": "state",
+      "executed": {
+        "amount": 4188490643,
+        "amountEur": 4188490643,
+        "currency": "EUR"
+      },
+      "fiscalYear": 2026,
+      "period": "2026-10",
+      "planned": {
+        "amount": 7319804000,
+        "amountEur": 7319804000,
+        "currency": "EUR"
+      },
+      "series": "financing",
+      "sourceRef": {
+        "documentId": "kfp-egov",
+        "rowLabel": "V. Финансиране",
+        "sheet": "2a1ffd8a-cc7a-4eff-86bd-c902e32e6a57"
+      }
+    },
+    {
+      "asOf": "2026-10-31",
+      "cadence": "monthly",
+      "constituentBudget": "state",
+      "executed": {
+        "amount": 21976749279,
+        "amountEur": 21976749279,
+        "currency": "EUR"
+      },
+      "fiscalYear": 2026,
+      "period": "2026-10",
+      "planned": {
+        "amount": 28460847100,
+        "amountEur": 28460847100,
+        "currency": "EUR"
+      },
+      "series": "revenue",
+      "sourceRef": {
+        "documentId": "kfp-egov",
+        "rowLabel": "I. Приходи, Помощи и дарения",
+        "sheet": "2a1ffd8a-cc7a-4eff-86bd-c902e32e6a57"
+      }
     }
   ],
   "snapshots": [
@@ -11489,17 +11604,17 @@
       ]
     },
     {
-      "asOf": "2026-09-30",
+      "asOf": "2026-10-31",
       "constituentBudget": "state",
       "currency": "EUR",
       "fiscalYear": 2026,
-      "period": "2026-09",
+      "period": "2026-10",
       "sections": [
         {
           "code": "I",
           "executed": {
-            "amount": 19752398719,
-            "amountEur": 19752398719,
+            "amount": 21976749279,
+            "amountEur": 21976749279,
             "currency": "EUR"
           },
           "kind": "revenue",
@@ -11509,8 +11624,8 @@
             {
               "depth": 0,
               "executed": {
-                "amount": 17629542268,
-                "amountEur": 17629542268,
+                "amount": 19668082727,
+                "amountEur": 19668082727,
                 "currency": "EUR"
               },
               "groupLabelBg": null,
@@ -11527,8 +11642,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 2006528907,
-                "amountEur": 2006528907,
+                "amount": 2174353452,
+                "amountEur": 2174353452,
                 "currency": "EUR"
               },
               "groupLabelBg": "Данъчни приходи",
@@ -11545,8 +11660,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 58495874,
-                "amountEur": 58495874,
+                "amount": 75780114,
+                "amountEur": 75780114,
                 "currency": "EUR"
               },
               "groupLabelBg": "Данъчни приходи",
@@ -11563,8 +11678,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 3409200818,
-                "amountEur": 3409200818,
+                "amount": 3859217449,
+                "amountEur": 3859217449,
                 "currency": "EUR"
               },
               "groupLabelBg": "Данъчни приходи",
@@ -11581,8 +11696,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 8904196543,
-                "amountEur": 8904196543,
+                "amount": 9984904330,
+                "amountEur": 9984904330,
                 "currency": "EUR"
               },
               "groupLabelBg": "Данъчни приходи",
@@ -11599,8 +11714,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 2925432930,
-                "amountEur": 2925432930,
+                "amount": 3200164282,
+                "amountEur": 3200164282,
                 "currency": "EUR"
               },
               "groupLabelBg": "Данъчни приходи",
@@ -11617,8 +11732,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 31556011,
-                "amountEur": 31556011,
+                "amount": 41238223,
+                "amountEur": 41238223,
                 "currency": "EUR"
               },
               "groupLabelBg": "Данъчни приходи",
@@ -11635,8 +11750,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 189906462,
-                "amountEur": 189906462,
+                "amount": 213628241,
+                "amountEur": 213628241,
                 "currency": "EUR"
               },
               "groupLabelBg": "Данъчни приходи",
@@ -11653,8 +11768,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 104224723,
-                "amountEur": 104224723,
+                "amount": 118796636,
+                "amountEur": 118796636,
                 "currency": "EUR"
               },
               "groupLabelBg": "Данъчни приходи",
@@ -11671,8 +11786,8 @@
             {
               "depth": 0,
               "executed": {
-                "amount": 2086341890,
-                "amountEur": 2086341890,
+                "amount": 2271820940,
+                "amountEur": 2271820940,
                 "currency": "EUR"
               },
               "groupLabelBg": null,
@@ -11689,8 +11804,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 440682484,
-                "amountEur": 440682484,
+                "amount": 477132827,
+                "amountEur": 477132827,
                 "currency": "EUR"
               },
               "groupLabelBg": "Неданъчни приходи",
@@ -11725,8 +11840,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 1008564713,
-                "amountEur": 1008564713,
+                "amount": 1116858228,
+                "amountEur": 1116858228,
                 "currency": "EUR"
               },
               "groupLabelBg": "Неданъчни приходи",
@@ -11743,8 +11858,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 185851784,
-                "amountEur": 185851784,
+                "amount": 207481633,
+                "amountEur": 207481633,
                 "currency": "EUR"
               },
               "groupLabelBg": "Неданъчни приходи",
@@ -11761,8 +11876,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 170242909,
-                "amountEur": 170242909,
+                "amount": 189348252,
+                "amountEur": 189348252,
                 "currency": "EUR"
               },
               "groupLabelBg": "Неданъчни приходи",
@@ -11779,8 +11894,8 @@
             {
               "depth": 0,
               "executed": {
-                "amount": 36514561,
-                "amountEur": 36514561,
+                "amount": 36845612,
+                "amountEur": 36845612,
                 "currency": "EUR"
               },
               "groupLabelBg": null,
@@ -11805,8 +11920,8 @@
         {
           "code": "II",
           "executed": {
-            "amount": 22180569064,
-            "amountEur": 22180569064,
+            "amount": 25172857433,
+            "amountEur": 25172857433,
             "currency": "EUR"
           },
           "kind": "expenditure",
@@ -11816,8 +11931,8 @@
             {
               "depth": 0,
               "executed": {
-                "amount": 9288371513,
-                "amountEur": 9288371513,
+                "amount": 10672527070,
+                "amountEur": 10672527070,
                 "currency": "EUR"
               },
               "groupLabelBg": null,
@@ -11834,8 +11949,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 4907768264,
-                "amountEur": 4907768264,
+                "amount": 5509833518,
+                "amountEur": 5509833518,
                 "currency": "EUR"
               },
               "groupLabelBg": "Разходи",
@@ -11852,8 +11967,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 1351805801,
-                "amountEur": 1351805801,
+                "amount": 1512565932,
+                "amountEur": 1512565932,
                 "currency": "EUR"
               },
               "groupLabelBg": "Разходи",
@@ -11870,8 +11985,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 950727062,
-                "amountEur": 950727062,
+                "amount": 941212722,
+                "amountEur": 941212722,
                 "currency": "EUR"
               },
               "groupLabelBg": "Разходи",
@@ -11888,8 +12003,8 @@
             {
               "depth": 2,
               "executed": {
-                "amount": 829521065,
-                "amountEur": 829521065,
+                "amount": 813089221,
+                "amountEur": 813089221,
                 "currency": "EUR"
               },
               "groupLabelBg": "Разходи",
@@ -11906,8 +12021,8 @@
             {
               "depth": 2,
               "executed": {
-                "amount": 121205997,
-                "amountEur": 121205997,
+                "amount": 128123501,
+                "amountEur": 128123501,
                 "currency": "EUR"
               },
               "groupLabelBg": "Разходи",
@@ -11924,8 +12039,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 806988076,
-                "amountEur": 806988076,
+                "amount": 930049610,
+                "amountEur": 930049610,
                 "currency": "EUR"
               },
               "groupLabelBg": "Разходи",
@@ -11942,8 +12057,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 698752972,
-                "amountEur": 698752972,
+                "amount": 808090214,
+                "amountEur": 808090214,
                 "currency": "EUR"
               },
               "groupLabelBg": "Разходи",
@@ -11960,8 +12075,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 6590240,
-                "amountEur": 6590240,
+                "amount": 7456934,
+                "amountEur": 7456934,
                 "currency": "EUR"
               },
               "groupLabelBg": "Разходи",
@@ -11978,8 +12093,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 534384066,
-                "amountEur": 534384066,
+                "amount": 940519065,
+                "amountEur": 940519065,
                 "currency": "EUR"
               },
               "groupLabelBg": "Разходи",
@@ -11996,8 +12111,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 31355032,
-                "amountEur": 31355032,
+                "amount": 22799075,
+                "amountEur": 22799075,
                 "currency": "EUR"
               },
               "groupLabelBg": "Разходи",
@@ -12028,8 +12143,8 @@
             {
               "depth": 0,
               "executed": {
-                "amount": 12892197551,
-                "amountEur": 12892197551,
+                "amount": 14500330363,
+                "amountEur": 14500330363,
                 "currency": "EUR"
               },
               "groupLabelBg": null,
@@ -12046,8 +12161,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 12986735753,
-                "amountEur": 12986735753,
+                "amount": 14607290673,
+                "amountEur": 14607290673,
                 "currency": "EUR"
               },
               "groupLabelBg": "Трансфери (нето)",
@@ -12064,8 +12179,8 @@
             {
               "depth": 2,
               "executed": {
-                "amount": 503354858,
-                "amountEur": 503354858,
+                "amount": 589512528,
+                "amountEur": 589512528,
                 "currency": "EUR"
               },
               "groupLabelBg": "Трансфери (нето)",
@@ -12082,8 +12197,8 @@
             {
               "depth": 2,
               "executed": {
-                "amount": 5229315826,
-                "amountEur": 5229315826,
+                "amount": 5950208877,
+                "amountEur": 5950208877,
                 "currency": "EUR"
               },
               "groupLabelBg": "Трансфери (нето)",
@@ -12100,8 +12215,8 @@
             {
               "depth": 2,
               "executed": {
-                "amount": 6502650429,
-                "amountEur": 6502650429,
+                "amount": 7247954995,
+                "amountEur": 7247954995,
                 "currency": "EUR"
               },
               "groupLabelBg": "Трансфери (нето)",
@@ -12118,8 +12233,8 @@
             {
               "depth": 2,
               "executed": {
-                "amount": 57222958,
-                "amountEur": 57222958,
+                "amount": 60831956,
+                "amountEur": 60831956,
                 "currency": "EUR"
               },
               "groupLabelBg": "Трансфери (нето)",
@@ -12136,8 +12251,8 @@
             {
               "depth": 2,
               "executed": {
-                "amount": 694191682,
-                "amountEur": 694191682,
+                "amount": 758782317,
+                "amountEur": 758782317,
                 "currency": "EUR"
               },
               "groupLabelBg": "Трансфери (нето)",
@@ -12154,8 +12269,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 94538202,
-                "amountEur": 94538202,
+                "amount": 106960310,
+                "amountEur": 106960310,
                 "currency": "EUR"
               },
               "groupLabelBg": "Трансфери (нето)",
@@ -12172,8 +12287,8 @@
             {
               "depth": 2,
               "executed": {
-                "amount": 10940581,
-                "amountEur": 10940581,
+                "amount": 13092031,
+                "amountEur": 13092031,
                 "currency": "EUR"
               },
               "groupLabelBg": "Трансфери (нето)",
@@ -12190,8 +12305,8 @@
             {
               "depth": 2,
               "executed": {
-                "amount": 83597621,
-                "amountEur": 83597621,
+                "amount": 93868279,
+                "amountEur": 93868279,
                 "currency": "EUR"
               },
               "groupLabelBg": "Трансфери (нето)",
@@ -12216,8 +12331,8 @@
         {
           "code": "III",
           "executed": {
-            "amount": 858247893,
-            "amountEur": 858247893,
+            "amount": 992382488,
+            "amountEur": 992382488,
             "currency": "EUR"
           },
           "kind": "expenditure",
@@ -12234,8 +12349,8 @@
         {
           "code": "IV",
           "executed": {
-            "amount": -3286418238,
-            "amountEur": -3286418238,
+            "amount": -4188490642,
+            "amountEur": -4188490642,
             "currency": "EUR"
           },
           "kind": "balance",
@@ -12252,8 +12367,8 @@
         {
           "code": "V",
           "executed": {
-            "amount": 3286418235,
-            "amountEur": 3286418235,
+            "amount": 4188490643,
+            "amountEur": 4188490643,
             "currency": "EUR"
           },
           "kind": "financing",
@@ -12263,8 +12378,8 @@
             {
               "depth": 0,
               "executed": {
-                "amount": 3251722548,
-                "amountEur": 3251722548,
+                "amount": 5438536227,
+                "amountEur": 5438536227,
                 "currency": "EUR"
               },
               "groupLabelBg": null,
@@ -12281,8 +12396,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 3257424857,
-                "amountEur": 3257424857,
+                "amount": 5443799745,
+                "amountEur": 5443799745,
                 "currency": "EUR"
               },
               "groupLabelBg": "Външно финансиране  (нето)",
@@ -12299,8 +12414,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": -5702309,
-                "amountEur": -5702309,
+                "amount": -5263518,
+                "amountEur": -5263518,
                 "currency": "EUR"
               },
               "groupLabelBg": "Външно финансиране  (нето)",
@@ -12317,8 +12432,8 @@
             {
               "depth": 0,
               "executed": {
-                "amount": 183568278,
-                "amountEur": 183568278,
+                "amount": -1103621828,
+                "amountEur": -1103621828,
                 "currency": "EUR"
               },
               "groupLabelBg": null,
@@ -12353,8 +12468,8 @@
             {
               "depth": 1,
               "executed": {
-                "amount": 183568278,
-                "amountEur": 183568278,
+                "amount": -1103621828,
+                "amountEur": -1103621828,
                 "currency": "EUR"
               },
               "groupLabelBg": "Вътрешно финансиране  (нето)",
@@ -12381,8 +12496,8 @@
             {
               "depth": 0,
               "executed": {
-                "amount": -148872591,
-                "amountEur": -148872591,
+                "amount": -146423756,
+                "amountEur": -146423756,
                 "currency": "EUR"
               },
               "groupLabelBg": null,
@@ -12399,8 +12514,8 @@
             {
               "depth": 0,
               "executed": {
-                "amount": 36514,
-                "amountEur": 36514,
+                "amount": 376514,
+                "amountEur": 376514,
                 "currency": "EUR"
               },
               "groupLabelBg": null,

@@ -1,6 +1,6 @@
 {
   "fiscalYear": 2026,
-  "generatedAt": "2026-11-26T22:05:16.439Z",
+  "generatedAt": "2026-12-03T09:32:34.743Z",
   "obshtinaCode": "VTR31",
   "municipalityName": "Стражица",
   "oblastCode": "VTR",
@@ -12,13 +12,13 @@
     "oblastName": "Велико Търново",
     "projectCount": 27,
     "stalledCount": 0,
-    "agreementEur": 8465255.139999999,
+    "agreementEur": 9877136.54,
     "submittedEur": 0,
-    "awaitingEur": 77527.04999999999,
-    "paidEur": 7782738.140000001,
-    "mrrbPaidEur": 6524040.640000001,
+    "awaitingEur": 21408.96,
+    "paidEur": 8060544.130000001,
+    "mrrbPaidEur": 6801846.630000001,
     "bbrPaidEur": 1258697.5,
-    "paidPct": 91.94
+    "paidPct": 81.61
   },
   "projects": [
     {
@@ -35,6 +35,22 @@
       "mrrbPaidEur": 3623535.27,
       "bbrPaidEur": 16361.34,
       "paidPct": 99.71,
+      "stalled": false
+    },
+    {
+      "id": "OP-25.001-0354",
+      "description": "Реконструкция на участъци от водопроводните мрежи в с. Асеново, с. Благоево, с. Горски Сеновец, с. Лозен и с. Царски извор",
+      "oblastCode": "VTR",
+      "oblastName": "Велико Търново",
+      "obshtinaCode": "VTR31",
+      "municipalityName": "Стражица",
+      "agreementEur": 1411881.4,
+      "submittedEur": 0,
+      "awaitingEur": 0,
+      "paidEur": 221687.9,
+      "mrrbPaidEur": 221687.9,
+      "bbrPaidEur": 0,
+      "paidPct": 15.7,
       "stalled": false
     },
     {
@@ -78,11 +94,11 @@
       "municipalityName": "Стражица",
       "agreementEur": 579344.83,
       "submittedEur": 0,
-      "awaitingEur": 56118.09,
-      "paidEur": 520478.8,
-      "mrrbPaidEur": 505062.84,
+      "awaitingEur": 0,
+      "paidEur": 576596.89,
+      "mrrbPaidEur": 561180.93,
       "bbrPaidEur": 15415.96,
-      "paidPct": 89.84,
+      "paidPct": 99.53,
       "stalled": false
     },
     {
@@ -408,22 +424,6 @@
     {
       "id": "OP-25.001-0353",
       "description": "Реконструкция на участъци от водопроводната мрежа на гр. Стражица",
-      "oblastCode": "VTR",
-      "oblastName": "Велико Търново",
-      "obshtinaCode": "VTR31",
-      "municipalityName": "Стражица",
-      "agreementEur": 0,
-      "submittedEur": 0,
-      "awaitingEur": 0,
-      "paidEur": 0,
-      "mrrbPaidEur": 0,
-      "bbrPaidEur": 0,
-      "paidPct": 0,
-      "stalled": false
-    },
-    {
-      "id": "OP-25.001-0354",
-      "description": "Реконструкция на участъци от водопроводните мрежи в с. Асеново, с. Благоево, с. Горски Сеновец, с. Лозен и с. Царски извор",
       "oblastCode": "VTR",
       "oblastName": "Велико Търново",
       "obshtinaCode": "VTR31",

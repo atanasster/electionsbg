@@ -1,6 +1,6 @@
 {
   "fiscalYear": 2026,
-  "generatedAt": "2026-11-26T22:05:16.456Z",
+  "generatedAt": "2026-12-03T09:32:34.763Z",
   "obshtinaCode": "SFO25",
   "municipalityName": "Костенец",
   "oblastCode": "SFO",
@@ -11,14 +11,14 @@
     "oblastCode": "SFO",
     "oblastName": "София област",
     "projectCount": 25,
-    "stalledCount": 11,
-    "agreementEur": 7207886.159999999,
+    "stalledCount": 13,
+    "agreementEur": 7571925.9799999995,
     "submittedEur": 316002.43,
     "awaitingEur": 0,
     "paidEur": 1937305.92,
     "mrrbPaidEur": 1586335.71,
     "bbrPaidEur": 350970.21,
-    "paidPct": 26.88
+    "paidPct": 25.59
   },
   "projects": [
     {
@@ -246,6 +246,38 @@
       "stalled": true
     },
     {
+      "id": "OP-24.001-3040",
+      "description": "Реконструкция и благоустрояване на ул. \"Иван Вазов\", гр. Костенец, от о.т. 62 до о.т. 5",
+      "oblastCode": "SFO",
+      "oblastName": "София област",
+      "obshtinaCode": "SFO25",
+      "municipalityName": "Костенец",
+      "agreementEur": 193268.33,
+      "submittedEur": 0,
+      "awaitingEur": 0,
+      "paidEur": 0,
+      "mrrbPaidEur": 0,
+      "bbrPaidEur": 0,
+      "paidPct": 0,
+      "stalled": true
+    },
+    {
+      "id": "OP-24.001-3041",
+      "description": "Реконструкция и благоустрояване на ул. \"Трети март\", гр. Костенец, от о.т. 686 до о.т. 627",
+      "oblastCode": "SFO",
+      "oblastName": "София област",
+      "obshtinaCode": "SFO25",
+      "municipalityName": "Костенец",
+      "agreementEur": 170771.49,
+      "submittedEur": 0,
+      "awaitingEur": 0,
+      "paidEur": 0,
+      "mrrbPaidEur": 0,
+      "bbrPaidEur": 0,
+      "paidPct": 0,
+      "stalled": true
+    },
+    {
       "id": "OP-24.001-2221",
       "description": "Реконструкция и благоустрояване на ул. \"Свети Георги\" от ул. \"Люляк\" до ул. \"Перуника\", град Костенец",
       "oblastCode": "SFO",
@@ -376,38 +408,6 @@
     {
       "id": "OP-24.001-3039",
       "description": "Основен ремонт на лекоатлетическа писта при СУ \"Климент Охридски\", гр. Костенец",
-      "oblastCode": "SFO",
-      "oblastName": "София област",
-      "obshtinaCode": "SFO25",
-      "municipalityName": "Костенец",
-      "agreementEur": 0,
-      "submittedEur": 0,
-      "awaitingEur": 0,
-      "paidEur": 0,
-      "mrrbPaidEur": 0,
-      "bbrPaidEur": 0,
-      "paidPct": 0,
-      "stalled": false
-    },
-    {
-      "id": "OP-24.001-3040",
-      "description": "Реконструкция и благоустрояване на ул. \"Иван Вазов\", гр. Костенец, от о.т. 62 до о.т. 5",
-      "oblastCode": "SFO",
-      "oblastName": "София област",
-      "obshtinaCode": "SFO25",
-      "municipalityName": "Костенец",
-      "agreementEur": 0,
-      "submittedEur": 0,
-      "awaitingEur": 0,
-      "paidEur": 0,
-      "mrrbPaidEur": 0,
-      "bbrPaidEur": 0,
-      "paidPct": 0,
-      "stalled": false
-    },
-    {
-      "id": "OP-24.001-3041",
-      "description": "Реконструкция и благоустрояване на ул. \"Трети март\", гр. Костенец, от о.т. 686 до о.т. 627",
       "oblastCode": "SFO",
       "oblastName": "София област",
       "obshtinaCode": "SFO25",

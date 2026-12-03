@@ -1,24 +1,24 @@
 {
   "fiscalYear": 2026,
-  "generatedAt": "2026-11-26T22:05:16.462Z",
+  "generatedAt": "2026-12-03T09:32:34.769Z",
   "source": {
     "publisher": "МРРБ — Инвестиционна програма за общински проекти",
     "documentTitle": "Изпълнение на проектите по ИПОП към 2026 г.",
     "url": "https://ipop.mrrb.bg/reports_projects_export.php",
-    "fetchedAt": "2026-11-26T22:05:16.462Z"
+    "fetchedAt": "2026-12-03T09:32:34.769Z"
   },
   "totals": {
     "projectCount": 3492,
     "municipalityCount": 264,
     "oblastCount": 28,
-    "stalledCount": 628,
-    "agreementEur": 3134348637.6000023,
-    "submittedEur": 166502075.32999998,
-    "awaitingEur": 109274200.42999998,
-    "paidEur": 1351727823.7400005,
-    "mrrbPaidEur": 930820985.4899988,
+    "stalledCount": 619,
+    "agreementEur": 3123478385.3200016,
+    "submittedEur": 163854585.3399999,
+    "awaitingEur": 98773808.32999994,
+    "paidEur": 1383261185.9100003,
+    "mrrbPaidEur": 962354347.6599988,
     "bbrPaidEur": 420906838.2499999,
-    "paidPct": 43.13
+    "paidPct": 44.29
   },
   "byMunicipality": [
     {
@@ -44,12 +44,12 @@
       "projectCount": 71,
       "stalledCount": 39,
       "agreementEur": 88901029.24999999,
-      "submittedEur": 2982516.63,
+      "submittedEur": 1670009.92,
       "awaitingEur": 119182.14,
-      "paidEur": 7403498.58,
-      "mrrbPaidEur": 1760121.2100000002,
+      "paidEur": 8716005.290000001,
+      "mrrbPaidEur": 3072627.9200000004,
       "bbrPaidEur": 5643377.37,
-      "paidPct": 8.33
+      "paidPct": 9.8
     },
     {
       "obshtinaCode": "VAR06",
@@ -59,27 +59,12 @@
       "projectCount": 47,
       "stalledCount": 15,
       "agreementEur": 78945460.49,
-      "submittedEur": 831477.0599999999,
+      "submittedEur": 812150.22,
       "awaitingEur": 2299035.85,
-      "paidEur": 11793374.4,
-      "mrrbPaidEur": 7897095.12,
+      "paidEur": 11812701.24,
+      "mrrbPaidEur": 7916421.96,
       "bbrPaidEur": 3896279.2800000007,
-      "paidPct": 14.94
-    },
-    {
-      "obshtinaCode": "PDV22",
-      "municipalityName": "Пловдив",
-      "oblastCode": "PDV",
-      "oblastName": "Пловдив",
-      "projectCount": 34,
-      "stalledCount": 4,
-      "agreementEur": 73623474.41,
-      "submittedEur": 1245079.07,
-      "awaitingEur": 3436158.88,
-      "paidEur": 42128413.519999996,
-      "mrrbPaidEur": 22377186.430000003,
-      "bbrPaidEur": 19751227.090000004,
-      "paidPct": 57.22
+      "paidPct": 14.96
     },
     {
       "obshtinaCode": "SHU30",
@@ -90,11 +75,11 @@
       "stalledCount": 6,
       "agreementEur": 72407111.10999997,
       "submittedEur": 0,
-      "awaitingEur": 102285,
-      "paidEur": 28154720.900000002,
-      "mrrbPaidEur": 18581012.330000002,
+      "awaitingEur": 77818.12,
+      "paidEur": 28179187.78,
+      "mrrbPaidEur": 18605479.21,
       "bbrPaidEur": 9573708.57,
-      "paidPct": 38.88
+      "paidPct": 38.92
     },
     {
       "obshtinaCode": "SOF22",
@@ -105,11 +90,26 @@
       "stalledCount": 19,
       "agreementEur": 69050786.69000001,
       "submittedEur": 7750592.140000001,
-      "awaitingEur": 3766936.4400000004,
-      "paidEur": 29810479.36,
-      "mrrbPaidEur": 12613893.519999998,
+      "awaitingEur": 3050335.7700000005,
+      "paidEur": 30527080.029999997,
+      "mrrbPaidEur": 13330494.189999998,
       "bbrPaidEur": 17196585.84,
-      "paidPct": 43.17
+      "paidPct": 44.21
+    },
+    {
+      "obshtinaCode": "PDV22",
+      "municipalityName": "Пловдив",
+      "oblastCode": "PDV",
+      "oblastName": "Пловдив",
+      "projectCount": 34,
+      "stalledCount": 3,
+      "agreementEur": 63439048.59000001,
+      "submittedEur": 1368900.99,
+      "awaitingEur": 3436158.88,
+      "paidEur": 42128413.519999996,
+      "mrrbPaidEur": 22377186.430000003,
+      "bbrPaidEur": 19751227.090000004,
+      "paidPct": 66.41
     },
     {
       "obshtinaCode": "GAB05",
@@ -119,12 +119,12 @@
       "projectCount": 47,
       "stalledCount": 21,
       "agreementEur": 58645178.77,
-      "submittedEur": 525189.1,
-      "awaitingEur": 2513903.8699999996,
-      "paidEur": 10509040.729999999,
-      "mrrbPaidEur": 6422980.12,
+      "submittedEur": 3119593.89,
+      "awaitingEur": 254308.44999999998,
+      "paidEur": 11360049.6,
+      "mrrbPaidEur": 7273988.990000001,
       "bbrPaidEur": 4086060.610000001,
-      "paidPct": 17.92
+      "paidPct": 19.37
     },
     {
       "obshtinaCode": "DOB28",
@@ -134,7 +134,7 @@
       "projectCount": 15,
       "stalledCount": 7,
       "agreementEur": 56374429.269999996,
-      "submittedEur": 7377040.9799999995,
+      "submittedEur": 7454615.99,
       "awaitingEur": 5446210.85,
       "paidEur": 8475027.729999999,
       "mrrbPaidEur": 271841.69,
@@ -149,27 +149,12 @@
       "projectCount": 27,
       "stalledCount": 3,
       "agreementEur": 48170784.79,
-      "submittedEur": 5425538.2700000005,
+      "submittedEur": 5760867.03,
       "awaitingEur": 0,
       "paidEur": 20450572.959999997,
       "mrrbPaidEur": 15231354.77,
       "bbrPaidEur": 5219218.19,
       "paidPct": 42.45
-    },
-    {
-      "obshtinaCode": "SFO07",
-      "municipalityName": "Ботевград",
-      "oblastCode": "SFO",
-      "oblastName": "София област",
-      "projectCount": 14,
-      "stalledCount": 4,
-      "agreementEur": 43690163.89,
-      "submittedEur": 0,
-      "awaitingEur": 434338.48,
-      "paidEur": 11721953.79,
-      "mrrbPaidEur": 10725666.280000001,
-      "bbrPaidEur": 996287.51,
-      "paidPct": 26.83
     },
     {
       "obshtinaCode": "RSE27",
@@ -179,12 +164,27 @@
       "projectCount": 35,
       "stalledCount": 13,
       "agreementEur": 41833901.7,
-      "submittedEur": 475858.26,
+      "submittedEur": 749378.95,
       "awaitingEur": 0,
       "paidEur": 1437283.56,
       "mrrbPaidEur": 785568.9099999999,
       "bbrPaidEur": 651714.65,
       "paidPct": 3.44
+    },
+    {
+      "obshtinaCode": "SFO07",
+      "municipalityName": "Ботевград",
+      "oblastCode": "SFO",
+      "oblastName": "София област",
+      "projectCount": 14,
+      "stalledCount": 4,
+      "agreementEur": 39052125.519999996,
+      "submittedEur": 0,
+      "awaitingEur": 434338.48,
+      "paidEur": 11721953.79,
+      "mrrbPaidEur": 10725666.280000001,
+      "bbrPaidEur": 996287.51,
+      "paidPct": 30.02
     },
     {
       "obshtinaCode": "SZR07",
@@ -210,11 +210,11 @@
       "stalledCount": 9,
       "agreementEur": 37077506.739999995,
       "submittedEur": 333380.46,
-      "awaitingEur": 357422.42,
-      "paidEur": 9298882.33,
-      "mrrbPaidEur": 6248634.5600000005,
+      "awaitingEur": 0,
+      "paidEur": 9808931.92,
+      "mrrbPaidEur": 6758684.15,
       "bbrPaidEur": 3050247.77,
-      "paidPct": 25.08
+      "paidPct": 26.46
     },
     {
       "obshtinaCode": "MON29",
@@ -232,21 +232,6 @@
       "paidPct": 83.36
     },
     {
-      "obshtinaCode": "SZR31",
-      "municipalityName": "Стара Загора",
-      "oblastCode": "SZR",
-      "oblastName": "Стара Загора",
-      "projectCount": 14,
-      "stalledCount": 3,
-      "agreementEur": 34770660.02,
-      "submittedEur": 2048828.4900000002,
-      "awaitingEur": 425653.93000000005,
-      "paidEur": 17070414.89,
-      "mrrbPaidEur": 14344645.259999998,
-      "bbrPaidEur": 2725769.63,
-      "paidPct": 49.09
-    },
-    {
       "obshtinaCode": "SLV20",
       "municipalityName": "Сливен",
       "oblastCode": "SLV",
@@ -254,12 +239,12 @@
       "projectCount": 13,
       "stalledCount": 2,
       "agreementEur": 30843836.11,
-      "submittedEur": 1241234.9500000002,
-      "awaitingEur": 5715910.13,
-      "paidEur": 6672403.48,
-      "mrrbPaidEur": 2473361.07,
+      "submittedEur": 1077562.58,
+      "awaitingEur": 5864207.86,
+      "paidEur": 6687778.12,
+      "mrrbPaidEur": 2488735.71,
       "bbrPaidEur": 4199042.41,
-      "paidPct": 21.63
+      "paidPct": 21.68
     },
     {
       "obshtinaCode": "BLG40",
@@ -269,7 +254,7 @@
       "projectCount": 10,
       "stalledCount": 6,
       "agreementEur": 30267661.300000004,
-      "submittedEur": 101317.09,
+      "submittedEur": 2090680.15,
       "awaitingEur": 4006443.39,
       "paidEur": 2417470.03,
       "mrrbPaidEur": 1360687.0699999998,
@@ -284,7 +269,7 @@
       "projectCount": 6,
       "stalledCount": 3,
       "agreementEur": 30108342.75,
-      "submittedEur": 1418671.8399999999,
+      "submittedEur": 1499967.2499999998,
       "awaitingEur": 0,
       "paidEur": 7723383.529999999,
       "mrrbPaidEur": 6034115.619999999,
@@ -307,19 +292,34 @@
       "paidPct": 28.48
     },
     {
+      "obshtinaCode": "SZR31",
+      "municipalityName": "Стара Загора",
+      "oblastCode": "SZR",
+      "oblastName": "Стара Загора",
+      "projectCount": 14,
+      "stalledCount": 2,
+      "agreementEur": 27906850.56,
+      "submittedEur": 1015453.61,
+      "awaitingEur": 425653.93000000005,
+      "paidEur": 17070414.89,
+      "mrrbPaidEur": 14344645.259999998,
+      "bbrPaidEur": 2725769.63,
+      "paidPct": 61.17
+    },
+    {
       "obshtinaCode": "TGV35",
       "municipalityName": "Търговище",
       "oblastCode": "TGV",
       "oblastName": "Търговище",
       "projectCount": 25,
-      "stalledCount": 5,
+      "stalledCount": 4,
       "agreementEur": 26758051.57,
-      "submittedEur": 4123242.19,
-      "awaitingEur": 461893.70999999996,
-      "paidEur": 8145473.900000001,
-      "mrrbPaidEur": 4341488.53,
+      "submittedEur": 3873944.4899999998,
+      "awaitingEur": 391526.66,
+      "paidEur": 8215840.950000001,
+      "mrrbPaidEur": 4411855.58,
       "bbrPaidEur": 3803985.37,
-      "paidPct": 30.44
+      "paidPct": 30.7
     },
     {
       "obshtinaCode": "MON24",
@@ -387,14 +387,14 @@
       "oblastCode": "HKV",
       "oblastName": "Хасково",
       "projectCount": 31,
-      "stalledCount": 2,
+      "stalledCount": 1,
       "agreementEur": 25447559.349999994,
-      "submittedEur": 217772.51,
-      "awaitingEur": 258275.68,
-      "paidEur": 10973434.480000002,
-      "mrrbPaidEur": 7087666.2299999995,
+      "submittedEur": 850.69,
+      "awaitingEur": 134913.46000000002,
+      "paidEur": 11311135.96,
+      "mrrbPaidEur": 7425367.710000001,
       "bbrPaidEur": 3885768.2500000005,
-      "paidPct": 43.12
+      "paidPct": 44.45
     },
     {
       "obshtinaCode": "VRC10",
@@ -405,11 +405,11 @@
       "stalledCount": 10,
       "agreementEur": 24770660.03,
       "submittedEur": 667239.74,
-      "awaitingEur": 109024.26,
-      "paidEur": 7888453.47,
-      "mrrbPaidEur": 7211695.489999999,
+      "awaitingEur": 78028.06999999999,
+      "paidEur": 7919449.66,
+      "mrrbPaidEur": 7242691.68,
       "bbrPaidEur": 676757.98,
-      "paidPct": 31.85
+      "paidPct": 31.97
     },
     {
       "obshtinaCode": "SLV11",
@@ -449,12 +449,12 @@
       "projectCount": 36,
       "stalledCount": 6,
       "agreementEur": 22674158.79,
-      "submittedEur": 511960.99,
-      "awaitingEur": 881108.77,
-      "paidEur": 6360250.93,
-      "mrrbPaidEur": 2011855.3399999999,
+      "submittedEur": 1962719.0600000003,
+      "awaitingEur": 856107.21,
+      "paidEur": 6385252.489999999,
+      "mrrbPaidEur": 2036856.9,
       "bbrPaidEur": 4348395.59,
-      "paidPct": 28.05
+      "paidPct": 28.16
     },
     {
       "obshtinaCode": "PAZ08",
@@ -464,12 +464,12 @@
       "projectCount": 64,
       "stalledCount": 10,
       "agreementEur": 22410894.599999998,
-      "submittedEur": 2164986.52,
-      "awaitingEur": 2506.35,
-      "paidEur": 6670195.599999999,
-      "mrrbPaidEur": 4672530.21,
+      "submittedEur": 1990982.14,
+      "awaitingEur": 1230275.6400000001,
+      "paidEur": 7045995.129999999,
+      "mrrbPaidEur": 5048329.74,
       "bbrPaidEur": 1997665.39,
-      "paidPct": 29.76
+      "paidPct": 31.44
     },
     {
       "obshtinaCode": "LOV33",
@@ -494,8 +494,8 @@
       "projectCount": 19,
       "stalledCount": 3,
       "agreementEur": 21939278.97,
-      "submittedEur": 6122528.53,
-      "awaitingEur": 3119693.3499999996,
+      "submittedEur": 339607.94,
+      "awaitingEur": 5771274.19,
       "paidEur": 8824145.57,
       "mrrbPaidEur": 1959358.1,
       "bbrPaidEur": 6864787.470000001,
@@ -540,11 +540,11 @@
       "stalledCount": 6,
       "agreementEur": 21442354.420000006,
       "submittedEur": 821187.6799999999,
-      "awaitingEur": 1389704.11,
-      "paidEur": 6885620.819999999,
-      "mrrbPaidEur": 4189317.849999999,
+      "awaitingEur": 617545.19,
+      "paidEur": 7657779.739999999,
+      "mrrbPaidEur": 4961476.77,
       "bbrPaidEur": 2696302.9699999997,
-      "paidPct": 32.11
+      "paidPct": 35.71
     },
     {
       "obshtinaCode": "PDV01",
@@ -584,7 +584,7 @@
       "projectCount": 10,
       "stalledCount": 2,
       "agreementEur": 19459615.61,
-      "submittedEur": 76693.78,
+      "submittedEur": 1847808.85,
       "awaitingEur": 0,
       "paidEur": 5015800.71,
       "mrrbPaidEur": 4071969.55,
@@ -597,14 +597,14 @@
       "oblastCode": "PER",
       "oblastName": "Перник",
       "projectCount": 21,
-      "stalledCount": 4,
+      "stalledCount": 3,
       "agreementEur": 18592316.52,
-      "submittedEur": 2191304.9299999997,
-      "awaitingEur": 264989.8,
-      "paidEur": 6987536.180000002,
-      "mrrbPaidEur": 3825335.6999999997,
+      "submittedEur": 441887.00999999995,
+      "awaitingEur": 1524308.44,
+      "paidEur": 7241789.980000001,
+      "mrrbPaidEur": 4079589.4999999995,
       "bbrPaidEur": 3162200.48,
-      "paidPct": 37.58
+      "paidPct": 38.95
     },
     {
       "obshtinaCode": "BGS17",
@@ -642,14 +642,14 @@
       "oblastCode": "PDV",
       "oblastName": "Пловдив",
       "projectCount": 4,
-      "stalledCount": 2,
+      "stalledCount": 1,
       "agreementEur": 17819237.87,
-      "submittedEur": 963861.3899999999,
-      "awaitingEur": 310377.4,
-      "paidEur": 4408687.96,
-      "mrrbPaidEur": 3647428.54,
+      "submittedEur": 589480.8299999998,
+      "awaitingEur": 0,
+      "paidEur": 5082868.2700000005,
+      "mrrbPaidEur": 4321608.850000001,
       "bbrPaidEur": 761259.42,
-      "paidPct": 24.74
+      "paidPct": 28.52
     },
     {
       "obshtinaCode": "VTR06",
@@ -657,14 +657,14 @@
       "oblastCode": "VTR",
       "oblastName": "Велико Търново",
       "projectCount": 12,
-      "stalledCount": 6,
+      "stalledCount": 5,
       "agreementEur": 17813204.63,
-      "submittedEur": 1284138.1199999999,
-      "awaitingEur": 3597249.5500000003,
-      "paidEur": 5157509.7299999995,
-      "mrrbPaidEur": 3092345.9400000004,
+      "submittedEur": 1269462.4,
+      "awaitingEur": 3114942.1500000004,
+      "paidEur": 5654492.85,
+      "mrrbPaidEur": 3589329.0600000005,
       "bbrPaidEur": 2065163.7899999998,
-      "paidPct": 28.95
+      "paidPct": 31.74
     },
     {
       "obshtinaCode": "BLG33",
@@ -704,12 +704,27 @@
       "projectCount": 12,
       "stalledCount": 3,
       "agreementEur": 16760352.400000002,
-      "submittedEur": 2108382.8899999997,
-      "awaitingEur": 2100932.24,
-      "paidEur": 6932390.37,
-      "mrrbPaidEur": 4865078.41,
+      "submittedEur": 2315535.21,
+      "awaitingEur": 302626.18,
+      "paidEur": 9028720.979999999,
+      "mrrbPaidEur": 6961409.02,
       "bbrPaidEur": 2067311.96,
-      "paidPct": 41.36
+      "paidPct": 53.87
+    },
+    {
+      "obshtinaCode": "VTR28",
+      "municipalityName": "Свищов",
+      "oblastCode": "VTR",
+      "oblastName": "Велико Търново",
+      "projectCount": 29,
+      "stalledCount": 6,
+      "agreementEur": 16739849.599999998,
+      "submittedEur": 979669.65,
+      "awaitingEur": 1956.34,
+      "paidEur": 10665659.46,
+      "mrrbPaidEur": 5535895.01,
+      "bbrPaidEur": 5129764.45,
+      "paidPct": 63.71
     },
     {
       "obshtinaCode": "PDV23",
@@ -719,7 +734,7 @@
       "projectCount": 6,
       "stalledCount": 2,
       "agreementEur": 16586717.66,
-      "submittedEur": 0,
+      "submittedEur": 3063225.85,
       "awaitingEur": 176444.91,
       "paidEur": 1836332.59,
       "mrrbPaidEur": 1178158.3,
@@ -765,11 +780,11 @@
       "stalledCount": 4,
       "agreementEur": 16350142.909999998,
       "submittedEur": 345927.19,
-      "awaitingEur": 55761.990000000005,
-      "paidEur": 4365833.630000001,
-      "mrrbPaidEur": 2797149.66,
+      "awaitingEur": 21327.620000000003,
+      "paidEur": 4400268.000000001,
+      "mrrbPaidEur": 2831584.0300000003,
       "bbrPaidEur": 1568683.97,
-      "paidPct": 26.7
+      "paidPct": 26.91
     },
     {
       "obshtinaCode": "KNL04",
@@ -792,14 +807,14 @@
       "oblastCode": "JAM",
       "oblastName": "Ямбол",
       "projectCount": 35,
-      "stalledCount": 4,
+      "stalledCount": 3,
       "agreementEur": 16092400.66,
-      "submittedEur": 341045.91000000003,
-      "awaitingEur": 117589.89,
-      "paidEur": 9392367.13,
-      "mrrbPaidEur": 8399851.99,
+      "submittedEur": 84745.35,
+      "awaitingEur": 102886.59,
+      "paidEur": 9675302.05,
+      "mrrbPaidEur": 8682786.91,
       "bbrPaidEur": 992515.1399999999,
-      "paidPct": 58.37
+      "paidPct": 60.12
     },
     {
       "obshtinaCode": "PVN08",
@@ -810,11 +825,11 @@
       "stalledCount": 2,
       "agreementEur": 16032630.639999999,
       "submittedEur": 1043186.0700000001,
-      "awaitingEur": 147151.31,
-      "paidEur": 7067214.4399999995,
-      "mrrbPaidEur": 6608825.180000001,
+      "awaitingEur": 0,
+      "paidEur": 7214365.749999999,
+      "mrrbPaidEur": 6755976.49,
       "bbrPaidEur": 458389.26,
-      "paidPct": 44.08
+      "paidPct": 45
     },
     {
       "obshtinaCode": "SLS01",
@@ -852,14 +867,14 @@
       "oblastCode": "BGS",
       "oblastName": "Бургас",
       "projectCount": 17,
-      "stalledCount": 6,
+      "stalledCount": 4,
       "agreementEur": 15718595.160000006,
       "submittedEur": 1709087.3800000001,
-      "awaitingEur": 720474.1499999999,
-      "paidEur": 8949194.770000001,
-      "mrrbPaidEur": 5607318.890000001,
+      "awaitingEur": 446960,
+      "paidEur": 9222708.92,
+      "mrrbPaidEur": 5880833.040000001,
       "bbrPaidEur": 3341875.88,
-      "paidPct": 56.93
+      "paidPct": 58.67
     },
     {
       "obshtinaCode": "LOV19",
@@ -884,12 +899,12 @@
       "projectCount": 18,
       "stalledCount": 5,
       "agreementEur": 15342949.02,
-      "submittedEur": 1471998.48,
-      "awaitingEur": 1472837.3900000004,
-      "paidEur": 7684175.59,
-      "mrrbPaidEur": 6078393.440000001,
+      "submittedEur": 862842.88,
+      "awaitingEur": 293343.92000000004,
+      "paidEur": 9472824.659999998,
+      "mrrbPaidEur": 7867042.510000001,
       "bbrPaidEur": 1605782.1500000001,
-      "paidPct": 50.08
+      "paidPct": 61.74
     },
     {
       "obshtinaCode": "HKV09",
@@ -915,11 +930,11 @@
       "stalledCount": 0,
       "agreementEur": 15338756.439999998,
       "submittedEur": 0,
-      "awaitingEur": 1262182.3,
-      "paidEur": 11188465.540000001,
-      "mrrbPaidEur": 7024453.58,
+      "awaitingEur": 1082140.6300000001,
+      "paidEur": 11368507.209999999,
+      "mrrbPaidEur": 7204495.25,
       "bbrPaidEur": 4164011.96,
-      "paidPct": 72.94
+      "paidPct": 74.12
     },
     {
       "obshtinaCode": "HKV29",
@@ -967,21 +982,6 @@
       "paidPct": 60.04
     },
     {
-      "obshtinaCode": "VTR28",
-      "municipalityName": "Свищов",
-      "oblastCode": "VTR",
-      "oblastName": "Велико Търново",
-      "projectCount": 29,
-      "stalledCount": 3,
-      "agreementEur": 14905334.329999998,
-      "submittedEur": 923944.95,
-      "awaitingEur": 197713.47,
-      "paidEur": 10469902.33,
-      "mrrbPaidEur": 5340137.88,
-      "bbrPaidEur": 5129764.45,
-      "paidPct": 70.24
-    },
-    {
       "obshtinaCode": "PVN23",
       "municipalityName": "Искър",
       "oblastCode": "PVN",
@@ -990,11 +990,11 @@
       "stalledCount": 1,
       "agreementEur": 14809546.329999998,
       "submittedEur": 75473.76,
-      "awaitingEur": 36768.47,
-      "paidEur": 4537913.37,
-      "mrrbPaidEur": 3729235.41,
+      "awaitingEur": 0,
+      "paidEur": 4574681.84,
+      "mrrbPaidEur": 3766003.880000001,
       "bbrPaidEur": 808677.96,
-      "paidPct": 30.64
+      "paidPct": 30.89
     },
     {
       "obshtinaCode": "SZR24",
@@ -1020,11 +1020,11 @@
       "stalledCount": 1,
       "agreementEur": 14553695.64,
       "submittedEur": 476198,
-      "awaitingEur": 717307.77,
-      "paidEur": 10628662.07,
-      "mrrbPaidEur": 7061854.4399999995,
+      "awaitingEur": 238.22,
+      "paidEur": 11345731.620000001,
+      "mrrbPaidEur": 7778923.989999999,
       "bbrPaidEur": 3566807.6300000004,
-      "paidPct": 73.03
+      "paidPct": 77.96
     },
     {
       "obshtinaCode": "BGS01",
@@ -1065,11 +1065,11 @@
       "stalledCount": 6,
       "agreementEur": 14109950.24,
       "submittedEur": 11822.3,
-      "awaitingEur": 291304.67,
-      "paidEur": 1426306.0499999998,
-      "mrrbPaidEur": 821239.47,
+      "awaitingEur": 640770.2600000001,
+      "paidEur": 1432985.0699999998,
+      "mrrbPaidEur": 827918.49,
       "bbrPaidEur": 605066.5800000001,
-      "paidPct": 10.11
+      "paidPct": 10.16
     },
     {
       "obshtinaCode": "SLS34",
@@ -1094,8 +1094,8 @@
       "projectCount": 7,
       "stalledCount": 2,
       "agreementEur": 13718728.1,
-      "submittedEur": 332463.44,
-      "awaitingEur": 768513.67,
+      "submittedEur": 74710.97,
+      "awaitingEur": 1026266.1200000001,
       "paidEur": 4569827.050000001,
       "mrrbPaidEur": 3534108.2699999996,
       "bbrPaidEur": 1035718.78,
@@ -1124,7 +1124,7 @@
       "projectCount": 37,
       "stalledCount": 4,
       "agreementEur": 13174110.730000002,
-      "submittedEur": 57028.22,
+      "submittedEur": 129608.78,
       "awaitingEur": 57565.74,
       "paidEur": 6132959.43,
       "mrrbPaidEur": 4380026.74,
@@ -1139,12 +1139,12 @@
       "projectCount": 32,
       "stalledCount": 10,
       "agreementEur": 12747120.15,
-      "submittedEur": 808080.35,
-      "awaitingEur": 497709.41,
-      "paidEur": 1996837.96,
-      "mrrbPaidEur": 1566004.1000000003,
+      "submittedEur": 1078589.7399999998,
+      "awaitingEur": 450646.23,
+      "paidEur": 2043901.14,
+      "mrrbPaidEur": 1613067.2800000005,
       "bbrPaidEur": 430833.86000000004,
-      "paidPct": 15.67
+      "paidPct": 16.03
     },
     {
       "obshtinaCode": "SLV24",
@@ -1152,14 +1152,14 @@
       "oblastCode": "SLV",
       "oblastName": "Сливен",
       "projectCount": 7,
-      "stalledCount": 5,
+      "stalledCount": 4,
       "agreementEur": 12632641.910000002,
       "submittedEur": 0,
-      "awaitingEur": 102585.61,
-      "paidEur": 2475006.61,
-      "mrrbPaidEur": 1583590.7500000002,
+      "awaitingEur": 0,
+      "paidEur": 2577592.22,
+      "mrrbPaidEur": 1686176.36,
       "bbrPaidEur": 891415.8600000001,
-      "paidPct": 19.59
+      "paidPct": 20.4
     },
     {
       "obshtinaCode": "PDV25",
@@ -1182,14 +1182,14 @@
       "oblastCode": "SFO",
       "oblastName": "София област",
       "projectCount": 35,
-      "stalledCount": 10,
+      "stalledCount": 7,
       "agreementEur": 12002934.82,
-      "submittedEur": 2502564.9899999998,
-      "awaitingEur": 601003.07,
-      "paidEur": 3609421.88,
-      "mrrbPaidEur": 3017458.14,
+      "submittedEur": 1720259.7999999998,
+      "awaitingEur": 0,
+      "paidEur": 4991858.14,
+      "mrrbPaidEur": 4399894.4,
       "bbrPaidEur": 591963.74,
-      "paidPct": 30.07
+      "paidPct": 41.59
     },
     {
       "obshtinaCode": "BLG11",
@@ -1197,14 +1197,14 @@
       "oblastCode": "BLG",
       "oblastName": "Благоевград",
       "projectCount": 24,
-      "stalledCount": 7,
+      "stalledCount": 6,
       "agreementEur": 11553253.610000003,
-      "submittedEur": 1312872.07,
-      "awaitingEur": 471460.12,
-      "paidEur": 5156917.37,
-      "mrrbPaidEur": 4392751.16,
+      "submittedEur": 29988.97,
+      "awaitingEur": 736.26,
+      "paidEur": 6910524.330000001,
+      "mrrbPaidEur": 6146358.12,
       "bbrPaidEur": 764166.21,
-      "paidPct": 44.64
+      "paidPct": 59.81
     },
     {
       "obshtinaCode": "PAZ04",
@@ -1214,8 +1214,8 @@
       "projectCount": 12,
       "stalledCount": 7,
       "agreementEur": 11521604.659999998,
-      "submittedEur": 1363299.36,
-      "awaitingEur": 0,
+      "submittedEur": 505628.18,
+      "awaitingEur": 857671.1799999999,
       "paidEur": 2463872.72,
       "mrrbPaidEur": 1684947.48,
       "bbrPaidEur": 778925.24,
@@ -1290,11 +1290,11 @@
       "stalledCount": 0,
       "agreementEur": 11058629.85,
       "submittedEur": 947983.4,
-      "awaitingEur": 48295.64,
-      "paidEur": 6696304.800000001,
-      "mrrbPaidEur": 3794656.9,
+      "awaitingEur": 26038.11,
+      "paidEur": 6718562.33,
+      "mrrbPaidEur": 3816914.43,
       "bbrPaidEur": 2901647.9,
-      "paidPct": 60.55
+      "paidPct": 60.75
     },
     {
       "obshtinaCode": "BGS13",
@@ -1364,7 +1364,7 @@
       "projectCount": 7,
       "stalledCount": 2,
       "agreementEur": 10597751.33,
-      "submittedEur": 7048.16,
+      "submittedEur": 6958.16,
       "awaitingEur": 0,
       "paidEur": 6722432.99,
       "mrrbPaidEur": 6565144.3100000005,
@@ -1379,7 +1379,7 @@
       "projectCount": 15,
       "stalledCount": 3,
       "agreementEur": 10506281.23,
-      "submittedEur": 365751.54,
+      "submittedEur": 452387.21,
       "awaitingEur": 176944.22,
       "paidEur": 6910436,
       "mrrbPaidEur": 6708516.11,
@@ -1415,6 +1415,21 @@
       "mrrbPaidEur": 5244452.51,
       "bbrPaidEur": 1562580.37,
       "paidPct": 68.09
+    },
+    {
+      "obshtinaCode": "VTR31",
+      "municipalityName": "Стражица",
+      "oblastCode": "VTR",
+      "oblastName": "Велико Търново",
+      "projectCount": 27,
+      "stalledCount": 0,
+      "agreementEur": 9877136.54,
+      "submittedEur": 0,
+      "awaitingEur": 21408.96,
+      "paidEur": 8060544.130000001,
+      "mrrbPaidEur": 6801846.630000001,
+      "bbrPaidEur": 1258697.5,
+      "paidPct": 81.61
     },
     {
       "obshtinaCode": "SFO43",
@@ -1470,11 +1485,11 @@
       "stalledCount": 0,
       "agreementEur": 9643476.159999998,
       "submittedEur": 0,
-      "awaitingEur": 259604.95,
-      "paidEur": 6853361.539999999,
-      "mrrbPaidEur": 5188266.05,
+      "awaitingEur": 0,
+      "paidEur": 7112966.49,
+      "mrrbPaidEur": 5447871,
       "bbrPaidEur": 1665095.49,
-      "paidPct": 71.07
+      "paidPct": 73.76
     },
     {
       "obshtinaCode": "SFO47",
@@ -1514,12 +1529,12 @@
       "projectCount": 14,
       "stalledCount": 3,
       "agreementEur": 9555022.69,
-      "submittedEur": 1382967.97,
-      "awaitingEur": 1822159.19,
-      "paidEur": 4248748.1899999995,
-      "mrrbPaidEur": 2563323.339999999,
+      "submittedEur": 1198833.96,
+      "awaitingEur": 1182198.83,
+      "paidEur": 5074878.45,
+      "mrrbPaidEur": 3389453.5999999996,
       "bbrPaidEur": 1685424.85,
-      "paidPct": 44.47
+      "paidPct": 53.11
     },
     {
       "obshtinaCode": "VTR22",
@@ -1530,11 +1545,11 @@
       "stalledCount": 1,
       "agreementEur": 9514055.929999998,
       "submittedEur": 0,
-      "awaitingEur": 717795.77,
-      "paidEur": 5873339.939999999,
-      "mrrbPaidEur": 5273462.7299999995,
+      "awaitingEur": 0,
+      "paidEur": 6591135.709999999,
+      "mrrbPaidEur": 5991258.5,
       "bbrPaidEur": 599877.21,
-      "paidPct": 61.73
+      "paidPct": 69.28
     },
     {
       "obshtinaCode": "BGS09",
@@ -1559,8 +1574,8 @@
       "projectCount": 7,
       "stalledCount": 0,
       "agreementEur": 9203253.86,
-      "submittedEur": 66438.41,
-      "awaitingEur": 11555.19,
+      "submittedEur": 0,
+      "awaitingEur": 936963.96,
       "paidEur": 6619644,
       "mrrbPaidEur": 6446886.410000001,
       "bbrPaidEur": 172757.59,
@@ -1604,8 +1619,8 @@
       "projectCount": 31,
       "stalledCount": 8,
       "agreementEur": 9096087.100000003,
-      "submittedEur": 723593.38,
-      "awaitingEur": 203366.25,
+      "submittedEur": 644938.3799999999,
+      "awaitingEur": 227983.38999999998,
       "paidEur": 5261897.3,
       "mrrbPaidEur": 4677037.049999999,
       "bbrPaidEur": 584860.25,
@@ -1649,7 +1664,7 @@
       "projectCount": 14,
       "stalledCount": 0,
       "agreementEur": 8693189.08,
-      "submittedEur": 0,
+      "submittedEur": 1064729.33,
       "awaitingEur": 665290.59,
       "paidEur": 4846928.35,
       "mrrbPaidEur": 2303120.84,
@@ -1657,19 +1672,19 @@
       "paidPct": 55.76
     },
     {
-      "obshtinaCode": "VTR31",
-      "municipalityName": "Стражица",
-      "oblastCode": "VTR",
-      "oblastName": "Велико Търново",
-      "projectCount": 27,
-      "stalledCount": 0,
-      "agreementEur": 8465255.139999999,
+      "obshtinaCode": "RSE05",
+      "municipalityName": "Ветово",
+      "oblastCode": "RSE",
+      "oblastName": "Русе",
+      "projectCount": 8,
+      "stalledCount": 2,
+      "agreementEur": 8510095.47,
       "submittedEur": 0,
-      "awaitingEur": 77527.04999999999,
-      "paidEur": 7782738.140000001,
-      "mrrbPaidEur": 6524040.640000001,
-      "bbrPaidEur": 1258697.5,
-      "paidPct": 91.94
+      "awaitingEur": 110734.36,
+      "paidEur": 5952397.899999999,
+      "mrrbPaidEur": 5952397.899999999,
+      "bbrPaidEur": 0,
+      "paidPct": 69.95
     },
     {
       "obshtinaCode": "SFO55",
@@ -1829,12 +1844,12 @@
       "projectCount": 18,
       "stalledCount": 1,
       "agreementEur": 7769953.37,
-      "submittedEur": 1133631.8,
-      "awaitingEur": 0,
-      "paidEur": 3255944.310000001,
-      "mrrbPaidEur": 2919726.050000001,
+      "submittedEur": 1206765.08,
+      "awaitingEur": 196052.34,
+      "paidEur": 3507438.5900000003,
+      "mrrbPaidEur": 3171220.3300000005,
       "bbrPaidEur": 336218.26,
-      "paidPct": 41.9
+      "paidPct": 45.14
     },
     {
       "obshtinaCode": "LOV38",
@@ -1890,11 +1905,11 @@
       "stalledCount": 2,
       "agreementEur": 7669480.480000001,
       "submittedEur": 245862.07,
-      "awaitingEur": 311462.36999999994,
-      "paidEur": 2192538.2600000002,
-      "mrrbPaidEur": 524050.18,
+      "awaitingEur": 137032.86,
+      "paidEur": 2366967.7700000005,
+      "mrrbPaidEur": 698479.69,
       "bbrPaidEur": 1668488.0799999998,
-      "paidPct": 28.59
+      "paidPct": 30.86
     },
     {
       "obshtinaCode": "KRZ15",
@@ -1902,14 +1917,14 @@
       "oblastCode": "KRZ",
       "oblastName": "Кърджали",
       "projectCount": 7,
-      "stalledCount": 3,
+      "stalledCount": 2,
       "agreementEur": 7669378.23,
       "submittedEur": 2537966.88,
-      "awaitingEur": 1473644.3599999999,
-      "paidEur": 1369263.79,
-      "mrrbPaidEur": 1321705.5899999999,
+      "awaitingEur": 269661.11,
+      "paidEur": 2573247.04,
+      "mrrbPaidEur": 2525688.84,
       "bbrPaidEur": 47558.2,
-      "paidPct": 17.85
+      "paidPct": 33.55
     },
     {
       "obshtinaCode": "PDV26",
@@ -1919,12 +1934,12 @@
       "projectCount": 14,
       "stalledCount": 1,
       "agreementEur": 7669378.23,
-      "submittedEur": 636373.08,
+      "submittedEur": 0,
       "awaitingEur": 0,
-      "paidEur": 5475269.54,
-      "mrrbPaidEur": 3520536.2199999997,
+      "paidEur": 6111642.62,
+      "mrrbPaidEur": 4156909.3,
       "bbrPaidEur": 1954733.3199999998,
-      "paidPct": 71.39
+      "paidPct": 79.69
     },
     {
       "obshtinaCode": "SFO17",
@@ -1964,12 +1979,12 @@
       "projectCount": 14,
       "stalledCount": 1,
       "agreementEur": 7669275.949999999,
-      "submittedEur": 0,
-      "awaitingEur": 138391.61000000002,
-      "paidEur": 3793375.3899999997,
-      "mrrbPaidEur": 2486782.8699999996,
+      "submittedEur": 495748.61,
+      "awaitingEur": 0,
+      "paidEur": 3931766.9999999995,
+      "mrrbPaidEur": 2625174.4799999995,
       "bbrPaidEur": 1306592.52,
-      "paidPct": 49.46
+      "paidPct": 51.27
     },
     {
       "obshtinaCode": "PAZ29",
@@ -1980,11 +1995,11 @@
       "stalledCount": 2,
       "agreementEur": 7669071.449999999,
       "submittedEur": 76878.26999999999,
-      "awaitingEur": 341059,
-      "paidEur": 6797672.420000001,
-      "mrrbPaidEur": 6792213.03,
+      "awaitingEur": 288145.56,
+      "paidEur": 6850585.860000001,
+      "mrrbPaidEur": 6845126.470000001,
       "bbrPaidEur": 5459.39,
-      "paidPct": 88.64
+      "paidPct": 89.33
     },
     {
       "obshtinaCode": "VRC08",
@@ -2025,11 +2040,11 @@
       "stalledCount": 2,
       "agreementEur": 7665696.91,
       "submittedEur": 223521.06999999998,
-      "awaitingEur": 924271.4299999999,
-      "paidEur": 2693009.4399999995,
-      "mrrbPaidEur": 2264049.5100000002,
+      "awaitingEur": 921246.23,
+      "paidEur": 2696034.6399999997,
+      "mrrbPaidEur": 2267074.71,
       "bbrPaidEur": 428959.93,
-      "paidPct": 35.13
+      "paidPct": 35.17
     },
     {
       "obshtinaCode": "KRZ21",
@@ -2092,6 +2107,21 @@
       "paidPct": 61.29
     },
     {
+      "obshtinaCode": "SFO25",
+      "municipalityName": "Костенец",
+      "oblastCode": "SFO",
+      "oblastName": "София област",
+      "projectCount": 25,
+      "stalledCount": 13,
+      "agreementEur": 7571925.9799999995,
+      "submittedEur": 316002.43,
+      "awaitingEur": 0,
+      "paidEur": 1937305.92,
+      "mrrbPaidEur": 1586335.71,
+      "bbrPaidEur": 350970.21,
+      "paidPct": 25.59
+    },
+    {
       "obshtinaCode": "VAR24",
       "municipalityName": "Провадия",
       "oblastCode": "VAR",
@@ -2114,7 +2144,7 @@
       "projectCount": 6,
       "stalledCount": 2,
       "agreementEur": 7550860.760000001,
-      "submittedEur": 0,
+      "submittedEur": 3167018.02,
       "awaitingEur": 54374.26,
       "paidEur": 483211.47,
       "mrrbPaidEur": 182510.88,
@@ -2160,11 +2190,11 @@
       "stalledCount": 0,
       "agreementEur": 7249996.149999998,
       "submittedEur": 1462000.8299999998,
-      "awaitingEur": 49053.340000000004,
-      "paidEur": 3084115.5500000003,
-      "mrrbPaidEur": 870402.3099999999,
+      "awaitingEur": 25124.88,
+      "paidEur": 3108044.0100000002,
+      "mrrbPaidEur": 894330.7699999999,
       "bbrPaidEur": 2213713.2400000007,
-      "paidPct": 42.54
+      "paidPct": 42.87
     },
     {
       "obshtinaCode": "HKV19",
@@ -2180,21 +2210,6 @@
       "mrrbPaidEur": 0,
       "bbrPaidEur": 0,
       "paidPct": 0
-    },
-    {
-      "obshtinaCode": "SFO25",
-      "municipalityName": "Костенец",
-      "oblastCode": "SFO",
-      "oblastName": "София област",
-      "projectCount": 25,
-      "stalledCount": 11,
-      "agreementEur": 7207886.159999999,
-      "submittedEur": 316002.43,
-      "awaitingEur": 0,
-      "paidEur": 1937305.92,
-      "mrrbPaidEur": 1586335.71,
-      "bbrPaidEur": 350970.21,
-      "paidPct": 26.88
     },
     {
       "obshtinaCode": "BLG13",
@@ -2220,11 +2235,11 @@
       "stalledCount": 0,
       "agreementEur": 7187546.97,
       "submittedEur": 9833.35,
-      "awaitingEur": 293201.63,
-      "paidEur": 6357784.39,
-      "mrrbPaidEur": 6064582.76,
+      "awaitingEur": 0,
+      "paidEur": 6650986.02,
+      "mrrbPaidEur": 6357784.39,
       "bbrPaidEur": 293201.63,
-      "paidPct": 88.46
+      "paidPct": 92.53
     },
     {
       "obshtinaCode": "SHU23",
@@ -2250,11 +2265,11 @@
       "stalledCount": 1,
       "agreementEur": 7027809.169999999,
       "submittedEur": 706029.32,
-      "awaitingEur": 539998.5,
-      "paidEur": 4088382.7399999998,
-      "mrrbPaidEur": 2886737.28,
+      "awaitingEur": 35.93,
+      "paidEur": 4628345.3100000005,
+      "mrrbPaidEur": 3426699.85,
       "bbrPaidEur": 1201645.46,
-      "paidPct": 58.17
+      "paidPct": 65.86
     },
     {
       "obshtinaCode": "BGS27",
@@ -2347,34 +2362,19 @@
       "paidPct": 19.78
     },
     {
-      "obshtinaCode": "RSE05",
-      "municipalityName": "Ветово",
-      "oblastCode": "RSE",
-      "oblastName": "Русе",
-      "projectCount": 8,
-      "stalledCount": 1,
-      "agreementEur": 6413798.760000001,
-      "submittedEur": 0,
-      "awaitingEur": 110734.36,
-      "paidEur": 5952397.899999999,
-      "mrrbPaidEur": 5952397.899999999,
-      "bbrPaidEur": 0,
-      "paidPct": 92.81
-    },
-    {
       "obshtinaCode": "PER08",
       "municipalityName": "Брезник",
       "oblastCode": "PER",
       "oblastName": "Перник",
       "projectCount": 29,
-      "stalledCount": 4,
+      "stalledCount": 3,
       "agreementEur": 6375646.640000001,
-      "submittedEur": 139086.36,
+      "submittedEur": 67565.55,
       "awaitingEur": 0,
-      "paidEur": 3132863.6199999996,
-      "mrrbPaidEur": 2586431.2800000003,
+      "paidEur": 3221821.2899999996,
+      "mrrbPaidEur": 2675388.95,
       "bbrPaidEur": 546432.34,
-      "paidPct": 49.14
+      "paidPct": 50.53
     },
     {
       "obshtinaCode": "PAZ14",
@@ -2399,12 +2399,12 @@
       "projectCount": 3,
       "stalledCount": 0,
       "agreementEur": 6276158.97,
-      "submittedEur": 3058972.95,
-      "awaitingEur": 189421.85,
-      "paidEur": 2326713.72,
-      "mrrbPaidEur": 1478959.06,
+      "submittedEur": 69897.14,
+      "awaitingEur": 0,
+      "paidEur": 5505211.32,
+      "mrrbPaidEur": 4657456.66,
       "bbrPaidEur": 847754.66,
-      "paidPct": 37.07
+      "paidPct": 87.72
     },
     {
       "obshtinaCode": "PAZ32",
@@ -2459,12 +2459,12 @@
       "projectCount": 5,
       "stalledCount": 0,
       "agreementEur": 6059677.989999999,
-      "submittedEur": 529610.86,
+      "submittedEur": 0,
       "awaitingEur": 0,
-      "paidEur": 4307892.58,
-      "mrrbPaidEur": 2339208.2800000003,
+      "paidEur": 4837503.4399999995,
+      "mrrbPaidEur": 2868819.14,
       "bbrPaidEur": 1968684.3,
-      "paidPct": 71.09
+      "paidPct": 79.83
     },
     {
       "obshtinaCode": "PVN11",
@@ -2489,12 +2489,12 @@
       "projectCount": 8,
       "stalledCount": 0,
       "agreementEur": 5999951.42,
-      "submittedEur": 689711.91,
+      "submittedEur": 182865.71,
       "awaitingEur": 35246.34,
-      "paidEur": 4556424.55,
-      "mrrbPaidEur": 1632654.62,
+      "paidEur": 5063270.75,
+      "mrrbPaidEur": 2139500.8200000003,
       "bbrPaidEur": 2923769.93,
-      "paidPct": 75.94
+      "paidPct": 84.39
     },
     {
       "obshtinaCode": "RAZ16",
@@ -2519,8 +2519,8 @@
       "projectCount": 8,
       "stalledCount": 1,
       "agreementEur": 5789818.14,
-      "submittedEur": 659850.47,
-      "awaitingEur": 191652.92,
+      "submittedEur": 287399.25,
+      "awaitingEur": 564104.15,
       "paidEur": 3060374.99,
       "mrrbPaidEur": 1750351.18,
       "bbrPaidEur": 1310023.81,
@@ -2535,11 +2535,11 @@
       "stalledCount": 0,
       "agreementEur": 5705816.029999999,
       "submittedEur": 169234.9,
-      "awaitingEur": 443137.93999999994,
-      "paidEur": 1518182.9599999997,
-      "mrrbPaidEur": 192136.01,
+      "awaitingEur": 0,
+      "paidEur": 1961320.9,
+      "mrrbPaidEur": 635273.95,
       "bbrPaidEur": 1326046.9499999997,
-      "paidPct": 26.61
+      "paidPct": 34.37
     },
     {
       "obshtinaCode": "JAM03",
@@ -2549,12 +2549,12 @@
       "projectCount": 7,
       "stalledCount": 0,
       "agreementEur": 5666187.76,
-      "submittedEur": 201470.63,
+      "submittedEur": 0,
       "awaitingEur": 0,
-      "paidEur": 4333696.14,
-      "mrrbPaidEur": 2678750.86,
+      "paidEur": 4539015.63,
+      "mrrbPaidEur": 2884070.3499999996,
       "bbrPaidEur": 1654945.28,
-      "paidPct": 76.48
+      "paidPct": 80.11
     },
     {
       "obshtinaCode": "VTR20",
@@ -2564,12 +2564,12 @@
       "projectCount": 9,
       "stalledCount": 1,
       "agreementEur": 5618381.960000001,
-      "submittedEur": 9846.77,
-      "awaitingEur": 0,
-      "paidEur": 4661179.71,
-      "mrrbPaidEur": 4661179.71,
+      "submittedEur": 0,
+      "awaitingEur": 198050.88,
+      "paidEur": 4669389.27,
+      "mrrbPaidEur": 4669389.27,
       "bbrPaidEur": 0,
-      "paidPct": 82.96
+      "paidPct": 83.11
     },
     {
       "obshtinaCode": "PDV42",
@@ -2585,6 +2585,21 @@
       "mrrbPaidEur": 684541.8999999999,
       "bbrPaidEur": 1004105.13,
       "paidPct": 30.08
+    },
+    {
+      "obshtinaCode": "VRC32",
+      "municipalityName": "Роман",
+      "oblastCode": "VRC",
+      "oblastName": "Враца",
+      "projectCount": 25,
+      "stalledCount": 5,
+      "agreementEur": 5600486.73,
+      "submittedEur": 198863.09000000003,
+      "awaitingEur": 244032.86,
+      "paidEur": 586436.1599999999,
+      "mrrbPaidEur": 377824.97,
+      "bbrPaidEur": 208611.19,
+      "paidPct": 10.47
     },
     {
       "obshtinaCode": "KRZ08",
@@ -2609,10 +2624,10 @@
       "projectCount": 14,
       "stalledCount": 1,
       "agreementEur": 5526860.739999999,
-      "submittedEur": 2519.61,
-      "awaitingEur": 281277.65,
-      "paidEur": 4486261.199999999,
-      "mrrbPaidEur": 2492655.71,
+      "submittedEur": 0,
+      "awaitingEur": 283797.25,
+      "paidEur": 4485969.159999998,
+      "mrrbPaidEur": 2492363.67,
       "bbrPaidEur": 1993605.4900000002,
       "paidPct": 81.17
     },
@@ -2622,14 +2637,14 @@
       "oblastCode": "HKV",
       "oblastName": "Хасково",
       "projectCount": 33,
-      "stalledCount": 6,
+      "stalledCount": 5,
       "agreementEur": 5468317.799999999,
-      "submittedEur": 569952.84,
+      "submittedEur": 0,
       "awaitingEur": 40036.9,
-      "paidEur": 1606075.76,
-      "mrrbPaidEur": 1125700.12,
+      "paidEur": 2176028.5999999996,
+      "mrrbPaidEur": 1695652.96,
       "bbrPaidEur": 480375.64,
-      "paidPct": 29.37
+      "paidPct": 39.79
     },
     {
       "obshtinaCode": "VTR26",
@@ -2641,10 +2656,10 @@
       "agreementEur": 5398373.0600000005,
       "submittedEur": 0,
       "awaitingEur": 0,
-      "paidEur": 4356206.419999999,
-      "mrrbPaidEur": 2622904.7399999998,
+      "paidEur": 4392624.969999999,
+      "mrrbPaidEur": 2659323.2899999996,
       "bbrPaidEur": 1733301.6800000002,
-      "paidPct": 80.69
+      "paidPct": 81.37
     },
     {
       "obshtinaCode": "PDV15",
@@ -2699,7 +2714,7 @@
       "projectCount": 9,
       "stalledCount": 0,
       "agreementEur": 5284099.33,
-      "submittedEur": 19049.69,
+      "submittedEur": 76382.25,
       "awaitingEur": 0,
       "paidEur": 4740363.359999999,
       "mrrbPaidEur": 4740363.359999999,
@@ -2714,12 +2729,12 @@
       "projectCount": 16,
       "stalledCount": 0,
       "agreementEur": 5261807.01,
-      "submittedEur": 128547.95999999999,
-      "awaitingEur": 140494.72,
-      "paidEur": 4671743.58,
-      "mrrbPaidEur": 2789698.6799999997,
+      "submittedEur": 341586.24,
+      "awaitingEur": 4969.24,
+      "paidEur": 4807269.06,
+      "mrrbPaidEur": 2925224.16,
       "bbrPaidEur": 1882044.9,
-      "paidPct": 88.79
+      "paidPct": 91.36
     },
     {
       "obshtinaCode": "SFO56",
@@ -2742,14 +2757,14 @@
       "oblastCode": "MON",
       "oblastName": "Монтана",
       "projectCount": 25,
-      "stalledCount": 1,
+      "stalledCount": 0,
       "agreementEur": 5209246.209999999,
       "submittedEur": 361925.33,
-      "awaitingEur": 961148.64,
-      "paidEur": 3729233.3800000004,
-      "mrrbPaidEur": 2217900.22,
+      "awaitingEur": 463593.59,
+      "paidEur": 4226788.43,
+      "mrrbPaidEur": 2715455.27,
       "bbrPaidEur": 1511333.16,
-      "paidPct": 71.59
+      "paidPct": 81.14
     },
     {
       "obshtinaCode": "VRC05",
@@ -2760,11 +2775,11 @@
       "stalledCount": 3,
       "agreementEur": 5165479.620000001,
       "submittedEur": 464094.38,
-      "awaitingEur": 286510.18,
-      "paidEur": 3511797.45,
-      "mrrbPaidEur": 2667807.95,
+      "awaitingEur": 125706.04,
+      "paidEur": 3672601.5900000003,
+      "mrrbPaidEur": 2828612.0900000003,
       "bbrPaidEur": 843989.5,
-      "paidPct": 67.99
+      "paidPct": 71.1
     },
     {
       "obshtinaCode": "SML18",
@@ -2866,10 +2881,10 @@
       "agreementEur": 5112918.799999999,
       "submittedEur": 0,
       "awaitingEur": 0,
-      "paidEur": 1953323.53,
-      "mrrbPaidEur": 1157609.15,
+      "paidEur": 1992966.55,
+      "mrrbPaidEur": 1197252.1700000002,
       "bbrPaidEur": 795714.38,
-      "paidPct": 38.2
+      "paidPct": 38.98
     },
     {
       "obshtinaCode": "SHU25",
@@ -2880,11 +2895,11 @@
       "stalledCount": 4,
       "agreementEur": 5112356.39,
       "submittedEur": 625614.27,
-      "awaitingEur": 283484.57,
-      "paidEur": 3361895.87,
-      "mrrbPaidEur": 754564.7799999999,
+      "awaitingEur": 201811.57,
+      "paidEur": 3443568.87,
+      "mrrbPaidEur": 836237.7799999999,
       "bbrPaidEur": 2607331.09,
-      "paidPct": 65.76
+      "paidPct": 67.36
     },
     {
       "obshtinaCode": "MON36",
@@ -2894,12 +2909,12 @@
       "projectCount": 19,
       "stalledCount": 1,
       "agreementEur": 5104673.22,
-      "submittedEur": 415090.67999999993,
-      "awaitingEur": 503993.52,
-      "paidEur": 2119379.29,
-      "mrrbPaidEur": 1151860.49,
+      "submittedEur": 649081.6300000001,
+      "awaitingEur": 0.01,
+      "paidEur": 3027420.79,
+      "mrrbPaidEur": 2059901.99,
       "bbrPaidEur": 967518.7999999998,
-      "paidPct": 41.52
+      "paidPct": 59.31
     },
     {
       "obshtinaCode": "SML10",
@@ -2969,7 +2984,7 @@
       "projectCount": 6,
       "stalledCount": 0,
       "agreementEur": 4703374.010000001,
-      "submittedEur": 0,
+      "submittedEur": 618458.66,
       "awaitingEur": 35604.14,
       "paidEur": 2949890.7299999995,
       "mrrbPaidEur": 2248454.26,
@@ -2984,7 +2999,7 @@
       "projectCount": 11,
       "stalledCount": 0,
       "agreementEur": 4701584.479999999,
-      "submittedEur": 8115.71,
+      "submittedEur": 89809.99,
       "awaitingEur": 0,
       "paidEur": 3280302.26,
       "mrrbPaidEur": 2866526.92,
@@ -3012,14 +3027,14 @@
       "oblastCode": "VAR",
       "oblastName": "Варна",
       "projectCount": 7,
-      "stalledCount": 1,
+      "stalledCount": 0,
       "agreementEur": 4605768.409999999,
       "submittedEur": 610884.29,
-      "awaitingEur": 336960.82,
-      "paidEur": 3290489.0999999996,
-      "mrrbPaidEur": 688806.7999999999,
+      "awaitingEur": 162610.29,
+      "paidEur": 3464839.6299999994,
+      "mrrbPaidEur": 863157.33,
       "bbrPaidEur": 2601682.2999999993,
-      "paidPct": 71.44
+      "paidPct": 75.23
     },
     {
       "obshtinaCode": "SFO34",
@@ -3035,21 +3050,6 @@
       "mrrbPaidEur": 1150705.51,
       "bbrPaidEur": 754481.2000000001,
       "paidPct": 42.71
-    },
-    {
-      "obshtinaCode": "VRC32",
-      "municipalityName": "Роман",
-      "oblastCode": "VRC",
-      "oblastName": "Враца",
-      "projectCount": 25,
-      "stalledCount": 1,
-      "agreementEur": 4452687.59,
-      "submittedEur": 198863.09000000003,
-      "awaitingEur": 244032.86,
-      "paidEur": 586436.1599999999,
-      "mrrbPaidEur": 377824.97,
-      "bbrPaidEur": 208611.19,
-      "paidPct": 13.17
     },
     {
       "obshtinaCode": "SHU11",
@@ -3097,6 +3097,21 @@
       "paidPct": 34.09
     },
     {
+      "obshtinaCode": "KNL38",
+      "municipalityName": "Рила",
+      "oblastCode": "KNL",
+      "oblastName": "Кюстендил",
+      "projectCount": 9,
+      "stalledCount": 6,
+      "agreementEur": 4368784.61,
+      "submittedEur": 0,
+      "awaitingEur": 0,
+      "paidEur": 232097.3,
+      "mrrbPaidEur": 232097.3,
+      "bbrPaidEur": 0,
+      "paidPct": 5.31
+    },
+    {
       "obshtinaCode": "PAZ03",
       "municipalityName": "Батак",
       "oblastCode": "PAZ",
@@ -3104,7 +3119,7 @@
       "projectCount": 4,
       "stalledCount": 1,
       "agreementEur": 4360092.65,
-      "submittedEur": 1131335.03,
+      "submittedEur": 1727545.23,
       "awaitingEur": 0,
       "paidEur": 1727767.13,
       "mrrbPaidEur": 1703225.13,
@@ -3150,11 +3165,11 @@
       "stalledCount": 2,
       "agreementEur": 4087931.9699999993,
       "submittedEur": 298553.43,
-      "awaitingEur": 23342.04,
-      "paidEur": 2005823.46,
-      "mrrbPaidEur": 2005823.46,
+      "awaitingEur": 0,
+      "paidEur": 2029165.5,
+      "mrrbPaidEur": 2029165.5,
       "bbrPaidEur": 0,
-      "paidPct": 49.07
+      "paidPct": 49.64
     },
     {
       "obshtinaCode": "RSE37",
@@ -3165,11 +3180,11 @@
       "stalledCount": 3,
       "agreementEur": 4063798.98,
       "submittedEur": 0,
-      "awaitingEur": 718678.9600000001,
-      "paidEur": 2289963.94,
-      "mrrbPaidEur": 941907.78,
+      "awaitingEur": 536610,
+      "paidEur": 2472032.9,
+      "mrrbPaidEur": 1123976.7399999998,
       "bbrPaidEur": 1348056.16,
-      "paidPct": 56.35
+      "paidPct": 60.83
     },
     {
       "obshtinaCode": "KRZ35",
@@ -3179,7 +3194,7 @@
       "projectCount": 5,
       "stalledCount": 2,
       "agreementEur": 3973607.11,
-      "submittedEur": 732796.5800000001,
+      "submittedEur": 1345892.9,
       "awaitingEur": 0,
       "paidEur": 786726.22,
       "mrrbPaidEur": 530731.13,
@@ -3195,11 +3210,11 @@
       "stalledCount": 1,
       "agreementEur": 3963279.0200000005,
       "submittedEur": 560323.39,
-      "awaitingEur": 118974.02,
-      "paidEur": 1231867.06,
-      "mrrbPaidEur": 769485.19,
+      "awaitingEur": 0,
+      "paidEur": 1350841.0799999998,
+      "mrrbPaidEur": 888459.21,
       "bbrPaidEur": 462381.87,
-      "paidPct": 31.08
+      "paidPct": 34.08
     },
     {
       "obshtinaCode": "PDV12",
@@ -3224,12 +3239,12 @@
       "projectCount": 6,
       "stalledCount": 0,
       "agreementEur": 3791229.2999999993,
-      "submittedEur": 69602.49,
+      "submittedEur": 24422.9,
       "awaitingEur": 0,
-      "paidEur": 1371619.4400000002,
-      "mrrbPaidEur": 325243.53,
+      "paidEur": 1416740,
+      "mrrbPaidEur": 370364.09,
       "bbrPaidEur": 1046375.9099999999,
-      "paidPct": 36.18
+      "paidPct": 37.37
     },
     {
       "obshtinaCode": "BGS12",
@@ -3252,14 +3267,14 @@
       "oblastCode": "PAZ",
       "oblastName": "Пазарджик",
       "projectCount": 6,
-      "stalledCount": 1,
+      "stalledCount": 0,
       "agreementEur": 3508229.25,
       "submittedEur": 1092008.94,
-      "awaitingEur": 639998.71,
-      "paidEur": 1130735.54,
-      "mrrbPaidEur": 242261.11,
+      "awaitingEur": 403768.56,
+      "paidEur": 1366965.69,
+      "mrrbPaidEur": 478491.26,
       "bbrPaidEur": 888474.43,
-      "paidPct": 32.23
+      "paidPct": 38.96
     },
     {
       "obshtinaCode": "SLS32",
@@ -3297,14 +3312,14 @@
       "oblastCode": "VRC",
       "oblastName": "Враца",
       "projectCount": 10,
-      "stalledCount": 2,
+      "stalledCount": 1,
       "agreementEur": 3296247.63,
       "submittedEur": 49550.99,
-      "awaitingEur": 60009.84,
-      "paidEur": 2637881.8200000003,
-      "mrrbPaidEur": 2615586.0100000002,
+      "awaitingEur": 0,
+      "paidEur": 2697891.66,
+      "mrrbPaidEur": 2675595.85,
       "bbrPaidEur": 22295.81,
-      "paidPct": 80.03
+      "paidPct": 81.85
     },
     {
       "obshtinaCode": "HKV18",
@@ -3314,12 +3329,12 @@
       "projectCount": 4,
       "stalledCount": 0,
       "agreementEur": 3258667.6799999997,
-      "submittedEur": 515374.24,
-      "awaitingEur": 393485.38,
-      "paidEur": 1210587.03,
-      "mrrbPaidEur": 998039.72,
+      "submittedEur": 0,
+      "awaitingEur": 0,
+      "paidEur": 2119446.65,
+      "mrrbPaidEur": 1906899.3399999999,
       "bbrPaidEur": 212547.31,
-      "paidPct": 37.15
+      "paidPct": 65.04
     },
     {
       "obshtinaCode": "SML02",
@@ -3360,7 +3375,7 @@
       "stalledCount": 1,
       "agreementEur": 3170878.8599999994,
       "submittedEur": 0,
-      "awaitingEur": 22789.38,
+      "awaitingEur": 149479.41999999998,
       "paidEur": 2687156.99,
       "mrrbPaidEur": 2627864.83,
       "bbrPaidEur": 59292.16,
@@ -3405,11 +3420,11 @@
       "stalledCount": 0,
       "agreementEur": 3138871.98,
       "submittedEur": 0,
-      "awaitingEur": 29008.2,
-      "paidEur": 2753855.4000000004,
-      "mrrbPaidEur": 2753855.4,
+      "awaitingEur": 20001.99,
+      "paidEur": 2874482.08,
+      "mrrbPaidEur": 2874482.08,
       "bbrPaidEur": 0,
-      "paidPct": 87.73
+      "paidPct": 91.58
     },
     {
       "obshtinaCode": "RSE33",
@@ -3419,12 +3434,12 @@
       "projectCount": 7,
       "stalledCount": 0,
       "agreementEur": 3088918.77,
-      "submittedEur": 15645.53,
-      "awaitingEur": 6933.12,
-      "paidEur": 2713179.17,
-      "mrrbPaidEur": 836532.78,
+      "submittedEur": 46936.59,
+      "awaitingEur": 0,
+      "paidEur": 2720112.29,
+      "mrrbPaidEur": 843465.9,
       "bbrPaidEur": 1876646.3900000001,
-      "paidPct": 87.84
+      "paidPct": 88.06
     },
     {
       "obshtinaCode": "SFO24",
@@ -3510,11 +3525,11 @@
       "stalledCount": 2,
       "agreementEur": 3067751.29,
       "submittedEur": 118494.12,
-      "awaitingEur": 107797.99,
-      "paidEur": 926580.37,
-      "mrrbPaidEur": 483744.77,
+      "awaitingEur": 0,
+      "paidEur": 1034378.36,
+      "mrrbPaidEur": 591542.76,
       "bbrPaidEur": 442835.6,
-      "paidPct": 30.2
+      "paidPct": 33.72
     },
     {
       "obshtinaCode": "VID16",
@@ -3537,14 +3552,14 @@
       "oblastCode": "MON",
       "oblastName": "Монтана",
       "projectCount": 4,
-      "stalledCount": 1,
+      "stalledCount": 0,
       "agreementEur": 3067751.2800000003,
-      "submittedEur": 194342.84,
+      "submittedEur": 0,
       "awaitingEur": 0,
-      "paidEur": 1746786.16,
-      "mrrbPaidEur": 1746786.16,
+      "paidEur": 1941129,
+      "mrrbPaidEur": 1941129,
       "bbrPaidEur": 0,
-      "paidPct": 56.94
+      "paidPct": 63.28
     },
     {
       "obshtinaCode": "SFO54",
@@ -3569,12 +3584,12 @@
       "projectCount": 3,
       "stalledCount": 1,
       "agreementEur": 2949080.44,
-      "submittedEur": 715519.7,
-      "awaitingEur": 92725.23,
-      "paidEur": 1157607.8800000001,
-      "mrrbPaidEur": 552197.29,
+      "submittedEur": 723428.57,
+      "awaitingEur": 4369.9,
+      "paidEur": 1245963.21,
+      "mrrbPaidEur": 640552.6199999999,
       "bbrPaidEur": 605410.5900000001,
-      "paidPct": 39.25
+      "paidPct": 42.25
     },
     {
       "obshtinaCode": "SFO59",
@@ -3631,10 +3646,10 @@
       "agreementEur": 2849020.62,
       "submittedEur": 0,
       "awaitingEur": 0,
-      "paidEur": 1676737.8699999999,
-      "mrrbPaidEur": 1464859.94,
+      "paidEur": 1779464.65,
+      "mrrbPaidEur": 1567586.72,
       "bbrPaidEur": 211877.93,
-      "paidPct": 58.85
+      "paidPct": 62.46
     },
     {
       "obshtinaCode": "VRC35",
@@ -3697,6 +3712,21 @@
       "paidPct": 89.91
     },
     {
+      "obshtinaCode": "RAZ29",
+      "municipalityName": "Самуил",
+      "oblastCode": "RAZ",
+      "oblastName": "Разград",
+      "projectCount": 4,
+      "stalledCount": 1,
+      "agreementEur": 2545210.98,
+      "submittedEur": 552987.94,
+      "awaitingEur": 0,
+      "paidEur": 902683.8799999999,
+      "mrrbPaidEur": 597142.15,
+      "bbrPaidEur": 305541.73,
+      "paidPct": 35.47
+    },
+    {
       "obshtinaCode": "VID30",
       "municipalityName": "Ново село",
       "oblastCode": "VID",
@@ -3705,11 +3735,11 @@
       "stalledCount": 7,
       "agreementEur": 2493314.8500000006,
       "submittedEur": 36574.61,
-      "awaitingEur": 520763.73,
-      "paidEur": 276849.08999999997,
-      "mrrbPaidEur": 222482.74,
+      "awaitingEur": 297494.01,
+      "paidEur": 500118.81,
+      "mrrbPaidEur": 445752.45999999996,
       "bbrPaidEur": 54366.35,
-      "paidPct": 11.1
+      "paidPct": 20.06
     },
     {
       "obshtinaCode": "JAM22",
@@ -3732,14 +3762,14 @@
       "oblastCode": "VID",
       "oblastName": "Видин",
       "projectCount": 13,
-      "stalledCount": 5,
+      "stalledCount": 3,
       "agreementEur": 2295240.38,
       "submittedEur": 75705.04,
-      "awaitingEur": 351306.07999999996,
-      "paidEur": 689774.35,
-      "mrrbPaidEur": 359413.23000000004,
+      "awaitingEur": 31755.71,
+      "paidEur": 1009324.72,
+      "mrrbPaidEur": 678963.6,
       "bbrPaidEur": 330361.12,
-      "paidPct": 30.05
+      "paidPct": 43.97
     },
     {
       "obshtinaCode": "RAZ11",
@@ -3802,21 +3832,6 @@
       "paidPct": 78.03
     },
     {
-      "obshtinaCode": "RAZ29",
-      "municipalityName": "Самуил",
-      "oblastCode": "RAZ",
-      "oblastName": "Разград",
-      "projectCount": 4,
-      "stalledCount": 0,
-      "agreementEur": 1713901.98,
-      "submittedEur": 552987.94,
-      "awaitingEur": 0,
-      "paidEur": 902683.8799999999,
-      "mrrbPaidEur": 597142.15,
-      "bbrPaidEur": 305541.73,
-      "paidPct": 52.67
-    },
-    {
       "obshtinaCode": "VID15",
       "municipalityName": "Грамада",
       "oblastCode": "VID",
@@ -3825,26 +3840,11 @@
       "stalledCount": 2,
       "agreementEur": 1600036.82,
       "submittedEur": 84058.13,
-      "awaitingEur": 45709.49,
-      "paidEur": 512845.29,
-      "mrrbPaidEur": 0,
-      "bbrPaidEur": 512845.29,
-      "paidPct": 32.05
-    },
-    {
-      "obshtinaCode": "KNL38",
-      "municipalityName": "Рила",
-      "oblastCode": "KNL",
-      "oblastName": "Кюстендил",
-      "projectCount": 9,
-      "stalledCount": 1,
-      "agreementEur": 1238604.58,
-      "submittedEur": 243702.17,
       "awaitingEur": 0,
-      "paidEur": 0,
-      "mrrbPaidEur": 0,
-      "bbrPaidEur": 0,
-      "paidPct": 0
+      "paidEur": 558554.7799999999,
+      "mrrbPaidEur": 45709.49,
+      "bbrPaidEur": 512845.29,
+      "paidPct": 34.91
     },
     {
       "obshtinaCode": "SZR04",
@@ -3988,40 +3988,40 @@
       "oblastName": "Пловдив",
       "municipalityCount": 18,
       "projectCount": 160,
-      "stalledCount": 23,
-      "agreementEur": 248794475.99,
-      "paidEur": 117179861.96000007,
-      "paidPct": 47.1
+      "stalledCount": 21,
+      "agreementEur": 238610050.17,
+      "paidEur": 118535535.91000006,
+      "paidPct": 49.68
     },
     {
       "oblastCode": "SFO",
       "oblastName": "София област",
       "municipalityCount": 22,
       "projectCount": 205,
-      "stalledCount": 51,
-      "agreementEur": 239008366.38000003,
-      "paidEur": 104550955.29999995,
-      "paidPct": 43.74
+      "stalledCount": 50,
+      "agreementEur": 234734367.83000007,
+      "paidEur": 106113433.22999997,
+      "paidPct": 45.21
     },
     {
       "oblastCode": "BGS",
       "oblastName": "Бургас",
       "municipalityCount": 13,
       "projectCount": 143,
-      "stalledCount": 18,
+      "stalledCount": 16,
       "agreementEur": 208998379.15,
-      "paidEur": 133368034.55000001,
-      "paidPct": 63.81
+      "paidEur": 133641548.7,
+      "paidPct": 63.94
     },
     {
       "oblastCode": "BLG",
       "oblastName": "Благоевград",
       "municipalityCount": 14,
       "projectCount": 218,
-      "stalledCount": 50,
+      "stalledCount": 49,
       "agreementEur": 194338060.01,
-      "paidEur": 74929586.3,
-      "paidPct": 38.56
+      "paidEur": 77746489.48,
+      "paidPct": 40.01
     },
     {
       "oblastCode": "PVN",
@@ -4030,48 +4030,58 @@
       "projectCount": 154,
       "stalledCount": 53,
       "agreementEur": 178895614.65000004,
-      "paidEur": 49895307.28999999,
-      "paidPct": 27.89
+      "paidEur": 51499531.76999999,
+      "paidPct": 28.79
     },
     {
       "oblastCode": "SZR",
       "oblastName": "Стара Загора",
       "municipalityCount": 11,
       "projectCount": 132,
-      "stalledCount": 20,
-      "agreementEur": 177848589.16999996,
-      "paidEur": 59276200.830000006,
-      "paidPct": 33.33
+      "stalledCount": 19,
+      "agreementEur": 170984779.70999995,
+      "paidEur": 59722363.970000006,
+      "paidPct": 34.93
     },
     {
       "oblastCode": "VAR",
       "oblastName": "Варна",
       "municipalityCount": 12,
       "projectCount": 138,
-      "stalledCount": 20,
+      "stalledCount": 19,
       "agreementEur": 163251120.78999996,
-      "paidEur": 67155304.77999999,
-      "paidPct": 41.14
+      "paidEur": 68572605.85999997,
+      "paidPct": 42
     },
     {
       "oblastCode": "HKV",
       "oblastName": "Хасково",
       "municipalityCount": 11,
       "projectCount": 142,
-      "stalledCount": 25,
+      "stalledCount": 23,
       "agreementEur": 142072879.54000002,
-      "paidEur": 66877849.99,
-      "paidPct": 47.07
+      "paidEur": 68694363.93,
+      "paidPct": 48.35
     },
     {
       "oblastCode": "PAZ",
       "oblastName": "Пазарджик",
       "municipalityCount": 12,
       "projectCount": 204,
-      "stalledCount": 46,
+      "stalledCount": 45,
       "agreementEur": 128293512.29000004,
-      "paidEur": 54501289.910000004,
-      "paidPct": 42.48
+      "paidEur": 59051212.70999999,
+      "paidPct": 46.03
+    },
+    {
+      "oblastCode": "VTR",
+      "oblastName": "Велико Търново",
+      "municipalityCount": 10,
+      "projectCount": 196,
+      "stalledCount": 25,
+      "agreementEur": 117796524.25000004,
+      "paidEur": 57028799.68000001,
+      "paidPct": 48.41
     },
     {
       "oblastCode": "SHU",
@@ -4080,18 +4090,8 @@
       "projectCount": 134,
       "stalledCount": 19,
       "agreementEur": 117021315.82000002,
-      "paidEur": 52562712.12,
-      "paidPct": 44.92
-    },
-    {
-      "oblastCode": "VTR",
-      "oblastName": "Велико Търново",
-      "municipalityCount": 10,
-      "projectCount": 196,
-      "stalledCount": 23,
-      "agreementEur": 114550127.58000004,
-      "paidEur": 54785779.97,
-      "paidPct": 47.83
+      "paidEur": 52789478.67999999,
+      "paidPct": 45.11
     },
     {
       "oblastCode": "DOB",
@@ -4100,18 +4100,18 @@
       "projectCount": 76,
       "stalledCount": 13,
       "agreementEur": 104774494.74000002,
-      "paidEur": 32613805.649999995,
-      "paidPct": 31.13
+      "paidEur": 36997012.47999998,
+      "paidPct": 35.31
     },
     {
       "oblastCode": "MON",
       "oblastName": "Монтана",
       "municipalityCount": 11,
       "projectCount": 124,
-      "stalledCount": 7,
+      "stalledCount": 5,
       "agreementEur": 104610202.85000002,
-      "paidEur": 69967495.02999997,
-      "paidPct": 66.88
+      "paidEur": 72335297.53999996,
+      "paidPct": 69.15
     },
     {
       "oblastCode": "SLS",
@@ -4120,18 +4120,18 @@
       "projectCount": 71,
       "stalledCount": 13,
       "agreementEur": 91408847.40999998,
-      "paidEur": 32096185.45,
-      "paidPct": 35.11
+      "paidEur": 32184540.780000005,
+      "paidPct": 35.21
     },
     {
       "oblastCode": "RSE",
       "oblastName": "Русе",
       "municipalityCount": 8,
       "projectCount": 156,
-      "stalledCount": 31,
-      "agreementEur": 88088995.45999998,
-      "paidEur": 27637935.60000002,
-      "paidPct": 31.38
+      "stalledCount": 32,
+      "agreementEur": 90185292.16999999,
+      "paidEur": 27874000.86000002,
+      "paidPct": 30.91
     },
     {
       "oblastCode": "GAB",
@@ -4140,8 +4140,8 @@
       "projectCount": 91,
       "stalledCount": 28,
       "agreementEur": 87611951.93000002,
-      "paidEur": 22086506.559999995,
-      "paidPct": 25.21
+      "paidEur": 23375787.689999994,
+      "paidPct": 26.68
     },
     {
       "oblastCode": "LOV",
@@ -4150,38 +4150,38 @@
       "projectCount": 130,
       "stalledCount": 22,
       "agreementEur": 84100867.66999997,
-      "paidEur": 37466330.85,
-      "paidPct": 44.55
+      "paidEur": 37500765.220000006,
+      "paidPct": 44.59
     },
     {
       "oblastCode": "VRC",
       "oblastName": "Враца",
       "municipalityCount": 10,
       "projectCount": 113,
-      "stalledCount": 19,
-      "agreementEur": 77099799.07000001,
-      "paidEur": 42028983.07999998,
-      "paidPct": 54.51
+      "stalledCount": 22,
+      "agreementEur": 78247598.21000001,
+      "paidEur": 42280793.249999985,
+      "paidPct": 54.03
     },
     {
       "oblastCode": "KNL",
       "oblastName": "Кюстендил",
       "municipalityCount": 8,
       "projectCount": 112,
-      "stalledCount": 24,
-      "agreementEur": 73631899.87999997,
-      "paidEur": 38356989.01,
-      "paidPct": 52.09
+      "stalledCount": 29,
+      "agreementEur": 76762079.90999998,
+      "paidEur": 38611343.839999996,
+      "paidPct": 50.3
     },
     {
       "oblastCode": "SLV",
       "oblastName": "Сливен",
       "municipalityCount": 4,
       "projectCount": 48,
-      "stalledCount": 11,
+      "stalledCount": 10,
       "agreementEur": 69178780.04000002,
-      "paidEur": 20064103.830000002,
-      "paidPct": 29
+      "paidEur": 20182064.080000002,
+      "paidPct": 29.17
     },
     {
       "oblastCode": "SOF",
@@ -4190,8 +4190,8 @@
       "projectCount": 156,
       "stalledCount": 19,
       "agreementEur": 69050786.69000001,
-      "paidEur": 29810479.36,
-      "paidPct": 43.17
+      "paidEur": 30527080.029999997,
+      "paidPct": 44.21
     },
     {
       "oblastCode": "SML",
@@ -4200,68 +4200,68 @@
       "projectCount": 121,
       "stalledCount": 14,
       "agreementEur": 67712695.39,
-      "paidEur": 39849944.989999995,
-      "paidPct": 58.85
+      "paidEur": 40564337.07,
+      "paidPct": 59.91
     },
     {
       "oblastCode": "TGV",
       "oblastName": "Търговище",
       "municipalityCount": 5,
       "projectCount": 60,
-      "stalledCount": 9,
+      "stalledCount": 8,
       "agreementEur": 59673390.320000015,
-      "paidEur": 21529181.419999998,
-      "paidPct": 36.08
+      "paidEur": 21599548.47,
+      "paidPct": 36.2
     },
     {
       "oblastCode": "KRZ",
       "oblastName": "Кърджали",
       "municipalityCount": 7,
       "projectCount": 49,
-      "stalledCount": 11,
+      "stalledCount": 10,
       "agreementEur": 59631920.970000006,
-      "paidEur": 37232848.40999998,
-      "paidPct": 62.44
+      "paidEur": 38460173.69999999,
+      "paidPct": 64.5
     },
     {
       "oblastCode": "PER",
       "oblastName": "Перник",
       "municipalityCount": 6,
       "projectCount": 84,
-      "stalledCount": 14,
+      "stalledCount": 12,
       "agreementEur": 58043077.01999998,
-      "paidEur": 20892739.290000003,
-      "paidPct": 36
+      "paidEur": 21235950.760000005,
+      "paidPct": 36.59
     },
     {
       "oblastCode": "RAZ",
       "oblastName": "Разград",
       "municipalityCount": 7,
       "projectCount": 62,
-      "stalledCount": 15,
-      "agreementEur": 44555355.45999999,
+      "stalledCount": 16,
+      "agreementEur": 45386664.45999999,
       "paidEur": 10977752.259999998,
-      "paidPct": 24.64
+      "paidPct": 24.19
     },
     {
       "oblastCode": "VID",
       "oblastName": "Видин",
       "municipalityCount": 11,
       "projectCount": 154,
-      "stalledCount": 22,
+      "stalledCount": 20,
       "agreementEur": 44242934.88,
-      "paidEur": 16886100.060000002,
-      "paidPct": 38.17
+      "paidEur": 17523559.660000004,
+      "paidPct": 39.61
     },
     {
       "oblastCode": "JAM",
       "oblastName": "Ямбол",
       "municipalityCount": 5,
       "projectCount": 59,
-      "stalledCount": 8,
+      "stalledCount": 7,
       "agreementEur": 37860196.45000001,
-      "paidEur": 17147559.89,
-      "paidPct": 45.29
+      "paidEur": 17635814.3,
+      "paidPct": 46.58
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "fiscalYear": 2026,
-  "generatedAt": "2026-11-26T22:05:16.458Z",
+  "generatedAt": "2026-12-03T09:32:34.765Z",
   "obshtinaCode": "SZR31",
   "municipalityName": "Стара Загора",
   "oblastCode": "SZR",
@@ -11,14 +11,14 @@
     "oblastCode": "SZR",
     "oblastName": "Стара Загора",
     "projectCount": 14,
-    "stalledCount": 3,
-    "agreementEur": 34770660.02,
-    "submittedEur": 2048828.4900000002,
+    "stalledCount": 2,
+    "agreementEur": 27906850.56,
+    "submittedEur": 1015453.61,
     "awaitingEur": 425653.93000000005,
     "paidEur": 17070414.89,
     "mrrbPaidEur": 14344645.259999998,
     "bbrPaidEur": 2725769.63,
-    "paidPct": 49.09
+    "paidPct": 61.17
   },
   "projects": [
     {
@@ -86,38 +86,6 @@
       "stalled": false
     },
     {
-      "id": "OP-24.001-1441",
-      "description": "Паркоустрояване, благоустрояване и подобряване на физическата среда на градина \"Пети октомври\", УПИ XIII – градина, кв. 1в по плана на град Стара Загора, с цел постигане на устойчива градска среда",
-      "oblastCode": "SZR",
-      "oblastName": "Стара Загора",
-      "obshtinaCode": "SZR31",
-      "municipalityName": "Стара Загора",
-      "agreementEur": 3348961.82,
-      "submittedEur": 0,
-      "awaitingEur": 0,
-      "paidEur": 2509947.3,
-      "mrrbPaidEur": 1254973.65,
-      "bbrPaidEur": 1254973.65,
-      "paidPct": 74.95,
-      "stalled": false
-    },
-    {
-      "id": "OP-24.001-1442",
-      "description": "Паркоустрояване, благоустрояване и подобряване на физическата среда на градина \"Александър Стамболийски\", УПИ IV – градина, кв. 46б по плана на град Стара Загора",
-      "oblastCode": "SZR",
-      "oblastName": "Стара Загора",
-      "obshtinaCode": "SZR31",
-      "municipalityName": "Стара Загора",
-      "agreementEur": 2577933.66,
-      "submittedEur": 1033374.88,
-      "awaitingEur": 0,
-      "paidEur": 0,
-      "mrrbPaidEur": 0,
-      "bbrPaidEur": 0,
-      "paidPct": 0,
-      "stalled": true
-    },
-    {
       "id": "OP-24.001-2263",
       "description": "Основен ремонт на бул. \"Цар Симеон Велики\" от бул. \"Крайречен\" до бул. \"Никола Петков\"",
       "oblastCode": "SZR",
@@ -163,22 +131,6 @@
       "mrrbPaidEur": 991677.1,
       "bbrPaidEur": 0,
       "paidPct": 81.45,
-      "stalled": false
-    },
-    {
-      "id": "OP-24.001-2264",
-      "description": "Основен ремонт на ул. \"Хрищян Войвода\", кв. \"Зора\", град Стара Загора",
-      "oblastCode": "SZR",
-      "oblastName": "Стара Загора",
-      "obshtinaCode": "SZR31",
-      "municipalityName": "Стара Загора",
-      "agreementEur": 1098715.12,
-      "submittedEur": 0,
-      "awaitingEur": 0,
-      "paidEur": 852655.4,
-      "mrrbPaidEur": 426327.7,
-      "bbrPaidEur": 426327.7,
-      "paidPct": 77.6,
       "stalled": false
     },
     {
@@ -243,6 +195,54 @@
       "mrrbPaidEur": 59335.43,
       "bbrPaidEur": 48547.17,
       "paidPct": 50.24,
+      "stalled": false
+    },
+    {
+      "id": "OP-24.001-1442",
+      "description": "Паркоустрояване, благоустрояване и подобряване на физическата среда на градина \"Александър Стамболийски\", УПИ IV – градина, кв. 46б по плана на град Стара Загора",
+      "oblastCode": "SZR",
+      "oblastName": "Стара Загора",
+      "obshtinaCode": "SZR31",
+      "municipalityName": "Стара Загора",
+      "agreementEur": 88128.17,
+      "submittedEur": 0,
+      "awaitingEur": 0,
+      "paidEur": 0,
+      "mrrbPaidEur": 0,
+      "bbrPaidEur": 0,
+      "paidPct": 0,
+      "stalled": false
+    },
+    {
+      "id": "OP-24.001-1441",
+      "description": "Паркоустрояване, благоустрояване и подобряване на физическата среда на градина \"Пети октомври\", УПИ XIII – градина, кв. 1в по плана на град Стара Загора, с цел постигане на устойчива градска среда",
+      "oblastCode": "SZR",
+      "oblastName": "Стара Загора",
+      "obshtinaCode": "SZR31",
+      "municipalityName": "Стара Загора",
+      "agreementEur": 73672.97,
+      "submittedEur": 0,
+      "awaitingEur": 0,
+      "paidEur": 2509947.3,
+      "mrrbPaidEur": 1254973.65,
+      "bbrPaidEur": 1254973.65,
+      "paidPct": 3406.88,
+      "stalled": false
+    },
+    {
+      "id": "OP-24.001-2264",
+      "description": "Основен ремонт на ул. \"Хрищян Войвода\", кв. \"Зора\", град Стара Загора",
+      "oblastCode": "SZR",
+      "oblastName": "Стара Загора",
+      "obshtinaCode": "SZR31",
+      "municipalityName": "Стара Загора",
+      "agreementEur": 0,
+      "submittedEur": 0,
+      "awaitingEur": 0,
+      "paidEur": 852655.4,
+      "mrrbPaidEur": 426327.7,
+      "bbrPaidEur": 426327.7,
+      "paidPct": 0,
       "stalled": false
     }
   ]

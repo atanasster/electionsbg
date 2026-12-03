@@ -1,6 +1,6 @@
 {
   "fiscalYear": 2026,
-  "generatedAt": "2026-11-26T22:05:16.459Z",
+  "generatedAt": "2026-12-03T09:32:34.767Z",
   "obshtinaCode": "HKV33",
   "municipalityName": "Харманли",
   "oblastCode": "HKV",
@@ -11,14 +11,14 @@
     "oblastCode": "HKV",
     "oblastName": "Хасково",
     "projectCount": 33,
-    "stalledCount": 6,
+    "stalledCount": 5,
     "agreementEur": 5468317.799999999,
-    "submittedEur": 569952.84,
+    "submittedEur": 0,
     "awaitingEur": 40036.9,
-    "paidEur": 1606075.76,
-    "mrrbPaidEur": 1125700.12,
+    "paidEur": 2176028.5999999996,
+    "mrrbPaidEur": 1695652.96,
     "bbrPaidEur": 480375.64,
-    "paidPct": 29.37
+    "paidPct": 39.79
   },
   "projects": [
     {
@@ -29,13 +29,13 @@
       "obshtinaCode": "HKV33",
       "municipalityName": "Харманли",
       "agreementEur": 1482746.46,
-      "submittedEur": 569952.84,
+      "submittedEur": 0,
       "awaitingEur": 0,
-      "paidEur": 0,
-      "mrrbPaidEur": 0,
+      "paidEur": 569952.84,
+      "mrrbPaidEur": 569952.84,
       "bbrPaidEur": 0,
-      "paidPct": 0,
-      "stalled": true
+      "paidPct": 38.44,
+      "stalled": false
     },
     {
       "id": "OP-24.001-1544",

@@ -1,6 +1,6 @@
 {
   "fiscalYear": 2026,
-  "generatedAt": "2026-11-26T22:05:16.451Z",
+  "generatedAt": "2026-12-03T09:32:34.757Z",
   "obshtinaCode": "RSE05",
   "municipalityName": "Ветово",
   "oblastCode": "RSE",
@@ -11,14 +11,14 @@
     "oblastCode": "RSE",
     "oblastName": "Русе",
     "projectCount": 8,
-    "stalledCount": 1,
-    "agreementEur": 6413798.760000001,
+    "stalledCount": 2,
+    "agreementEur": 8510095.47,
     "submittedEur": 0,
     "awaitingEur": 110734.36,
     "paidEur": 5952397.899999999,
     "mrrbPaidEur": 5952397.899999999,
     "bbrPaidEur": 0,
-    "paidPct": 92.81
+    "paidPct": 69.95
   },
   "projects": [
     {
@@ -36,6 +36,22 @@
       "bbrPaidEur": 0,
       "paidPct": 99.47,
       "stalled": false
+    },
+    {
+      "id": "OP-25.001-0549",
+      "description": "Реконструкция и рехабилитация на ул. \"Драва\" и част от ул. \"Бачо Киро\", град Глоджево, община Ветово",
+      "oblastCode": "RSE",
+      "oblastName": "Русе",
+      "obshtinaCode": "RSE05",
+      "municipalityName": "Ветово",
+      "agreementEur": 2096296.71,
+      "submittedEur": 0,
+      "awaitingEur": 0,
+      "paidEur": 0,
+      "mrrbPaidEur": 0,
+      "bbrPaidEur": 0,
+      "paidPct": 0,
+      "stalled": true
     },
     {
       "id": "OP-25.001-0079",
@@ -131,22 +147,6 @@
       "mrrbPaidEur": 172740.83,
       "bbrPaidEur": 0,
       "paidPct": 93.8,
-      "stalled": false
-    },
-    {
-      "id": "OP-25.001-0549",
-      "description": "Реконструкция и рехабилитация на ул. \"Драва\" и част от ул. \"Бачо Киро\", град Глоджево, община Ветово",
-      "oblastCode": "RSE",
-      "oblastName": "Русе",
-      "obshtinaCode": "RSE05",
-      "municipalityName": "Ветово",
-      "agreementEur": 0,
-      "submittedEur": 0,
-      "awaitingEur": 0,
-      "paidEur": 0,
-      "mrrbPaidEur": 0,
-      "bbrPaidEur": 0,
-      "paidPct": 0,
       "stalled": false
     }
   ]

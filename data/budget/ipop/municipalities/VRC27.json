@@ -1,6 +1,6 @@
 {
   "fiscalYear": 2026,
-  "generatedAt": "2026-11-26T22:05:16.441Z",
+  "generatedAt": "2026-12-03T09:32:34.745Z",
   "obshtinaCode": "VRC27",
   "municipalityName": "Мездра",
   "oblastCode": "VRC",
@@ -11,14 +11,14 @@
     "oblastCode": "VRC",
     "oblastName": "Враца",
     "projectCount": 10,
-    "stalledCount": 2,
+    "stalledCount": 1,
     "agreementEur": 3296247.63,
     "submittedEur": 49550.99,
-    "awaitingEur": 60009.84,
-    "paidEur": 2637881.8200000003,
-    "mrrbPaidEur": 2615586.0100000002,
+    "awaitingEur": 0,
+    "paidEur": 2697891.66,
+    "mrrbPaidEur": 2675595.85,
     "bbrPaidEur": 22295.81,
-    "paidPct": 80.03
+    "paidPct": 81.85
   },
   "projects": [
     {
@@ -46,12 +46,12 @@
       "municipalityName": "Мездра",
       "agreementEur": 284533.93,
       "submittedEur": 0,
-      "awaitingEur": 60009.84,
-      "paidEur": 0,
-      "mrrbPaidEur": 0,
+      "awaitingEur": 0,
+      "paidEur": 60009.84,
+      "mrrbPaidEur": 60009.84,
       "bbrPaidEur": 0,
-      "paidPct": 0,
-      "stalled": true
+      "paidPct": 21.09,
+      "stalled": false
     },
     {
       "id": "OP-24.001-1840",

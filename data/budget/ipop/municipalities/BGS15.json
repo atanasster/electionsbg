@@ -1,6 +1,6 @@
 {
   "fiscalYear": 2026,
-  "generatedAt": "2026-11-26T22:05:16.436Z",
+  "generatedAt": "2026-12-03T09:32:34.740Z",
   "obshtinaCode": "BGS15",
   "municipalityName": "Несебър",
   "oblastCode": "BGS",
@@ -11,14 +11,14 @@
     "oblastCode": "BGS",
     "oblastName": "Бургас",
     "projectCount": 17,
-    "stalledCount": 6,
+    "stalledCount": 4,
     "agreementEur": 15718595.160000006,
     "submittedEur": 1709087.3800000001,
-    "awaitingEur": 720474.1499999999,
-    "paidEur": 8949194.770000001,
-    "mrrbPaidEur": 5607318.890000001,
+    "awaitingEur": 446960,
+    "paidEur": 9222708.92,
+    "mrrbPaidEur": 5880833.040000001,
     "bbrPaidEur": 3341875.88,
-    "paidPct": 56.93
+    "paidPct": 58.67
   },
   "projects": [
     {
@@ -190,12 +190,12 @@
       "municipalityName": "Несебър",
       "agreementEur": 173839.24,
       "submittedEur": 0,
-      "awaitingEur": 129600.28,
-      "paidEur": 2880,
-      "mrrbPaidEur": 2880,
+      "awaitingEur": 0,
+      "paidEur": 132480.28,
+      "mrrbPaidEur": 132480.28,
       "bbrPaidEur": 0,
-      "paidPct": 1.66,
-      "stalled": true
+      "paidPct": 76.21,
+      "stalled": false
     },
     {
       "id": "OP-24.001-1701",
@@ -206,12 +206,12 @@
       "municipalityName": "Несебър",
       "agreementEur": 102258.38,
       "submittedEur": 0,
-      "awaitingEur": 72605.68,
-      "paidEur": 2380.4,
-      "mrrbPaidEur": 2380.4,
+      "awaitingEur": 0,
+      "paidEur": 74986.08,
+      "mrrbPaidEur": 74986.08,
       "bbrPaidEur": 0,
-      "paidPct": 2.33,
-      "stalled": true
+      "paidPct": 73.33,
+      "stalled": false
     },
     {
       "id": "OP-24.001-1703",
@@ -254,11 +254,11 @@
       "municipalityName": "Несебър",
       "agreementEur": 42334.97,
       "submittedEur": 0,
-      "awaitingEur": 41049.62,
-      "paidEur": 1231.49,
-      "mrrbPaidEur": 1231.49,
+      "awaitingEur": 0,
+      "paidEur": 42281.11,
+      "mrrbPaidEur": 42281.11,
       "bbrPaidEur": 0,
-      "paidPct": 2.91,
+      "paidPct": 99.87,
       "stalled": false
     },
     {
@@ -286,11 +286,11 @@
       "municipalityName": "Несебър",
       "agreementEur": 31188.8,
       "submittedEur": 0,
-      "awaitingEur": 30258.57,
-      "paidEur": 907.76,
-      "mrrbPaidEur": 907.76,
+      "awaitingEur": 0,
+      "paidEur": 31166.33,
+      "mrrbPaidEur": 31166.329999999998,
       "bbrPaidEur": 0,
-      "paidPct": 2.91,
+      "paidPct": 99.93,
       "stalled": false
     }
   ]

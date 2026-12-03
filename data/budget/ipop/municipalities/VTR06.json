@@ -1,6 +1,6 @@
 {
   "fiscalYear": 2026,
-  "generatedAt": "2026-11-26T22:05:16.439Z",
+  "generatedAt": "2026-12-03T09:32:34.742Z",
   "obshtinaCode": "VTR06",
   "municipalityName": "Горна Оряховица",
   "oblastCode": "VTR",
@@ -11,14 +11,14 @@
     "oblastCode": "VTR",
     "oblastName": "Велико Търново",
     "projectCount": 12,
-    "stalledCount": 6,
+    "stalledCount": 5,
     "agreementEur": 17813204.63,
-    "submittedEur": 1284138.1199999999,
-    "awaitingEur": 3597249.5500000003,
-    "paidEur": 5157509.7299999995,
-    "mrrbPaidEur": 3092345.9400000004,
+    "submittedEur": 1269462.4,
+    "awaitingEur": 3114942.1500000004,
+    "paidEur": 5654492.85,
+    "mrrbPaidEur": 3589329.0600000005,
     "bbrPaidEur": 2065163.7899999998,
-    "paidPct": 28.95
+    "paidPct": 31.74
   },
   "projects": [
     {
@@ -109,12 +109,12 @@
       "obshtinaCode": "VTR06",
       "municipalityName": "Горна Оряховица",
       "agreementEur": 1429111.94,
-      "submittedEur": 14675.72,
+      "submittedEur": 0,
       "awaitingEur": 0,
-      "paidEur": 0,
-      "mrrbPaidEur": 0,
+      "paidEur": 14675.72,
+      "mrrbPaidEur": 14675.72,
       "bbrPaidEur": 0,
-      "paidPct": 0,
+      "paidPct": 1.03,
       "stalled": true
     },
     {
@@ -206,12 +206,12 @@
       "municipalityName": "Горна Оряховица",
       "agreementEur": 484755.83,
       "submittedEur": 0,
-      "awaitingEur": 482307.4,
-      "paidEur": 0,
-      "mrrbPaidEur": 0,
+      "awaitingEur": 0,
+      "paidEur": 482307.4,
+      "mrrbPaidEur": 482307.4,
       "bbrPaidEur": 0,
-      "paidPct": 0,
-      "stalled": true
+      "paidPct": 99.49,
+      "stalled": false
     }
   ]
 }
