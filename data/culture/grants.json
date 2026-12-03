@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-11-23T01:44:00.751Z",
+  "generatedAt": "2026-12-03T09:44:09.521Z",
   "source": {
     "publisher": "Национален фонд „Култура“ (НФК)",
     "url": "https://ncf.bg/bg/novini",
     "description": "Класиране на проектите по програмите на Национален фонд „Култура“ — брой кандидатствали и финансирани проекти (успеваемост) и разпределените суми по област, от публикуваните класирания (PDF) и от електронната система за кандидатстване konkursi.ncf.bg. Сумите от класиранията в лева са конвертирани в евро по фиксирания курс; от 2026 г. класиранията са в евро. Проектите в резерва (финансирани само при наличие на средства) не се броят за финансирани."
   },
-  "totalApplied": 878,
-  "totalFunded": 323,
-  "totalReserve": 403,
-  "overallSuccessRate": 0.3678815489749431,
-  "totalFundedEur": 4271584,
-  "totalReserveEur": 5860277,
-  "totalRequestedEur": 13521146,
+  "totalApplied": 2297,
+  "totalFunded": 502,
+  "totalReserve": 1431,
+  "overallSuccessRate": 0.21854592947322596,
+  "totalFundedEur": 6297037,
+  "totalReserveEur": 16204626,
+  "totalRequestedEur": 30303969,
   "programs": [
     {
       "code": "SGP",
@@ -416,6 +416,212 @@
           "funded": 11,
           "reserve": 30,
           "fundedEur": 105226
+        }
+      ]
+    },
+    {
+      "code": "KN",
+      "year": 2026,
+      "label": {
+        "bg": "Културно наследство 2026",
+        "en": "Cultural heritage 2026"
+      },
+      "url": "https://konkursi.ncf.bg/api/competitions/Results/Competitions/40/Results/Public",
+      "currency": "EUR",
+      "applied": 292,
+      "funded": 25,
+      "reserve": 199,
+      "successRate": 0.08561643835616438,
+      "requestedEur": 4612070,
+      "fundedEur": 450218,
+      "reserveEur": 2628071,
+      "ineligible": 5,
+      "withdrawn": 0,
+      "byDiscipline": [
+        {
+          "discipline": "other",
+          "label": {
+            "bg": "Друго",
+            "en": "Other"
+          },
+          "applied": 292,
+          "funded": 25,
+          "reserve": 199,
+          "fundedEur": 450218
+        }
+      ]
+    },
+    {
+      "code": "LI",
+      "year": 2026,
+      "label": {
+        "bg": "Любителско изкуство 2026",
+        "en": "Amateur arts 2026"
+      },
+      "url": "https://konkursi.ncf.bg/api/competitions/Results/Competitions/6/Results/Public",
+      "currency": "EUR",
+      "applied": 345,
+      "funded": 63,
+      "reserve": 239,
+      "successRate": 0.1826086956521739,
+      "requestedEur": 3405899,
+      "fundedEur": 586843,
+      "reserveEur": 2004083,
+      "ineligible": 8,
+      "withdrawn": 1,
+      "byDiscipline": [
+        {
+          "discipline": "theatre",
+          "label": {
+            "bg": "Театър",
+            "en": "Theatre"
+          },
+          "applied": 55,
+          "funded": 23,
+          "reserve": 29,
+          "fundedEur": 224597
+        },
+        {
+          "discipline": "music",
+          "label": {
+            "bg": "Музика",
+            "en": "Music"
+          },
+          "applied": 82,
+          "funded": 21,
+          "reserve": 53,
+          "fundedEur": 191758
+        },
+        {
+          "discipline": "visual",
+          "label": {
+            "bg": "Визуални изкуства",
+            "en": "Visual arts"
+          },
+          "applied": 59,
+          "funded": 9,
+          "reserve": 44,
+          "fundedEur": 79516
+        },
+        {
+          "discipline": "dance",
+          "label": {
+            "bg": "Танц",
+            "en": "Dance"
+          },
+          "applied": 111,
+          "funded": 5,
+          "reserve": 85,
+          "fundedEur": 46882
+        },
+        {
+          "discipline": "literature",
+          "label": {
+            "bg": "Литература",
+            "en": "Literature"
+          },
+          "applied": 15,
+          "funded": 3,
+          "reserve": 10,
+          "fundedEur": 22222
+        },
+        {
+          "discipline": "screen",
+          "label": {
+            "bg": "Екранни изкуства",
+            "en": "Screen arts"
+          },
+          "applied": 23,
+          "funded": 2,
+          "reserve": 18,
+          "fundedEur": 21868
+        }
+      ]
+    },
+    {
+      "code": "SDMP",
+      "year": 2026,
+      "label": {
+        "bg": "Създаване и/или разпространение – малки проекти 2026",
+        "en": "Създаване и/или разпространение – малки проекти 2026"
+      },
+      "url": "https://konkursi.ncf.bg/api/competitions/Results/Competitions/4/Results/Public",
+      "currency": "EUR",
+      "applied": 782,
+      "funded": 91,
+      "reserve": 590,
+      "successRate": 0.11636828644501279,
+      "requestedEur": 8764854,
+      "fundedEur": 988392,
+      "reserveEur": 5712195,
+      "ineligible": 6,
+      "withdrawn": 1,
+      "byDiscipline": [
+        {
+          "discipline": "literature",
+          "label": {
+            "bg": "Литература",
+            "en": "Literature"
+          },
+          "applied": 124,
+          "funded": 24,
+          "reserve": 93,
+          "fundedEur": 236189
+        },
+        {
+          "discipline": "music",
+          "label": {
+            "bg": "Музика",
+            "en": "Music"
+          },
+          "applied": 203,
+          "funded": 21,
+          "reserve": 168,
+          "fundedEur": 222735
+        },
+        {
+          "discipline": "screen",
+          "label": {
+            "bg": "Екранни изкуства",
+            "en": "Screen arts"
+          },
+          "applied": 131,
+          "funded": 18,
+          "reserve": 105,
+          "fundedEur": 208966
+        },
+        {
+          "discipline": "visual",
+          "label": {
+            "bg": "Визуални изкуства",
+            "en": "Visual arts"
+          },
+          "applied": 161,
+          "funded": 18,
+          "reserve": 112,
+          "fundedEur": 194080
+        },
+        {
+          "discipline": "theatre",
+          "label": {
+            "bg": "Театър",
+            "en": "Theatre"
+          },
+          "applied": 97,
+          "funded": 9,
+          "reserve": 65,
+          "fundedEur": 111425
+        },
+        {
+          "discipline": "dance",
+          "label": {
+            "bg": "Танц",
+            "en": "Dance"
+          },
+          "applied": 66,
+          "funded": 1,
+          "reserve": 47,
+          "fundedEur": 14996
         }
       ]
     },
