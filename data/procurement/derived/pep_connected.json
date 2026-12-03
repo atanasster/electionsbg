@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T12:21:21.619Z",
+  "generatedAt": "2026-12-03T08:45:10.105Z",
   "total": 912,
   "officialCount": 836,
   "entries": [
@@ -17804,9 +17804,9 @@
       "role": "hospital_head",
       "contractorEik": "175040885",
       "contractorName": "Ридаком ЕООД",
-      "totalEur": 23462327.64,
+      "totalEur": 23587127.64,
       "totalOther": {},
-      "contractCount": 1507,
+      "contractCount": 1509,
       "awardCount": 0,
       "relations": [
         {
@@ -17907,8 +17907,8 @@
         },
         {
           "year": "2026",
-          "contractCount": 98,
-          "totalEur": 1834291.17,
+          "contractCount": 100,
+          "totalEur": 1959091.17,
           "totalOther": {}
         }
       ],
@@ -18087,6 +18087,158 @@
           "name": "Министерски съвет",
           "contractCount": 2,
           "totalEur": 958703.5,
+          "totalOther": {}
+        }
+      ]
+    },
+    {
+      "slug": "nikodim-totev-ninov-a07372",
+      "name": "Никодим Тотев Нинов",
+      "tier": "executive",
+      "role": "hospital_head",
+      "contractorEik": "201679079",
+      "contractorName": "АЙФ Фарма ООД",
+      "totalEur": 21913446.99,
+      "totalOther": {},
+      "contractCount": 162,
+      "awardCount": 0,
+      "relations": [
+        {
+          "role": "partner",
+          "confidence": "high"
+        },
+        {
+          "role": "stake",
+          "confidence": "high",
+          "shareSize": "100%"
+        }
+      ],
+      "byYear": [
+        {
+          "year": "2012",
+          "contractCount": 1,
+          "totalEur": 50703.79,
+          "totalOther": {}
+        },
+        {
+          "year": "2013",
+          "contractCount": 5,
+          "totalEur": 195657.73,
+          "totalOther": {}
+        },
+        {
+          "year": "2014",
+          "contractCount": 7,
+          "totalEur": 1376064.99,
+          "totalOther": {}
+        },
+        {
+          "year": "2015",
+          "contractCount": 15,
+          "totalEur": 1319282.4,
+          "totalOther": {}
+        },
+        {
+          "year": "2016",
+          "contractCount": 8,
+          "totalEur": 585666.68,
+          "totalOther": {}
+        },
+        {
+          "year": "2017",
+          "contractCount": 13,
+          "totalEur": 1624024.35,
+          "totalOther": {}
+        },
+        {
+          "year": "2018",
+          "contractCount": 13,
+          "totalEur": 1099403.37,
+          "totalOther": {}
+        },
+        {
+          "year": "2019",
+          "contractCount": 16,
+          "totalEur": 2715239.62,
+          "totalOther": {}
+        },
+        {
+          "year": "2020",
+          "contractCount": 15,
+          "totalEur": 907704.32,
+          "totalOther": {}
+        },
+        {
+          "year": "2021",
+          "contractCount": 10,
+          "totalEur": 1280032.33,
+          "totalOther": {}
+        },
+        {
+          "year": "2022",
+          "contractCount": 16,
+          "totalEur": 2192559.33,
+          "totalOther": {}
+        },
+        {
+          "year": "2023",
+          "contractCount": 11,
+          "totalEur": 1485729.7,
+          "totalOther": {}
+        },
+        {
+          "year": "2024",
+          "contractCount": 11,
+          "totalEur": 2037925.4,
+          "totalOther": {}
+        },
+        {
+          "year": "2025",
+          "contractCount": 11,
+          "totalEur": 2540885.26,
+          "totalOther": {}
+        },
+        {
+          "year": "2026",
+          "contractCount": 10,
+          "totalEur": 2502567.72,
+          "totalOther": {}
+        }
+      ],
+      "topAwarders": [
+        {
+          "eik": "107507217",
+          "name": "Многопрофилна болница за активно лечение \"Д-Р тота Венкова\" АД",
+          "contractCount": 14,
+          "totalEur": 3143478.71,
+          "totalOther": {}
+        },
+        {
+          "eik": "831605806",
+          "name": "Университетска многопрофилна болница за активно лечение \"Царица ЙОАННА-ИСУЛ\" ЕАД",
+          "contractCount": 13,
+          "totalEur": 2503936.95,
+          "totalOther": {}
+        },
+        {
+          "eik": "114532352",
+          "name": "Университетска многопрофилна болница за активно лечение - Д-Р георги Странски ЕАД",
+          "contractCount": 15,
+          "totalEur": 2062777.07,
+          "totalOther": {}
+        },
+        {
+          "eik": "000090019",
+          "name": "Многопрофилна болница за активно лечение света АННА-ВАРНА АД",
+          "contractCount": 10,
+          "totalEur": 2019411.92,
+          "totalOther": {}
+        },
+        {
+          "eik": "130345786",
+          "name": "Университетска многопрофилна болница за активно лечение и спешна медицина /Умбалсм/ \"Н.И. Пирогов\" ЕАД - София",
+          "contractCount": 3,
+          "totalEur": 1358941.77,
           "totalOther": {}
         }
       ]
@@ -18699,158 +18851,6 @@
           "name": "ОБЩИНА ЧЕРВЕН БРЯГ",
           "contractCount": 2,
           "totalEur": 1145766.51,
-          "totalOther": {}
-        }
-      ]
-    },
-    {
-      "slug": "nikodim-totev-ninov-a07372",
-      "name": "Никодим Тотев Нинов",
-      "tier": "executive",
-      "role": "hospital_head",
-      "contractorEik": "201679079",
-      "contractorName": "АЙФ Фарма ООД",
-      "totalEur": 21092088.16,
-      "totalOther": {},
-      "contractCount": 161,
-      "awardCount": 0,
-      "relations": [
-        {
-          "role": "partner",
-          "confidence": "high"
-        },
-        {
-          "role": "stake",
-          "confidence": "high",
-          "shareSize": "100%"
-        }
-      ],
-      "byYear": [
-        {
-          "year": "2012",
-          "contractCount": 1,
-          "totalEur": 50703.79,
-          "totalOther": {}
-        },
-        {
-          "year": "2013",
-          "contractCount": 5,
-          "totalEur": 195657.73,
-          "totalOther": {}
-        },
-        {
-          "year": "2014",
-          "contractCount": 7,
-          "totalEur": 1376064.99,
-          "totalOther": {}
-        },
-        {
-          "year": "2015",
-          "contractCount": 15,
-          "totalEur": 1319282.4,
-          "totalOther": {}
-        },
-        {
-          "year": "2016",
-          "contractCount": 8,
-          "totalEur": 585666.68,
-          "totalOther": {}
-        },
-        {
-          "year": "2017",
-          "contractCount": 13,
-          "totalEur": 1624024.35,
-          "totalOther": {}
-        },
-        {
-          "year": "2018",
-          "contractCount": 13,
-          "totalEur": 1099403.37,
-          "totalOther": {}
-        },
-        {
-          "year": "2019",
-          "contractCount": 16,
-          "totalEur": 2715239.62,
-          "totalOther": {}
-        },
-        {
-          "year": "2020",
-          "contractCount": 15,
-          "totalEur": 907704.32,
-          "totalOther": {}
-        },
-        {
-          "year": "2021",
-          "contractCount": 10,
-          "totalEur": 1280032.33,
-          "totalOther": {}
-        },
-        {
-          "year": "2022",
-          "contractCount": 16,
-          "totalEur": 2192559.33,
-          "totalOther": {}
-        },
-        {
-          "year": "2023",
-          "contractCount": 11,
-          "totalEur": 1485729.7,
-          "totalOther": {}
-        },
-        {
-          "year": "2024",
-          "contractCount": 11,
-          "totalEur": 2037925.4,
-          "totalOther": {}
-        },
-        {
-          "year": "2025",
-          "contractCount": 11,
-          "totalEur": 2540885.26,
-          "totalOther": {}
-        },
-        {
-          "year": "2026",
-          "contractCount": 9,
-          "totalEur": 1681208.89,
-          "totalOther": {}
-        }
-      ],
-      "topAwarders": [
-        {
-          "eik": "107507217",
-          "name": "Многопрофилна болница за активно лечение \"Д-Р тота Венкова\" АД",
-          "contractCount": 14,
-          "totalEur": 3143478.71,
-          "totalOther": {}
-        },
-        {
-          "eik": "831605806",
-          "name": "Университетска многопрофилна болница за активно лечение \"Царица ЙОАННА-ИСУЛ\" ЕАД",
-          "contractCount": 13,
-          "totalEur": 2503936.95,
-          "totalOther": {}
-        },
-        {
-          "eik": "114532352",
-          "name": "Университетска многопрофилна болница за активно лечение - Д-Р георги Странски ЕАД",
-          "contractCount": 15,
-          "totalEur": 2062777.07,
-          "totalOther": {}
-        },
-        {
-          "eik": "000090019",
-          "name": "Многопрофилна болница за активно лечение света АННА-ВАРНА АД",
-          "contractCount": 10,
-          "totalEur": 2019411.92,
-          "totalOther": {}
-        },
-        {
-          "eik": "130345786",
-          "name": "Университетска многопрофилна болница за активно лечение и спешна медицина /Умбалсм/ \"Н.И. Пирогов\" ЕАД - София",
-          "contractCount": 3,
-          "totalEur": 1358941.77,
           "totalOther": {}
         }
       ]

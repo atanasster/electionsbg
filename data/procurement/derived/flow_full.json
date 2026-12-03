@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T12:21:25.927Z",
+  "generatedAt": "2026-12-03T08:45:16.473Z",
   "nodes": [
     {
       "id": "awarder:000000281",
@@ -4209,7 +4209,7 @@
     {
       "id": "awarder:121292046",
       "type": "awarder",
-      "label": "Център за спешна Медицинска помощ"
+      "label": "Център за спешна Медицинска помощ - софия- софия"
     },
     {
       "id": "awarder:121341855",
@@ -7817,6 +7817,11 @@
       "label": "Веселин Бориславов Русев"
     },
     {
+      "id": "official:nikodim-totev-ninov-a07372",
+      "type": "official",
+      "label": "Никодим Тотев Нинов"
+    },
+    {
       "id": "official:dimitrinka-velichkova-dimitrova-db438d",
       "type": "official",
       "label": "Димитринка Величкова Димитрова"
@@ -7845,11 +7850,6 @@
       "id": "official:georgi-georgiev-terziiski-546d02",
       "type": "official",
       "label": "Георги Георгиев Терзийски"
-    },
-    {
-      "id": "official:nikodim-totev-ninov-a07372",
-      "type": "official",
-      "label": "Никодим Тотев Нинов"
     },
     {
       "id": "official:rumen-iosifov-raikov-083c90",
@@ -16090,6 +16090,11 @@
     },
     {
       "source": "awarder:101505152",
+      "target": "contractor:201679079",
+      "valueEur": 869556.61
+    },
+    {
+      "source": "awarder:101505152",
       "target": "contractor:201416886",
       "valueEur": 458625
     },
@@ -22431,12 +22436,17 @@
     {
       "source": "contractor:175040885",
       "target": "official:decho-petrov-dechev-154400",
-      "valueEur": 23462327.64
+      "valueEur": 23587127.64
     },
     {
       "source": "contractor:103002253",
       "target": "official:veselin-borislavov-rusev-78a86a",
       "valueEur": 23436464.63
+    },
+    {
+      "source": "contractor:201679079",
+      "target": "official:nikodim-totev-ninov-a07372",
+      "valueEur": 21913446.99
     },
     {
       "source": "contractor:121660480",
@@ -22467,11 +22477,6 @@
       "source": "contractor:201892554",
       "target": "official:georgi-georgiev-terziiski-546d02",
       "valueEur": 21095552.37
-    },
-    {
-      "source": "contractor:201679079",
-      "target": "official:nikodim-totev-ninov-a07372",
-      "valueEur": 21092088.16
     },
     {
       "source": "contractor:831654365",
