@@ -8032,5 +8032,49 @@
       "extraction": null
     },
     "lastError": null
+  },
+  {
+    "pubId": "1062",
+    "url": "https://alpharesearch.bg/post/1062-obshtestveno-politicheski-naglasi-noemvri-2026g-izpitaniata-pred-vlastta-na-praga-na-zimnia-sezon.html",
+    "title": "Обществено-политически нагласи - ноември 2026г. Изпитанията пред властта на прага на зимния сезон",
+    "publishedAt": null,
+    "agencyId": "AR",
+    "pubIds": [
+      "1062"
+    ],
+    "discoveredAt": "2026-12-03T05:41:21.617Z",
+    "latestHash": "def6db02f1d8ce45a525a04ae0c4532634707405c071c141bb55222b6475299a",
+    "versions": [
+      {
+        "sha256": "def6db02f1d8ce45a525a04ae0c4532634707405c071c141bb55222b6475299a",
+        "capturePath": "raw_data/polls/alpha_research/1062",
+        "capturedAt": "2026-12-03T08:42:56.172Z",
+        "attachmentFailures": [],
+        "drafts": [
+          {
+            "pollId": "ar-2026-11-30",
+            "race": "parliamentary",
+            "extractedAt": "2026-12-03T08:43:00.057Z",
+            "draftHash": "ef539e09d7372bd1396ae8efa54f7a52b38365600ad3c1a9e006487b22eeef27",
+            "refused": [
+              "share:ДБ",
+              "share:ДПС",
+              "share:БСП",
+              "share:ДБ",
+              "share:ДПС"
+            ]
+          }
+        ]
+      }
+    ],
+    "failures": {
+      "capture": 0,
+      "extraction": 0
+    },
+    "errors": {
+      "capture": null,
+      "extraction": null
+    },
+    "lastError": null
   }
 ]

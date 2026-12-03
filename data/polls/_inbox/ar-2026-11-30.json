@@ -1,0 +1,90 @@
+{
+  "race": "parliamentary",
+  "poll": {
+    "id": "ar-2026-11-30",
+    "agencyId": "AR",
+    "source": "https://alpharesearch.bg/post/1062-obshtestveno-politicheski-naglasi-noemvri-2026g-izpitaniata-pred-vlastta-na-praga-na-zimnia-sezon.html",
+    "electionDate": null,
+    "respondents": 1000,
+    "genre": "unclear",
+    "fieldwork": "Nov 16-30 2026",
+    "provenance": {
+      "url": "https://alpharesearch.bg/post/1062-obshtestveno-politicheski-naglasi-noemvri-2026g-izpitaniata-pred-vlastta-na-praga-na-zimnia-sezon.html",
+      "fetchedAt": "2026-12-03T08:42:56.172Z",
+      "sha256": "def6db02f1d8ce45a525a04ae0c4532634707405c071c141bb55222b6475299a",
+      "extractor": "AR",
+      "fieldworkStart": "2026-11-16",
+      "fieldworkEnd": "2026-11-30",
+      "basePhrase": null,
+      "quotes": {
+        "share:Прогресивна България": "Прогресивна България, но тя запазва водещи позиции в предпочитанията на избирателите (38.6%)",
+        "share:Възраждане": "Възраждане (5.8%), ",
+        "share:ГЕРБ": "ГЕРБ с 12.7% подкрепа",
+        "sampleSize": "сред 1000 пълнолетни",
+        "fieldwork": "в периода 16 – 30 ноември 2026г"
+      }
+    },
+    "publicationId": "AR:1062",
+    "publishedAt": null
+  },
+  "details": [
+    {
+      "pollId": "ar-2026-11-30",
+      "agencyId": "AR",
+      "support": 38.6,
+      "nickName_bg": "Прогресивна България",
+      "nickName_en": ""
+    },
+    {
+      "pollId": "ar-2026-11-30",
+      "agencyId": "AR",
+      "support": 5.8,
+      "nickName_bg": "Възраждане",
+      "nickName_en": ""
+    },
+    {
+      "pollId": "ar-2026-11-30",
+      "agencyId": "AR",
+      "support": 12.7,
+      "nickName_bg": "ГЕРБ",
+      "nickName_en": ""
+    }
+  ],
+  "residual": null,
+  "genre": "unclear",
+  "extractor": "AR",
+  "evidence": {
+    "share:Прогресивна България": "Прогресивна България, но тя запазва водещи позиции в предпочитанията на избирателите (38.6%)",
+    "share:Възраждане": "Възраждане (5.8%), ",
+    "share:ГЕРБ": "ГЕРБ с 12.7% подкрепа",
+    "sampleSize": "сред 1000 пълнолетни",
+    "fieldwork": "в периода 16 – 30 ноември 2026г"
+  },
+  "refused": [
+    {
+      "field": "share:ДБ",
+      "reason": "quote too short to be evidence (<12 chars after normalisation)",
+      "quote": "ДБ - 7.1 %"
+    },
+    {
+      "field": "share:ДПС",
+      "reason": "quote too short to be evidence (<12 chars after normalisation)",
+      "quote": "ДПС (5.4%), "
+    },
+    {
+      "field": "share:БСП",
+      "reason": "quote too short to be evidence (<12 chars after normalisation)",
+      "quote": "БСП (3.2%)"
+    },
+    {
+      "field": "share:ДБ",
+      "reason": "quote too short to be evidence (<12 chars after normalisation)",
+      "quote": "ДБ (7.1%)"
+    },
+    {
+      "field": "share:ДПС",
+      "reason": "quote too short to be evidence (<12 chars after normalisation)",
+      "quote": "ДПС (5.4%)"
+    }
+  ]
+}
