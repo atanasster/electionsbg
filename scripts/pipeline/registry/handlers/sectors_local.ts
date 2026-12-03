@@ -40,7 +40,15 @@ const manual = (source: string, instruction: string): Handler => ({
   runner: "operator",
   sources: [source],
   steps: [],
-  operator: [{ id: `${source}-manual`, instruction, blocks: "handler" }],
+  operator: [
+    {
+      id: `${source}-manual`,
+      instruction,
+      blocks: "handler",
+      resolve:
+        "Open the upstream publication and compare it with what the repo holds for Bulgaria. A release that carries no new BG value (metadata, a methodology note, another country, a re-upload of a vintage we have) → ack with that note. A new BG value read verbatim from the primary publication and matching a second source → apply the edit the instruction names, commit by pathspec and ack citing both. Anything else → leave.",
+    },
+  ],
   changelog: "none",
   outputs: [],
 });
@@ -61,6 +69,8 @@ export const SECTORS_LOCAL: Handler[] = [
         instruction:
           'The triage found an opinion that costs a simulator lever (or could not evidence its answer). Read state/fiscal_council/triage.json, update the simulator and docs/budget_simulator_grounding.md if warranted, then pnpm run fiscal-council:triage --resolve <slug> --note "…".',
         blocks: "nothing",
+        resolve:
+          'Read the opinion (fiscalcouncil.bg) and state/fiscal_council/triage.json. A statistic-only note (monthly deficit, debt print) or an opinion that costs no lever the simulator models → `pnpm run fiscal-council:triage --resolve <slug> --note "<why no lever>"` (that closes it; no ack needed). An opinion that costs a modelled lever (new rate, threshold, measure with a € figure) → leave for the operator.',
         done: (ctx) =>
           ledgerClosed(
             readJson<Ledger>("state/fiscal_council/triage.json") ?? {},
@@ -256,6 +266,8 @@ export const SECTORS_LOCAL: Handler[] = [
         instruction:
           "Results on konkursi.ncf.bg are ingested automatically. Only if the post links a класиране PDF instead, add it to NCF_RESULTS in scripts/culture/ncf_grants.ts and re-run pnpm run culture:ncf-grants.",
         blocks: "nothing",
+        resolve:
+          "Open the NCF post. If it links konkursi.ncf.bg (ingested automatically) or is not a results post (announcement, extension, commission), ack with that note. Only a post that publishes a класиране PDF not on konkursi needs NCF_RESULTS edited — leave that for the operator.",
       },
       {
         id: "nfc-commissions-transcribe",
@@ -270,6 +282,8 @@ export const SECTORS_LOCAL: Handler[] = [
         instruction:
           "If the ДКИ reconciliation gate reports a difference, rule on it against the four-list allowlist.",
         blocks: "nothing",
+        resolve:
+          "Read the ДКИ reconciliation gate output. A difference that is a rename/re-registration of the same ЕИК (confirm on mc.government.bg and the TR) is not a ruling — ack with the evidence. A new or removed institute → leave for the operator.",
       },
     ],
     publish: { paths: ["culture"] },
@@ -431,6 +445,8 @@ export const SECTORS_LOCAL: Handler[] = [
           "Read the 27 scores and the average from lisi.transparency.bg and edit the LISI_<year> array in scripts/transparency/build_lisi.ts.",
         url: "https://lisi.transparency.bg/",
         blocks: "handler",
+        resolve:
+          "Read the new year's 27 scores and average on lisi.transparency.bg and confirm the year's headline (average, top/bottom município) in a press report. If the year already exists in build_lisi.ts, ack. If the 27 values are read verbatim from the site and their mean matches the published average, add LISI_<year>, run the handler, commit by pathspec and ack. Otherwise leave.",
         // Done = the published index already holds the newest year the
         // watcher saw. The page's markup moves without a new edition (it did
         // on 2026-11-22, still 2024), and without this check every such move

@@ -144,6 +144,8 @@ export const PARLIAMENT_PEOPLE: Handler[] = [
         instruction:
           "Review data/polls/_inbox drafts with no built extractor and `pnpm run polls:accept <id>` the ones the evidence supports.",
         blocks: "nothing",
+        resolve:
+          "For each new draft: read the agency's own post (the primary source). Accept it when it is an electoral poll whose shares, fieldwork, sample and method you completed verbatim from that post (`polls:accept <id>`, methodology bg/en filled; the AI-review step in update-polls first). A post that is not an electoral-intention survey (savings, pensions, attitudes with no vote question) is EXCLUDED with `polls:exclude --agency <A> --pub <id> --race <r> --reason …`. Search the press (news.google / mediapool / dnevnik / bTV) for a second report of the same numbers; a disagreement on any share, an unreadable chart-only value or an ambiguous base/genre is left for the operator. Older historical-backfill drafts are not part of this item.",
       },
       {
         id: "polls-press-verify",
@@ -151,6 +153,8 @@ export const PARLIAMENT_PEOPLE: Handler[] = [
         instruction:
           "Resolve the real article URL, capture it with `polls:fetch --url`, and lock only when a second independent outlet agrees.",
         blocks: "nothing",
+        resolve:
+          "Resolve the article on the outlet itself, then search for a SECOND independent outlet reporting the same agency, fieldwork and figures. Two independent captures agreeing on every figure: capture both (`polls:fetch --url`), accept with `--locked-by third_party_consensus`, ack. One outlet only, or any figure differs: leave for the operator.",
       },
     ],
     publish: { paths: ["polls"] },

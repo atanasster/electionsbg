@@ -94,6 +94,13 @@ export interface OperatorStep {
    *    arm     — steps sharing its `on` sources are skipped, the rest run;
    *    nothing — informational, the automated part is complete without it. */
   blocks: "handler" | "arm" | "nothing";
+  /** How an AGENT settles this item without a human, by research: which
+   *  primary/secondary sources to read, what counts as settled (then
+   *  `pnpm run pipeline:ack <handler> <id> --by agent --note "<evidence>"`)
+   *  and what must be left for the operator. Printed under the item in the
+   *  report and by `pipeline:triage`; the shared protocol is
+   *  docs/pipeline-operator-triage.md. Omitted = the generic protocol only. */
+  resolve?: string;
   /** True once the human part is verifiably done. Omitted = undetectable: the
    *  item stays open until `pipeline:ack <handler> <step>`. */
   done?: (ctx: RunCtx) => boolean;

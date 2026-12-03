@@ -14,6 +14,8 @@ export const REPO = path.resolve(
 );
 export const PIPELINE_STATE_DIR = path.join(REPO, "state/pipeline");
 export const ACKS_FILE = path.join(PIPELINE_STATE_DIR, "acks.json");
+/** Append-only evidence trail for acks: `{at, key, by, note}` per line. */
+export const ACK_LOG_FILE = path.join(PIPELINE_STATE_DIR, "ack_log.jsonl");
 
 /** `<dir>/*.json` → id → parsed. Files starting with `_` are not states
  *  (the watcher's health ledger lives there). An unparseable file is reported,

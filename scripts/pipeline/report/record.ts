@@ -95,6 +95,8 @@ export interface RunRecord {
     instruction: string;
     url?: string;
     dropDir?: string;
+    /** The research playbook (OperatorStep.resolve), when declared. */
+    resolve?: string;
   }[];
   needsAgent: { unit: string; id: string; instruction: string; doc: string }[];
   /** Report-only findings (db:check-*, watcher errors, warnings). */

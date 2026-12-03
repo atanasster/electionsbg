@@ -112,7 +112,8 @@ export const renderReport = (rec: RunRecord): string => {
       `- **${flat(n.unit)}** (${flat(n.id)}): ${flat(n.instruction)}` +
         (n.url ? ` Source: ${flat(n.url)}.` : "") +
         (n.dropDir ? ` Drop into ${code(n.dropDir)}.` : "") +
-        ` Then: ${code(`pnpm run pipeline:ack ${n.unit} ${n.id}`)}`,
+        ` Then: ${code(`pnpm run pipeline:ack ${n.unit} ${n.id}`)}` +
+        (n.resolve ? `\n  Research first: ${flat(n.resolve)}` : ""),
     );
 
   out.push("", "## Needs agent");

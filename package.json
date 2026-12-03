@@ -46,6 +46,7 @@
     "pipeline:nightly": "tsx ./scripts/pipeline/cli/nightly.ts",
     "pipeline:wait": "tsx ./scripts/pipeline/cli/wait.ts",
     "pipeline:ack": "tsx ./scripts/pipeline/cli/ack.ts",
+    "pipeline:triage": "tsx ./scripts/pipeline/cli/triage.ts",
     "pipeline:report": "tsx ./scripts/pipeline/cli/report.ts",
     "pipeline:index": "tsx ./scripts/pipeline/cli/index_doc.ts",
     "upload:manifest": "tsx ./scripts/upload_manifest.ts",

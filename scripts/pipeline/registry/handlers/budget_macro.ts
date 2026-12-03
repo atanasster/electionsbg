@@ -133,6 +133,8 @@ export const BUDGET_MACRO: Handler[] = [
         instruction:
           "A budget law was promulgated: resolve its idMat, edit scripts/budget/fetch_sources.ts and re-verify the statutory constants.",
         blocks: "arm",
+        resolve:
+          "Open the promulgated law on dv.parliament.bg (the idMat the watcher found) and confirm it is a STATE BUDGET law (ЗДБРБ) or its amendment — not ЗБДОО/ЗБНЗОК or an unrelated act. If unrelated, ack with that note. If it is the budget law, cross-check promulgation (ДВ брой, date) against parliament.bg / minfin.bg press; a fresh ЗДБРБ needs the constants re-verified by the operator — leave it.",
       },
       {
         id: "investment-annex-pdf",
@@ -140,6 +142,8 @@ export const BUDGET_MACRO: Handler[] = [
         instruction:
           "Fetch the Приложение III PDF, add it to the SOURCES maps and run scripts/budget/investment_program/__write_program.ts.",
         blocks: "arm",
+        resolve:
+          "Run `pnpm run pipeline:triage`: a `transient` or `validator-noise` flip (a failed probe, an ETag suffix moving while size and Last-Modified did not) is the probe, not the upstream — ack with that note. A `content` flip: read the law the annex belongs to on dv.parliament.bg and check whether it carries a Приложение (ЗДБРБ 2026, ДВ бр. 69/2026, has NONE — чл. 113 has the Council of Ministers select projects from the 2025 annex by РМС). No new annex → ack. A genuinely new or re-published annex PDF → leave for the operator.",
       },
       {
         id: "capital-programmes",
@@ -147,6 +151,8 @@ export const BUDGET_MACRO: Handler[] = [
         instruction:
           "Download each changed município's capital programme and run its scripts/budget/capital_programs/<muni>.ts parser (OCR pre-step for scan sources), then scripts/budget/capital_programs/__shrink_for_tile.ts.",
         blocks: "arm",
+        resolve:
+          "Run `pnpm run pipeline:triage`: when every moved município signature went err:/status: → good or good → err:/status: (a host that refused one run), nothing upstream changed — ack. When a good signature changed (new size/date), open that município's programme page, confirm a new/amended capital programme for a year we track was published (search the município site and press if the PDF is ambiguous), and leave the download + parse for the operator.",
       },
       {
         id: "revenue-new-year",
@@ -154,6 +160,8 @@ export const BUDGET_MACRO: Handler[] = [
         instruction:
           "On a new report year: add the PDF URL to the catalogue and hand-refresh data/budget/agencies/{nap,customs}.json, then db:gen-sector-stats.",
         blocks: "nothing",
+        resolve:
+          "Check customs.bg (Митническа хроника) and nra.bg (Годишен отчет) for a report YEAR newer than data/budget/revenue_breakdown/. If the flip is the same year re-uploaded, or a non-annual document, ack with that note. A new year's report → leave for the operator.",
       },
       {
         id: "execution-report-catalogue",
@@ -161,6 +169,8 @@ export const BUDGET_MACRO: Handler[] = [
         instruction:
           "Backfill the new programme report and extend EXECUTION_REPORTS (WAF-blocked PDFs need a browser download into raw_data/budget/).",
         blocks: "arm",
+        resolve:
+          "Open the ministry's programme-budget page: if the flip is a quarterly/semester report or a re-upload of a year already in EXECUTION_REPORTS, ack with that note. A new ANNUAL отчет year → leave for the operator (WAF-blocked PDFs need a browser download).",
       },
     ],
     publish: {
@@ -292,6 +302,8 @@ export const BUDGET_MACRO: Handler[] = [
         instruction:
           "Paste the new TI CPI {year, value} into the TI_CPI constant in scripts/macro/fetch_eurostat.ts.",
         blocks: "arm",
+        resolve:
+          "Read Bulgaria's score and year on transparency.org's CPI page and confirm it in a second source (TI Bulgaria / bTV / mediapool). If the year is already in TI_CPI, ack. If both sources agree on a NEW year's integer score, add it to TI_CPI, run the handler's ingest (`pnpm run pipeline:ingest --only update-macro`), commit by pathspec and ack with both URLs. Any disagreement → leave.",
       },
       {
         id: "eurobarometer-paste",
@@ -299,6 +311,8 @@ export const BUDGET_MACRO: Handler[] = [
         instruction:
           "Read QA6 from the new Standard Eurobarometer and paste it into fetch_eurostat.ts.",
         blocks: "arm",
+        resolve:
+          "Find the new Standard Eurobarometer's Bulgaria factsheet / annex on europa.eu and read QA6 for BG. If the wave is already in fetch_eurostat.ts, ack. If the value is read verbatim from the EC publication (not a press paraphrase), paste it, run the macro ingest, commit by pathspec and ack citing the document. Unclear question numbering → leave.",
       },
       {
         id: "ec-budget-per-ms",
@@ -312,6 +326,8 @@ export const BUDGET_MACRO: Handler[] = [
         on: ["minfin_eurobond"],
         instruction: "Hand-add the new emission to data/debt-emissions.json.",
         blocks: "arm",
+        resolve:
+          "Confirm the emission on minfin.bg's press release AND an independent report (BNB / Reuters / capital.bg): amount, currency, coupon, maturity, settlement date. Both agree → add it to data/debt-emissions.json, commit by pathspec and ack with both URLs. A tap/re-opening or any disagreement → leave.",
       },
     ],
     publish: {

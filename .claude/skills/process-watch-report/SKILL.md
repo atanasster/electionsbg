@@ -119,11 +119,21 @@ carries a source → skill table. If you need to know what a source does, read t
    Each item has its instruction, URL, drop path and age. An item with a file done-check
    resolves itself once the file lands. Otherwise, once the operator has acted, run
    `pnpm run pipeline:ack <handler> <step>`. An ack covers only changes before it.
+
+   **Research them first.** Most items are not human work: a probe that failed once, an
+   ETag that jittered, a non-electoral post, a statistic with nothing to change. Run
+   `pnpm run pipeline:triage` and follow `docs/pipeline-operator-triage.md`. It gives each item's
+   playbook and classifies its watcher flip as `transient`, `validator-noise`, `content` or
+   `unknown`. Settle what the primary source, confirmed by a second independent source,
+   decides, using `pnpm run pipeline:ack <handler> <step> --by agent --note "<evidence>"`.
+   Leave the rest open: disagreeing sources, chart-only values, code or parser work, and
+   methodology rulings.
 7. **Summarise for the user.** Include:
    - the verdict;
    - what was ingested and published;
    - each failure with its packet path and what you did about it;
-   - the Needs operator list.
+   - a "Resolved by research" list, with each ack's evidence note;
+   - the Needs operator items left open, each with why it needs a human.
 
 ## Unattended mode (the nightly routine)
 

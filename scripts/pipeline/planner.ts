@@ -109,6 +109,7 @@ export interface PlanEntry {
     blocks: string;
     url?: string;
     dropDir?: string;
+    resolve?: string;
   }[];
   agent: { id: string; instruction: string; doc: string }[];
   cloud: string[];
@@ -397,6 +398,7 @@ const planHandler = (
       blocks: o.blocks,
       url: o.url,
       dropDir: o.dropDir,
+      resolve: o.resolve,
     })),
     agent: (h.agent ?? [])
       .filter((a) => !a.on || intersects(a.on, served))

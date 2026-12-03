@@ -538,6 +538,7 @@ export const runIngest = async (
             instruction: o.instruction,
             url: o.url,
             dropDir: o.dropDir,
+            resolve: o.resolve,
           });
 
         const intr = interruptedBy();
