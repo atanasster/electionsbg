@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "session": "20261203T153349Z-6b5c",
+  "kind": "publish",
+  "startedAt": "2026-12-03T15:33:49.164Z",
+  "git": {
+    "shaStart": "b36cb043f961630236810442114011b82575e8aa",
+    "shaEnd": "b36cb043f961630236810442114011b82575e8aa"
+  },
+  "env": {
+    "proxy": {
+      "ok": false,
+      "detail": "not needed"
+    }
+  },
+  "units": [
+    {
+      "id": "bucket",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 1,
+          "id": "bucket:sync:paths:dry",
+          "command": "pnpm run bucket:sync:paths:dry polls financing",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 10092,
+          "medianMs": 4036,
+          "log": "logs/pipeline/20261203T153349Z-6b5c/001-bucket_sync_paths_dry.log"
+        },
+        {
+          "seq": 2,
+          "id": "bucket:sync:paths polls",
+          "command": "pnpm run bucket:sync:paths polls",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 6545,
+          "medianMs": 2228,
+          "log": "logs/pipeline/20261203T153349Z-6b5c/002-bucket_sync_paths_polls.log"
+        },
+        {
+          "seq": 3,
+          "id": "bucket:sync:paths financing",
+          "command": "pnpm run bucket:sync:paths financing",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 6019,
+          "medianMs": 1956,
+          "log": "logs/pipeline/20261203T153349Z-6b5c/003-bucket_sync_paths_financing.log"
+        },
+        {
+          "seq": 4,
+          "id": "bucket:gz",
+          "command": "pnpm run bucket:gz",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 326062,
+          "medianMs": 163933,
+          "log": "logs/pipeline/20261203T153349Z-6b5c/004-bucket_gz.log"
+        }
+      ],
+      "gates": []
+    },
+    {
+      "id": "verify",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 5,
+          "id": "db:check-generated",
+          "command": "pnpm run db:check-generated",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3723,
+          "medianMs": 1686.5,
+          "log": "logs/pipeline/20261203T153349Z-6b5c/005-db_check-generated.log"
+        }
+      ],
+      "gates": []
+    }
+  ],
+  "needsOperator": [],
+  "needsAgent": [],
+  "findings": [],
+  "manifestDigest": "a4776f97e17964e4",
+  "publish": {
+    "decision": "go",
+    "heldBecause": []
+  },
+  "exitCode": 0,
+  "endedAt": "2026-12-03T15:39:41.655Z",
+  "verdict": "clean"
+}
