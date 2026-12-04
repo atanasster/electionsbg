@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "session": "20261204T054135Z-e6b2",
+  "kind": "ingest",
+  "startedAt": "2026-12-04T05:41:35.763Z",
+  "endedAt": "2026-12-04T05:41:37.489Z",
+  "git": {
+    "shaStart": "e4c6c5713c897e52b4dbf04465cc87e56a2843e0",
+    "shaEnd": "e4c6c5713c897e52b4dbf04465cc87e56a2843e0"
+  },
+  "env": {
+    "egress:bg": {
+      "ok": true,
+      "detail": "exit IP country US — met through the BG proxy mac:8118; КЗК, АСП and ГИТ answer only a Bulgarian exit"
+    },
+    "reach:gov-hosts": {
+      "ok": true,
+      "detail": "www.parliament.bg, www.mod.bg answer (exit US)"
+    },
+    "pg-local": {
+      "ok": true,
+      "detail": "docker Postgres answers SELECT 1 on 127.0.0.1:5433"
+    },
+    "headed": {
+      "ok": true,
+      "detail": "a display is available for headed Playwright"
+    },
+    "drive:prices": {
+      "ok": true,
+      "detail": "raw_data/prices → /Volumes/Storage/data-bg/raw_data/prices"
+    },
+    "tr-state": {
+      "ok": true,
+      "detail": "raw_data/tr/state.sqlite present"
+    },
+    "bin:pdftotext": {
+      "ok": true,
+      "detail": "pdftotext on PATH"
+    },
+    "bin:unzip": {
+      "ok": true,
+      "detail": "unzip on PATH"
+    },
+    "gemini": {
+      "ok": true,
+      "detail": "GEMINI_API_KEY is set"
+    },
+    "proxy": {
+      "ok": true,
+      "detail": "Cloud SQL proxy answers SELECT 1 on 127.0.0.1:5434"
+    },
+    "bin:gsutil": {
+      "ok": true,
+      "detail": "gsutil on PATH"
+    },
+    "git": {
+      "ok": true,
+      "detail": "on main; 0 tracked file(s) under data/ with uncommitted changes"
+    },
+    "lock": {
+      "ok": true,
+      "detail": "held by this run (session 20261204T054135Z-e6b2)"
+    },
+    "pending-manifest": {
+      "ok": true,
+      "detail": "no unpublished manifest"
+    },
+    "pg-shm": {
+      "ok": true,
+      "detail": "Postgres /dev/shm is 1024 MB"
+    },
+    "disk": {
+      "ok": false,
+      "detail": "repo volume 3.3 GB free (min 10); Docker VM 20.6 GB free (min 8; `docker builder prune -af` frees space)"
+    }
+  },
+  "units": [
+    {
+      "id": "preflight",
+      "status": "failed",
+      "why": "refused to start: disk: repo volume 3.3 GB free (min 10); Docker VM 20.6 GB free (min 8; `docker builder prune -af` frees space)",
+      "steps": [],
+      "gates": []
+    }
+  ],
+  "needsOperator": [],
+  "needsAgent": [],
+  "findings": [
+    "preflight refused: disk: repo volume 3.3 GB free (min 10); Docker VM 20.6 GB free (min 8; `docker builder prune -af` frees space)"
+  ],
+  "publish": {
+    "decision": "n/a",
+    "heldBecause": []
+  },
+  "exitCode": 3,
+  "verdict": "failed"
+}
