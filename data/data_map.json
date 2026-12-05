@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "generatedAt": "2026-12-03T09:56:47.245Z",
+  "generatedAt": "2026-12-05T02:53:37.144Z",
   "nodes": [
     {
       "id": "src:water",
@@ -135,7 +135,7 @@
       "url": "https://www.parliament.bg/",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-12-03T05:41:21.617Z",
+      "freshness": "2026-12-05T00:11:40.887Z",
       "skills": [
         "update-rollcall",
         "parliament-scrape"
@@ -146,7 +146,7 @@
           "label": "Parliament roll-call votes",
           "url": "https://www.parliament.bg/api/v1/pl-sten/{id}",
           "cadence": "daily",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         },
         {
           "id": "parliament_mps",
@@ -245,7 +245,7 @@
       "url": "https://pitay.government.bg/",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-12-03T05:41:21.617Z",
+      "freshness": "2026-12-05T00:11:40.887Z",
       "skills": [
         "update-zdoi"
       ],
@@ -255,7 +255,7 @@
           "label": "Платформа за достъп до обществена информация (pitay.government.bg) — заявления по ЗДОИ",
           "url": "https://pitay.government.bg/",
           "cadence": "daily",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         }
       ],
       "x": 28,
@@ -518,7 +518,7 @@
       "url": "https://data.egov.bg/",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-12-03T05:41:21.617Z",
+      "freshness": "2026-12-05T00:11:40.887Z",
       "skills": [
         "update-procurement",
         "update-connections",
@@ -533,21 +533,21 @@
           "label": "data.egov.bg АОП (Агенция по обществени поръчки)",
           "url": "https://data.egov.bg/data?org%5B0%5D=502&page=1",
           "cadence": "weekly",
-          "freshness": "2026-11-13T06:13:56.246Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         },
         {
           "id": "egov_commerce",
           "label": "data.egov.bg Commerce Registry (Търговски регистър)",
           "url": "https://data.egov.bg/organisation/dataset/2df0c2af-e769-4397-be33-fcbe269806f3?rpage=1",
           "cadence": "daily",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         },
         {
           "id": "egov_budget_execution",
           "label": "data.egov.bg бюджет (изпълнение на държавния бюджет)",
           "url": "https://data.egov.bg/data/view/79ce7de2-0150-4ba7-a96c-dbacb76c95b6",
           "cadence": "weekly",
-          "freshness": "2026-11-07T02:33:21.652Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         },
         {
           "id": "egov_municipal_execution",
@@ -628,7 +628,7 @@
       "url": "https://storage.eop.bg/",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-12-03T05:41:21.617Z",
+      "freshness": "2026-12-05T00:11:40.887Z",
       "skills": [
         "update-procurement"
       ],
@@ -638,7 +638,7 @@
           "label": "ЦАИС ЕОП open data (storage.eop.bg — договори + поръчки + OCDS обявления)",
           "url": "https://storage.eop.bg",
           "cadence": "daily",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         }
       ],
       "x": 28,
@@ -1036,7 +1036,7 @@
       "url": "https://www.minfin.bg/",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-12-03T05:41:21.617Z",
+      "freshness": "2026-12-05T00:11:40.887Z",
       "skills": [
         "update-budget",
         "update-noi",
@@ -1127,21 +1127,21 @@
           "label": "НЗОК болнични плащания по лечебни заведения — БМП/ЛП/МИ (nhif.bg)",
           "url": "https://www.nhif.bg/bg/hospitals/bmp",
           "cadence": "monthly",
-          "freshness": "2026-11-05T22:55:21.631Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         },
         {
           "id": "nzok_drug_quarterly",
           "label": "НЗОК брутни разходи за лекарства по INN (nhif.bg)",
           "url": "https://www.nhif.bg/bg/medicine_food/quarter-payments",
           "cadence": "monthly",
-          "freshness": "2026-11-05T22:55:21.631Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         },
         {
           "id": "nzok_drug_unit_prices",
           "label": "НЗОК Справка 5 (ПЛС2) — реимбурсирани лекарства по лечебни заведения",
           "url": "https://nhif.bg/bg/nzok/medicine/5",
           "cadence": "monthly",
-          "freshness": "2026-10-06T21:44:36.530Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         },
         {
           "id": "nzok_execution_b1",
@@ -1155,7 +1155,7 @@
           "label": "НЗОК — брой случаи и ЗОЛ по клинични пътеки (месечно)",
           "url": "https://nhif.bg/bg/hospitalcare-report/activities/2026",
           "cadence": "monthly",
-          "freshness": "2026-11-05T22:55:21.631Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         },
         {
           "id": "nzok_nrd_tariffs",
@@ -1169,7 +1169,7 @@
           "label": "МЗ финансови показатели на болниците (ЕЕОФ, тримесечно)",
           "url": "https://www.mh.government.bg/bg/politiki/standart-za-finansovo-upravlenie-na-drzhavnite-lechebni-zavedeni/",
           "cadence": "monthly",
-          "freshness": "2026-07-11T06:08:58.769Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         },
         {
           "id": "policy_baseline_local",
@@ -1261,7 +1261,7 @@
           "label": "Общински капиталови програми (per-municipality capital lists)",
           "url": "https://www.sofia.bg/",
           "cadence": "weekly",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-11-26T19:48:51.313Z"
         },
         {
           "id": "council_minutes",
@@ -1314,7 +1314,7 @@
       "url": "https://www.nsi.bg/",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-11-05T22:55:21.631Z",
+      "freshness": "2026-12-05T00:11:40.887Z",
       "skills": [
         "update-indicators",
         "update-landuse",
@@ -1348,7 +1348,7 @@
           "label": "НСИ regional open-data (BG): 4 oblast datasets",
           "url": "https://data.egov.bg/organisation/13b6e23a-1888-4ad6-8f86-fceb71ca123c",
           "cadence": "monthly",
-          "freshness": "2026-11-05T22:55:21.631Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         },
         {
           "id": "static:https://census2021.bg/",
@@ -1488,7 +1488,7 @@
       "url": "https://ec.europa.eu/eurostat/",
       "origin": "eu",
       "cadence": "daily",
-      "freshness": "2026-12-03T05:41:21.617Z",
+      "freshness": "2026-12-05T00:11:40.887Z",
       "skills": [
         "update-macro",
         "update-regional",
@@ -1500,14 +1500,14 @@
           "label": "Eurostat macro (BG): 31 datasets",
           "url": "https://ec.europa.eu/eurostat/databrowser/",
           "cadence": "daily",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         },
         {
           "id": "eurostat_policy",
           "label": "Eurostat policy-baseline (BG): consumption + tax aggregates",
           "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_co3_p3/default/table",
           "cadence": "monthly",
-          "freshness": "2026-11-05T22:55:21.631Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         },
         {
           "id": "eurostat_regional",
@@ -1822,7 +1822,7 @@
       "url": "https://kolkostruva.bg/opendata",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-12-03T05:41:21.617Z",
+      "freshness": "2026-12-05T00:11:40.887Z",
       "skills": [
         "update-prices"
       ],
@@ -1832,7 +1832,7 @@
           "label": "КЗП Колко струва (retail prices, kolkostruva.bg)",
           "url": "https://kolkostruva.bg/opendata",
           "cadence": "daily",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         }
       ],
       "issue": {
@@ -2197,7 +2197,7 @@
       "url": "https://his.bg/",
       "origin": "state",
       "cadence": "hourly",
-      "freshness": "2026-12-03T05:41:21.617Z",
+      "freshness": "2026-12-05T00:11:40.887Z",
       "skills": [],
       "sources": [
         {
@@ -2205,21 +2205,21 @@
           "label": "НЗИС — имунизации от началото на годината (his.bg)",
           "url": "https://his.bg/bg/statistical-reports/immunizations/2026",
           "cadence": "hourly",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         },
         {
           "id": "his_immunization_app",
           "label": "НЗИС — имунизации по месец, област, възраст (info-app)",
           "url": "https://his.bg/infoapps/immunization_bg/results-immunization_bg.html",
           "cadence": "daily",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         },
         {
           "id": "ial_shortage_list",
           "label": "ИАЛ СЕСПА — лекарства с установен недостиг (чл. 217в ЗЛПХМ)",
           "url": "https://sespa.mh.government.bg/sespa/f?p=100:1:0",
           "cadence": "daily",
-          "freshness": "2026-11-28T05:41:46.135Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         },
         {
           "id": "ncipd_flu_weekly",
@@ -2439,7 +2439,7 @@
       "url": "https://ted.europa.eu/",
       "origin": "eu",
       "cadence": "hourly",
-      "freshness": "2026-12-03T05:41:21.617Z",
+      "freshness": "2026-12-05T00:11:40.887Z",
       "skills": [
         "update-procurement"
       ],
@@ -2449,7 +2449,7 @@
           "label": "TED — обявления за България (api.ted.europa.eu)",
           "url": "https://api.ted.europa.eu/v3/notices/search",
           "cadence": "hourly",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-12-05T00:11:40.887Z"
         }
       ],
       "issue": {

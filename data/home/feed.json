@@ -1,78 +1,15 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-12-02T23:59:59.999Z",
+  "computedAt": "2026-12-04T23:59:59.999Z",
   "windowDays": 30,
   "events": [
-    {
-      "schemaVersion": 1,
-      "id": "prices:promotion:500g-pasirani-domati-the-chefs",
-      "kind": "promotion_started",
-      "category": "prices",
-      "occurredAt": "2026-12-02T00:00:00.000Z",
-      "firstSeenAt": "2026-12-02T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "national"
-      },
-      "source": {
-        "id": "prices_grid",
-        "labelKey": "home_source_prices"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_prices_partial"
-      },
-      "route": "/product/500g-pasirani-domati-the-chefs",
-      "factKey": "home_fact_promotion",
-      "factArgs": {
-        "title": "500Г ПАСИРАНИ ДОМАТИ THE CHEFS",
-        "pct": 61,
-        "promoEur": "0.68",
-        "regularEur": "1.73",
-        "chains": 2
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.8714285714285714,
-      "actionability": 0.85
-    },
-    {
-      "schemaVersion": 1,
-      "id": "parliament:sitting:2026-12-02",
-      "kind": "plenary_sitting",
-      "category": "parliament_elections",
-      "occurredAt": "2026-12-02T00:00:00.000Z",
-      "firstSeenAt": "2026-12-02T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "national"
-      },
-      "source": {
-        "id": "parliament_votes",
-        "labelKey": "home_source_parliament"
-      },
-      "coverage": {
-        "complete": true
-      },
-      "route": "/votes/2026-12-02",
-      "factKey": "home_fact_plenary_sittings",
-      "factArgs": {
-        "items": 16,
-        "sittings": 14,
-        "windowDays": 30
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 1,
-      "actionability": 0.4
-    },
     {
       "schemaVersion": 1,
       "id": "prices:promotion:yabalki-zlatna-prevazhodna",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-02T00:00:00.000Z",
-      "firstSeenAt": "2026-12-02T00:00:00.000Z",
+      "occurredAt": "2026-12-04T00:00:00.000Z",
+      "firstSeenAt": "2026-12-04T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -97,6 +34,69 @@
       "backfill": false,
       "verification": "automatic",
       "materiality": 0.8714285714285714,
+      "actionability": 0.85
+    },
+    {
+      "schemaVersion": 1,
+      "id": "parliament:sitting:2026-12-04",
+      "kind": "plenary_sitting",
+      "category": "parliament_elections",
+      "occurredAt": "2026-12-04T00:00:00.000Z",
+      "firstSeenAt": "2026-12-04T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "parliament_votes",
+        "labelKey": "home_source_parliament"
+      },
+      "coverage": {
+        "complete": true
+      },
+      "route": "/votes/2026-12-04",
+      "factKey": "home_fact_plenary_sittings",
+      "factArgs": {
+        "items": 5,
+        "sittings": 15,
+        "windowDays": 30
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 1,
+      "actionability": 0.4
+    },
+    {
+      "schemaVersion": 1,
+      "id": "prices:promotion:portokali",
+      "kind": "promotion_started",
+      "category": "prices",
+      "occurredAt": "2026-12-04T00:00:00.000Z",
+      "firstSeenAt": "2026-12-04T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "prices_grid",
+        "labelKey": "home_source_prices"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_prices_partial"
+      },
+      "route": "/product/portokali",
+      "factKey": "home_fact_promotion",
+      "factArgs": {
+        "title": "ПОРТОКАЛИ",
+        "pct": 59,
+        "promoEur": "0.79",
+        "regularEur": "1.95",
+        "chains": 3
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.8428571428571429,
       "actionability": 0.85
     },
     {
@@ -197,11 +197,11 @@
     },
     {
       "schemaVersion": 1,
-      "id": "prices:promotion:portokali",
+      "id": "prices:promotion:kartofi",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-02T00:00:00.000Z",
-      "firstSeenAt": "2026-12-02T00:00:00.000Z",
+      "occurredAt": "2026-12-04T00:00:00.000Z",
+      "firstSeenAt": "2026-12-04T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -214,18 +214,18 @@
         "complete": false,
         "noteKey": "home_coverage_prices_partial"
       },
-      "route": "/product/portokali",
+      "route": "/product/kartofi",
       "factKey": "home_fact_promotion",
       "factArgs": {
-        "title": "ПОРТОКАЛИ",
-        "pct": 59,
-        "promoEur": "0.79",
-        "regularEur": "1.95",
-        "chains": 3
+        "title": "КАРТОФИ",
+        "pct": 55,
+        "promoEur": "0.45",
+        "regularEur": "0.99",
+        "chains": 2
       },
       "backfill": false,
       "verification": "automatic",
-      "materiality": 0.8428571428571429,
+      "materiality": 0.7857142857142857,
       "actionability": 0.85
     },
     {
@@ -765,69 +765,6 @@
       "verification": "automatic",
       "materiality": 0.6681071245942142,
       "actionability": 0.2
-    },
-    {
-      "schemaVersion": 1,
-      "id": "funds:call_opened:isun:f31cdc01-a3f0-4ff9-ac4b-736473cb2313",
-      "kind": "call_opened",
-      "category": "funds",
-      "effectiveAt": "2026-11-04T15:30:00.000Z",
-      "deadlineAt": "2027-05-04T20:59:00.000Z",
-      "firstSeenAt": "2026-11-04T00:00:00.000Z",
-      "dateBasis": "effective",
-      "scope": {
-        "level": "national"
-      },
-      "source": {
-        "id": "opencalls_isun",
-        "labelKey": "home_source_opencalls",
-        "url": "https://eumis2020.government.bg/bg/s/Procedure/Info/f31cdc01-a3f0-4ff9-ac4b-736473cb2313"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_calls_partial"
-      },
-      "route": "/funds/calls",
-      "factKey": "home_fact_call_opened_programme",
-      "factArgs": {
-        "title": "Изпълнение на мярка 53 от Националната рамка за приоритетни действия за Натура 2000",
-        "programme": "Програма \"Околна среда\" 2021-2027"
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.4,
-      "actionability": 0.9
-    },
-    {
-      "schemaVersion": 1,
-      "id": "prices:basket_moved:2026-11-04",
-      "kind": "basket_moved",
-      "category": "prices",
-      "occurredAt": "2026-11-04T00:00:00.000Z",
-      "firstSeenAt": "2026-11-04T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "national"
-      },
-      "source": {
-        "id": "prices_grid",
-        "labelKey": "home_source_prices"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_prices_partial"
-      },
-      "route": "/consumption",
-      "factKey": "home_fact_basket_down",
-      "factArgs": {
-        "pct": "2.7",
-        "costEur": "15.39",
-        "days": 7
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.6705,
-      "actionability": 0.5
     }
   ],
   "sourceCoverage": {
@@ -872,14 +809,14 @@
     },
     "parliament": {
       "available": true,
-      "asOf": "2026-12-02",
+      "asOf": "2026-12-04",
       "staleAfterDays": 90,
       "stale": false
     },
     "prices": {
       "available": true,
-      "asOf": "2026-12-02",
-      "observedAt": "2026-12-02",
+      "asOf": "2026-12-04",
+      "observedAt": "2026-12-04",
       "staleAfterDays": 5,
       "stale": false
     }

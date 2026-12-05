@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-05T23:46:18.501Z",
+  "generatedAt": "2026-12-05T02:37:33.093Z",
   "source": {
     "publisher": "Национална здравноосигурителна каса (НЗОК)",
     "url": "https://www.nhif.bg/bg/medicine_food/quarter-payments/2026",
@@ -7,87 +7,87 @@
   },
   "year": 2026,
   "basis": "ytd",
-  "totalEur": 213972683,
+  "totalEur": 224347547,
   "distinctInn": 454,
-  "productRows": 897,
+  "productRows": 900,
   "byAtcGroup": [
     {
       "code": "L",
       "bg": "Онкология и имуномодулатори",
       "en": "Antineoplastic & immunomodulating",
-      "eur": 142398968
+      "eur": 150560701
     },
     {
       "code": "A",
       "bg": "Храносмилане и обмяна",
       "en": "Alimentary & metabolism",
-      "eur": 24100158
+      "eur": 25259420
     },
     {
       "code": "B",
       "bg": "Кръв и кръвотворни органи",
       "en": "Blood & blood-forming organs",
-      "eur": 11818775
+      "eur": 11999860
     },
     {
       "code": "R",
       "bg": "Дихателна система",
       "en": "Respiratory system",
-      "eur": 10359306
+      "eur": 10918533
     },
     {
       "code": "N",
       "bg": "Нервна система",
       "en": "Nervous system",
-      "eur": 7543903
+      "eur": 8093781
     },
     {
       "code": "C",
       "bg": "Сърдечно-съдова система",
       "en": "Cardiovascular system",
-      "eur": 6843203
+      "eur": 7226662
     },
     {
       "code": "M",
       "bg": "Мускулно-скелетна система",
       "en": "Musculoskeletal system",
-      "eur": 4244111
+      "eur": 3676249
     },
     {
       "code": "J",
       "bg": "Противоинфекциозни",
       "en": "Anti-infectives",
-      "eur": 2728561
+      "eur": 2898755
     },
     {
       "code": "S",
       "bg": "Сетивни органи",
       "en": "Sensory organs",
-      "eur": 1907906
+      "eur": 1699167
     },
     {
       "code": "H",
       "bg": "Хормони (без полови)",
       "en": "Systemic hormones",
-      "eur": 1003102
+      "eur": 1070118
     },
     {
       "code": "D",
       "bg": "Дерматология",
       "en": "Dermatology",
-      "eur": 746509
+      "eur": 673386
     },
     {
       "code": "G",
       "bg": "Пикочо-полова система",
       "en": "Genito-urinary system",
-      "eur": 192625
+      "eur": 193236
     },
     {
       "code": "V",
       "bg": "Разни",
       "en": "Various",
-      "eur": 85554
+      "eur": 77680
     }
   ],
   "top": [
@@ -95,7 +95,7 @@
       "inn": "PEMBROLIZUMAB",
       "atc": "L01XC18",
       "atcGroup": "L",
-      "eur": 26587748,
+      "eur": 28469600,
       "productCount": 1,
       "topProduct": "Keytruda"
     },
@@ -103,7 +103,7 @@
       "inn": "NIVOLUMAB",
       "atc": "L01XC17",
       "atcGroup": "L",
-      "eur": 7055078,
+      "eur": 7295097,
       "productCount": 2,
       "topProduct": "Opdivo"
     },
@@ -111,7 +111,7 @@
       "inn": "ENZALUTAMIDE",
       "atc": "L02BB04",
       "atcGroup": "L",
-      "eur": 5709965,
+      "eur": 5888222,
       "productCount": 1,
       "topProduct": "Xtandi"
     },
@@ -119,7 +119,7 @@
       "inn": "RISANKIZUMAB",
       "atc": "L04AC18",
       "atcGroup": "L",
-      "eur": 4768735,
+      "eur": 5280512,
       "productCount": 3,
       "topProduct": "Skyrizi"
     },
@@ -127,7 +127,7 @@
       "inn": "UPADACITINIB",
       "atc": "L04AF03",
       "atcGroup": "L",
-      "eur": 4668824,
+      "eur": 4993007,
       "productCount": 1,
       "topProduct": "Rinvoq"
     },
@@ -135,7 +135,7 @@
       "inn": "TRASTUZUMAB DERUXTECAN",
       "atc": "L01FD04",
       "atcGroup": "L",
-      "eur": 4020088,
+      "eur": 4507820,
       "productCount": 1,
       "topProduct": "Enhertu"
     },
@@ -143,95 +143,95 @@
       "inn": "DARATUMUMAB",
       "atc": "L01XC24",
       "atcGroup": "L",
-      "eur": 3872104,
+      "eur": 4476880,
       "productCount": 3,
       "topProduct": "Darzalex"
-    },
-    {
-      "inn": "OLAPARIB",
-      "atc": "L01XX46",
-      "atcGroup": "L",
-      "eur": 3844957,
-      "productCount": 2,
-      "topProduct": "Lynparza"
-    },
-    {
-      "inn": "DAPAGLIFLOZIN",
-      "atc": "A10BK01",
-      "atcGroup": "A",
-      "eur": 3768946,
-      "productCount": 2,
-      "topProduct": "Forxiga"
     },
     {
       "inn": "RIBOCICLIB",
       "atc": "L01XE42",
       "atcGroup": "L",
-      "eur": 3748527,
+      "eur": 4290852,
       "productCount": 2,
       "topProduct": "Kisqali"
+    },
+    {
+      "inn": "DAPAGLIFLOZIN",
+      "atc": "A10BK01",
+      "atcGroup": "A",
+      "eur": 3973144,
+      "productCount": 2,
+      "topProduct": "Forxiga"
     },
     {
       "inn": "SEMAGLUTIDE",
       "atc": "A10BJ06",
       "atcGroup": "A",
-      "eur": 3483899,
-      "productCount": 9,
-      "topProduct": "Rybelsus"
+      "eur": 3811404,
+      "productCount": 10,
+      "topProduct": "Ozempic"
+    },
+    {
+      "inn": "OLAPARIB",
+      "atc": "L01XX46",
+      "atcGroup": "L",
+      "eur": 3761655,
+      "productCount": 2,
+      "topProduct": "Lynparza"
     },
     {
       "inn": "DURVALUMAB",
       "atc": "L01XC28",
       "atcGroup": "L",
-      "eur": 3331376,
+      "eur": 3703267,
       "productCount": 2,
       "topProduct": "Imfinzi"
-    },
-    {
-      "inn": "GUSELKUMAB",
-      "atc": "L04AC16",
-      "atcGroup": "L",
-      "eur": 3279565,
-      "productCount": 1,
-      "topProduct": "Tremfya"
-    },
-    {
-      "inn": "OSIMERTINIB",
-      "atc": "L01XE35",
-      "atcGroup": "L",
-      "eur": 3229605,
-      "productCount": 2,
-      "topProduct": "Tagrisso"
-    },
-    {
-      "inn": "SECUKINUMAB",
-      "atc": "L04AC10",
-      "atcGroup": "L",
-      "eur": 3202740,
-      "productCount": 3,
-      "topProduct": "Cosentyx"
     },
     {
       "inn": "VUTRISIRAN",
       "atc": "N07XX18",
       "atcGroup": "N",
-      "eur": 3155498,
+      "eur": 3554928,
       "productCount": 1,
       "topProduct": "Amvuttra"
+    },
+    {
+      "inn": "GUSELKUMAB",
+      "atc": "L04AC16",
+      "atcGroup": "L",
+      "eur": 3502648,
+      "productCount": 1,
+      "topProduct": "Tremfya"
+    },
+    {
+      "inn": "SECUKINUMAB",
+      "atc": "L04AC10",
+      "atcGroup": "L",
+      "eur": 3399875,
+      "productCount": 3,
+      "topProduct": "Cosentyx"
     },
     {
       "inn": "EMPAGLIFLOZIN",
       "atc": "A10BK03",
       "atcGroup": "A",
-      "eur": 3133588,
+      "eur": 3397449,
       "productCount": 2,
       "topProduct": "Jardiance"
+    },
+    {
+      "inn": "OSIMERTINIB",
+      "atc": "L01XE35",
+      "atcGroup": "L",
+      "eur": 3251954,
+      "productCount": 2,
+      "topProduct": "Tagrisso"
     },
     {
       "inn": "APIXABAN",
       "atc": "B01AF02",
       "atcGroup": "B",
-      "eur": 3075232,
+      "eur": 3095410,
       "productCount": 3,
       "topProduct": "Eliquis"
     },
@@ -239,7 +239,7 @@
       "inn": "ATEZOLIZUMAB",
       "atc": "L01XC32",
       "atcGroup": "L",
-      "eur": 2793832,
+      "eur": 3005515,
       "productCount": 3,
       "topProduct": "Tecentriq"
     },
@@ -247,15 +247,23 @@
       "inn": "DAROLUTAMIDE",
       "atc": "L02BB06",
       "atcGroup": "L",
-      "eur": 2672696,
+      "eur": 2860134,
       "productCount": 1,
       "topProduct": "Nubeqa"
+    },
+    {
+      "inn": "RUXOLITINIB",
+      "atc": "L01XE18",
+      "atcGroup": "L",
+      "eur": 2418750,
+      "productCount": 1,
+      "topProduct": "JAKAVI"
     },
     {
       "inn": "SACUBITRIL, VALSARTAN",
       "atc": "C09DX04",
       "atcGroup": "C",
-      "eur": 2388456,
+      "eur": 2413320,
       "productCount": 3,
       "topProduct": "Entresto"
     },
@@ -263,33 +271,25 @@
       "inn": "IVACAFTOR, TEZACAFTOR, ELEXACAFTOR",
       "atc": "R07AX32",
       "atcGroup": "R",
-      "eur": 2332889,
+      "eur": 2387833,
       "productCount": 4,
       "topProduct": "Kaftrio"
     },
     {
-      "inn": "RUXOLITINIB",
-      "atc": "L01XE18",
+      "inn": "IPILIMUMAB",
+      "atc": "L01XC11",
       "atcGroup": "L",
-      "eur": 2308610,
+      "eur": 2284409,
       "productCount": 1,
-      "topProduct": "JAKAVI"
+      "topProduct": "Yervoy"
     },
     {
       "inn": "COAGULATION FACTOR VIII",
       "atc": "B02BD02",
       "atcGroup": "B",
-      "eur": 2278701,
-      "productCount": 22,
+      "eur": 2239305,
+      "productCount": 21,
       "topProduct": "Elocta"
-    },
-    {
-      "inn": "ABEMACICLIB",
-      "atc": "L01XE50",
-      "atcGroup": "L",
-      "eur": 2235102,
-      "productCount": 3,
-      "topProduct": "Verzenios"
     }
   ],
   "growth": {

@@ -1,184 +1,184 @@
 {
-  "generatedAt": "2026-11-05T23:46:14.155Z",
+  "generatedAt": "2026-12-05T02:37:10.431Z",
   "source": {
     "publisher": "Национална здравноосигурителна каса (НЗОК)",
     "url": "https://www.nhif.bg/bg/hospitals/bmp/2026",
     "description": "Заплатени здравноосигурителни плащания за болнична медицинска помощ по лечебни заведения (месечен отчет). Кумулативно от началото на годината."
   },
-  "asOf": "2026-09-30",
+  "asOf": "2026-10-31",
   "year": 2026,
-  "month": 9,
+  "month": 10,
   "currencyOfRecord": "EUR",
-  "totalCumulativeEur": 1712523978,
-  "monthTotalEur": 194624207,
-  "facilityCount": 382,
+  "totalCumulativeEur": 1911438692,
+  "monthTotalEur": 198861399,
+  "facilityCount": 383,
   "byRzok": [
     {
       "code": "22",
       "name": "София град",
-      "cumulativeEur": 551598127,
+      "cumulativeEur": 615390244,
       "facilityCount": 83
     },
     {
       "code": "16",
       "name": "Пловдив",
-      "cumulativeEur": 277374867,
+      "cumulativeEur": 309654467,
       "facilityCount": 49
     },
     {
       "code": "02",
       "name": "Бургас",
-      "cumulativeEur": 144288926,
-      "facilityCount": 26
+      "cumulativeEur": 162247471,
+      "facilityCount": 27
     },
     {
       "code": "15",
       "name": "Плевен",
-      "cumulativeEur": 109458281,
+      "cumulativeEur": 122932691,
       "facilityCount": 16
     },
     {
       "code": "03",
       "name": "Варна",
-      "cumulativeEur": 92544032,
+      "cumulativeEur": 103345587,
       "facilityCount": 25
     },
     {
       "code": "18",
       "name": "Русе",
-      "cumulativeEur": 68443970,
+      "cumulativeEur": 76963041,
       "facilityCount": 7
     },
     {
       "code": "13",
       "name": "Пазарджик",
-      "cumulativeEur": 66706000,
+      "cumulativeEur": 73317410,
       "facilityCount": 13
     },
     {
       "code": "24",
       "name": "Стара Загора",
-      "cumulativeEur": 53436166,
+      "cumulativeEur": 59727393,
       "facilityCount": 15
     },
     {
       "code": "01",
       "name": "Благоевград",
-      "cumulativeEur": 43811073,
+      "cumulativeEur": 48765057,
       "facilityCount": 13
     },
     {
       "code": "26",
       "name": "Хасково",
-      "cumulativeEur": 27927076,
+      "cumulativeEur": 31034877,
       "facilityCount": 12
     },
     {
       "code": "04",
       "name": "Велико Търново",
-      "cumulativeEur": 27531791,
+      "cumulativeEur": 30604561,
       "facilityCount": 13
     },
     {
       "code": "20",
       "name": "Сливен",
-      "cumulativeEur": 26197077,
+      "cumulativeEur": 29210793,
       "facilityCount": 7
     },
     {
       "code": "06",
       "name": "Враца",
-      "cumulativeEur": 23396789,
+      "cumulativeEur": 26006627,
       "facilityCount": 13
     },
     {
       "code": "27",
       "name": "Шумен",
-      "cumulativeEur": 23001443,
+      "cumulativeEur": 25557889,
       "facilityCount": 6
     },
     {
       "code": "12",
       "name": "Монтана",
-      "cumulativeEur": 22452893,
+      "cumulativeEur": 24961895,
       "facilityCount": 6
     },
     {
       "code": "23",
       "name": "София област",
-      "cumulativeEur": 19226478,
+      "cumulativeEur": 21261068,
       "facilityCount": 13
     },
     {
       "code": "21",
       "name": "Смолян",
-      "cumulativeEur": 14362468,
+      "cumulativeEur": 16039244,
       "facilityCount": 7
     },
     {
       "code": "10",
       "name": "Кюстендил",
-      "cumulativeEur": 13939107,
+      "cumulativeEur": 15659599,
       "facilityCount": 7
     },
     {
       "code": "25",
       "name": "Търговище",
-      "cumulativeEur": 13343376,
+      "cumulativeEur": 14893354,
       "facilityCount": 4
     },
     {
       "code": "09",
       "name": "Кърджали",
-      "cumulativeEur": 13288273,
+      "cumulativeEur": 14749321,
       "facilityCount": 5
     },
     {
       "code": "07",
       "name": "Габрово",
-      "cumulativeEur": 12760422,
+      "cumulativeEur": 14116667,
       "facilityCount": 5
     },
     {
       "code": "08",
       "name": "Добрич",
-      "cumulativeEur": 12596695,
+      "cumulativeEur": 14057625,
       "facilityCount": 8
     },
     {
       "code": "19",
       "name": "Силистра",
-      "cumulativeEur": 11806745,
+      "cumulativeEur": 12955729,
       "facilityCount": 3
     },
     {
       "code": "28",
       "name": "Ямбол",
-      "cumulativeEur": 10780195,
+      "cumulativeEur": 12039285,
       "facilityCount": 5
     },
     {
       "code": "11",
       "name": "Ловеч",
-      "cumulativeEur": 9220674,
+      "cumulativeEur": 10210140,
       "facilityCount": 7
-    },
-    {
-      "code": "17",
-      "name": "Разград",
-      "cumulativeEur": 8655677,
-      "facilityCount": 6
     },
     {
       "code": "14",
       "name": "Перник",
-      "cumulativeEur": 8581565,
+      "cumulativeEur": 9663708,
       "facilityCount": 5
+    },
+    {
+      "code": "17",
+      "name": "Разград",
+      "cumulativeEur": 9650746,
+      "facilityCount": 6
     },
     {
       "code": "05",
       "name": "Видин",
-      "cumulativeEur": 5793787,
+      "cumulativeEur": 6422207,
       "facilityCount": 3
     }
   ],
@@ -188,8 +188,8 @@
       "name": "УМБАЛ Свети Георги ЕАД Пловдив",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 73945274,
-      "monthEur": 8254529,
+      "cumulativeEur": 82732789,
+      "monthEur": 8787515,
       "eik": "115576405"
     },
     {
@@ -197,8 +197,8 @@
       "name": "УМБАЛ Софиямед ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 64968959,
-      "monthEur": 6596818,
+      "cumulativeEur": 72142421,
+      "monthEur": 7173462,
       "eik": "160138163"
     },
     {
@@ -206,8 +206,8 @@
       "name": "УМБАЛСМ Н. И. Пирогов ЕАД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 58045742,
-      "monthEur": 6434683,
+      "cumulativeEur": 65002240,
+      "monthEur": 6956498,
       "eik": "130345786"
     },
     {
@@ -215,8 +215,8 @@
       "name": "УМБАЛ Пълмед ООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 51774670,
-      "monthEur": 5749359,
+      "cumulativeEur": 57426174,
+      "monthEur": 5651503,
       "eik": "112596309"
     },
     {
@@ -224,8 +224,8 @@
       "name": "УМБАЛ Света Марина ЕАД",
       "rzokCode": "03",
       "rzokName": "Варна",
-      "cumulativeEur": 49267252,
-      "monthEur": 5412371,
+      "cumulativeEur": 54927073,
+      "monthEur": 5659822,
       "eik": "103562052"
     },
     {
@@ -233,8 +233,8 @@
       "name": "АДЖИБАДЕМ СИТИ КЛИНИК УМБАЛ ТОКУДА EАД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 48487215,
-      "monthEur": 5479367,
+      "cumulativeEur": 53632600,
+      "monthEur": 5145385,
       "eik": "175077093"
     },
     {
@@ -242,8 +242,8 @@
       "name": "МБАЛ Сърце и Мозък ЕАД",
       "rzokCode": "15",
       "rzokName": "Плевен",
-      "cumulativeEur": 45646271,
-      "monthEur": 5035077,
+      "cumulativeEur": 51544568,
+      "monthEur": 5898297,
       "eik": "203831564"
     },
     {
@@ -251,8 +251,8 @@
       "name": "МБАЛ Сърце и мозък Бургас",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 38230753,
-      "monthEur": 4243950,
+      "cumulativeEur": 43048785,
+      "monthEur": 4818032,
       "eik": "203831564"
     },
     {
@@ -260,8 +260,8 @@
       "name": "Военномедицинска академия",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 36190698,
-      "monthEur": 4020636,
+      "cumulativeEur": 40745949,
+      "monthEur": 4555251,
       "eik": "129000273"
     },
     {
@@ -269,62 +269,62 @@
       "name": "УМБАЛ Св. Иван Рилски ЕАД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 33745015,
-      "monthEur": 3872809,
+      "cumulativeEur": 37842607,
+      "monthEur": 4097591,
       "eik": "000715054"
-    },
-    {
-      "regNo": "2201211093",
-      "name": "Аджибадем Сити клиник УМБАЛ ЕООД",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 33178686,
-      "monthEur": 4253621,
-      "eik": "202139132"
     },
     {
       "regNo": "0204211027",
       "name": "МБАЛ Дева Мария ЕООД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 33124641,
-      "monthEur": 4020439,
+      "cumulativeEur": 37550395,
+      "monthEur": 4425754,
       "eik": "200800019"
+    },
+    {
+      "regNo": "2201211093",
+      "name": "Аджибадем Сити клиник УМБАЛ ЕООД",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 36821829,
+      "monthEur": 3643143,
+      "eik": "202139132"
     },
     {
       "regNo": "2201211055",
       "name": "УМБАЛ Александровска - ЕАД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 30022225,
-      "monthEur": 3307955,
+      "cumulativeEur": 33513334,
+      "monthEur": 3491109,
       "eik": "831605795"
-    },
-    {
-      "regNo": "2201211001",
-      "name": "МБАЛ Св. Анна - София АД",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 29454426,
-      "monthEur": 3359293,
-      "eik": "130367715"
     },
     {
       "regNo": "1827211019",
       "name": "УМБАЛ МЕДИКА РУСЕ ООД",
       "rzokCode": "18",
       "rzokName": "Русе",
-      "cumulativeEur": 29358126,
-      "monthEur": 3524567,
+      "cumulativeEur": 33222686,
+      "monthEur": 3864559,
       "eik": "117044162"
+    },
+    {
+      "regNo": "2201211001",
+      "name": "МБАЛ Св. Анна - София АД",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 32966632,
+      "monthEur": 3512206,
+      "eik": "130367715"
     },
     {
       "regNo": "1524211001",
       "name": "„УМБАЛ Д-р Г. Странски” ЕАД",
       "rzokCode": "15",
       "rzokName": "Плевен",
-      "cumulativeEur": 28887475,
-      "monthEur": 3265120,
+      "cumulativeEur": 32309493,
+      "monthEur": 3422018,
       "eik": "114532352"
     },
     {
@@ -332,8 +332,8 @@
       "name": "УМБАЛ Каспела ЕООД Пловдив",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 27385971,
-      "monthEur": 3042183,
+      "cumulativeEur": 30815342,
+      "monthEur": 3429371,
       "eik": "115757028"
     },
     {
@@ -341,8 +341,8 @@
       "name": "МБАЛ-Уни Хоспитал ООД гр.Панагюрище",
       "rzokCode": "13",
       "rzokName": "Пазарджик",
-      "cumulativeEur": 24252491,
-      "monthEur": 2714393,
+      "cumulativeEur": 26988709,
+      "monthEur": 2736217,
       "eik": "112520604"
     },
     {
@@ -350,8 +350,8 @@
       "name": "МБАЛ-БУРГАСМЕД EООД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 23045485,
-      "monthEur": 2498019,
+      "cumulativeEur": 25936825,
+      "monthEur": 2891339,
       "eik": "201889501"
     },
     {
@@ -359,8 +359,8 @@
       "name": "УМБАЛ КАНЕВ - РУСЕ АД",
       "rzokCode": "18",
       "rzokName": "Русе",
-      "cumulativeEur": 20869778,
-      "monthEur": 2352698,
+      "cumulativeEur": 23268761,
+      "monthEur": 2398983,
       "eik": "117505556"
     },
     {
@@ -368,8 +368,8 @@
       "name": "УМБАЛ - Проф., Д-р Ст. Киркович АД гр. Стара Загора",
       "rzokCode": "24",
       "rzokName": "Стара Загора",
-      "cumulativeEur": 19611629,
-      "monthEur": 2223800,
+      "cumulativeEur": 21997541,
+      "monthEur": 2385913,
       "eik": "123535874"
     },
     {
@@ -377,8 +377,8 @@
       "name": "МБАЛ Света София ЕООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 19404324,
-      "monthEur": 2190168,
+      "cumulativeEur": 21793495,
+      "monthEur": 2389170,
       "eik": "130466880"
     },
     {
@@ -386,8 +386,8 @@
       "name": "УМБАЛ Царица Йоанна - ЕАД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 19316730,
-      "monthEur": 2172248,
+      "cumulativeEur": 21501471,
+      "monthEur": 2184741,
       "eik": "831605806"
     },
     {
@@ -395,8 +395,8 @@
       "name": "УМБАЛ - Бургас АД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 17806885,
-      "monthEur": 1991940,
+      "cumulativeEur": 19939858,
+      "monthEur": 2132973,
       "eik": "102274111"
     },
     {
@@ -404,8 +404,8 @@
       "name": "МБАЛ-Пазарджик АД гр.Пазарджик",
       "rzokCode": "13",
       "rzokName": "Пазарджик",
-      "cumulativeEur": 15822237,
-      "monthEur": 1769287,
+      "cumulativeEur": 17714534,
+      "monthEur": 1892297,
       "eik": "130072241"
     },
     {
@@ -413,8 +413,8 @@
       "name": "МБАЛ Хасково АД",
       "rzokCode": "26",
       "rzokName": "Хасково",
-      "cumulativeEur": 15714665,
-      "monthEur": 1777160,
+      "cumulativeEur": 17422381,
+      "monthEur": 1707716,
       "eik": "126529015"
     },
     {
@@ -422,26 +422,17 @@
       "name": "УМБАЛ Пловдив АД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 15365037,
-      "monthEur": 1785601,
+      "cumulativeEur": 17141497,
+      "monthEur": 1776460,
       "eik": "115532049"
-    },
-    {
-      "regNo": "2201211083",
-      "name": "МБАЛ - НКБ - ЕАД",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 14879873,
-      "monthEur": 1987833,
-      "eik": "121663601"
     },
     {
       "regNo": "1524211019",
       "name": "„УМБАЛ Св. Марина – Плевен” ООД",
       "rzokCode": "15",
       "rzokName": "Плевен",
-      "cumulativeEur": 14699355,
-      "monthEur": 1752859,
+      "cumulativeEur": 16551880,
+      "monthEur": 1852524,
       "eik": "114521594"
     },
     {
@@ -449,17 +440,26 @@
       "name": "МБАЛ Д-р Иван Селимински АД - Сливен",
       "rzokCode": "20",
       "rzokName": "Сливен",
-      "cumulativeEur": 14582075,
-      "monthEur": 1566792,
+      "cumulativeEur": 16258511,
+      "monthEur": 1676436,
       "eik": "119502733"
+    },
+    {
+      "regNo": "2201211083",
+      "name": "МБАЛ - НКБ - ЕАД",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 16198096,
+      "monthEur": 1318223,
+      "eik": "121663601"
     },
     {
       "regNo": "2201214020",
       "name": "УСБАЛ по онкология ЕАД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 13536410,
-      "monthEur": 1535847,
+      "cumulativeEur": 14942855,
+      "monthEur": 1406444,
       "eik": "000662776"
     },
     {
@@ -467,8 +467,8 @@
       "name": "УБ Болница Лозенец",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 13275011,
-      "monthEur": 1460247,
+      "cumulativeEur": 14872400,
+      "monthEur": 1597389,
       "eik": "205967328"
     },
     {
@@ -476,8 +476,8 @@
       "name": "УМБАЛ „Света Екатерина“ ЕАД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 12657566,
-      "monthEur": 1429819,
+      "cumulativeEur": 14204770,
+      "monthEur": 1547203,
       "eik": "831605845"
     },
     {
@@ -485,8 +485,8 @@
       "name": "МБАЛ ТРАКИЯ ЕООД гр. Стара Загора",
       "rzokCode": "24",
       "rzokName": "Стара Загора",
-      "cumulativeEur": 12183672,
-      "monthEur": 1413445,
+      "cumulativeEur": 13676872,
+      "monthEur": 1493199,
       "eik": "160135466"
     },
     {
@@ -494,8 +494,8 @@
       "name": "МБАЛ Света Каридад ЕАД Пловдив",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 12108764,
-      "monthEur": 1243346,
+      "cumulativeEur": 13501720,
+      "monthEur": 1392956,
       "eik": "201204876"
     },
     {
@@ -503,8 +503,8 @@
       "name": "МБАЛ - ПУЛС АД",
       "rzokCode": "01",
       "rzokName": "Благоевград",
-      "cumulativeEur": 11491860,
-      "monthEur": 1291955,
+      "cumulativeEur": 12887343,
+      "monthEur": 1395483,
       "eik": "200110954"
     },
     {
@@ -512,35 +512,44 @@
       "name": "МБАЛ Д-р Атанас Дафовски АД Кърджали",
       "rzokCode": "09",
       "rzokName": "Кърджали",
-      "cumulativeEur": 11472789,
-      "monthEur": 1291509,
+      "cumulativeEur": 12763479,
+      "monthEur": 1290690,
       "eik": "108501669"
-    },
-    {
-      "regNo": "2730211001",
-      "name": "МБАЛ Шумен АД",
-      "rzokCode": "27",
-      "rzokName": "Шумен",
-      "cumulativeEur": 11330600,
-      "monthEur": 1302884,
-      "eik": "127521092"
     },
     {
       "regNo": "0404211001",
       "name": "МОБАЛ Д-р Стефан Черкезов АД - Велико Търново",
       "rzokCode": "04",
       "rzokName": "Велико Търново",
-      "cumulativeEur": 11316631,
-      "monthEur": 1268344,
+      "cumulativeEur": 12623060,
+      "monthEur": 1306428,
       "eik": "104510514"
+    },
+    {
+      "regNo": "2730211001",
+      "name": "МБАЛ Шумен АД",
+      "rzokCode": "27",
+      "rzokName": "Шумен",
+      "cumulativeEur": 12586268,
+      "monthEur": 1255669,
+      "eik": "127521092"
+    },
+    {
+      "regNo": "2201911041",
+      "name": "Медицински институт - МВР",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 12100437,
+      "monthEur": 1380912,
+      "eik": "129007218"
     },
     {
       "regNo": "0306211002",
       "name": "МБАЛ Света Анна - Варна АД",
       "rzokCode": "03",
       "rzokName": "Варна",
-      "cumulativeEur": 10899248,
-      "monthEur": 1262599,
+      "cumulativeEur": 12053877,
+      "monthEur": 1154629,
       "eik": "000090019"
     },
     {
@@ -548,26 +557,17 @@
       "name": "КОЦ Пловдив ЕООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 10752589,
-      "monthEur": 1234239,
+      "cumulativeEur": 11976197,
+      "monthEur": 1223608,
       "eik": "000463379"
-    },
-    {
-      "regNo": "2201911041",
-      "name": "Медицински институт - МВР",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 10719524,
-      "monthEur": 1219220,
-      "eik": "129007218"
     },
     {
       "regNo": "0828211001",
       "name": "МБАЛ ДОБРИЧ АД",
       "rzokCode": "08",
       "rzokName": "Добрич",
-      "cumulativeEur": 10171588,
-      "monthEur": 1131995,
+      "cumulativeEur": 11367896,
+      "monthEur": 1196308,
       "eik": "124141302"
     },
     {
@@ -575,26 +575,17 @@
       "name": "КОЦ - Бургас ЕООД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 10090388,
-      "monthEur": 1161537,
+      "cumulativeEur": 11208516,
+      "monthEur": 1118128,
       "eik": "000053191"
-    },
-    {
-      "regNo": "1319211015",
-      "name": "УМБАЛ Пълмед ООД - клон МС Здраве гр.Пазарджик",
-      "rzokCode": "13",
-      "rzokName": "Пазарджик",
-      "cumulativeEur": 9965035,
-      "monthEur": 1122374,
-      "eik": null
     },
     {
       "regNo": "2201212075",
       "name": "СБАЛХЗ-ЕАД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 9840925,
-      "monthEur": 1090077,
+      "cumulativeEur": 10948347,
+      "monthEur": 1107423,
       "eik": "200105779"
     },
     {
@@ -602,8 +593,8 @@
       "name": "МБАЛ Д-р Стамен Илиев АД",
       "rzokCode": "12",
       "rzokName": "Монтана",
-      "cumulativeEur": 9657858,
-      "monthEur": 1083111,
+      "cumulativeEur": 10734337,
+      "monthEur": 1076479,
       "eik": "111047073"
     },
     {
@@ -611,17 +602,26 @@
       "name": "МБАЛ МК Свети Иван Рилски ЕООД Пловдив",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 9358819,
-      "monthEur": 1098101,
+      "cumulativeEur": 10479958,
+      "monthEur": 1121139,
       "eik": "201397400"
+    },
+    {
+      "regNo": "1319211015",
+      "name": "УМБАЛ Пълмед ООД - клон МС Здраве гр.Пазарджик",
+      "rzokCode": "13",
+      "rzokName": "Пазарджик",
+      "cumulativeEur": 9965035,
+      "monthEur": 0,
+      "eik": null
     },
     {
       "regNo": "0610211001",
       "name": "МБАЛ Христо Ботев АД Враца",
       "rzokCode": "06",
       "rzokName": "Враца",
-      "cumulativeEur": 8942117,
-      "monthEur": 1016574,
+      "cumulativeEur": 9953500,
+      "monthEur": 1011382,
       "eik": "106518890"
     },
     {
@@ -629,8 +629,8 @@
       "name": "УМБАЛ Еврохоспитал Пловдив ООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 8826836,
-      "monthEur": 978823,
+      "cumulativeEur": 9904804,
+      "monthEur": 1077967,
       "eik": "201537560"
     },
     {
@@ -638,8 +638,8 @@
       "name": "СБАЛАГ Майчин дом - ЕАД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 8796686,
-      "monthEur": 984413,
+      "cumulativeEur": 9740423,
+      "monthEur": 943737,
       "eik": "000662769"
     },
     {
@@ -647,107 +647,107 @@
       "name": "МБАЛ - Търговище АД",
       "rzokCode": "25",
       "rzokName": "Търговище",
-      "cumulativeEur": 8405970,
-      "monthEur": 958408,
+      "cumulativeEur": 9402013,
+      "monthEur": 996043,
       "eik": "125501290"
-    },
-    {
-      "regNo": "1931211001",
-      "name": "МБАЛ - Силистра АД",
-      "rzokCode": "19",
-      "rzokName": "Силистра",
-      "cumulativeEur": 8404007,
-      "monthEur": 747234,
-      "eik": "118501906"
     },
     {
       "regNo": "0103211001",
       "name": "МБАЛ Благоевград АД",
       "rzokCode": "01",
       "rzokName": "Благоевград",
-      "cumulativeEur": 8401918,
-      "monthEur": 934310,
+      "cumulativeEur": 9389426,
+      "monthEur": 987508,
       "eik": "101505152"
     },
     {
-      "regNo": "0705211001",
-      "name": "МБАЛ Д-р Тота Венкова АД",
-      "rzokCode": "07",
-      "rzokName": "Габрово",
-      "cumulativeEur": 8037821,
-      "monthEur": 899940,
-      "eik": "107507217"
+      "regNo": "1931211001",
+      "name": "МБАЛ - Силистра АД",
+      "rzokCode": "19",
+      "rzokName": "Силистра",
+      "cumulativeEur": 9157639,
+      "monthEur": 753632,
+      "eik": "118501906"
     },
     {
       "regNo": "1827212015",
       "name": "СБАЛК МЕДИКА-КОР ЕАД",
       "rzokCode": "18",
       "rzokName": "Русе",
-      "cumulativeEur": 7999718,
-      "monthEur": 1018308,
+      "cumulativeEur": 9119857,
+      "monthEur": 1120139,
       "eik": "117684874"
+    },
+    {
+      "regNo": "0705211001",
+      "name": "МБАЛ Д-р Тота Венкова АД",
+      "rzokCode": "07",
+      "rzokName": "Габрово",
+      "cumulativeEur": 8903809,
+      "monthEur": 865987,
+      "eik": "107507217"
     },
     {
       "regNo": "2201211035",
       "name": "Пета МБАЛ - София - ЕАД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 7802087,
-      "monthEur": 1143296,
+      "cumulativeEur": 8789733,
+      "monthEur": 987646,
       "eik": "000689061"
-    },
-    {
-      "regNo": "0140211003",
-      "name": "МБАЛ Югозападна болница ООД",
-      "rzokCode": "01",
-      "rzokName": "Благоевград",
-      "cumulativeEur": 7578562,
-      "monthEur": 1016819,
-      "eik": "101522447"
     },
     {
       "regNo": "2131211001",
       "name": "МБАЛ - Д-р Братан Шукеров АД гр.Смолян",
       "rzokCode": "21",
       "rzokName": "Смолян",
-      "cumulativeEur": 7528074,
-      "monthEur": 853777,
+      "cumulativeEur": 8438870,
+      "monthEur": 910796,
       "eik": "120503871"
+    },
+    {
+      "regNo": "0140211003",
+      "name": "МБАЛ Югозападна болница ООД",
+      "rzokCode": "01",
+      "rzokName": "Благоевград",
+      "cumulativeEur": 8383571,
+      "monthEur": 805009,
+      "eik": "101522447"
     },
     {
       "regNo": "2201211094",
       "name": "МБАЛ за женско здраве - Надежда ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 7362209,
-      "monthEur": 827043,
+      "cumulativeEur": 8130644,
+      "monthEur": 768435,
       "eik": "202195960"
-    },
-    {
-      "regNo": "2730334007",
-      "name": "КОЦ-Шумен ЕООД",
-      "rzokCode": "27",
-      "rzokName": "Шумен",
-      "cumulativeEur": 7178073,
-      "monthEur": 810285,
-      "eik": "127521758"
     },
     {
       "regNo": "1622211042",
       "name": "МБАЛ Централ онко хоспитал ООД Пловдив",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 7153044,
-      "monthEur": 797390,
+      "cumulativeEur": 8028361,
+      "monthEur": 875317,
       "eik": "201739317"
+    },
+    {
+      "regNo": "2730334007",
+      "name": "КОЦ-Шумен ЕООД",
+      "rzokCode": "27",
+      "rzokName": "Шумен",
+      "cumulativeEur": 7945766,
+      "monthEur": 767693,
+      "eik": "127521758"
     },
     {
       "regNo": "0111211004",
       "name": "МБАЛ Иван Скендеров ЕООД",
       "rzokCode": "01",
       "rzokName": "Благоевград",
-      "cumulativeEur": 6890280,
-      "monthEur": 767390,
+      "cumulativeEur": 7620184,
+      "monthEur": 729903,
       "eik": "000022025"
     },
     {
@@ -755,8 +755,8 @@
       "name": "МБАЛ Свети Пантелеймон Пловдив ЕООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 6589204,
-      "monthEur": 783371,
+      "cumulativeEur": 7380397,
+      "monthEur": 791193,
       "eik": "115517517"
     },
     {
@@ -764,8 +764,8 @@
       "name": "\"МБАЛ ВЕЛИМЕД\" ЕООД гр.Велинград",
       "rzokCode": "13",
       "rzokName": "Пазарджик",
-      "cumulativeEur": 6375953,
-      "monthEur": 847933,
+      "cumulativeEur": 7214708,
+      "monthEur": 838755,
       "eik": "200143491"
     },
     {
@@ -773,8 +773,8 @@
       "name": "МБАЛ Хаджи Димитър ООД - Сливен",
       "rzokCode": "20",
       "rzokName": "Сливен",
-      "cumulativeEur": 6330786,
-      "monthEur": 724325,
+      "cumulativeEur": 7051598,
+      "monthEur": 720812,
       "eik": "119624388"
     },
     {
@@ -782,8 +782,8 @@
       "name": "МБАЛ Р.Ангелова -АД-гр.Перник",
       "rzokCode": "14",
       "rzokName": "Перник",
-      "cumulativeEur": 6010447,
-      "monthEur": 948261,
+      "cumulativeEur": 6788136,
+      "monthEur": 777688,
       "eik": "113513858"
     },
     {
@@ -791,8 +791,8 @@
       "name": "МБАЛ - Варна към ВМА",
       "rzokCode": "03",
       "rzokName": "Варна",
-      "cumulativeEur": 5966813,
-      "monthEur": 705437,
+      "cumulativeEur": 6742795,
+      "monthEur": 775982,
       "eik": "129000273"
     },
     {
@@ -800,8 +800,8 @@
       "name": "СБАЛОЗ д-р Марко Антонов Марков-Варна ЕООД",
       "rzokCode": "03",
       "rzokName": "Варна",
-      "cumulativeEur": 5775122,
-      "monthEur": 639467,
+      "cumulativeEur": 6431021,
+      "monthEur": 655898,
       "eik": "000090154"
     },
     {
@@ -809,8 +809,8 @@
       "name": "СБАЛДБ - проф. Иван Митев ЕАД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 5703848,
-      "monthEur": 643530,
+      "cumulativeEur": 6410581,
+      "monthEur": 706733,
       "eik": "000662790"
     },
     {
@@ -818,35 +818,35 @@
       "name": "МБАЛ Сити клиник - Св.Георги ЕООД гр.Монтана",
       "rzokCode": "12",
       "rzokName": "Монтана",
-      "cumulativeEur": 5702630,
-      "monthEur": 710273,
+      "cumulativeEur": 6362485,
+      "monthEur": 659855,
       "eik": "111587016"
-    },
-    {
-      "regNo": "1029211001",
-      "name": "МБАЛ Д-р Никола Василиев АД",
-      "rzokCode": "10",
-      "rzokName": "Кюстендил",
-      "cumulativeEur": 5693100,
-      "monthEur": 641520,
-      "eik": "109080582"
     },
     {
       "regNo": "2201211032",
       "name": "Първа МБАЛ София-ЕАД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 5653063,
-      "monthEur": 633918,
+      "cumulativeEur": 6350532,
+      "monthEur": 697469,
       "eik": "000689015"
+    },
+    {
+      "regNo": "1029211001",
+      "name": "МБАЛ Д-р Никола Василиев АД",
+      "rzokCode": "10",
+      "rzokName": "Кюстендил",
+      "cumulativeEur": 6347968,
+      "monthEur": 654868,
+      "eik": "109080582"
     },
     {
       "regNo": "2826211001",
       "name": "МБАЛ Св.Пантелеймон АД гр.Ямбол",
       "rzokCode": "28",
       "rzokName": "Ямбол",
-      "cumulativeEur": 5504612,
-      "monthEur": 595987,
+      "cumulativeEur": 6129645,
+      "monthEur": 625033,
       "eik": "128501598"
     },
     {
@@ -854,8 +854,8 @@
       "name": "МБАЛ Св. Иван Рилски - Разград АД",
       "rzokCode": "17",
       "rzokName": "Разград",
-      "cumulativeEur": 5353667,
-      "monthEur": 638131,
+      "cumulativeEur": 5979285,
+      "monthEur": 625618,
       "eik": "116503980"
     },
     {
@@ -863,8 +863,8 @@
       "name": "МБАЛ АСЕНОВГРАД ЕООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 5191206,
-      "monthEur": 631310,
+      "cumulativeEur": 5786804,
+      "monthEur": 595598,
       "eik": "115532654"
     },
     {
@@ -872,8 +872,8 @@
       "name": "МБАЛ - МК Св. Ив. Рилски ЕООД клон Стара Загора",
       "rzokCode": "24",
       "rzokName": "Стара Загора",
-      "cumulativeEur": 5073900,
-      "monthEur": 569457,
+      "cumulativeEur": 5703115,
+      "monthEur": 629215,
       "eik": null
     },
     {
@@ -881,8 +881,8 @@
       "name": "МБАЛ Св.Петка АД Видин",
       "rzokCode": "05",
       "rzokName": "Видин",
-      "cumulativeEur": 5065547,
-      "monthEur": 592237,
+      "cumulativeEur": 5618212,
+      "monthEur": 552665,
       "eik": "105515902"
     },
     {
@@ -890,8 +890,8 @@
       "name": "„МБАЛ Авис Медика” ООД",
       "rzokCode": "15",
       "rzokName": "Плевен",
-      "cumulativeEur": 4902766,
-      "monthEur": 546397,
+      "cumulativeEur": 5500717,
+      "monthEur": 597951,
       "eik": "114671238"
     },
     {
@@ -899,8 +899,8 @@
       "name": "МБАЛ Вита ЕООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 4889783,
-      "monthEur": 534289,
+      "cumulativeEur": 5466028,
+      "monthEur": 576245,
       "eik": "131259767"
     },
     {
@@ -908,35 +908,35 @@
       "name": "МБАЛ Доверие АД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 4868098,
-      "monthEur": 454482,
+      "cumulativeEur": 5423895,
+      "monthEur": 555797,
       "eik": "131372487"
-    },
-    {
-      "regNo": "1827334009",
-      "name": "КОЦ - РУСЕ ЕООД",
-      "rzokCode": "18",
-      "rzokName": "Русе",
-      "cumulativeEur": 4600702,
-      "monthEur": 507663,
-      "eik": null
     },
     {
       "regNo": "1622211031",
       "name": "МБАЛ Мед Лайн Клиник АД Пловдив",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 4562556,
-      "monthEur": 509026,
+      "cumulativeEur": 5122485,
+      "monthEur": 559929,
       "eik": "201964523"
+    },
+    {
+      "regNo": "1827334009",
+      "name": "КОЦ - РУСЕ ЕООД",
+      "rzokCode": "18",
+      "rzokName": "Русе",
+      "cumulativeEur": 5109746,
+      "monthEur": 509045,
+      "eik": null
     },
     {
       "regNo": "2628211004",
       "name": "МБАЛ Свиленград ЕООД",
       "rzokCode": "26",
       "rzokName": "Хасково",
-      "cumulativeEur": 4534556,
-      "monthEur": 503372,
+      "cumulativeEur": 5061001,
+      "monthEur": 526445,
       "eik": null
     },
     {
@@ -944,8 +944,8 @@
       "name": "МБАЛ Лайф Хоспитал ЕООД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 4439056,
-      "monthEur": 490618,
+      "cumulativeEur": 4978736,
+      "monthEur": 539680,
       "eik": null
     },
     {
@@ -953,8 +953,8 @@
       "name": "СБАЛ ПО КАРДИОЛОГИЯ ВАРНА ЕАД",
       "rzokCode": "03",
       "rzokName": "Варна",
-      "cumulativeEur": 4376710,
-      "monthEur": 486463,
+      "cumulativeEur": 4911820,
+      "monthEur": 535110,
       "eik": "175463110"
     },
     {
@@ -962,44 +962,53 @@
       "name": "УСБАЛАГ СЕЛЕНА ООД ПЛОВДИВ",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 4348538,
-      "monthEur": 431481,
+      "cumulativeEur": 4846380,
+      "monthEur": 497842,
       "eik": "160044550"
-    },
-    {
-      "regNo": "2339211009",
-      "name": "МБАЛ - Самоков ЕООД",
-      "rzokCode": "23",
-      "rzokName": "София област",
-      "cumulativeEur": 4338838,
-      "monthEur": 478839,
-      "eik": "000770086"
     },
     {
       "regNo": "1626211048",
       "name": "МБАЛ Паркхоспитал ЕООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 4305423,
-      "monthEur": 449681,
+      "cumulativeEur": 4827666,
+      "monthEur": 522242,
       "eik": null
+    },
+    {
+      "regNo": "2339211009",
+      "name": "МБАЛ - Самоков ЕООД",
+      "rzokCode": "23",
+      "rzokName": "София област",
+      "cumulativeEur": 4795700,
+      "monthEur": 456863,
+      "eik": "000770086"
     },
     {
       "regNo": "0137211002",
       "name": "МБАЛ Разлог ЕООД",
       "rzokCode": "01",
       "rzokName": "Благоевград",
-      "cumulativeEur": 4186940,
-      "monthEur": 481349,
+      "cumulativeEur": 4641373,
+      "monthEur": 454434,
       "eik": "000022044"
+    },
+    {
+      "regNo": "2201211082",
+      "name": "МБАЛ СЕРДИКАМЕД ЕООД",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 4631876,
+      "monthEur": 572988,
+      "eik": "201242663"
     },
     {
       "regNo": "1048211009",
       "name": "МБАЛ Св. Иван Рилски-2003 ООД",
       "rzokCode": "10",
       "rzokName": "Кюстендил",
-      "cumulativeEur": 4105998,
-      "monthEur": 462282,
+      "cumulativeEur": 4610784,
+      "monthEur": 504785,
       "eik": "109568877"
     },
     {
@@ -1007,26 +1016,17 @@
       "name": "МБАЛ Д-р Христо Стамболски ЕООД",
       "rzokCode": "24",
       "rzokName": "Стара Загора",
-      "cumulativeEur": 4089592,
-      "monthEur": 456674,
+      "cumulativeEur": 4523666,
+      "monthEur": 434074,
       "eik": "123540775"
-    },
-    {
-      "regNo": "2201211082",
-      "name": "МБАЛ СЕРДИКАМЕД ЕООД",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 4058888,
-      "monthEur": 489567,
-      "eik": "201242663"
     },
     {
       "regNo": "2201212008",
       "name": "Втора САГБАЛ Шейново - АД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 3989071,
-      "monthEur": 450218,
+      "cumulativeEur": 4481801,
+      "monthEur": 492730,
       "eik": "130485795"
     },
     {
@@ -1034,8 +1034,8 @@
       "name": "МБАЛ Св. Иван Рилски ЕООД - Горна Оряховица",
       "rzokCode": "04",
       "rzokName": "Велико Търново",
-      "cumulativeEur": 3930668,
-      "monthEur": 439694,
+      "cumulativeEur": 4333746,
+      "monthEur": 403079,
       "eik": "104512579"
     },
     {
@@ -1043,8 +1043,8 @@
       "name": "КОЦ Враца ЕООД",
       "rzokCode": "06",
       "rzokName": "Враца",
-      "cumulativeEur": 3856048,
-      "monthEur": 426888,
+      "cumulativeEur": 4288914,
+      "monthEur": 432866,
       "eik": "000190101"
     },
     {
@@ -1052,35 +1052,35 @@
       "name": "МБАЛ Св. Николай Чудотворец - ЕООД гр. Лом",
       "rzokCode": "12",
       "rzokName": "Монтана",
-      "cumulativeEur": 3784313,
-      "monthEur": 389041,
+      "cumulativeEur": 4185426,
+      "monthEur": 401113,
       "eik": "130128163"
-    },
-    {
-      "regNo": "1804211002",
-      "name": "МБАЛ - ЮЛИЯ ВРЕВСКА - БЯЛА ЕООД",
-      "rzokCode": "18",
-      "rzokName": "Русе",
-      "cumulativeEur": 3597836,
-      "monthEur": 400142,
-      "eik": "117500566"
     },
     {
       "regNo": "2201212011",
       "name": "УСБАЛЕ Акад. Ив. Пенчев - ЕАД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 3589812,
-      "monthEur": 396403,
+      "cumulativeEur": 4023266,
+      "monthEur": 433454,
       "eik": "000664332"
+    },
+    {
+      "regNo": "1804211002",
+      "name": "МБАЛ - ЮЛИЯ ВРЕВСКА - БЯЛА ЕООД",
+      "rzokCode": "18",
+      "rzokName": "Русе",
+      "cumulativeEur": 4001762,
+      "monthEur": 403926,
+      "eik": "117500566"
     },
     {
       "regNo": "2201212009",
       "name": "МБАЛНП Св. Наум - ЕАД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 3490530,
-      "monthEur": 391652,
+      "cumulativeEur": 3921348,
+      "monthEur": 430818,
       "eik": "831605813"
     },
     {
@@ -1088,8 +1088,8 @@
       "name": "„МБАЛ Св. Панталеймон – Плевен” ООД",
       "rzokCode": "15",
       "rzokName": "Плевен",
-      "cumulativeEur": 3319511,
-      "monthEur": 370169,
+      "cumulativeEur": 3723810,
+      "monthEur": 404300,
       "eik": "114686820"
     },
     {
@@ -1097,8 +1097,8 @@
       "name": "МБАЛ ПЪРВОМАЙ ЕООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 3270129,
-      "monthEur": 366867,
+      "cumulativeEur": 3640364,
+      "monthEur": 370235,
       "eik": "115516059"
     },
     {
@@ -1106,8 +1106,8 @@
       "name": "СБАЛК МАДАРА ЕАД Шумен",
       "rzokCode": "27",
       "rzokName": "Шумен",
-      "cumulativeEur": 3242269,
-      "monthEur": 359727,
+      "cumulativeEur": 3637969,
+      "monthEur": 395700,
       "eik": "201612434"
     },
     {
@@ -1115,8 +1115,8 @@
       "name": "Първа САГБАЛ Св. София - АД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 3238408,
-      "monthEur": 378542,
+      "cumulativeEur": 3628978,
+      "monthEur": 390570,
       "eik": "000689182"
     },
     {
@@ -1124,8 +1124,8 @@
       "name": "Първа частна МБАЛ Враца ЕООД",
       "rzokCode": "06",
       "rzokName": "Враца",
-      "cumulativeEur": 3227395,
-      "monthEur": 353831,
+      "cumulativeEur": 3616609,
+      "monthEur": 389214,
       "eik": null
     },
     {
@@ -1133,8 +1133,8 @@
       "name": "СБАЛК - Ямбол ЕАД гр. Ямбол",
       "rzokCode": "28",
       "rzokName": "Ямбол",
-      "cumulativeEur": 2997176,
-      "monthEur": 371232,
+      "cumulativeEur": 3363975,
+      "monthEur": 366799,
       "eik": "200111173"
     },
     {
@@ -1142,35 +1142,44 @@
       "name": "СБР-Несебър АД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 2980538,
-      "monthEur": 334082,
+      "cumulativeEur": 3348029,
+      "monthEur": 367491,
       "eik": "102835135"
-    },
-    {
-      "regNo": "0103212016",
-      "name": "СБАЛО Свети мина ЕООД",
-      "rzokCode": "01",
-      "rzokName": "Благоевград",
-      "cumulativeEur": 2949887,
-      "monthEur": 338906,
-      "eik": "101533900"
     },
     {
       "regNo": "2317211024",
       "name": "МБАЛ - Скин Системс EООД - с. Доганово",
       "rzokCode": "23",
       "rzokName": "София област",
-      "cumulativeEur": 2919572,
-      "monthEur": 324641,
+      "cumulativeEur": 3276442,
+      "monthEur": 356870,
       "eik": "200603178"
+    },
+    {
+      "regNo": "0103212016",
+      "name": "СБАЛО Свети мина ЕООД",
+      "rzokCode": "01",
+      "rzokName": "Благоевград",
+      "cumulativeEur": 3268996,
+      "monthEur": 319109,
+      "eik": "101533900"
+    },
+    {
+      "regNo": "0404212016",
+      "name": "СБАЛ по кардиология - Велико Търново ЕАД",
+      "rzokCode": "04",
+      "rzokName": "Велико Търново",
+      "cumulativeEur": 3109689,
+      "monthEur": 329063,
+      "eik": "200111255"
     },
     {
       "regNo": "2307211002",
       "name": "МБАЛ - Ботевград ЕООД",
       "rzokCode": "23",
       "rzokName": "София област",
-      "cumulativeEur": 2807343,
-      "monthEur": 311650,
+      "cumulativeEur": 3107224,
+      "monthEur": 299881,
       "eik": "000770022"
     },
     {
@@ -1178,26 +1187,17 @@
       "name": "МБАЛ-Хигия АД гр.Пазарджик",
       "rzokCode": "13",
       "rzokName": "Пазарджик",
-      "cumulativeEur": 2782258,
-      "monthEur": 268660,
+      "cumulativeEur": 3094749,
+      "monthEur": 312491,
       "eik": "112052721"
-    },
-    {
-      "regNo": "0404212016",
-      "name": "СБАЛ по кардиология - Велико Търново ЕАД",
-      "rzokCode": "04",
-      "rzokName": "Велико Търново",
-      "cumulativeEur": 2780626,
-      "monthEur": 324948,
-      "eik": "200111255"
     },
     {
       "regNo": "1321211003",
       "name": "МБАЛ Проф. Димитър Ранев ООД гр.Пещера",
       "rzokCode": "13",
       "rzokName": "Пазарджик",
-      "cumulativeEur": 2742013,
-      "monthEur": 292421,
+      "cumulativeEur": 3004370,
+      "monthEur": 262357,
       "eik": "112519153"
     },
     {
@@ -1205,17 +1205,26 @@
       "name": "КОЦ - Стара Загора ЕООД",
       "rzokCode": "24",
       "rzokName": "Стара Загора",
-      "cumulativeEur": 2720152,
-      "monthEur": 264023,
+      "cumulativeEur": 2960993,
+      "monthEur": 240841,
       "eik": "000812197"
+    },
+    {
+      "regNo": "1622211053",
+      "name": "МБАЛ Св.Св.Козма и Дамян ООД",
+      "rzokCode": "16",
+      "rzokName": "Пловдив",
+      "cumulativeEur": 2923437,
+      "monthEur": 327876,
+      "eik": "160105708"
     },
     {
       "regNo": "1622211003",
       "name": "МБАЛ Свети Мина Пловдив ЕООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 2636222,
-      "monthEur": 311990,
+      "cumulativeEur": 2920021,
+      "monthEur": 283800,
       "eik": "115531627"
     },
     {
@@ -1223,44 +1232,26 @@
       "name": "МБАЛ \"Майчин дом - Варна\" ЕООД",
       "rzokCode": "03",
       "rzokName": "Варна",
-      "cumulativeEur": 2635346,
-      "monthEur": 320490,
+      "cumulativeEur": 2893392,
+      "monthEur": 258046,
       "eik": "103801755"
-    },
-    {
-      "regNo": "1622211053",
-      "name": "МБАЛ Св.Св.Козма и Дамян ООД",
-      "rzokCode": "16",
-      "rzokName": "Пловдив",
-      "cumulativeEur": 2595561,
-      "monthEur": 247485,
-      "eik": "160105708"
     },
     {
       "regNo": "1118211001",
       "name": "МБАЛ -Ловеч - Проф. Д-р Параскев Стоянов АД",
       "rzokCode": "11",
       "rzokName": "Ловеч",
-      "cumulativeEur": 2547544,
-      "monthEur": 86281,
+      "cumulativeEur": 2781915,
+      "monthEur": 234371,
       "eik": "110503990"
-    },
-    {
-      "regNo": "0729211003",
-      "name": "МБАЛ Д-р Стойчо Христов ЕООД",
-      "rzokCode": "07",
-      "rzokName": "Габрово",
-      "cumulativeEur": 2489915,
-      "monthEur": 239684,
-      "eik": null
     },
     {
       "regNo": "2201211097",
       "name": "МБАЛ Здравето 2012 ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 2466905,
-      "monthEur": 310124,
+      "cumulativeEur": 2730673,
+      "monthEur": 263769,
       "eik": "202285258"
     },
     {
@@ -1268,17 +1259,26 @@
       "name": "„СБАЛ по кардиология” ЕАД",
       "rzokCode": "15",
       "rzokName": "Плевен",
-      "cumulativeEur": 2454246,
-      "monthEur": 281222,
+      "cumulativeEur": 2721390,
+      "monthEur": 267144,
       "eik": "175075078"
+    },
+    {
+      "regNo": "0729211003",
+      "name": "МБАЛ Д-р Стойчо Христов ЕООД",
+      "rzokCode": "07",
+      "rzokName": "Габрово",
+      "cumulativeEur": 2715632,
+      "monthEur": 225716,
+      "eik": null
     },
     {
       "regNo": "1622911013",
       "name": "МБАЛ ПЛОВДИВ към ВМА София",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 2391327,
-      "monthEur": 293223,
+      "cumulativeEur": 2682389,
+      "monthEur": 291063,
       "eik": "129000273"
     },
     {
@@ -1286,8 +1286,17 @@
       "name": "СБАГАЛ - проф. д-р Д.Стаматов- Варна ЕООД",
       "rzokCode": "03",
       "rzokName": "Варна",
-      "cumulativeEur": 2371067,
-      "monthEur": 280603,
+      "cumulativeEur": 2667049,
+      "monthEur": 295982,
+      "eik": null
+    },
+    {
+      "regNo": "1622211049",
+      "name": "МБАЛ Уро Медикс EООД",
+      "rzokCode": "16",
+      "rzokName": "Пловдив",
+      "cumulativeEur": 2619387,
+      "monthEur": 289062,
       "eik": null
     },
     {
@@ -1295,62 +1304,44 @@
       "name": "МБАЛ Бяла Слатина ЕООД",
       "rzokCode": "06",
       "rzokName": "Враца",
-      "cumulativeEur": 2336541,
-      "monthEur": 264469,
+      "cumulativeEur": 2605534,
+      "monthEur": 268993,
       "eik": "106513498"
-    },
-    {
-      "regNo": "1622211049",
-      "name": "МБАЛ Уро Медикс EООД",
-      "rzokCode": "16",
-      "rzokName": "Пловдив",
-      "cumulativeEur": 2330325,
-      "monthEur": 265289,
-      "eik": null
-    },
-    {
-      "regNo": "2201212010",
-      "name": "СБАЛО Проф. Бойчо Бойчев - ЕАД",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 2316392,
-      "monthEur": 255503,
-      "eik": "831900201"
     },
     {
       "regNo": "0404334009",
       "name": "КОЦ - Велико Търново ЕООД",
       "rzokCode": "04",
       "rzokName": "Велико Търново",
-      "cumulativeEur": 2314190,
-      "monthEur": 251099,
+      "cumulativeEur": 2553759,
+      "monthEur": 239569,
       "eik": "104524994"
+    },
+    {
+      "regNo": "2201212010",
+      "name": "СБАЛО Проф. Бойчо Бойчев - ЕАД",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 2549988,
+      "monthEur": 233597,
+      "eik": "831900201"
     },
     {
       "regNo": "1134211002",
       "name": "МБАЛ - Троян - ЕООД",
       "rzokCode": "11",
       "rzokName": "Ловеч",
-      "cumulativeEur": 2265946,
-      "monthEur": 261207,
+      "cumulativeEur": 2506053,
+      "monthEur": 240107,
       "eik": null
-    },
-    {
-      "regNo": "1613211006",
-      "name": "МБАЛ Д-Р КИРО ПОПОВ КАРЛОВО ЕООД",
-      "rzokCode": "16",
-      "rzokName": "Пловдив",
-      "cumulativeEur": 2263320,
-      "monthEur": 275326,
-      "eik": "115518099"
     },
     {
       "regNo": "2522211003",
       "name": "МБАЛ - Омуртаг ЕАД",
       "rzokCode": "25",
       "rzokName": "Търговище",
-      "cumulativeEur": 2234398,
-      "monthEur": 253276,
+      "cumulativeEur": 2486530,
+      "monthEur": 252132,
       "eik": "125550070"
     },
     {
@@ -1358,8 +1349,8 @@
       "name": "\"МЦ-Медицински комплекс Берое\" ЕООД",
       "rzokCode": "24",
       "rzokName": "Стара Загора",
-      "cumulativeEur": 2192782,
-      "monthEur": 277232,
+      "cumulativeEur": 2421487,
+      "monthEur": 228706,
       "eik": "202192245"
     },
     {
@@ -1367,8 +1358,8 @@
       "name": "СБАЛИПБ Проф. Ив. Киров ЕАД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 2152191,
-      "monthEur": 245905,
+      "cumulativeEur": 2419617,
+      "monthEur": 267426,
       "eik": "000689150"
     },
     {
@@ -1376,8 +1367,8 @@
       "name": "МБАЛ Св. Иван Рилски ЕООД",
       "rzokCode": "10",
       "rzokName": "Кюстендил",
-      "cumulativeEur": 2126441,
-      "monthEur": 275163,
+      "cumulativeEur": 2393598,
+      "monthEur": 267157,
       "eik": "109501412"
     },
     {
@@ -1385,8 +1376,8 @@
       "name": "МБАЛ Еврохоспитал ООД",
       "rzokCode": "03",
       "rzokName": "Варна",
-      "cumulativeEur": 2103543,
-      "monthEur": 244512,
+      "cumulativeEur": 2344107,
+      "monthEur": 240563,
       "eik": "103929677"
     },
     {
@@ -1394,8 +1385,8 @@
       "name": "СБАЛОБ ЗОРА ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 2067698,
-      "monthEur": 234809,
+      "cumulativeEur": 2322876,
+      "monthEur": 255178,
       "eik": "208515399"
     },
     {
@@ -1403,35 +1394,44 @@
       "name": "СБР Стайков и фамилия ЕООД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 2037679,
-      "monthEur": 271717,
+      "cumulativeEur": 2291904,
+      "monthEur": 254225,
       "eik": "119625586"
     },
     {
-      "regNo": "2201211078",
-      "name": "МБАЛ Люлин ЕАД",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 2036334,
-      "monthEur": 182508,
-      "eik": null
+      "regNo": "1613211006",
+      "name": "МБАЛ Д-Р КИРО ПОПОВ КАРЛОВО ЕООД",
+      "rzokCode": "16",
+      "rzokName": "Пловдив",
+      "cumulativeEur": 2263320,
+      "monthEur": 0,
+      "eik": "115518099"
     },
     {
       "regNo": "1622212033",
       "name": "СГЕБАЛ Еврохоспитал ООД Пловдив",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 2006954,
-      "monthEur": 221263,
+      "cumulativeEur": 2250344,
+      "monthEur": 243390,
       "eik": "160058895"
+    },
+    {
+      "regNo": "2201211078",
+      "name": "МБАЛ Люлин ЕАД",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 2230103,
+      "monthEur": 193769,
+      "eik": null
     },
     {
       "regNo": "1524911008",
       "name": "ВМА – МБАЛ – Плевен",
       "rzokCode": "15",
       "rzokName": "Плевен",
-      "cumulativeEur": 2002160,
-      "monthEur": 245047,
+      "cumulativeEur": 2218494,
+      "monthEur": 216334,
       "eik": "129000273"
     },
     {
@@ -1439,71 +1439,71 @@
       "name": "MБАЛ-Сливен към ВМА-София",
       "rzokCode": "20",
       "rzokName": "Сливен",
-      "cumulativeEur": 1948702,
-      "monthEur": 215504,
+      "cumulativeEur": 2185757,
+      "monthEur": 237055,
       "eik": "129000273"
-    },
-    {
-      "regNo": "1622391046",
-      "name": "ДЦ Фърст Диализис Сървисиз България ЕАД Пловдив",
-      "rzokCode": "16",
-      "rzokName": "Пловдив",
-      "cumulativeEur": 1936889,
-      "monthEur": 209831,
-      "eik": null
-    },
-    {
-      "regNo": "2116211003",
-      "name": "МБАЛ Проф. д-р Константин Чилов ЕООД-гр.Мадан",
-      "rzokCode": "21",
-      "rzokName": "Смолян",
-      "cumulativeEur": 1935269,
-      "monthEur": 215827,
-      "eik": "120505630"
-    },
-    {
-      "regNo": "2201212086",
-      "name": "СБАЛОЗ ЕООД гр. София",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 1910678,
-      "monthEur": 151527,
-      "eik": "000693654"
     },
     {
       "regNo": "2201232029",
       "name": "СБР-Банкя АД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 1903957,
-      "monthEur": 270095,
+      "cumulativeEur": 2179067,
+      "monthEur": 275110,
       "eik": "130287411"
     },
     {
-      "regNo": "1934211002",
-      "name": "МБАЛ - Тутракан ЕООД",
-      "rzokCode": "19",
-      "rzokName": "Силистра",
-      "cumulativeEur": 1890755,
-      "monthEur": 216343,
-      "eik": "118506069"
+      "regNo": "2116211003",
+      "name": "МБАЛ Проф. д-р Константин Чилов ЕООД-гр.Мадан",
+      "rzokCode": "21",
+      "rzokName": "Смолян",
+      "cumulativeEur": 2154852,
+      "monthEur": 219584,
+      "eik": "120505630"
+    },
+    {
+      "regNo": "1622391046",
+      "name": "ДЦ Фърст Диализис Сървисиз България ЕАД Пловдив",
+      "rzokCode": "16",
+      "rzokName": "Пловдив",
+      "cumulativeEur": 2154255,
+      "monthEur": 217366,
+      "eik": null
+    },
+    {
+      "regNo": "2201212086",
+      "name": "СБАЛОЗ ЕООД гр. София",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 2140283,
+      "monthEur": 229605,
+      "eik": "000693654"
     },
     {
       "regNo": "2634212017",
       "name": "СБАЛО Хасково ЕООД",
       "rzokCode": "26",
       "rzokName": "Хасково",
-      "cumulativeEur": 1888399,
-      "monthEur": 218896,
+      "cumulativeEur": 2100121,
+      "monthEur": 211722,
       "eik": "000900156"
+    },
+    {
+      "regNo": "1934211002",
+      "name": "МБАЛ - Тутракан ЕООД",
+      "rzokCode": "19",
+      "rzokName": "Силистра",
+      "cumulativeEur": 2099842,
+      "monthEur": 209086,
+      "eik": "118506069"
     },
     {
       "regNo": "0428211006",
       "name": "МБАЛ Д-р Димитър Павлович ЕООД - Свищов",
       "rzokCode": "04",
       "rzokName": "Велико Търново",
-      "cumulativeEur": 1880334,
-      "monthEur": 242169,
+      "cumulativeEur": 2048244,
+      "monthEur": 167910,
       "eik": null
     },
     {
@@ -1511,8 +1511,8 @@
       "name": "МБАЛ - Исперих ЕООД",
       "rzokCode": "17",
       "rzokName": "Разград",
-      "cumulativeEur": 1827451,
-      "monthEur": 208565,
+      "cumulativeEur": 2030120,
+      "monthEur": 202669,
       "eik": "116504387"
     },
     {
@@ -1520,8 +1520,8 @@
       "name": "САГБАЛ Д-р Щерев ЕООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 1787725,
-      "monthEur": 188826,
+      "cumulativeEur": 1985027,
+      "monthEur": 197302,
       "eik": null
     },
     {
@@ -1529,8 +1529,8 @@
       "name": "МБАЛ - Карнобат ЕООД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 1760778,
-      "monthEur": 202820,
+      "cumulativeEur": 1963789,
+      "monthEur": 203011,
       "eik": "102612100"
     },
     {
@@ -1538,8 +1538,8 @@
       "name": "МБАЛ - Попово ЕООД",
       "rzokCode": "25",
       "rzokName": "Търговище",
-      "cumulativeEur": 1751792,
-      "monthEur": 185454,
+      "cumulativeEur": 1937334,
+      "monthEur": 185542,
       "eik": "000874028"
     },
     {
@@ -1547,17 +1547,8 @@
       "name": "МТБ Пловдив",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 1684612,
-      "monthEur": 188493,
-      "eik": null
-    },
-    {
-      "regNo": "2633211003",
-      "name": "МБАЛ Харманли ЕООД",
-      "rzokCode": "26",
-      "rzokName": "Хасково",
-      "cumulativeEur": 1676854,
-      "monthEur": 202636,
+      "cumulativeEur": 1891955,
+      "monthEur": 207343,
       "eik": null
     },
     {
@@ -1565,26 +1556,26 @@
       "name": "МЦ Света Марина - Диагностика и Терапия ООД",
       "rzokCode": "15",
       "rzokName": "Плевен",
-      "cumulativeEur": 1659536,
-      "monthEur": 184393,
+      "cumulativeEur": 1881560,
+      "monthEur": 222024,
       "eik": "202284487"
+    },
+    {
+      "regNo": "2633211003",
+      "name": "МБАЛ Харманли ЕООД",
+      "rzokCode": "26",
+      "rzokName": "Хасково",
+      "cumulativeEur": 1865942,
+      "monthEur": 189088,
+      "eik": null
     },
     {
       "regNo": "2201391111",
       "name": "Диализен център Дружба ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 1632389,
-      "monthEur": 193392,
-      "eik": null
-    },
-    {
-      "regNo": "2201911043",
-      "name": "НМТБ ЦАР БОРИС ІІІ",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 1618626,
-      "monthEur": 135028,
+      "cumulativeEur": 1824119,
+      "monthEur": 191730,
       "eik": null
     },
     {
@@ -1592,8 +1583,8 @@
       "name": "МБАЛ Раковски ЕООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 1614098,
-      "monthEur": 189811,
+      "cumulativeEur": 1799954,
+      "monthEur": 185856,
       "eik": "115532871"
     },
     {
@@ -1601,8 +1592,17 @@
       "name": "СБАЛПФЗ - РУСЕ- ЕООД",
       "rzokCode": "18",
       "rzokName": "Русе",
-      "cumulativeEur": 1602641,
-      "monthEur": 196791,
+      "cumulativeEur": 1781574,
+      "monthEur": 178933,
+      "eik": null
+    },
+    {
+      "regNo": "2201911043",
+      "name": "НМТБ ЦАР БОРИС ІІІ",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 1773389,
+      "monthEur": 154763,
       "eik": null
     },
     {
@@ -1610,8 +1610,8 @@
       "name": "МБАЛ -Чирпан ЕООД",
       "rzokCode": "24",
       "rzokName": "Стара Загора",
-      "cumulativeEur": 1590102,
-      "monthEur": 227668,
+      "cumulativeEur": 1764147,
+      "monthEur": 174045,
       "eik": "123535867"
     },
     {
@@ -1619,8 +1619,8 @@
       "name": "МБАЛ Св.Йоан Рилски ООД гр. Ямбол",
       "rzokCode": "28",
       "rzokName": "Ямбол",
-      "cumulativeEur": 1550824,
-      "monthEur": 193891,
+      "cumulativeEur": 1738257,
+      "monthEur": 187433,
       "eik": null
     },
     {
@@ -1628,125 +1628,125 @@
       "name": "„МБАЛ – Кнежа” ЕООД",
       "rzokCode": "15",
       "rzokName": "Плевен",
-      "cumulativeEur": 1541500,
-      "monthEur": 175567,
+      "cumulativeEur": 1709443,
+      "monthEur": 167943,
       "eik": "106510662"
-    },
-    {
-      "regNo": "0422211004",
-      "name": "МБАЛ - Павликени ЕООД - Павликени",
-      "rzokCode": "04",
-      "rzokName": "Велико Търново",
-      "cumulativeEur": 1538363,
-      "monthEur": 201474,
-      "eik": "104508837"
     },
     {
       "regNo": "2301212022",
       "name": "СБАЛОЗ - София област ЕООД",
       "rzokCode": "23",
       "rzokName": "София област",
-      "cumulativeEur": 1522962,
-      "monthEur": 175744,
+      "cumulativeEur": 1706234,
+      "monthEur": 183272,
       "eik": "000770246"
-    },
-    {
-      "regNo": "2609211002",
-      "name": "МБАЛ Света Екатерина ЕООД",
-      "rzokCode": "26",
-      "rzokName": "Хасково",
-      "cumulativeEur": 1519986,
-      "monthEur": 180625,
-      "eik": "126531685"
     },
     {
       "regNo": "1910211003",
       "name": "МБАЛ - Дулово ЕООД",
       "rzokCode": "19",
       "rzokName": "Силистра",
-      "cumulativeEur": 1511983,
-      "monthEur": 169088,
+      "cumulativeEur": 1698248,
+      "monthEur": 186265,
       "eik": "118502097"
     },
     {
-      "regNo": "1229391010",
-      "name": "„ФЪРСТ ДИАЛИЗИС СЪРВИСИЗ БЪЛГАРИЯ“ ЕАД гр. Монтана",
-      "rzokCode": "12",
-      "rzokName": "Монтана",
-      "cumulativeEur": 1510657,
-      "monthEur": 162026,
-      "eik": null
+      "regNo": "0422211004",
+      "name": "МБАЛ - Павликени ЕООД - Павликени",
+      "rzokCode": "04",
+      "rzokName": "Велико Търново",
+      "cumulativeEur": 1698155,
+      "monthEur": 159793,
+      "eik": "104508837"
+    },
+    {
+      "regNo": "2609211002",
+      "name": "МБАЛ Света Екатерина ЕООД",
+      "rzokCode": "26",
+      "rzokName": "Хасково",
+      "cumulativeEur": 1678518,
+      "monthEur": 158532,
+      "eik": "126531685"
     },
     {
       "regNo": "0627211002",
       "name": "МБАЛ Мездра ЕООД",
       "rzokCode": "06",
       "rzokName": "Враца",
-      "cumulativeEur": 1509190,
-      "monthEur": 195458,
+      "cumulativeEur": 1671149,
+      "monthEur": 161958,
       "eik": "106512909"
+    },
+    {
+      "regNo": "1229391010",
+      "name": "„ФЪРСТ ДИАЛИЗИС СЪРВИСИЗ БЪЛГАРИЯ“ ЕАД гр. Монтана",
+      "rzokCode": "12",
+      "rzokName": "Монтана",
+      "cumulativeEur": 1668203,
+      "monthEur": 157546,
+      "eik": null
     },
     {
       "regNo": "2016211002",
       "name": "МБАЛ Света Петка Българска ЕООД - Нова Загора",
       "rzokCode": "20",
       "rzokName": "Сливен",
-      "cumulativeEur": 1502080,
-      "monthEur": 173062,
+      "cumulativeEur": 1658234,
+      "monthEur": 156154,
       "eik": "119502651"
-    },
-    {
-      "regNo": "1537211002",
-      "name": "„МБАЛ – Червен бряг” ЕООД",
-      "rzokCode": "15",
-      "rzokName": "Плевен",
-      "cumulativeEur": 1495708,
-      "monthEur": 169488,
-      "eik": "000410056"
-    },
-    {
-      "regNo": "1622212038",
-      "name": "Медикус Алфа СХБАЛ ЕООД Пловдив",
-      "rzokCode": "16",
-      "rzokName": "Пловдив",
-      "cumulativeEur": 1478403,
-      "monthEur": 200497,
-      "eik": "160087562"
-    },
-    {
-      "regNo": "1133211003",
-      "name": "МБАЛ - Тетевен - Д-р Ангел Пешев - ЕООД",
-      "rzokCode": "11",
-      "rzokName": "Ловеч",
-      "cumulativeEur": 1471322,
-      "monthEur": 180691,
-      "eik": "110502867"
-    },
-    {
-      "regNo": "2201391101",
-      "name": "Диализен център Хемомед ЕООД",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 1469035,
-      "monthEur": 155301,
-      "eik": null
     },
     {
       "regNo": "1622212028",
       "name": "СОБАЛ Луксор ЕООД Пловдив",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 1466921,
-      "monthEur": 163669,
+      "cumulativeEur": 1646957,
+      "monthEur": 180036,
       "eik": "125535944"
+    },
+    {
+      "regNo": "1133211003",
+      "name": "МБАЛ - Тетевен - Д-р Ангел Пешев - ЕООД",
+      "rzokCode": "11",
+      "rzokName": "Ловеч",
+      "cumulativeEur": 1640921,
+      "monthEur": 169599,
+      "eik": "110502867"
+    },
+    {
+      "regNo": "1537211002",
+      "name": "„МБАЛ – Червен бряг” ЕООД",
+      "rzokCode": "15",
+      "rzokName": "Плевен",
+      "cumulativeEur": 1630931,
+      "monthEur": 135223,
+      "eik": "000410056"
+    },
+    {
+      "regNo": "2201391101",
+      "name": "Диализен център Хемомед ЕООД",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 1621269,
+      "monthEur": 152234,
+      "eik": null
+    },
+    {
+      "regNo": "1622212038",
+      "name": "Медикус Алфа СХБАЛ ЕООД Пловдив",
+      "rzokCode": "16",
+      "rzokName": "Пловдив",
+      "cumulativeEur": 1601884,
+      "monthEur": 123481,
+      "eik": "160087562"
     },
     {
       "regNo": "2201212079",
       "name": "СБАЛ -ГРЪБНАЧЕН ЦЕНТЪР АД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 1449057,
-      "monthEur": 358899,
+      "cumulativeEur": 1567949,
+      "monthEur": 118892,
       "eik": "201215716"
     },
     {
@@ -1754,44 +1754,53 @@
       "name": "МБАЛ - Кубрат ЕООД",
       "rzokCode": "17",
       "rzokName": "Разград",
-      "cumulativeEur": 1394539,
-      "monthEur": 156953,
+      "cumulativeEur": 1552625,
+      "monthEur": 158086,
       "eik": "000504032"
-    },
-    {
-      "regNo": "2201211033",
-      "name": "Втора МБАЛ - София - ЕАД",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 1375708,
-      "monthEur": 134487,
-      "eik": null
-    },
-    {
-      "regNo": "1622211036",
-      "name": "МБАЛ Тримонциум ООД Пловдив",
-      "rzokCode": "16",
-      "rzokName": "Пловдив",
-      "cumulativeEur": 1367807,
-      "monthEur": 159363,
-      "eik": "200213096"
     },
     {
       "regNo": "1041232010",
       "name": "СБР-Сапарева баня АД",
       "rzokCode": "10",
       "rzokName": "Кюстендил",
-      "cumulativeEur": 1345341,
-      "monthEur": 255455,
+      "cumulativeEur": 1550479,
+      "monthEur": 205138,
       "eik": "109563191"
     },
     {
-      "regNo": "2320211006",
-      "name": "МБАЛ - Ихтиман ЕООД",
-      "rzokCode": "23",
-      "rzokName": "София област",
-      "cumulativeEur": 1333681,
-      "monthEur": 154308,
+      "regNo": "1622211036",
+      "name": "МБАЛ Тримонциум ООД Пловдив",
+      "rzokCode": "16",
+      "rzokName": "Пловдив",
+      "cumulativeEur": 1534949,
+      "monthEur": 167142,
+      "eik": "200213096"
+    },
+    {
+      "regNo": "2201233028",
+      "name": "СБР Здраве - ЕАД - Банкя",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 1529387,
+      "monthEur": 213893,
+      "eik": null
+    },
+    {
+      "regNo": "2201211033",
+      "name": "Втора МБАЛ - София - ЕАД",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 1509899,
+      "monthEur": 134191,
+      "eik": null
+    },
+    {
+      "regNo": "2201211084",
+      "name": "МБАЛ СВ. БОГОРОДИЦА ООД",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 1505117,
+      "monthEur": 227433,
       "eik": null
     },
     {
@@ -1799,8 +1808,8 @@
       "name": "СБР \"Света Елена 1\" ООД",
       "rzokCode": "03",
       "rzokName": "Варна",
-      "cumulativeEur": 1326745,
-      "monthEur": 151855,
+      "cumulativeEur": 1493786,
+      "monthEur": 167041,
       "eik": null
     },
     {
@@ -1808,17 +1817,17 @@
       "name": "СБАЛПФЗ ВРАЦА ЕООД",
       "rzokCode": "06",
       "rzokName": "Враца",
-      "cumulativeEur": 1316561,
-      "monthEur": 172029,
+      "cumulativeEur": 1459892,
+      "monthEur": 143331,
       "eik": "000190083"
     },
     {
-      "regNo": "2201233028",
-      "name": "СБР Здраве - ЕАД - Банкя",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 1315494,
-      "monthEur": 194698,
+      "regNo": "2320211006",
+      "name": "МБАЛ - Ихтиман ЕООД",
+      "rzokCode": "23",
+      "rzokName": "София област",
+      "cumulativeEur": 1450946,
+      "monthEur": 117266,
       "eik": null
     },
     {
@@ -1826,8 +1835,8 @@
       "name": "МБАЛ - Айтос ЕООД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 1311392,
-      "monthEur": 161430,
+      "cumulativeEur": 1442116,
+      "monthEur": 130724,
       "eik": "102613775"
     },
     {
@@ -1835,98 +1844,89 @@
       "name": "ВМА-БПЛР Хисар",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 1278882,
-      "monthEur": 208697,
+      "cumulativeEur": 1435516,
+      "monthEur": 156634,
       "eik": "129000273"
-    },
-    {
-      "regNo": "2201211084",
-      "name": "МБАЛ СВ. БОГОРОДИЦА ООД",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 1277684,
-      "monthEur": 158202,
-      "eik": null
-    },
-    {
-      "regNo": "0620211004",
-      "name": "МБАЛ Св. Иван Рилски ЕООД Козлодуй",
-      "rzokCode": "06",
-      "rzokName": "Враца",
-      "cumulativeEur": 1248720,
-      "monthEur": 132055,
-      "eik": "106510388"
     },
     {
       "regNo": "2407211005",
       "name": "МБАЛ ЕАД гр. Гълъбово",
       "rzokCode": "24",
       "rzokName": "Стара Загора",
-      "cumulativeEur": 1233667,
-      "monthEur": 141278,
+      "cumulativeEur": 1376024,
+      "monthEur": 142357,
       "eik": "123531146"
+    },
+    {
+      "regNo": "0620211004",
+      "name": "МБАЛ Св. Иван Рилски ЕООД Козлодуй",
+      "rzokCode": "06",
+      "rzokName": "Враца",
+      "cumulativeEur": 1345909,
+      "monthEur": 97189,
+      "eik": "106510388"
     },
     {
       "regNo": "1319211014",
       "name": "МБАЛ Хигия-Север ООД гр.Пазарджик",
       "rzokCode": "13",
       "rzokName": "Пазарджик",
-      "cumulativeEur": 1204495,
-      "monthEur": 142862,
+      "cumulativeEur": 1345585,
+      "monthEur": 141090,
       "eik": "112511199"
-    },
-    {
-      "regNo": "2343211008",
-      "name": "МБАЛ - Своге ЕООД",
-      "rzokCode": "23",
-      "rzokName": "София област",
-      "cumulativeEur": 1193532,
-      "monthEur": 145057,
-      "eik": "000770093"
-    },
-    {
-      "regNo": "2355211007",
-      "name": "МБАЛ - Пирдоп АД",
-      "rzokCode": "23",
-      "rzokName": "София област",
-      "cumulativeEur": 1175034,
-      "monthEur": 142990,
-      "eik": "202503899"
     },
     {
       "regNo": "1118211010",
       "name": "МБАЛ\"Кардиолайф\"ООД",
       "rzokCode": "11",
       "rzokName": "Ловеч",
-      "cumulativeEur": 1159812,
-      "monthEur": 146066,
+      "cumulativeEur": 1302702,
+      "monthEur": 142890,
       "eik": "203720884"
-    },
-    {
-      "regNo": "2201391092",
-      "name": "Диализен център Диалмед ООД",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 1152540,
-      "monthEur": 126683,
-      "eik": null
     },
     {
       "regNo": "2127232011",
       "name": "СБР-Родопи ЕООД гр. Рудозем",
       "rzokCode": "21",
       "rzokName": "Смолян",
-      "cumulativeEur": 1151171,
-      "monthEur": 128153,
+      "cumulativeEur": 1292140,
+      "monthEur": 140969,
       "eik": "202812027"
+    },
+    {
+      "regNo": "2355211007",
+      "name": "МБАЛ - Пирдоп АД",
+      "rzokCode": "23",
+      "rzokName": "София област",
+      "cumulativeEur": 1287061,
+      "monthEur": 112027,
+      "eik": "202503899"
+    },
+    {
+      "regNo": "2343211008",
+      "name": "МБАЛ - Своге ЕООД",
+      "rzokCode": "23",
+      "rzokName": "София област",
+      "cumulativeEur": 1287034,
+      "monthEur": 93502,
+      "eik": "000770093"
+    },
+    {
+      "regNo": "2201391092",
+      "name": "Диализен център Диалмед ООД",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 1280415,
+      "monthEur": 127875,
+      "eik": null
     },
     {
       "regNo": "2111211002",
       "name": "МБАЛ Проф. д-р Асен Шопов ЕООД-гр.Златоград",
       "rzokCode": "21",
       "rzokName": "Смолян",
-      "cumulativeEur": 1137560,
-      "monthEur": 128887,
+      "cumulativeEur": 1262280,
+      "monthEur": 124720,
       "eik": "120504642"
     },
     {
@@ -1934,71 +1934,80 @@
       "name": "САГБАЛ \"Ева",
       "rzokCode": "20",
       "rzokName": "Сливен",
-      "cumulativeEur": 1118313,
-      "monthEur": 100180,
+      "cumulativeEur": 1255396,
+      "monthEur": 137082,
       "eik": null
-    },
-    {
-      "regNo": "2318211005",
-      "name": "МБАЛ Проф. д-р Ал. Герчев Етрополе - Етрополе ЕООД",
-      "rzokCode": "23",
-      "rzokName": "София област",
-      "cumulativeEur": 1115932,
-      "monthEur": 125664,
-      "eik": "000770054"
     },
     {
       "regNo": "1432211013",
       "name": "МБАЛ \"Св.Георги\"-Перник-ООД",
       "rzokCode": "14",
       "rzokName": "Перник",
-      "cumulativeEur": 1100232,
-      "monthEur": 151260,
+      "cumulativeEur": 1236628,
+      "monthEur": 136396,
       "eik": "202876236"
     },
     {
-      "regNo": "0204211031",
-      "name": "МБАЛ-Д-р Маджуров ООД",
-      "rzokCode": "02",
-      "rzokName": "Бургас",
-      "cumulativeEur": 1049088,
-      "monthEur": 139567,
-      "eik": "201834348"
+      "regNo": "2318211005",
+      "name": "МБАЛ Проф. д-р Ал. Герчев Етрополе - Етрополе ЕООД",
+      "rzokCode": "23",
+      "rzokName": "София област",
+      "cumulativeEur": 1231295,
+      "monthEur": 115363,
+      "eik": "000770054"
     },
     {
       "regNo": "2424233014",
       "name": "СБР-НК ЕАД филиал Павел Баня",
       "rzokCode": "24",
       "rzokName": "Стара Загора",
-      "cumulativeEur": 1048113,
-      "monthEur": 150926,
+      "cumulativeEur": 1186680,
+      "monthEur": 138567,
       "eik": null
-    },
-    {
-      "regNo": "1202211002",
-      "name": "МБАЛ ЕООД гр. Берковица",
-      "rzokCode": "12",
-      "rzokName": "Монтана",
-      "cumulativeEur": 1025358,
-      "monthEur": 114781,
-      "eik": "111511773"
     },
     {
       "regNo": "0306212027",
       "name": "\"СБАЛК Кардиолайф\"ООД",
       "rzokCode": "03",
       "rzokName": "Варна",
-      "cumulativeEur": 1017234,
-      "monthEur": 190783,
+      "cumulativeEur": 1172073,
+      "monthEur": 154839,
       "eik": "201299963"
+    },
+    {
+      "regNo": "0204211031",
+      "name": "МБАЛ-Д-р Маджуров ООД",
+      "rzokCode": "02",
+      "rzokName": "Бургас",
+      "cumulativeEur": 1144094,
+      "monthEur": 95006,
+      "eik": "201834348"
+    },
+    {
+      "regNo": "1202211002",
+      "name": "МБАЛ ЕООД гр. Берковица",
+      "rzokCode": "12",
+      "rzokName": "Монтана",
+      "cumulativeEur": 1140742,
+      "monthEur": 115384,
+      "eik": "111511773"
+    },
+    {
+      "regNo": "1308233008",
+      "name": "СБР-НК ЕАД филиал Велинград",
+      "rzokCode": "13",
+      "rzokName": "Пазарджик",
+      "cumulativeEur": 1116916,
+      "monthEur": 134414,
+      "eik": null
     },
     {
       "regNo": "1390391001",
       "name": "\"Фърст диализис сървисис България\" ЕАД",
       "rzokCode": "13",
       "rzokName": "Пазарджик",
-      "cumulativeEur": 1004410,
-      "monthEur": 119384,
+      "cumulativeEur": 1114974,
+      "monthEur": 110564,
       "eik": null
     },
     {
@@ -2006,17 +2015,8 @@
       "name": "Частен диализен център - В. Търново ЕООД",
       "rzokCode": "04",
       "rzokName": "Велико Търново",
-      "cumulativeEur": 995334,
-      "monthEur": 110820,
-      "eik": null
-    },
-    {
-      "regNo": "1308233008",
-      "name": "СБР-НК ЕАД филиал Велинград",
-      "rzokCode": "13",
-      "rzokName": "Пазарджик",
-      "cumulativeEur": 982502,
-      "monthEur": 122194,
+      "cumulativeEur": 1107049,
+      "monthEur": 111715,
       "eik": null
     },
     {
@@ -2024,8 +2024,8 @@
       "name": "СБАЛПФЗ - Бургас ЕООД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 980615,
-      "monthEur": 90541,
+      "cumulativeEur": 1079014,
+      "monthEur": 98399,
       "eik": "000053088"
     },
     {
@@ -2033,71 +2033,80 @@
       "name": "„МБАЛ – Гулянци” ЕООД",
       "rzokCode": "15",
       "rzokName": "Плевен",
-      "cumulativeEur": 979725,
-      "monthEur": 116452,
+      "cumulativeEur": 1073695,
+      "monthEur": 93970,
       "eik": "000412255"
-    },
-    {
-      "regNo": "0204391035",
-      "name": "Нефроцентър Бургас ООД",
-      "rzokCode": "02",
-      "rzokName": "Бургас",
-      "cumulativeEur": 955966,
-      "monthEur": 105324,
-      "eik": null
     },
     {
       "regNo": "2535212007",
       "name": "СОБАЛ - Д-р Тасков ООД",
       "rzokCode": "25",
       "rzokName": "Търговище",
-      "cumulativeEur": 951216,
-      "monthEur": 105692,
+      "cumulativeEur": 1067477,
+      "monthEur": 116261,
       "eik": "200366302"
     },
     {
-      "regNo": "2109211004",
-      "name": "МБАЛ-Девин ЕАД гр.Девин",
-      "rzokCode": "21",
-      "rzokName": "Смолян",
-      "cumulativeEur": 943453,
-      "monthEur": 92519,
-      "eik": "200591288"
-    },
-    {
-      "regNo": "2317211004",
-      "name": "МБАЛ - Елин Пелин ЕООД",
-      "rzokCode": "23",
-      "rzokName": "София област",
-      "cumulativeEur": 939177,
-      "monthEur": 94512,
-      "eik": "000770047"
+      "regNo": "0204391035",
+      "name": "Нефроцентър Бургас ООД",
+      "rzokCode": "02",
+      "rzokName": "Бургас",
+      "cumulativeEur": 1057327,
+      "monthEur": 101361,
+      "eik": null
     },
     {
       "regNo": "2201212095",
       "name": "СОБАЛ ПЕНТАГРАМ ЕООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 938723,
-      "monthEur": 104467,
+      "cumulativeEur": 1053637,
+      "monthEur": 114914,
       "eik": "202302622"
     },
     {
-      "regNo": "2201211096",
-      "name": "МБАЛ Болница Европа ООД",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 931709,
-      "monthEur": 102829,
-      "eik": "202108197"
+      "regNo": "0306211013",
+      "name": "МНОГОПРОФИЛНА БОЛНИЦА ЗА АКТИВНО ЛЕЧЕНИЕ - ВАРНА ЕООД",
+      "rzokCode": "03",
+      "rzokName": "Варна",
+      "cumulativeEur": 1034134,
+      "monthEur": 220000,
+      "eik": "200429329"
     },
     {
       "regNo": "2201212066",
       "name": "СОБАЛ Акад. Пашев ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 918988,
-      "monthEur": 103300,
+      "cumulativeEur": 1032618,
+      "monthEur": 113630,
+      "eik": null
+    },
+    {
+      "regNo": "2201211096",
+      "name": "МБАЛ Болница Европа ООД",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 1031266,
+      "monthEur": 99557,
+      "eik": "202108197"
+    },
+    {
+      "regNo": "2109211004",
+      "name": "МБАЛ-Девин ЕАД гр.Девин",
+      "rzokCode": "21",
+      "rzokName": "Смолян",
+      "cumulativeEur": 1015087,
+      "monthEur": 71635,
+      "eik": "200591288"
+    },
+    {
+      "regNo": "2201234021",
+      "name": "НСБФТР - ЕАД",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 1008997,
+      "monthEur": 118858,
       "eik": null
     },
     {
@@ -2105,17 +2114,35 @@
       "name": "СБАЛПФЗ Д-р Трейман ЕООД - Велико Търново",
       "rzokCode": "04",
       "rzokName": "Велико Търново",
-      "cumulativeEur": 899889,
-      "monthEur": 117877,
+      "cumulativeEur": 1008648,
+      "monthEur": 108759,
       "eik": "000130104"
+    },
+    {
+      "regNo": "2431211024",
+      "name": "МБАЛ НИАМЕД ООД гр. Стара Загора",
+      "rzokCode": "24",
+      "rzokName": "Стара Загора",
+      "cumulativeEur": 1006585,
+      "monthEur": 123496,
+      "eik": "123672022"
+    },
+    {
+      "regNo": "2317211004",
+      "name": "МБАЛ - Елин Пелин ЕООД",
+      "rzokCode": "23",
+      "rzokName": "София област",
+      "cumulativeEur": 1005780,
+      "monthEur": 66603,
+      "eik": "000770047"
     },
     {
       "regNo": "0306232016",
       "name": "\"СБР - ВАРНА\" АД",
       "rzokCode": "03",
       "rzokName": "Варна",
-      "cumulativeEur": 897381,
-      "monthEur": 112326,
+      "cumulativeEur": 1005546,
+      "monthEur": 108165,
       "eik": "103552026"
     },
     {
@@ -2123,80 +2150,53 @@
       "name": "СБАЛББ - Троян - ЕООД",
       "rzokCode": "11",
       "rzokName": "Ловеч",
-      "cumulativeEur": 890656,
-      "monthEur": 117219,
+      "cumulativeEur": 992080,
+      "monthEur": 101423,
       "eik": "000289081"
-    },
-    {
-      "regNo": "2201234021",
-      "name": "НСБФТР - ЕАД",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 890139,
-      "monthEur": 125648,
-      "eik": null
-    },
-    {
-      "regNo": "2431211024",
-      "name": "МБАЛ НИАМЕД ООД гр. Стара Загора",
-      "rzokCode": "24",
-      "rzokName": "Стара Загора",
-      "cumulativeEur": 883088,
-      "monthEur": 101752,
-      "eik": "123672022"
-    },
-    {
-      "regNo": "1516211003",
-      "name": "„МБАЛ – Левски” ЕООД",
-      "rzokCode": "15",
-      "rzokName": "Плевен",
-      "cumulativeEur": 879830,
-      "monthEur": 122489,
-      "eik": "000410031"
-    },
-    {
-      "regNo": "0803211002",
-      "name": "МБАЛ БАЛЧИК ЕООД",
-      "rzokCode": "08",
-      "rzokName": "Добрич",
-      "cumulativeEur": 875968,
-      "monthEur": 109078,
-      "eik": null
     },
     {
       "regNo": "1119211004",
       "name": "МБАЛ - Луковит - ЕООД",
       "rzokCode": "11",
       "rzokName": "Ловеч",
-      "cumulativeEur": 871919,
-      "monthEur": 99850,
+      "cumulativeEur": 970944,
+      "monthEur": 99025,
       "eik": "110504291"
+    },
+    {
+      "regNo": "1516211003",
+      "name": "„МБАЛ – Левски” ЕООД",
+      "rzokCode": "15",
+      "rzokName": "Плевен",
+      "cumulativeEur": 963795,
+      "monthEur": 83965,
+      "eik": "000410031"
     },
     {
       "regNo": "2634212016",
       "name": "СБАЛПФЗ Хасково ЕООД",
       "rzokCode": "26",
       "rzokName": "Хасково",
-      "cumulativeEur": 860608,
-      "monthEur": 103562,
+      "cumulativeEur": 961791,
+      "monthEur": 101182,
       "eik": "000900131"
+    },
+    {
+      "regNo": "0803211002",
+      "name": "МБАЛ БАЛЧИК ЕООД",
+      "rzokCode": "08",
+      "rzokName": "Добрич",
+      "cumulativeEur": 957363,
+      "monthEur": 81395,
+      "eik": null
     },
     {
       "regNo": "0306212007",
       "name": "СБОБАЛ - Варна ЕООД",
       "rzokCode": "03",
       "rzokName": "Варна",
-      "cumulativeEur": 843748,
-      "monthEur": 96527,
-      "eik": null
-    },
-    {
-      "regNo": "2343222013",
-      "name": "СБПФЗДПЛР - Цар Фердинанд І ЕООД с.Искрец",
-      "rzokCode": "23",
-      "rzokName": "София област",
-      "cumulativeEur": 839122,
-      "monthEur": 93566,
+      "cumulativeEur": 948363,
+      "monthEur": 104615,
       "eik": null
     },
     {
@@ -2204,8 +2204,17 @@
       "name": "СБР-НК ЕАД - филиал с. Баните",
       "rzokCode": "21",
       "rzokName": "Смолян",
-      "cumulativeEur": 837354,
-      "monthEur": 95351,
+      "cumulativeEur": 942241,
+      "monthEur": 104887,
+      "eik": null
+    },
+    {
+      "regNo": "2343222013",
+      "name": "СБПФЗДПЛР - Цар Фердинанд І ЕООД с.Искрец",
+      "rzokCode": "23",
+      "rzokName": "София област",
+      "cumulativeEur": 941836,
+      "monthEur": 102714,
       "eik": null
     },
     {
@@ -2213,8 +2222,8 @@
       "name": "СБР-Орфей ЕООД гр. Девин",
       "rzokCode": "21",
       "rzokName": "Смолян",
-      "cumulativeEur": 829587,
-      "monthEur": 94715,
+      "cumulativeEur": 933774,
+      "monthEur": 104187,
       "eik": "130963149"
     },
     {
@@ -2222,26 +2231,17 @@
       "name": "СБАЛПФЗ Благоевград ЕООД",
       "rzokCode": "01",
       "rzokName": "Благоевград",
-      "cumulativeEur": 828471,
-      "monthEur": 112176,
+      "cumulativeEur": 930168,
+      "monthEur": 101697,
       "eik": "101533917"
-    },
-    {
-      "regNo": "0306211013",
-      "name": "МНОГОПРОФИЛНА БОЛНИЦА ЗА АКТИВНО ЛЕЧЕНИЕ - ВАРНА ЕООД",
-      "rzokCode": "03",
-      "rzokName": "Варна",
-      "cumulativeEur": 814134,
-      "monthEur": 94793,
-      "eik": "200429329"
     },
     {
       "regNo": "0705211013",
       "name": "МБАЛ Св. Ив. Рилски - Габрово ЕООД",
       "rzokCode": "07",
       "rzokName": "Габрово",
-      "cumulativeEur": 800355,
-      "monthEur": 98786,
+      "cumulativeEur": 909497,
+      "monthEur": 109142,
       "eik": null
     },
     {
@@ -2249,8 +2249,8 @@
       "name": "СБР - НК -ф.Поморие ЕАД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 796193,
-      "monthEur": 102405,
+      "cumulativeEur": 908839,
+      "monthEur": 112646,
       "eik": null
     },
     {
@@ -2258,8 +2258,8 @@
       "name": "СБР НК ЕАД София филиал Баня;Карловско",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 785595,
-      "monthEur": 107853,
+      "cumulativeEur": 892243,
+      "monthEur": 106648,
       "eik": null
     },
     {
@@ -2267,8 +2267,8 @@
       "name": "БПЛР МИ-МВР филиал Хисар",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 783634,
-      "monthEur": 87303,
+      "cumulativeEur": 879668,
+      "monthEur": 96034,
       "eik": null
     },
     {
@@ -2276,17 +2276,8 @@
       "name": "СБР-НК ЕАД -филиал Св.Мина гр.Вършец",
       "rzokCode": "12",
       "rzokName": "Монтана",
-      "cumulativeEur": 772077,
-      "monthEur": 108944,
-      "eik": null
-    },
-    {
-      "regNo": "0921211003",
-      "name": "МБАЛ Д-р С. Ростовцев ЕООД Момчилград",
-      "rzokCode": "09",
-      "rzokName": "Кърджали",
-      "cumulativeEur": 765254,
-      "monthEur": 84353,
+      "cumulativeEur": 870702,
+      "monthEur": 98625,
       "eik": null
     },
     {
@@ -2294,17 +2285,8 @@
       "name": "МБАЛ Хигия ООД",
       "rzokCode": "26",
       "rzokName": "Хасково",
-      "cumulativeEur": 765019,
-      "monthEur": 89099,
-      "eik": null
-    },
-    {
-      "regNo": "2431391030",
-      "name": "ДЦ ВИА ДИАЛ ООД гр. Стара Загора",
-      "rzokCode": "24",
-      "rzokName": "Стара Загора",
-      "cumulativeEur": 758040,
-      "monthEur": 76348,
+      "cumulativeEur": 862879,
+      "monthEur": 97860,
       "eik": null
     },
     {
@@ -2312,17 +2294,35 @@
       "name": "СОБАЛ-Бургас ООД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 756710,
-      "monthEur": 84503,
+      "cumulativeEur": 849664,
+      "monthEur": 92954,
       "eik": "147098760"
+    },
+    {
+      "regNo": "0921211003",
+      "name": "МБАЛ Д-р С. Ростовцев ЕООД Момчилград",
+      "rzokCode": "09",
+      "rzokName": "Кърджали",
+      "cumulativeEur": 847652,
+      "monthEur": 82398,
+      "eik": null
+    },
+    {
+      "regNo": "1601232056",
+      "name": "СБР Света Богородица ЕООД -Нареченски бани",
+      "rzokCode": "16",
+      "rzokName": "Пловдив",
+      "cumulativeEur": 841311,
+      "monthEur": 97004,
+      "eik": null
     },
     {
       "regNo": "0705212005",
       "name": "СБАЛББ - Габрово ЕООД",
       "rzokCode": "07",
       "rzokName": "Габрово",
-      "cumulativeEur": 755315,
-      "monthEur": 104728,
+      "cumulativeEur": 838903,
+      "monthEur": 83588,
       "eik": "000214050"
     },
     {
@@ -2330,26 +2330,17 @@
       "name": "МБАЛ-Средец ЕООД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 746461,
-      "monthEur": 82887,
+      "cumulativeEur": 837637,
+      "monthEur": 91176,
       "eik": "102663909"
     },
     {
-      "regNo": "1622212041",
-      "name": "СБАЛАГ Торакс Д-р Сава Бояджиев ЕООД Пловдив",
-      "rzokCode": "16",
-      "rzokName": "Пловдив",
-      "cumulativeEur": 744798,
-      "monthEur": 87627,
-      "eik": "115519436"
-    },
-    {
-      "regNo": "1601232056",
-      "name": "СБР Света Богородица ЕООД -Нареченски бани",
-      "rzokCode": "16",
-      "rzokName": "Пловдив",
-      "cumulativeEur": 744307,
-      "monthEur": 96890,
+      "regNo": "2431391030",
+      "name": "ДЦ ВИА ДИАЛ ООД гр. Стара Загора",
+      "rzokCode": "24",
+      "rzokName": "Стара Загора",
+      "cumulativeEur": 836266,
+      "monthEur": 78226,
       "eik": null
     },
     {
@@ -2357,8 +2348,26 @@
       "name": "СБР НК ЕАД филиал Хисар",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 731178,
-      "monthEur": 106712,
+      "cumulativeEur": 833614,
+      "monthEur": 102436,
+      "eik": null
+    },
+    {
+      "regNo": "1622212041",
+      "name": "СБАЛАГ Торакс Д-р Сава Бояджиев ЕООД Пловдив",
+      "rzokCode": "16",
+      "rzokName": "Пловдив",
+      "cumulativeEur": 829631,
+      "monthEur": 84833,
+      "eik": "115519436"
+    },
+    {
+      "regNo": "0306391031",
+      "name": "„Диализен център - Виртус медикал“ ЕООД",
+      "rzokCode": "03",
+      "rzokName": "Варна",
+      "cumulativeEur": 818525,
+      "monthEur": 91114,
       "eik": null
     },
     {
@@ -2366,17 +2375,8 @@
       "name": "\"НефроЛайф България - Специализирани центрове по хемодиализа\"ООД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 728702,
-      "monthEur": 84233,
-      "eik": null
-    },
-    {
-      "regNo": "0306391031",
-      "name": "„Диализен център - Виртус медикал“ ЕООД",
-      "rzokCode": "03",
-      "rzokName": "Варна",
-      "cumulativeEur": 727411,
-      "monthEur": 91013,
+      "cumulativeEur": 807055,
+      "monthEur": 78354,
       "eik": null
     },
     {
@@ -2384,8 +2384,8 @@
       "name": "МБАЛ Царица Йоанна - Провадия ЕООД",
       "rzokCode": "03",
       "rzokName": "Варна",
-      "cumulativeEur": 724992,
-      "monthEur": 103141,
+      "cumulativeEur": 805687,
+      "monthEur": 80695,
       "eik": "000090033"
     },
     {
@@ -2393,62 +2393,62 @@
       "name": "МБАЛ Св.Иван Рилски ЕООД гр.Елхово",
       "rzokCode": "28",
       "rzokName": "Ямбол",
-      "cumulativeEur": 705036,
-      "monthEur": 79786,
+      "cumulativeEur": 782108,
+      "monthEur": 77072,
       "eik": "128501819"
-    },
-    {
-      "regNo": "2431131051",
-      "name": "МЦ Верея ЕООД",
-      "rzokCode": "24",
-      "rzokName": "Стара Загора",
-      "cumulativeEur": 703570,
-      "monthEur": 85082,
-      "eik": "203738793"
     },
     {
       "regNo": "0426252021",
       "name": "СБПЛР \"Минерални бани\" ЕООД - Полски Тръмбеш",
       "rzokCode": "04",
       "rzokName": "Велико Търново",
-      "cumulativeEur": 690870,
-      "monthEur": 81238,
+      "cumulativeEur": 780795,
+      "monthEur": 89925,
       "eik": "203650343"
     },
     {
-      "regNo": "0735211004",
-      "name": "МБАЛ Д-р Теодоси Витанов ЕООД",
-      "rzokCode": "07",
-      "rzokName": "Габрово",
-      "cumulativeEur": 677016,
-      "monthEur": 96106,
-      "eik": null
-    },
-    {
-      "regNo": "1432212005",
-      "name": "СБАЛББ-Перник-ЕООД",
-      "rzokCode": "14",
-      "rzokName": "Перник",
-      "cumulativeEur": 676022,
-      "monthEur": 73645,
-      "eik": "113513064"
+      "regNo": "2431131051",
+      "name": "МЦ Верея ЕООД",
+      "rzokCode": "24",
+      "rzokName": "Стара Загора",
+      "cumulativeEur": 779490,
+      "monthEur": 75920,
+      "eik": "203738793"
     },
     {
       "regNo": "2201211085",
       "name": "МБАЛ Св. Панталеймон АД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 674406,
-      "monthEur": 79440,
+      "cumulativeEur": 758944,
+      "monthEur": 84537,
       "eik": "130539054"
+    },
+    {
+      "regNo": "1432212005",
+      "name": "СБАЛББ-Перник-ЕООД",
+      "rzokCode": "14",
+      "rzokName": "Перник",
+      "cumulativeEur": 754840,
+      "monthEur": 78819,
+      "eik": "113513064"
+    },
+    {
+      "regNo": "0735211004",
+      "name": "МБАЛ Д-р Теодоси Витанов ЕООД",
+      "rzokCode": "07",
+      "rzokName": "Габрово",
+      "cumulativeEur": 748826,
+      "monthEur": 71810,
+      "eik": null
     },
     {
       "regNo": "2201211080",
       "name": "МБАЛ \"Полимед\" ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 663490,
-      "monthEur": 70461,
+      "cumulativeEur": 740075,
+      "monthEur": 76585,
       "eik": "200261536"
     },
     {
@@ -2456,8 +2456,8 @@
       "name": "СБАЛ СПЕЦИАЛ МЕДИК ООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 648434,
-      "monthEur": 64670,
+      "cumulativeEur": 725016,
+      "monthEur": 76582,
       "eik": null
     },
     {
@@ -2465,53 +2465,44 @@
       "name": "СБАЛ Йоан Павел ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 647641,
-      "monthEur": 79085,
+      "cumulativeEur": 724158,
+      "monthEur": 76517,
       "eik": "131487151"
-    },
-    {
-      "regNo": "2730391012",
-      "name": "Дъчмед диализа България - диализен център Шумен ЕООД",
-      "rzokCode": "27",
-      "rzokName": "Шумен",
-      "cumulativeEur": 639995,
-      "monthEur": 67617,
-      "eik": null
     },
     {
       "regNo": "0204232016",
       "name": "СБР - БМБ ЕАД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 638546,
-      "monthEur": 74625,
+      "cumulativeEur": 718812,
+      "monthEur": 80266,
       "eik": "102659833"
+    },
+    {
+      "regNo": "2730391012",
+      "name": "Дъчмед диализа България - диализен център Шумен ЕООД",
+      "rzokCode": "27",
+      "rzokName": "Шумен",
+      "cumulativeEur": 706461,
+      "monthEur": 66466,
+      "eik": null
     },
     {
       "regNo": "1622391051",
       "name": "Дъчмед Диализа България-ДЦ ЕООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 621716,
-      "monthEur": 64038,
+      "cumulativeEur": 688311,
+      "monthEur": 66594,
       "eik": null
-    },
-    {
-      "regNo": "1503211006",
-      "name": "„МБАЛ – Белене” ЕООД",
-      "rzokCode": "15",
-      "rzokName": "Плевен",
-      "cumulativeEur": 593644,
-      "monthEur": 66112,
-      "eik": "114542439"
     },
     {
       "regNo": "1029233006",
       "name": "СБР-НК ЕАД ф. Кюстендил",
       "rzokCode": "10",
       "rzokName": "Кюстендил",
-      "cumulativeEur": 591335,
-      "monthEur": 79117,
+      "cumulativeEur": 669207,
+      "monthEur": 77872,
       "eik": null
     },
     {
@@ -2519,26 +2510,44 @@
       "name": "СБПЛРДЦП Св. София - ЕООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 586201,
-      "monthEur": 66694,
+      "cumulativeEur": 659565,
+      "monthEur": 73364,
       "eik": null
+    },
+    {
+      "regNo": "1503211006",
+      "name": "„МБАЛ – Белене” ЕООД",
+      "rzokCode": "15",
+      "rzokName": "Плевен",
+      "cumulativeEur": 657184,
+      "monthEur": 63540,
+      "eik": "114542439"
     },
     {
       "regNo": "2201212072",
       "name": "СОБАЛ Вижън ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 582390,
-      "monthEur": 81122,
+      "cumulativeEur": 655446,
+      "monthEur": 73056,
       "eik": "175317154"
+    },
+    {
+      "regNo": "0140233007",
+      "name": "СБР-НК ЕАД, филиал Сандански",
+      "rzokCode": "01",
+      "rzokName": "Благоевград",
+      "cumulativeEur": 654485,
+      "monthEur": 79418,
+      "eik": null
     },
     {
       "regNo": "1308232020",
       "name": "СБР Вита ЕООД гр.Велинград",
       "rzokCode": "13",
       "rzokName": "Пазарджик",
-      "cumulativeEur": 580794,
-      "monthEur": 63202,
+      "cumulativeEur": 650317,
+      "monthEur": 69523,
       "eik": "112531538"
     },
     {
@@ -2546,35 +2555,8 @@
       "name": "Диализен център Ел Масри",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 577363,
-      "monthEur": 65827,
-      "eik": null
-    },
-    {
-      "regNo": "2431212027",
-      "name": "СБАЛПФЗ - Стара Загора ЕООД",
-      "rzokCode": "24",
-      "rzokName": "Стара Загора",
-      "cumulativeEur": 576795,
-      "monthEur": 61488,
-      "eik": "000812172"
-    },
-    {
-      "regNo": "0140233007",
-      "name": "СБР-НК ЕАД, филиал Сандански",
-      "rzokCode": "01",
-      "rzokName": "Благоевград",
-      "cumulativeEur": 575067,
-      "monthEur": 104208,
-      "eik": null
-    },
-    {
-      "regNo": "1432391012",
-      "name": "Диализен център-Перник",
-      "rzokCode": "14",
-      "rzokName": "Перник",
-      "cumulativeEur": 574934,
-      "monthEur": 66211,
+      "cumulativeEur": 644852,
+      "monthEur": 67489,
       "eik": null
     },
     {
@@ -2582,8 +2564,8 @@
       "name": "СБР- Витус ООД Хисаря",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 571323,
-      "monthEur": 66822,
+      "cumulativeEur": 644828,
+      "monthEur": 73505,
       "eik": "203788650"
     },
     {
@@ -2591,26 +2573,44 @@
       "name": "СБАЛПФЗ-Пазарджик ЕООД гр.Пазарджик",
       "rzokCode": "13",
       "rzokName": "Пазарджик",
-      "cumulativeEur": 568470,
-      "monthEur": 63132,
+      "cumulativeEur": 637916,
+      "monthEur": 69446,
       "eik": "000349201"
     },
     {
-      "regNo": "0915211004",
-      "name": "МБАЛ Живот+ ЕООД Крумовград",
-      "rzokCode": "09",
-      "rzokName": "Кърджали",
-      "cumulativeEur": 547805,
-      "monthEur": 71735,
+      "regNo": "1432391012",
+      "name": "Диализен център-Перник",
+      "rzokCode": "14",
+      "rzokName": "Перник",
+      "cumulativeEur": 637822,
+      "monthEur": 62887,
       "eik": null
+    },
+    {
+      "regNo": "2431212027",
+      "name": "СБАЛПФЗ - Стара Загора ЕООД",
+      "rzokCode": "24",
+      "rzokName": "Стара Загора",
+      "cumulativeEur": 632705,
+      "monthEur": 55910,
+      "eik": "000812172"
     },
     {
       "regNo": "0290232001",
       "name": "СБР Вита ЕООД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 544799,
-      "monthEur": 63145,
+      "cumulativeEur": 614259,
+      "monthEur": 69460,
+      "eik": null
+    },
+    {
+      "regNo": "0915211004",
+      "name": "МБАЛ Живот+ ЕООД Крумовград",
+      "rzokCode": "09",
+      "rzokName": "Кърджали",
+      "cumulativeEur": 601792,
+      "monthEur": 53987,
       "eik": null
     },
     {
@@ -2618,44 +2618,17 @@
       "name": "СХБАЛ Професор Темелков ООД",
       "rzokCode": "03",
       "rzokName": "Варна",
-      "cumulativeEur": 517173,
-      "monthEur": 63829,
+      "cumulativeEur": 580803,
+      "monthEur": 63630,
       "eik": "103253312"
-    },
-    {
-      "regNo": "2201211034",
-      "name": "Четвърта МБАЛ - София - ЕАД",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 511331,
-      "monthEur": 81292,
-      "eik": null
     },
     {
       "regNo": "2290211001",
       "name": "МБАЛ СВЕТИ ГЕОРГИ-ПЕРНИК ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 511180,
-      "monthEur": 57105,
-      "eik": null
-    },
-    {
-      "regNo": "0902211002",
-      "name": "МБАЛ Ардино ЕООД",
-      "rzokCode": "09",
-      "rzokName": "Кърджали",
-      "cumulativeEur": 501481,
-      "monthEur": 61680,
-      "eik": "108508788"
-    },
-    {
-      "regNo": "0306131071",
-      "name": "АМЦСМП - ОМЦ Св. Николай Чудотворец ЕООД",
-      "rzokCode": "03",
-      "rzokName": "Варна",
-      "cumulativeEur": 501123,
-      "monthEur": 56556,
+      "cumulativeEur": 573996,
+      "monthEur": 62816,
       "eik": null
     },
     {
@@ -2663,8 +2636,17 @@
       "name": "СБР - НК ЕАД филиал Момин проход",
       "rzokCode": "23",
       "rzokName": "София област",
-      "cumulativeEur": 500854,
-      "monthEur": 57471,
+      "cumulativeEur": 564072,
+      "monthEur": 63218,
+      "eik": null
+    },
+    {
+      "regNo": "0306131071",
+      "name": "АМЦСМП - ОМЦ Св. Николай Чудотворец ЕООД",
+      "rzokCode": "03",
+      "rzokName": "Варна",
+      "cumulativeEur": 559934,
+      "monthEur": 58810,
       "eik": null
     },
     {
@@ -2672,53 +2654,71 @@
       "name": "СБАЛ - Св. Лазар ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 498239,
-      "monthEur": 59081,
+      "cumulativeEur": 553720,
+      "monthEur": 55481,
       "eik": "831717011"
-    },
-    {
-      "regNo": "2301212023",
-      "name": "СБАЛПФЗ - София област ЕООД",
-      "rzokCode": "23",
-      "rzokName": "София област",
-      "cumulativeEur": 480451,
-      "monthEur": 60161,
-      "eik": "000770225"
-    },
-    {
-      "regNo": "0217211004",
-      "name": "МБАЛ - Поморие ЕООД",
-      "rzokCode": "02",
-      "rzokName": "Бургас",
-      "cumulativeEur": 475870,
-      "monthEur": 53521,
-      "eik": "102618523"
     },
     {
       "regNo": "1601233016",
       "name": "СБР НК ЕАД филиал Нареченски бани",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 474733,
-      "monthEur": 84427,
+      "cumulativeEur": 548865,
+      "monthEur": 74132,
       "eik": null
+    },
+    {
+      "regNo": "2301212023",
+      "name": "СБАЛПФЗ - София област ЕООД",
+      "rzokCode": "23",
+      "rzokName": "София област",
+      "cumulativeEur": 540123,
+      "monthEur": 59672,
+      "eik": "000770225"
+    },
+    {
+      "regNo": "0902211002",
+      "name": "МБАЛ Ардино ЕООД",
+      "rzokCode": "09",
+      "rzokName": "Кърджали",
+      "cumulativeEur": 535454,
+      "monthEur": 33973,
+      "eik": "108508788"
     },
     {
       "regNo": "2201232030",
       "name": "БДПЛР - ВМА БАНКЯ",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 461538,
-      "monthEur": 70760,
+      "cumulativeEur": 525897,
+      "monthEur": 64359,
       "eik": "129000273"
+    },
+    {
+      "regNo": "2201211034",
+      "name": "Четвърта МБАЛ - София - ЕАД",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 521514,
+      "monthEur": 10183,
+      "eik": null
+    },
+    {
+      "regNo": "0217211004",
+      "name": "МБАЛ - Поморие ЕООД",
+      "rzokCode": "02",
+      "rzokName": "Бургас",
+      "cumulativeEur": 520436,
+      "monthEur": 44567,
+      "eik": "102618523"
     },
     {
       "regNo": "2020212012",
       "name": "СХБАЛ \"Амброаз Паре\" ООД",
       "rzokCode": "20",
       "rzokName": "Сливен",
-      "cumulativeEur": 457476,
-      "monthEur": 57790,
+      "cumulativeEur": 511729,
+      "monthEur": 54253,
       "eik": "119544675"
     },
     {
@@ -2726,17 +2726,8 @@
       "name": "СБНАЛ - Свети Лазар ЕООД гр. Казанлък",
       "rzokCode": "24",
       "rzokName": "Стара Загора",
-      "cumulativeEur": 451350,
-      "monthEur": 51861,
-      "eik": null
-    },
-    {
-      "regNo": "0306131074",
-      "name": "\"АМЦСМП-Очна клиника Св.Петка\" АД",
-      "rzokCode": "03",
-      "rzokName": "Варна",
-      "cumulativeEur": 427542,
-      "monthEur": 30628,
+      "cumulativeEur": 508398,
+      "monthEur": 57048,
       "eik": null
     },
     {
@@ -2744,16 +2735,16 @@
       "name": "МЦ Литомед ООД Пловдив",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 426379,
-      "monthEur": 47819,
+      "cumulativeEur": 478980,
+      "monthEur": 52601,
       "eik": "201675287"
     },
     {
       "regNo": "0306253028",
-      "name": "МИ-МВР-ФИЛИАЛ ВАРНА БОЛНИЦА ЗА ДОЛЕКУВАНЕ, ПРОДЪЛЖИТЕЛНО 48",
+      "name": "МИ-МВР-ФИЛИАЛ ВАРНА БОЛНИЦА ЗА ДОЛЕКУВАНЕ, ПРОДЪЛЖИТЕЛНО 53",
       "rzokCode": "03",
       "rzokName": "Варна",
-      "cumulativeEur": 424564,
+      "cumulativeEur": 477872,
       "monthEur": 0,
       "eik": null
     },
@@ -2762,26 +2753,44 @@
       "name": "МБАЛ ВЕЛИКИ ПРЕСЛАВ ЕООД",
       "rzokCode": "27",
       "rzokName": "Шумен",
-      "cumulativeEur": 422352,
-      "monthEur": 47061,
+      "cumulativeEur": 474120,
+      "monthEur": 51768,
       "eik": "127513804"
+    },
+    {
+      "regNo": "0306131074",
+      "name": "\"АМЦСМП-Очна клиника Св.Петка\" АД",
+      "rzokCode": "03",
+      "rzokName": "Варна",
+      "cumulativeEur": 466290,
+      "monthEur": 38749,
+      "eik": null
     },
     {
       "regNo": "0817211003",
       "name": "МБАЛ КАВАРНА ЕООД",
       "rzokCode": "08",
       "rzokName": "Добрич",
-      "cumulativeEur": 419890,
-      "monthEur": 46601,
+      "cumulativeEur": 463902,
+      "monthEur": 44012,
       "eik": "124142404"
+    },
+    {
+      "regNo": "0828391015",
+      "name": "ДЦ Диалхелп ЕООД",
+      "rzokCode": "08",
+      "rzokName": "Добрич",
+      "cumulativeEur": 459761,
+      "monthEur": 49788,
+      "eik": null
     },
     {
       "regNo": "1827212013",
       "name": "СБАЛ ПО ФРМ - МЕДИКА - ООД",
       "rzokCode": "18",
       "rzokName": "Русе",
-      "cumulativeEur": 415169,
-      "monthEur": 41163,
+      "cumulativeEur": 458655,
+      "monthEur": 43486,
       "eik": null
     },
     {
@@ -2789,17 +2798,8 @@
       "name": "Диализа Етропал Бета ЕООД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 411836,
-      "monthEur": 56369,
-      "eik": null
-    },
-    {
-      "regNo": "0828391015",
-      "name": "ДЦ Диалхелп ЕООД",
-      "rzokCode": "08",
-      "rzokName": "Добрич",
-      "cumulativeEur": 409972,
-      "monthEur": 47447,
+      "cumulativeEur": 456701,
+      "monthEur": 44865,
       "eik": null
     },
     {
@@ -2807,17 +2807,8 @@
       "name": "ДЪЧМЕД ДИАЛИЗА БЪЛГАРИЯ - ДИАЛИЗЕН ЦЕНТЪР ЕООД",
       "rzokCode": "13",
       "rzokName": "Пазарджик",
-      "cumulativeEur": 402889,
-      "monthEur": 38090,
-      "eik": null
-    },
-    {
-      "regNo": "0509391009",
-      "name": "Диализен център \"Омега\" ЕООД",
-      "rzokCode": "05",
-      "rzokName": "Видин",
-      "cumulativeEur": 389595,
-      "monthEur": 42181,
+      "cumulativeEur": 445453,
+      "monthEur": 42564,
       "eik": null
     },
     {
@@ -2825,53 +2816,44 @@
       "name": "СБАЛОБ ДЕН - ЕООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 386291,
-      "monthEur": 43074,
+      "cumulativeEur": 431932,
+      "monthEur": 45641,
       "eik": null
     },
     {
-      "regNo": "0610212016",
-      "name": "СОБАЛ Ралчовски Враца ЕООД",
-      "rzokCode": "06",
-      "rzokName": "Враца",
-      "cumulativeEur": 366559,
-      "monthEur": 42303,
-      "eik": "106629912"
+      "regNo": "0509391009",
+      "name": "Диализен център \"Омега\" ЕООД",
+      "rzokCode": "05",
+      "rzokName": "Видин",
+      "cumulativeEur": 430114,
+      "monthEur": 40519,
+      "eik": null
     },
     {
       "regNo": "0133232006",
       "name": "СБР Марикостиново ЕООД",
       "rzokCode": "01",
       "rzokName": "Благоевград",
-      "cumulativeEur": 363706,
-      "monthEur": 43324,
+      "cumulativeEur": 411362,
+      "monthEur": 47656,
       "eik": "101510103"
     },
     {
-      "regNo": "2201212039",
-      "name": "СБАЛОТ ВИТОША ЕООД",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 363527,
-      "monthEur": 34589,
-      "eik": "130467417"
-    },
-    {
-      "regNo": "0306391032",
-      "name": "ДЦ ХИПОКРАТ ЕООД",
-      "rzokCode": "03",
-      "rzokName": "Варна",
-      "cumulativeEur": 361986,
-      "monthEur": 39113,
-      "eik": null
+      "regNo": "0610212016",
+      "name": "СОБАЛ Ралчовски Враца ЕООД",
+      "rzokCode": "06",
+      "rzokName": "Враца",
+      "cumulativeEur": 407150,
+      "monthEur": 40591,
+      "eik": "106629912"
     },
     {
       "regNo": "0803232008",
       "name": "СБР ТУЗЛАТА ЕООД",
       "rzokCode": "08",
       "rzokName": "Добрич",
-      "cumulativeEur": 361231,
-      "monthEur": 40709,
+      "cumulativeEur": 406011,
+      "monthEur": 44780,
       "eik": "124517480"
     },
     {
@@ -2879,8 +2861,26 @@
       "name": "СБР по ФРМ - Димина ООД - с. Вонеща вода",
       "rzokCode": "04",
       "rzokName": "Велико Търново",
-      "cumulativeEur": 356513,
-      "monthEur": 52633,
+      "cumulativeEur": 403127,
+      "monthEur": 46614,
+      "eik": null
+    },
+    {
+      "regNo": "2201212039",
+      "name": "СБАЛОТ ВИТОША ЕООД",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 401084,
+      "monthEur": 37556,
+      "eik": "130467417"
+    },
+    {
+      "regNo": "0306391032",
+      "name": "ДЦ ХИПОКРАТ ЕООД",
+      "rzokCode": "03",
+      "rzokName": "Варна",
+      "cumulativeEur": 400332,
+      "monthEur": 38346,
       "eik": null
     },
     {
@@ -2888,8 +2888,8 @@
       "name": "БДПЛР-МИ-МВР_София филиал Банкя",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 346202,
-      "monthEur": 48295,
+      "cumulativeEur": 392806,
+      "monthEur": 46604,
       "eik": null
     },
     {
@@ -2897,8 +2897,8 @@
       "name": "МЦО - Ресбиомед ЕООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 340717,
-      "monthEur": 47316,
+      "cumulativeEur": 384086,
+      "monthEur": 43369,
       "eik": null
     },
     {
@@ -2906,26 +2906,26 @@
       "name": "МБАЛ Проф. д-р Г. Златарски ЕООД Белоградчик",
       "rzokCode": "05",
       "rzokName": "Видин",
-      "cumulativeEur": 338645,
-      "monthEur": 34778,
+      "cumulativeEur": 373881,
+      "monthEur": 35236,
       "eik": "105515375"
-    },
-    {
-      "regNo": "0306131010",
-      "name": "АМЦСМП Света Петка ООД",
-      "rzokCode": "03",
-      "rzokName": "Варна",
-      "cumulativeEur": 331556,
-      "monthEur": 32716,
-      "eik": null
     },
     {
       "regNo": "0428233013",
       "name": "СБР-НК ЕАД филиал Овча могила",
       "rzokCode": "04",
       "rzokName": "Велико Търново",
-      "cumulativeEur": 320044,
-      "monthEur": 47854,
+      "cumulativeEur": 364115,
+      "monthEur": 44071,
+      "eik": null
+    },
+    {
+      "regNo": "0306131010",
+      "name": "АМЦСМП Света Петка ООД",
+      "rzokCode": "03",
+      "rzokName": "Варна",
+      "cumulativeEur": 361018,
+      "monthEur": 29462,
       "eik": null
     },
     {
@@ -2933,8 +2933,8 @@
       "name": "ОМЦ Трошев ООД гр. Стара Загора",
       "rzokCode": "24",
       "rzokName": "Стара Загора",
-      "cumulativeEur": 319714,
-      "monthEur": 18065,
+      "cumulativeEur": 353424,
+      "monthEur": 33711,
       "eik": "200415548"
     },
     {
@@ -2942,8 +2942,8 @@
       "name": "МЦ Пентаграм 2012 ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 305849,
-      "monthEur": 34275,
+      "cumulativeEur": 343552,
+      "monthEur": 37703,
       "eik": "201827812"
     },
     {
@@ -2951,8 +2951,8 @@
       "name": "СБПЛРВБ МЕЗДРА ЕООД",
       "rzokCode": "06",
       "rzokName": "Враца",
-      "cumulativeEur": 303188,
-      "monthEur": 39494,
+      "cumulativeEur": 340358,
+      "monthEur": 37170,
       "eik": "000192383"
     },
     {
@@ -2960,8 +2960,8 @@
       "name": "СБР Айлин ЕООД",
       "rzokCode": "26",
       "rzokName": "Хасково",
-      "cumulativeEur": 301476,
-      "monthEur": 34261,
+      "cumulativeEur": 339163,
+      "monthEur": 37687,
       "eik": null
     },
     {
@@ -2969,8 +2969,8 @@
       "name": "СБАЛТОСМ - ПРОФ. Д-Р ДИМИТЪР ШОЙЛЕВ ЕАД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 294379,
-      "monthEur": 34234,
+      "cumulativeEur": 333325,
+      "monthEur": 38946,
       "eik": "831142169"
     },
     {
@@ -2978,8 +2978,8 @@
       "name": "МЦСМП Визус ЕООД - Горна Оряховица",
       "rzokCode": "04",
       "rzokName": "Велико Търново",
-      "cumulativeEur": 292874,
-      "monthEur": 34791,
+      "cumulativeEur": 331145,
+      "monthEur": 38271,
       "eik": "104655851"
     },
     {
@@ -2987,8 +2987,8 @@
       "name": "АМЦСМП“ОЧНА КЛИНИКА д-р ХУБАНОВ“ЕООД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 290619,
-      "monthEur": 38906,
+      "cumulativeEur": 325850,
+      "monthEur": 35231,
       "eik": null
     },
     {
@@ -2996,9 +2996,45 @@
       "name": "МБДПЛР СЕРДИКА ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 281051,
-      "monthEur": 33032,
+      "cumulativeEur": 317387,
+      "monthEur": 36336,
       "eik": null
+    },
+    {
+      "regNo": "2617212008",
+      "name": "СБДПЛР Любимец ЕООД",
+      "rzokCode": "26",
+      "rzokName": "Хасково",
+      "cumulativeEur": 297504,
+      "monthEur": 34121,
+      "eik": "126618510"
+    },
+    {
+      "regNo": "2011252017",
+      "name": "СБР - Котел ЕООД",
+      "rzokCode": "20",
+      "rzokName": "Сливен",
+      "cumulativeEur": 289568,
+      "monthEur": 31923,
+      "eik": null
+    },
+    {
+      "regNo": "0204131007",
+      "name": "МЦ ОКСИКОМ ООД",
+      "rzokCode": "02",
+      "rzokName": "Бургас",
+      "cumulativeEur": 289318,
+      "monthEur": 28384,
+      "eik": "102627700"
+    },
+    {
+      "regNo": "1521211004",
+      "name": "„МБАЛ – Никопол” ЕООД",
+      "rzokCode": "15",
+      "rzokName": "Плевен",
+      "cumulativeEur": 276250,
+      "monthEur": 30587,
+      "eik": "000410049"
     },
     {
       "regNo": "0133232018",
@@ -3010,66 +3046,30 @@
       "eik": "202516074"
     },
     {
-      "regNo": "2617212008",
-      "name": "СБДПЛР Любимец ЕООД",
-      "rzokCode": "26",
-      "rzokName": "Хасково",
-      "cumulativeEur": 263383,
-      "monthEur": 31019,
-      "eik": "126618510"
-    },
-    {
-      "regNo": "0204131007",
-      "name": "МЦ ОКСИКОМ ООД",
-      "rzokCode": "02",
-      "rzokName": "Бургас",
-      "cumulativeEur": 260934,
-      "monthEur": 21632,
-      "eik": "102627700"
-    },
-    {
-      "regNo": "2011252017",
-      "name": "СБР - Котел ЕООД",
-      "rzokCode": "20",
-      "rzokName": "Сливен",
-      "cumulativeEur": 257645,
-      "monthEur": 32518,
+      "regNo": "2201233087",
+      "name": "СБР - НК ЕАД филиал Банкя",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 255639,
+      "monthEur": 31569,
       "eik": null
-    },
-    {
-      "regNo": "1521211004",
-      "name": "„МБАЛ – Никопол” ЕООД",
-      "rzokCode": "15",
-      "rzokName": "Плевен",
-      "cumulativeEur": 245663,
-      "monthEur": 27806,
-      "eik": "000410049"
     },
     {
       "regNo": "0803232016",
       "name": "СБР Медика - Албена",
       "rzokCode": "08",
       "rzokName": "Добрич",
-      "cumulativeEur": 225296,
-      "monthEur": 26727,
+      "cumulativeEur": 254696,
+      "monthEur": 29400,
       "eik": "124618376"
-    },
-    {
-      "regNo": "2201233087",
-      "name": "СБР - НК ЕАД филиал Банкя",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 224070,
-      "monthEur": 36645,
-      "eik": null
     },
     {
       "regNo": "1432252010",
       "name": "СБПЛР-Перник-ЕООД",
       "rzokCode": "14",
       "rzokName": "Перник",
-      "cumulativeEur": 219930,
-      "monthEur": 24179,
+      "cumulativeEur": 246282,
+      "monthEur": 26352,
       "eik": "203650343"
     },
     {
@@ -3077,8 +3077,8 @@
       "name": "СБР Мари ЕООД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 215667,
-      "monthEur": 36231,
+      "cumulativeEur": 244124,
+      "monthEur": 28457,
       "eik": null
     },
     {
@@ -3086,35 +3086,35 @@
       "name": "ЦКВЗ - Велико Търново ЕООД",
       "rzokCode": "04",
       "rzokName": "Велико Търново",
-      "cumulativeEur": 215455,
-      "monthEur": 23441,
+      "cumulativeEur": 243029,
+      "monthEur": 27574,
       "eik": "104527481"
-    },
-    {
-      "regNo": "2201212059",
-      "name": "СБАЛГАР- Д-Р МАЛИНОВ ООД",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 214976,
-      "monthEur": 34565,
-      "eik": "131187321"
     },
     {
       "regNo": "2634131016",
       "name": "Очен медицински център Хасково ООД",
       "rzokCode": "26",
       "rzokName": "Хасково",
-      "cumulativeEur": 213704,
-      "monthEur": 23674,
+      "cumulativeEur": 239271,
+      "monthEur": 25567,
       "eik": "203346454"
+    },
+    {
+      "regNo": "2201212059",
+      "name": "СБАЛГАР- Д-Р МАЛИНОВ ООД",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 238115,
+      "monthEur": 23138,
+      "eik": "131187321"
     },
     {
       "regNo": "1641221054",
       "name": "МБПЛР - Стамболийски ЕООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 209180,
-      "monthEur": 23466,
+      "cumulativeEur": 233682,
+      "monthEur": 24502,
       "eik": null
     },
     {
@@ -3122,8 +3122,8 @@
       "name": "МЦОБ д-р Маринови ООД",
       "rzokCode": "27",
       "rzokName": "Шумен",
-      "cumulativeEur": 188154,
-      "monthEur": 27348,
+      "cumulativeEur": 207305,
+      "monthEur": 19151,
       "eik": "205475063"
     },
     {
@@ -3131,8 +3131,8 @@
       "name": "МБПЛ Иван Раев Сопот ЕООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 175484,
-      "monthEur": 20790,
+      "cumulativeEur": 197488,
+      "monthEur": 22004,
       "eik": null
     },
     {
@@ -3140,8 +3140,8 @@
       "name": "ЦКВЗ Враца ЕООД",
       "rzokCode": "06",
       "rzokName": "Враца",
-      "cumulativeEur": 170669,
-      "monthEur": 19218,
+      "cumulativeEur": 191338,
+      "monthEur": 20669,
       "eik": "000190090"
     },
     {
@@ -3149,8 +3149,8 @@
       "name": "СОБАЛ ВИЗУС ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 167012,
-      "monthEur": 18407,
+      "cumulativeEur": 185375,
+      "monthEur": 18364,
       "eik": "175279629"
     },
     {
@@ -3158,8 +3158,8 @@
       "name": "СБАЛОБ ПРОСПЕРИТАС ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 140290,
-      "monthEur": 15572,
+      "cumulativeEur": 157420,
+      "monthEur": 17130,
       "eik": "175172463"
     },
     {
@@ -3167,8 +3167,8 @@
       "name": "МЦ Луксор ООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 125199,
-      "monthEur": 14031,
+      "cumulativeEur": 140634,
+      "monthEur": 15435,
       "eik": null
     },
     {
@@ -3176,8 +3176,8 @@
       "name": "АСМП – МЦ „Окулус-Кушинова” ЕООД",
       "rzokCode": "15",
       "rzokName": "Плевен",
-      "cumulativeEur": 123908,
-      "monthEur": 16886,
+      "cumulativeEur": 138711,
+      "monthEur": 14802,
       "eik": null
     },
     {
@@ -3185,8 +3185,8 @@
       "name": "СБАЛВБ Тополовград ЕООД",
       "rzokCode": "26",
       "rzokName": "Хасково",
-      "cumulativeEur": 114341,
-      "monthEur": 13084,
+      "cumulativeEur": 124898,
+      "monthEur": 10556,
       "eik": "000967532"
     },
     {
@@ -3194,8 +3194,8 @@
       "name": "МЦ за очно здраве Виста ООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 110708,
-      "monthEur": 17934,
+      "cumulativeEur": 123041,
+      "monthEur": 12333,
       "eik": null
     },
     {
@@ -3203,8 +3203,8 @@
       "name": "ДКЦ 2 Добрич",
       "rzokCode": "08",
       "rzokName": "Добрич",
-      "cumulativeEur": 100877,
-      "monthEur": 11330,
+      "cumulativeEur": 112759,
+      "monthEur": 11881,
       "eik": null
     },
     {
@@ -3212,8 +3212,8 @@
       "name": "МЦ Надежда ООД",
       "rzokCode": "01",
       "rzokName": "Благоевград",
-      "cumulativeEur": 98280,
-      "monthEur": 14370,
+      "cumulativeEur": 110613,
+      "monthEur": 12333,
       "eik": "101615428"
     },
     {
@@ -3221,8 +3221,8 @@
       "name": "МЦ за очно здраве Фокус ЕООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 98183,
-      "monthEur": 9447,
+      "cumulativeEur": 107750,
+      "monthEur": 9567,
       "eik": "202999819"
     },
     {
@@ -3230,8 +3230,8 @@
       "name": "МДЦ Неврокоп ООД",
       "rzokCode": "01",
       "rzokName": "Благоевград",
-      "cumulativeEur": 93929,
-      "monthEur": 10437,
+      "cumulativeEur": 104772,
+      "monthEur": 10843,
       "eik": null
     },
     {
@@ -3239,26 +3239,17 @@
       "name": "ЦКВЗ Пловдив ЕООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 86626,
-      "monthEur": 10455,
+      "cumulativeEur": 98087,
+      "monthEur": 11461,
       "eik": null
-    },
-    {
-      "regNo": "0306131078",
-      "name": "\"Аджибадем Сити Клиник Медицински център Варна\"ЕООД",
-      "rzokCode": "03",
-      "rzokName": "Варна",
-      "cumulativeEur": 81552,
-      "monthEur": 6647,
-      "eik": "148018742"
     },
     {
       "regNo": "0103131013",
       "name": "МЦ Визио ЛМ ООД",
       "rzokCode": "01",
       "rzokName": "Благоевград",
-      "cumulativeEur": 80663,
-      "monthEur": 9481,
+      "cumulativeEur": 91254,
+      "monthEur": 10591,
       "eik": "201409742"
     },
     {
@@ -3266,17 +3257,26 @@
       "name": "СОБАЛ - доц. Георгиев ЕООД",
       "rzokCode": "03",
       "rzokName": "Варна",
-      "cumulativeEur": 79833,
-      "monthEur": 6272,
+      "cumulativeEur": 90760,
+      "monthEur": 10927,
       "eik": "103263000"
+    },
+    {
+      "regNo": "0306131078",
+      "name": "\"Аджибадем Сити Клиник Медицински център Варна\"ЕООД",
+      "rzokCode": "03",
+      "rzokName": "Варна",
+      "cumulativeEur": 81552,
+      "monthEur": 0,
+      "eik": "148018742"
     },
     {
       "regNo": "2634131024",
       "name": "МЦ Уролоджия ЕООД",
       "rzokCode": "26",
       "rzokName": "Хасково",
-      "cumulativeEur": 74085,
-      "monthEur": 5195,
+      "cumulativeEur": 81408,
+      "monthEur": 7323,
       "eik": "207860969"
     },
     {
@@ -3284,8 +3284,8 @@
       "name": "МЦ \"Мария Магдалена\" ЕООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 69141,
-      "monthEur": 8001,
+      "cumulativeEur": 76998,
+      "monthEur": 7857,
       "eik": "202896872"
     },
     {
@@ -3293,8 +3293,8 @@
       "name": "ДКЦ НЕОКЛИНИК ЕАД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 66727,
-      "monthEur": 7798,
+      "cumulativeEur": 75024,
+      "monthEur": 8297,
       "eik": "203578986"
     },
     {
@@ -3302,17 +3302,44 @@
       "name": "МБАЛ- Девня ЕООД",
       "rzokCode": "03",
       "rzokName": "Варна",
-      "cumulativeEur": 65728,
-      "monthEur": 5126,
+      "cumulativeEur": 70864,
+      "monthEur": 5136,
       "eik": "000092550"
+    },
+    {
+      "regNo": "2201222024",
+      "name": "СБПЛР - Кремиковци ООД",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 68648,
+      "monthEur": 7554,
+      "eik": null
+    },
+    {
+      "regNo": "2325222010",
+      "name": "СБПЛР - Костенец ЕООД",
+      "rzokCode": "23",
+      "rzokName": "София област",
+      "cumulativeEur": 67321,
+      "monthEur": 7341,
+      "eik": null
+    },
+    {
+      "regNo": "1048131004",
+      "name": "МЦ Хипократ ООД гр. Дупница",
+      "rzokCode": "10",
+      "rzokName": "Кюстендил",
+      "cumulativeEur": 67189,
+      "monthEur": 8380,
+      "eik": "201371373"
     },
     {
       "regNo": "2201212076",
       "name": "СБАЛОБ ЗРЕНИЕ ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 64374,
-      "monthEur": 9380,
+      "cumulativeEur": 64897,
+      "monthEur": 523,
       "eik": "175403781"
     },
     {
@@ -3321,43 +3348,16 @@
       "rzokCode": "06",
       "rzokName": "Враца",
       "cumulativeEur": 62817,
-      "monthEur": 6765,
+      "monthEur": 0,
       "eik": null
-    },
-    {
-      "regNo": "2201222024",
-      "name": "СБПЛР - Кремиковци ООД",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 61094,
-      "monthEur": 6867,
-      "eik": null
-    },
-    {
-      "regNo": "2325222010",
-      "name": "СБПЛР - Костенец ЕООД",
-      "rzokCode": "23",
-      "rzokName": "София област",
-      "cumulativeEur": 59980,
-      "monthEur": 7457,
-      "eik": null
-    },
-    {
-      "regNo": "1048131004",
-      "name": "МЦ Хипократ ООД гр. Дупница",
-      "rzokCode": "10",
-      "rzokName": "Кюстендил",
-      "cumulativeEur": 58808,
-      "monthEur": 4995,
-      "eik": "201371373"
     },
     {
       "regNo": "1622131104",
       "name": "МЦ АВАНГАРД I ООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 52249,
-      "monthEur": 4576,
+      "cumulativeEur": 59624,
+      "monthEur": 7375,
       "eik": "206330409"
     },
     {
@@ -3365,8 +3365,8 @@
       "name": "СБПЛББ Роман ЕООД",
       "rzokCode": "06",
       "rzokName": "Враца",
-      "cumulativeEur": 52139,
-      "monthEur": 6404,
+      "cumulativeEur": 58338,
+      "monthEur": 6199,
       "eik": "106519070"
     },
     {
@@ -3374,17 +3374,26 @@
       "name": "МЦ РВД ЗДРАВЕ ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 50872,
-      "monthEur": 6452,
+      "cumulativeEur": 57527,
+      "monthEur": 6655,
       "eik": "175339962"
+    },
+    {
+      "regNo": "2201391119",
+      "name": "ДЦ ХЕМОДИАЛ ООД",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 54579,
+      "monthEur": 26587,
+      "eik": null
     },
     {
       "regNo": "2201212102",
       "name": "СБАЛОЗ Кристал ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 48105,
-      "monthEur": 7254,
+      "cumulativeEur": 51672,
+      "monthEur": 3567,
       "eik": null
     },
     {
@@ -3392,8 +3401,8 @@
       "name": "ДКЦ- 14- София- ЕООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 39092,
-      "monthEur": 4286,
+      "cumulativeEur": 43807,
+      "monthEur": 4715,
       "eik": null
     },
     {
@@ -3401,8 +3410,8 @@
       "name": "СБПЛР ПАНЧАРЕВО ЕООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 33659,
-      "monthEur": 4775,
+      "cumulativeEur": 38233,
+      "monthEur": 4574,
       "eik": null
     },
     {
@@ -3410,8 +3419,8 @@
       "name": "МЦСП Д-р Иванови-Младост ООД",
       "rzokCode": "02",
       "rzokName": "Бургас",
-      "cumulativeEur": 31962,
-      "monthEur": 2425,
+      "cumulativeEur": 36144,
+      "monthEur": 4182,
       "eik": "102891276"
     },
     {
@@ -3419,8 +3428,8 @@
       "name": "ДКЦ 1 Добрич",
       "rzokCode": "08",
       "rzokName": "Добрич",
-      "cumulativeEur": 31873,
-      "monthEur": 3560,
+      "cumulativeEur": 35237,
+      "monthEur": 3364,
       "eik": "124140855"
     },
     {
@@ -3428,8 +3437,8 @@
       "name": "МЦ Вита Медика ЕООД",
       "rzokCode": "17",
       "rzokName": "Разград",
-      "cumulativeEur": 30944,
-      "monthEur": 3334,
+      "cumulativeEur": 33531,
+      "monthEur": 2587,
       "eik": null
     },
     {
@@ -3437,8 +3446,8 @@
       "name": "МЦ ВИТАМЕД ЕООД Карлово",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 30521,
-      "monthEur": 4464,
+      "cumulativeEur": 32577,
+      "monthEur": 2055,
       "eik": "115811006"
     },
     {
@@ -3446,17 +3455,8 @@
       "name": "МЦ Здраве Разград ООД",
       "rzokCode": "17",
       "rzokName": "Разград",
-      "cumulativeEur": 28185,
-      "monthEur": 3315,
-      "eik": null
-    },
-    {
-      "regNo": "2201391119",
-      "name": "ДЦ ХЕМОДИАЛ ООД",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 27993,
-      "monthEur": 12526,
+      "cumulativeEur": 31832,
+      "monthEur": 3647,
       "eik": null
     },
     {
@@ -3464,8 +3464,8 @@
       "name": "„ДКЦ ІІ – Плевен” ЕООД",
       "rzokCode": "15",
       "rzokName": "Плевен",
-      "cumulativeEur": 26983,
-      "monthEur": 0,
+      "cumulativeEur": 30770,
+      "monthEur": 3787,
       "eik": null
     },
     {
@@ -3473,8 +3473,8 @@
       "name": "АСИП-МЦ ЕВРОХОСПИТАЛ ПЛОВДИВ ЕООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 26836,
-      "monthEur": 2982,
+      "cumulativeEur": 30116,
+      "monthEur": 3280,
       "eik": null
     },
     {
@@ -3482,8 +3482,8 @@
       "name": "ДКЦ 1 - Ямбол ЕООД гр. Ямбол",
       "rzokCode": "28",
       "rzokName": "Ямбол",
-      "cumulativeEur": 22547,
-      "monthEur": 2539,
+      "cumulativeEur": 25300,
+      "monthEur": 2753,
       "eik": "128057410"
     },
     {
@@ -3491,8 +3491,8 @@
       "name": "СБПЛРПФЗ Св. Петка Българска ЕООД гр.Велинград",
       "rzokCode": "13",
       "rzokName": "Пазарджик",
-      "cumulativeEur": 22453,
-      "monthEur": 5804,
+      "cumulativeEur": 24144,
+      "monthEur": 1691,
       "eik": null
     },
     {
@@ -3500,17 +3500,26 @@
       "name": "МЦ Ре Спиро ООД",
       "rzokCode": "17",
       "rzokName": "Разград",
-      "cumulativeEur": 20891,
-      "monthEur": 2380,
+      "cumulativeEur": 23353,
+      "monthEur": 2462,
       "eik": "203218275"
+    },
+    {
+      "regNo": "2209131537",
+      "name": "МЦ БЕТА КЛИНИК ООД",
+      "rzokCode": "22",
+      "rzokName": "София град",
+      "cumulativeEur": 22685,
+      "monthEur": 8149,
+      "eik": "205436270"
     },
     {
       "regNo": "1601133001",
       "name": "МДЦ ВИЗИОДЕНТ ЕООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 18650,
-      "monthEur": 2480,
+      "cumulativeEur": 21184,
+      "monthEur": 2534,
       "eik": null
     },
     {
@@ -3518,8 +3527,8 @@
       "name": "МЦ Д-р Никола Василиев ЕООД",
       "rzokCode": "10",
       "rzokName": "Кюстендил",
-      "cumulativeEur": 18084,
-      "monthEur": 3352,
+      "cumulativeEur": 20374,
+      "monthEur": 2290,
       "eik": "109530392"
     },
     {
@@ -3527,26 +3536,17 @@
       "name": "СБПЛР - Бухово ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 15585,
-      "monthEur": 2443,
+      "cumulativeEur": 17493,
+      "monthEur": 1908,
       "eik": null
-    },
-    {
-      "regNo": "2209131537",
-      "name": "МЦ БЕТА КЛИНИК ООД",
-      "rzokCode": "22",
-      "rzokName": "София град",
-      "cumulativeEur": 14536,
-      "monthEur": 0,
-      "eik": "205436270"
     },
     {
       "regNo": "1118131004",
       "name": "МЦ Ловеч ЕООД",
       "rzokCode": "11",
       "rzokName": "Ловеч",
-      "cumulativeEur": 13475,
-      "monthEur": 2942,
+      "cumulativeEur": 15525,
+      "monthEur": 2050,
       "eik": "110530756"
     },
     {
@@ -3554,8 +3554,8 @@
       "name": "ОЧЕН ЛАЗЕРЕН ЦЕНТЪР ВИЖЪН ООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 13289,
-      "monthEur": 1417,
+      "cumulativeEur": 14848,
+      "monthEur": 1559,
       "eik": "130484427"
     },
     {
@@ -3563,8 +3563,8 @@
       "name": "МЦ Света Елисавета Раковски ЕООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 12923,
-      "monthEur": 1451,
+      "cumulativeEur": 14518,
+      "monthEur": 1595,
       "eik": "115524159"
     },
     {
@@ -3573,7 +3573,7 @@
       "rzokCode": "22",
       "rzokName": "София град",
       "cumulativeEur": 9970,
-      "monthEur": 128,
+      "monthEur": 0,
       "eik": null
     },
     {
@@ -3581,8 +3581,8 @@
       "name": "МЦ СВЕТЛИНА ЕООД",
       "rzokCode": "22",
       "rzokName": "София град",
-      "cumulativeEur": 6943,
-      "monthEur": 772,
+      "cumulativeEur": 7793,
+      "monthEur": 850,
       "eik": "205660674"
     },
     {
@@ -3590,8 +3590,8 @@
       "name": "АМЦСМП Света Петка Ай Кеър ЕООД",
       "rzokCode": "03",
       "rzokName": "Варна",
-      "cumulativeEur": 6229,
-      "monthEur": 623,
+      "cumulativeEur": 6914,
+      "monthEur": 685,
       "eik": null
     },
     {
@@ -3599,8 +3599,8 @@
       "name": "МЦ 1- Стамболийски ЕООД",
       "rzokCode": "16",
       "rzokName": "Пловдив",
-      "cumulativeEur": 5013,
-      "monthEur": 953,
+      "cumulativeEur": 5743,
+      "monthEur": 730,
       "eik": "115343340"
     },
     {
@@ -3608,8 +3608,17 @@
       "name": "МЦ Света Ана ООД",
       "rzokCode": "06",
       "rzokName": "Враца",
-      "cumulativeEur": 4845,
-      "monthEur": 1367,
+      "cumulativeEur": 5119,
+      "monthEur": 273,
+      "eik": null
+    },
+    {
+      "regNo": "0204211036",
+      "name": "МБАЛДБ „Света Анастасия“ ЕООД",
+      "rzokCode": "02",
+      "rzokName": "Бургас",
+      "cumulativeEur": 4392,
+      "monthEur": 4392,
       "eik": null
     },
     {

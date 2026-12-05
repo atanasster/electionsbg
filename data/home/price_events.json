@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-12-02",
+  "computedAt": "2026-12-04",
   "thresholds": {
     "basketPids": [
       1,
@@ -75,23 +75,13 @@
   ],
   "promotions": [
     {
-      "slug": "500g-pasirani-domati-the-chefs",
-      "title": "500Г ПАСИРАНИ ДОМАТИ THE CHEFS",
-      "atOrBelowSince": "2026-11-26",
-      "promoEur": 0.68,
-      "regularEur": 1.73,
-      "discountPct": 61,
-      "stores": 3,
-      "chains": 2
-    },
-    {
       "slug": "yabalki-zlatna-prevazhodna",
       "title": "ЯБЪЛКИ ЗЛАТНА ПРЕВЪЗХОДНА",
       "atOrBelowSince": "2026-12-02",
       "promoEur": 0.6,
       "regularEur": 1.52,
       "discountPct": 61,
-      "stores": 82,
+      "stores": 79,
       "chains": 2
     },
     {
@@ -101,8 +91,18 @@
       "promoEur": 0.79,
       "regularEur": 1.95,
       "discountPct": 59,
-      "stores": 218,
+      "stores": 396,
       "chains": 3
+    },
+    {
+      "slug": "kartofi",
+      "title": "КАРТОФИ",
+      "atOrBelowSince": "2026-12-01",
+      "promoEur": 0.45,
+      "regularEur": 0.99,
+      "discountPct": 55,
+      "stores": 33,
+      "chains": 2
     }
   ]
 }

@@ -1,6 +1,73 @@
 {
-  "updatedAt": "2026-12-03T09:07:48.328Z",
+  "updatedAt": "2026-12-05T02:53:04.500Z",
   "entries": [
+    {
+      "timestamp": "2026-12-05T02:53:04.500Z",
+      "date": "2026-12-05",
+      "skill": "update-prices",
+      "summary": "КЗП retail prices refreshed through 2026-12-04 (+2 daily archives; 1,097,615 store rows, 167 settlements, 61 chains)",
+      "source": "КЗП Колко струва (retail prices)",
+      "key": "2026-12-04"
+    },
+    {
+      "timestamp": "2026-12-05T02:39:27.980Z",
+      "date": "2026-12-05",
+      "skill": "update-financing",
+      "summary": "1 step(s) ok",
+      "source": "Сметна палата party financing",
+      "links": [
+        {
+          "to": "/financing",
+          "labelKey": "data_changes_link_financing"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-05T02:39:23.871Z",
+      "date": "2026-12-05",
+      "skill": "update-vaccines",
+      "summary": "4 step(s) ok",
+      "source": "НЗИС — имунизации от началото на годината (his.bg); НЗИС — имунизации по месец, област, възраст (info-app); ИАЛ СЕСПА — лекарства с установен недостиг (чл. 217в ЗЛПХМ)"
+    },
+    {
+      "timestamp": "2026-12-05T02:37:04.845Z",
+      "date": "2026-12-05",
+      "skill": "update-regional",
+      "summary": "3 step(s) ok",
+      "source": "НСИ regional open-data (BG): 4 oblast datasets",
+      "links": [
+        {
+          "to": "/demographics/regions",
+          "labelKey": "data_changes_link_regions_demographics"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-05T02:36:38.949Z",
+      "date": "2026-12-05",
+      "skill": "update-macro",
+      "summary": "6 step(s) ok",
+      "source": "Eurostat macro (BG): 31 datasets",
+      "links": [
+        {
+          "to": "/demographics",
+          "labelKey": "data_changes_link_demographics"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-05T00:40:36.598Z",
+      "date": "2026-12-05",
+      "skill": "update-rollcall",
+      "summary": "4 step(s) ok",
+      "source": "Parliament roll-call votes",
+      "links": [
+        {
+          "to": "/connections",
+          "labelKey": "data_changes_link_parliament"
+        }
+      ]
+    },
     {
       "timestamp": "2026-12-03T09:07:48.328Z",
       "date": "2026-12-03",
