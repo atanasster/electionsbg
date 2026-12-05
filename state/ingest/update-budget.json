@@ -1,5 +1,5 @@
 {
-  "lastSuccessfulIngest": "2026-12-03T09:43:02.488Z",
+  "lastSuccessfulIngest": "2026-12-05T05:48:36.306Z",
   "skill": "update-budget",
-  "summary": "nightly: budget ingest (КФП/law/execution), ipop 2026, decrees loader 1162 (dv-decrees 97 ids pending retry)"
+  "summary": "budget:ingest (no КФП/law change), FY2026 frame + policy baseline re-run, Eurostat COICOP refresh; PG budget/muni/hub/named/decrees reloaded (+6 ПМС decrees; 1 DV id failed, queued for retry)"
 }
