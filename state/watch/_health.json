@@ -5,7 +5,7 @@
   },
   "ahu_calls": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "aop_experts": {
     "consecutiveErrors": 0,
@@ -37,15 +37,15 @@
   },
   "cacbg_declarations": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "cacbg_local": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "cacbg_officials": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "capital_programs": {
     "consecutiveErrors": 0,
@@ -53,19 +53,19 @@
   },
   "cik_presidential": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "cik_results": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "comdos_ds": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "council_minutes": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "cprs_register": {
     "consecutiveErrors": 0,
@@ -85,7 +85,7 @@
   },
   "dv_laws": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "ec_budget_per_ms": {
     "consecutiveErrors": 0,
@@ -113,7 +113,7 @@
   },
   "egov_commerce": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "egov_municipal_execution": {
     "consecutiveErrors": 0,
@@ -125,7 +125,7 @@
   },
   "eop_procurement": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "erik_campaign_financing": {
     "consecutiveErrors": 0,
@@ -140,8 +140,10 @@
     "lastOkAt": "2026-11-18T22:40:43.753Z"
   },
   "eurostat": {
-    "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "consecutiveErrors": 1,
+    "lastOkAt": "2026-12-05T00:11:40.887Z",
+    "firstFailedAt": "2026-12-05T23:31:42.040Z",
+    "lastError": "The operation was aborted due to timeout (retried: via BG proxy: The operation was aborted due to timeout)"
   },
   "eurostat_digital_skills": {
     "consecutiveErrors": 0,
@@ -189,23 +191,23 @@
   },
   "grao": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "his_immunization_app": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "his_immunizations_daily": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "ial_shortage_list": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "iaos_air_quality": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-11-29T05:44:08.283Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "iisda_doklad": {
     "consecutiveErrors": 0,
@@ -225,27 +227,27 @@
   },
   "indicators_az": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "indicators_mon_dzi": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "indicators_mon_nvo": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "indicators_nsi_pop": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "indicators_nsi_vital": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "interreg_calls": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "ipi_local_taxes": {
     "consecutiveErrors": 0,
@@ -253,7 +255,7 @@
   },
   "ipop_mrrb": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "isun_clean_delivery": {
     "consecutiveErrors": 0,
@@ -269,7 +271,7 @@
   },
   "isun_procedures": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "keep_eu_interreg": {
     "consecutiveErrors": 0,
@@ -289,7 +291,7 @@
   },
   "kzp_prices": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "mc_dki_register": {
     "consecutiveErrors": 0,
@@ -325,7 +327,7 @@
   },
   "mon_ri_register": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "municipal_fiscal_due": {
     "consecutiveErrors": 0,
@@ -349,7 +351,7 @@
   },
   "ncipd_flu_weekly": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "nfc_commissions": {
     "consecutiveErrors": 0,
@@ -365,7 +367,7 @@
   },
   "nsi_landuse": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "nsi_regional": {
     "consecutiveErrors": 0,
@@ -373,7 +375,7 @@
   },
   "nsi_water_stats": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "nssi_b1": {
     "consecutiveErrors": 0,
@@ -413,19 +415,19 @@
   },
   "ofac_sanctions": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-11-29T05:44:08.283Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "parliament_mps": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "parliament_votes": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "person_link_overrides": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "policy_baseline_local": {
     "consecutiveErrors": 0,
@@ -433,39 +435,39 @@
   },
   "polls_alpha_research": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "polls_gallup": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "polls_global_metrics": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "polls_market_links": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "polls_myara": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "polls_press": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "polls_sova_harris": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "polls_trend": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "procurement_scope_windows": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "regulator_rosters": {
     "consecutiveErrors": 0,
@@ -485,11 +487,11 @@
   },
   "ted_bg": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "tender_document_route": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "ti_bg_lisi": {
     "consecutiveErrors": 0,
@@ -509,10 +511,10 @@
   },
   "wiki_polls": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   },
   "zdoi_pitay": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-05T00:11:40.887Z"
+    "lastOkAt": "2026-12-05T23:31:42.040Z"
   }
 }

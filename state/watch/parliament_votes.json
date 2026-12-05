@@ -1,22 +1,11 @@
 {
-  "detail": "2 new session(s), 2 with roll-call CSV (latest id 11207, 2026-12-04)",
+  "detail": "no new sessions (max id 11207, 2026-12-04)",
   "fingerprint": "11207|2026-12-04",
   "lastChanged": "2026-12-05T00:11:40.887Z",
-  "lastChecked": "2026-12-05T00:11:40.887Z",
+  "lastChecked": "2026-12-05T23:31:42.040Z",
   "meta": {
     "maxId": 11207,
     "maxDate": "2026-12-04",
-    "newSinceLast": [
-      {
-        "id": 11206,
-        "date": "2026-12-03",
-        "hasRollcall": true
-      },
-      {
-        "id": 11207,
-        "date": "2026-12-04",
-        "hasRollcall": true
-      }
-    ]
+    "newSinceLast": []
   }
 }
