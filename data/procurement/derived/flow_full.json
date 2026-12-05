@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T08:45:16.473Z",
+  "generatedAt": "2026-12-05T04:26:48.822Z",
   "nodes": [
     {
       "id": "awarder:000000281",
@@ -8262,6 +8262,11 @@
       "label": "Меглена Василева Маджарова"
     },
     {
+      "id": "official:radostin-ivanov-milanov-555cf9",
+      "type": "official",
+      "label": "Радостин Иванов Миланов"
+    },
+    {
       "id": "official:donka-vasileva-hristova-61aa6d",
       "type": "official",
       "label": "Донка Василева Христова"
@@ -8310,11 +8315,6 @@
       "id": "official:pencho-anchev-dimitrov-f5847b",
       "type": "official",
       "label": "Пенчо Анчев Димитров"
-    },
-    {
-      "id": "official:radostin-ivanov-milanov-555cf9",
-      "type": "official",
-      "label": "Радостин Иванов Миланов"
     },
     {
       "id": "official:solomon-eliya-moskona-9c99c2",
@@ -8987,6 +8987,26 @@
       "label": "Юлиян Страшимиров Тодоров"
     },
     {
+      "id": "contractor:117690845",
+      "type": "contractor",
+      "label": "Общински транспорт русе ЕАД"
+    },
+    {
+      "id": "official:aidn-mustafov-demirdzhiev-0b1f0a",
+      "type": "official",
+      "label": "Айдън Мустафов Демирджиев"
+    },
+    {
+      "id": "official:eduard-hubanov-hubanov-b80c8e",
+      "type": "official",
+      "label": "Едуард Хубанов Хубанов"
+    },
+    {
+      "id": "official:velizara-ivanova-pencheva-5c1c62",
+      "type": "official",
+      "label": "Велизара Иванова Пенчева"
+    },
+    {
       "id": "official:angel-tsvetkov-prestoiski-21d601",
       "type": "official",
       "label": "Ангел Цветков Престойски"
@@ -9070,26 +9090,6 @@
       "id": "official:emil-hristov-shushkov-c8e102",
       "type": "official",
       "label": "Емил Христов Шушков"
-    },
-    {
-      "id": "contractor:117690845",
-      "type": "contractor",
-      "label": "Общински транспорт русе ЕАД"
-    },
-    {
-      "id": "official:aidn-mustafov-demirdzhiev-0b1f0a",
-      "type": "official",
-      "label": "Айдън Мустафов Демирджиев"
-    },
-    {
-      "id": "official:eduard-hubanov-hubanov-b80c8e",
-      "type": "official",
-      "label": "Едуард Хубанов Хубанов"
-    },
-    {
-      "id": "official:velizara-ivanova-pencheva-5c1c62",
-      "type": "official",
-      "label": "Велизара Иванова Пенчева"
     },
     {
       "id": "official:kostadin-iliev-totev-86f4f8",
@@ -9732,6 +9732,11 @@
       "label": "СТРОЙЕКСПЕРТ-ИНЖЕНЕРИНГ ЕООД"
     },
     {
+      "id": "official:tinka-angelova-dancheva-0fbe6c",
+      "type": "official",
+      "label": "Тинка Ангелова Данчева"
+    },
+    {
       "id": "contractor:104510514",
       "type": "contractor",
       "label": "Многопрофилна областна болница за активно лечение \"Д-Р стефан Черкезов\" АД"
@@ -9905,11 +9910,6 @@
       "id": "official:veselin-marinov-ninov-7cdb85",
       "type": "official",
       "label": "Веселин Маринов Нинов"
-    },
-    {
-      "id": "official:tinka-angelova-dancheva-0fbe6c",
-      "type": "official",
-      "label": "Тинка Ангелова Данчева"
     },
     {
       "id": "official:samir-metin-dzhavdet-fe7aff",
@@ -17460,13 +17460,13 @@
     },
     {
       "source": "awarder:121267370",
-      "target": "contractor:831609046",
-      "valueEur": 83139.64
+      "target": "contractor:201640770",
+      "valueEur": 101503.06
     },
     {
       "source": "awarder:121267370",
-      "target": "contractor:201640770",
-      "valueEur": 51078.06
+      "target": "contractor:831609046",
+      "valueEur": 83139.64
     },
     {
       "source": "awarder:121267370",
@@ -18470,6 +18470,11 @@
     },
     {
       "source": "awarder:129010029",
+      "target": "contractor:833066300",
+      "valueEur": 1646666.62
+    },
+    {
+      "source": "awarder:129010029",
       "target": "contractor:831609046",
       "valueEur": 1642242.96
     },
@@ -19325,13 +19330,13 @@
     },
     {
       "source": "awarder:175405647",
-      "target": "contractor:000649348",
-      "valueEur": 14310841.12
+      "target": "contractor:200852966",
+      "valueEur": 19046840.21
     },
     {
       "source": "awarder:175405647",
-      "target": "contractor:200852966",
-      "valueEur": 11381508.73
+      "target": "contractor:000649348",
+      "valueEur": 14310841.12
     },
     {
       "source": "awarder:175405647",
@@ -21706,7 +21711,7 @@
     {
       "source": "contractor:200852966",
       "target": "official:dimitr-ivanov-radev-364ab0",
-      "valueEur": 663164002.02
+      "valueEur": 670829333.5
     },
     {
       "source": "contractor:831641791",
@@ -22909,6 +22914,11 @@
       "valueEur": 6716235.56
     },
     {
+      "source": "contractor:833066300",
+      "target": "official:radostin-ivanov-milanov-555cf9",
+      "valueEur": 6675723.95
+    },
+    {
       "source": "contractor:102657921",
       "target": "official:donka-vasileva-hristova-61aa6d",
       "valueEur": 6621953.23
@@ -22962,11 +22972,6 @@
       "source": "contractor:121644736",
       "target": "official:diana-stoyanova-boneva-06a7ca",
       "valueEur": 5836235.87
-    },
-    {
-      "source": "contractor:833066300",
-      "target": "official:radostin-ivanov-milanov-555cf9",
-      "valueEur": 5502877.55
     },
     {
       "source": "contractor:207360939",
@@ -23181,12 +23186,12 @@
     {
       "source": "contractor:200247611",
       "target": "official:neli-slavova-boicheva-469c5c",
-      "valueEur": 2879478.66
+      "valueEur": 2888478.66
     },
     {
       "source": "contractor:200247611",
       "target": "official:zhivko-kostadinov-kostadinov-e3e924",
-      "valueEur": 2879478.66
+      "valueEur": 2888478.66
     },
     {
       "source": "contractor:106006256",
@@ -23639,6 +23644,21 @@
       "valueEur": 1208213.48
     },
     {
+      "source": "contractor:117690845",
+      "target": "official:aidn-mustafov-demirdzhiev-0b1f0a",
+      "valueEur": 1155098.74
+    },
+    {
+      "source": "contractor:117690845",
+      "target": "official:eduard-hubanov-hubanov-b80c8e",
+      "valueEur": 1155098.74
+    },
+    {
+      "source": "contractor:117690845",
+      "target": "official:velizara-ivanova-pencheva-5c1c62",
+      "valueEur": 1155098.74
+    },
+    {
       "source": "contractor:816090199",
       "target": "official:angel-tsvetkov-prestoiski-21d601",
       "valueEur": 1118607.71
@@ -23727,21 +23747,6 @@
       "source": "contractor:205816109",
       "target": "official:emil-hristov-shushkov-c8e102",
       "valueEur": 961934.61
-    },
-    {
-      "source": "contractor:117690845",
-      "target": "official:aidn-mustafov-demirdzhiev-0b1f0a",
-      "valueEur": 955098.74
-    },
-    {
-      "source": "contractor:117690845",
-      "target": "official:eduard-hubanov-hubanov-b80c8e",
-      "valueEur": 955098.74
-    },
-    {
-      "source": "contractor:117690845",
-      "target": "official:velizara-ivanova-pencheva-5c1c62",
-      "valueEur": 955098.74
     },
     {
       "source": "contractor:830166530",
@@ -24394,6 +24399,11 @@
       "valueEur": 260440.38
     },
     {
+      "source": "contractor:201640770",
+      "target": "official:tinka-angelova-dancheva-0fbe6c",
+      "valueEur": 257807.8
+    },
+    {
       "source": "contractor:104510514",
       "target": "official:liliya-vasileva-vlcheva-8bab62",
       "valueEur": 252831.79
@@ -24542,11 +24552,6 @@
       "source": "contractor:201617476",
       "target": "official:veselin-marinov-ninov-7cdb85",
       "valueEur": 208399
-    },
-    {
-      "source": "contractor:201640770",
-      "target": "official:tinka-angelova-dancheva-0fbe6c",
-      "valueEur": 207382.8
     },
     {
       "source": "contractor:826043792",
@@ -26552,6 +26557,11 @@
       "source": "awarder:000695089",
       "target": "contractor:117690845",
       "valueEur": 951156.29
+    },
+    {
+      "source": "awarder:000530632",
+      "target": "contractor:117690845",
+      "valueEur": 200000
     },
     {
       "source": "awarder:131063188",
