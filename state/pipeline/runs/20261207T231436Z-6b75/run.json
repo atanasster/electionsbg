@@ -1,0 +1,651 @@
+{
+  "schema": 1,
+  "session": "20261207T231436Z-6b75",
+  "kind": "ingest",
+  "startedAt": "2026-12-07T23:16:01.099Z",
+  "git": {
+    "shaStart": "3a52bda315788bc19773958112fae3e788c1e18a",
+    "shaEnd": "ac2d22e1caaaf3b18d2e1a8dc5f24b4c4d55a722"
+  },
+  "env": {
+    "egress:bg": {
+      "ok": true,
+      "detail": "exit IP country US — met through the BG proxy mac:8118; КЗК, АСП and ГИТ answer only a Bulgarian exit"
+    },
+    "reach:gov-hosts": {
+      "ok": true,
+      "detail": "www.parliament.bg, www.mod.bg answer (exit US)"
+    },
+    "pg-local": {
+      "ok": true,
+      "detail": "docker Postgres answers SELECT 1 on 127.0.0.1:5433"
+    },
+    "headed": {
+      "ok": true,
+      "detail": "a display is available for headed Playwright"
+    },
+    "drive:prices": {
+      "ok": true,
+      "detail": "raw_data/prices → /Volumes/Storage/data-bg/raw_data/prices"
+    },
+    "tr-state": {
+      "ok": true,
+      "detail": "raw_data/tr/state.sqlite present"
+    },
+    "bin:pdftotext": {
+      "ok": true,
+      "detail": "pdftotext on PATH"
+    },
+    "bin:unzip": {
+      "ok": true,
+      "detail": "unzip on PATH"
+    },
+    "gemini": {
+      "ok": true,
+      "detail": "GEMINI_API_KEY is set"
+    },
+    "proxy": {
+      "ok": true,
+      "detail": "Cloud SQL proxy answers SELECT 1 on 127.0.0.1:5434"
+    },
+    "bin:gsutil": {
+      "ok": true,
+      "detail": "gsutil on PATH"
+    },
+    "git": {
+      "ok": true,
+      "detail": "on main; 1 tracked file(s) under data/ with uncommitted changes"
+    },
+    "lock": {
+      "ok": true,
+      "detail": "held by this run (session 20261207T231436Z-6b75)"
+    },
+    "pending-manifest": {
+      "ok": true,
+      "detail": "no unpublished manifest"
+    },
+    "pg-shm": {
+      "ok": true,
+      "detail": "Postgres /dev/shm is 1024 MB"
+    },
+    "disk": {
+      "ok": true,
+      "detail": "repo volume 36.8 GB free (min 10); Docker VM 29.0 GB free (min 8; `docker builder prune -af` frees space)"
+    }
+  },
+  "units": [
+    {
+      "id": "watcher",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 1,
+          "id": "watch",
+          "command": "pnpm run watch",
+          "phase": "plan",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 79748,
+          "medianMs": 418795,
+          "log": "logs/pipeline/20261207T231436Z-6b75/001-watch.log"
+        }
+      ],
+      "gates": [],
+      "summary": "3 changed, 135 skipped, 6 unchanged"
+    },
+    {
+      "id": "update-persons",
+      "status": "failed",
+      "sources": [
+        "ivss_declarations"
+      ],
+      "steps": [
+        {
+          "seq": 2,
+          "id": "db:load:place-dim:pg",
+          "command": "pnpm run db:load:place-dim:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 4118,
+          "medianMs": 573.5,
+          "log": "logs/pipeline/20261207T231436Z-6b75/002-db_load_place-dim_pg.log"
+        },
+        {
+          "seq": 3,
+          "id": "db:load:judicial-bodies:pg",
+          "command": "pnpm run db:load:judicial-bodies:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1735,
+          "medianMs": 509,
+          "log": "logs/pipeline/20261207T231436Z-6b75/003-db_load_judicial-bodies_pg.log"
+        },
+        {
+          "seq": 4,
+          "id": "db:load:declarations:pg",
+          "command": "pnpm run db:load:declarations:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 50422,
+          "medianMs": 13709,
+          "log": "logs/pipeline/20261207T231436Z-6b75/004-db_load_declarations_pg.log"
+        },
+        {
+          "seq": 5,
+          "id": "db:load:employer-links:pg",
+          "command": "pnpm run db:load:employer-links:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 75172,
+          "medianMs": 9399.5,
+          "log": "logs/pipeline/20261207T231436Z-6b75/005-db_load_employer-links_pg.log"
+        },
+        {
+          "seq": 6,
+          "id": "db:load:tr-name-fold-people:pg",
+          "command": "pnpm run db:load:tr-name-fold-people:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 5948,
+          "medianMs": 1860,
+          "log": "logs/pipeline/20261207T231436Z-6b75/006-db_load_tr-name-fold-people_pg.log"
+        },
+        {
+          "seq": 7,
+          "id": "db:load:ds:pg",
+          "command": "pnpm run db:load:ds:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 6581,
+          "medianMs": 1979,
+          "log": "logs/pipeline/20261207T231436Z-6b75/007-db_load_ds_pg.log"
+        },
+        {
+          "seq": 8,
+          "id": "db:resolve:persons",
+          "command": "pnpm run db:resolve:persons --no-stamp",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 449642,
+          "medianMs": 157950.5,
+          "log": "logs/pipeline/20261207T231436Z-6b75/008-db_resolve_persons.log"
+        },
+        {
+          "seq": 9,
+          "id": "db:load:declarations:pg --resolve",
+          "command": "pnpm run db:load:declarations:pg --resolve",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 282011,
+          "medianMs": 62560.5,
+          "log": "logs/pipeline/20261207T231436Z-6b75/009-db_load_declarations_pg_--resolve.log"
+        },
+        {
+          "seq": 10,
+          "id": "db:load:company-politicians:pg",
+          "command": "pnpm run db:load:company-politicians:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 391936,
+          "medianMs": 54147,
+          "log": "logs/pipeline/20261207T231436Z-6b75/010-db_load_company-politicians_pg.log"
+        },
+        {
+          "seq": 11,
+          "id": "db:load:person-elections:pg",
+          "command": "pnpm run db:load:person-elections:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 334083,
+          "medianMs": 39122,
+          "log": "logs/pipeline/20261207T231436Z-6b75/011-db_load_person-elections_pg.log"
+        },
+        {
+          "seq": 12,
+          "id": "db:load:official-candidate-links:pg",
+          "command": "pnpm run db:load:official-candidate-links:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 7626,
+          "medianMs": 1604.5,
+          "log": "logs/pipeline/20261207T231436Z-6b75/012-db_load_official-candidate-links_pg.log"
+        },
+        {
+          "seq": 13,
+          "id": "db:load:council:pg",
+          "command": "pnpm run db:load:council:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 19294,
+          "medianMs": 3255,
+          "log": "logs/pipeline/20261207T231436Z-6b75/013-db_load_council_pg.log"
+        },
+        {
+          "seq": 14,
+          "id": "db:load:persons-browse:pg",
+          "command": "pnpm run db:load:persons-browse:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 565974,
+          "medianMs": 14793,
+          "log": "logs/pipeline/20261207T231436Z-6b75/014-db_load_persons-browse_pg.log"
+        },
+        {
+          "seq": 15,
+          "id": "db:load:person-search:pg",
+          "command": "pnpm run db:load:person-search:pg",
+          "phase": "derive",
+          "status": "error",
+          "exitCode": 1,
+          "durationMs": 64179,
+          "medianMs": 20317,
+          "log": "logs/pipeline/20261207T231436Z-6b75/015-db_load_person-search_pg.log",
+          "firstError": "at Client._handleErrorEvent (/Users/atanasster/data-bg/node_modules/pg/lib/client.js:417:10)",
+          "failure": {
+            "class": "db-local-down",
+            "retryable": false,
+            "hint": "Local Postgres is down — `pnpm run db:pg:up`. The step is pinned to the local database, so this dropped connection was the docker Postgres (restarted, OOM-killed, or its container removed) — `docker ps -a | grep electionsbg-pg`.",
+            "evidence": "Error: Connection terminated unexpectedly"
+          },
+          "packet": "state/pipeline/runs/20261207T231436Z-6b75/failures/015-db_load_person-search_pg.md"
+        },
+        {
+          "seq": 16,
+          "id": "db:load:graph:pg",
+          "command": "pnpm run db:load:graph:pg",
+          "phase": "derive",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "not run: db:load:person-search:pg failed"
+        },
+        {
+          "seq": 17,
+          "id": "db:load:agri-hub-stats:pg",
+          "command": "pnpm run db:load:agri-hub-stats:pg",
+          "phase": "derive",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "not run: db:load:person-search:pg failed"
+        },
+        {
+          "seq": 18,
+          "id": "db:load:tr-company-place:pg",
+          "command": "pnpm run db:load:tr-company-place:pg",
+          "phase": "derive",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "not run: db:load:person-search:pg failed"
+        },
+        {
+          "seq": 19,
+          "id": "data:local-person-refresh",
+          "command": "pnpm run data:local-person-refresh",
+          "phase": "derive",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "not run: db:load:person-search:pg failed"
+        },
+        {
+          "seq": 20,
+          "id": "test:person",
+          "command": "pnpm run test:person",
+          "phase": "verify",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "not run: db:load:person-search:pg failed"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [],
+      "why": "db:load:person-search:pg failed",
+      "stamped": false
+    },
+    {
+      "id": "update-procurement",
+      "status": "skipped",
+      "sources": [
+        "eop_procurement",
+        "ted_bg"
+      ],
+      "steps": [],
+      "gates": [],
+      "why": "delegated to the update-procurement runbook (not yet a script)"
+    },
+    {
+      "id": "eop_dossier",
+      "status": "blocked",
+      "sources": [
+        "eop_procurement"
+      ],
+      "steps": [],
+      "gates": [],
+      "why": "runs after update-procurement, which is delegated to an agent"
+    },
+    {
+      "id": "update-vaccines",
+      "status": "failed",
+      "sources": [
+        "his_immunizations_daily"
+      ],
+      "steps": [
+        {
+          "seq": 21,
+          "id": "vaccines:snapshot --only his",
+          "command": "pnpm run vaccines:snapshot --only his",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 4016,
+          "medianMs": 3822,
+          "log": "logs/pipeline/20261207T231436Z-6b75/021-vaccines_snapshot_--only_his.log"
+        },
+        {
+          "seq": 22,
+          "id": "db:load:vaccines:pg",
+          "command": "pnpm run db:load:vaccines:pg",
+          "phase": "derive",
+          "status": "error",
+          "exitCode": 1,
+          "durationMs": 1023,
+          "medianMs": 1590.5,
+          "log": "logs/pipeline/20261207T231436Z-6b75/022-db_load_vaccines_pg.log",
+          "firstError": "the database system is in recovery mode",
+          "failure": {
+            "class": "unknown",
+            "retryable": false,
+            "hint": "Exit 1 with no recognisable error — read the full log."
+          },
+          "packet": "state/pipeline/runs/20261207T231436Z-6b75/failures/022-db_load_vaccines_pg.md"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [],
+      "why": "db:load:vaccines:pg failed",
+      "stamped": false
+    },
+    {
+      "id": "update-council-minutes",
+      "status": "blocked",
+      "sources": [
+        "council_minutes"
+      ],
+      "steps": [],
+      "gates": [],
+      "why": "runs after update-persons, which did not complete in this run (failed)"
+    },
+    {
+      "id": "eurostat_road_safety",
+      "status": "ok",
+      "sources": [
+        "eurostat_road_safety"
+      ],
+      "steps": [
+        {
+          "seq": 23,
+          "id": "eurostat_road_safety",
+          "command": "pnpm exec tsx scripts/security/fetch_road_safety.ts",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2366,
+          "medianMs": 1495,
+          "log": "logs/pipeline/20261207T231436Z-6b75/023-eurostat_road_safety.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/security/road_safety.json"
+      ],
+      "summary": "1 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "post:myarea-alerts",
+      "status": "failed",
+      "steps": [
+        {
+          "seq": 24,
+          "id": "myarea:alerts",
+          "command": "pnpm run myarea:alerts",
+          "phase": "derive",
+          "status": "error",
+          "exitCode": 1,
+          "durationMs": 972,
+          "medianMs": 17836,
+          "log": "logs/pipeline/20261207T231436Z-6b75/024-myarea_alerts.log",
+          "firstError": "Error: [alerts] municipal awarders: Postgres unavailable — refusing to rewrite every alerts file without procurement data. Run `pnpm run db:pg:up` (and db:load:awarder-seats:pg), or set ALERTS_ALLOW_EMPTY=1 to accept empty alerts. Cause: the database system is in recovery mode",
+          "failure": {
+            "class": "unknown",
+            "retryable": false,
+            "hint": "Exit 1 with no recognisable error — read the full log."
+          },
+          "packet": "state/pipeline/runs/20261207T231436Z-6b75/failures/024-myarea_alerts.md"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [],
+      "why": "myarea:alerts failed"
+    },
+    {
+      "id": "post:data-map",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 25,
+          "id": "data:map",
+          "command": "pnpm run data:map",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 7553,
+          "medianMs": 5526,
+          "log": "logs/pipeline/20261207T231436Z-6b75/025-data_map.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/data_map.json"
+      ]
+    },
+    {
+      "id": "post:governance-hub-stats",
+      "status": "failed",
+      "steps": [
+        {
+          "seq": 26,
+          "id": "db:gen-governance-hub-stats",
+          "command": "pnpm run db:gen-governance-hub-stats",
+          "phase": "derive",
+          "status": "error",
+          "exitCode": 1,
+          "durationMs": 1024,
+          "medianMs": 610.5,
+          "log": "logs/pipeline/20261207T231436Z-6b75/026-db_gen-governance-hub-stats.log",
+          "firstError": "error: the database system is not yet accepting connections",
+          "failure": {
+            "class": "unknown",
+            "retryable": false,
+            "hint": "Exit 1 with no recognisable error — read the full log."
+          },
+          "packet": "state/pipeline/runs/20261207T231436Z-6b75/failures/026-db_gen-governance-hub-stats.md"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [],
+      "why": "db:gen-governance-hub-stats failed"
+    },
+    {
+      "id": "post:home",
+      "status": "failed",
+      "steps": [
+        {
+          "seq": 27,
+          "id": "db:gen-home-hub-stats",
+          "command": "pnpm run db:gen-home-hub-stats",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 714,
+          "medianMs": 437.5,
+          "log": "logs/pipeline/20261207T231436Z-6b75/027-db_gen-home-hub-stats.log"
+        },
+        {
+          "seq": 28,
+          "id": "db:gen-home-flyover",
+          "command": "pnpm run db:gen-home-flyover",
+          "phase": "derive",
+          "status": "error",
+          "exitCode": 1,
+          "durationMs": 556,
+          "medianMs": 6974,
+          "log": "logs/pipeline/20261207T231436Z-6b75/028-db_gen-home-flyover.log",
+          "firstError": "error: the database system is not yet accepting connections",
+          "failure": {
+            "class": "unknown",
+            "retryable": false,
+            "hint": "Exit 1 with no recognisable error — read the full log."
+          },
+          "packet": "state/pipeline/runs/20261207T231436Z-6b75/failures/028-db_gen-home-flyover.md"
+        },
+        {
+          "seq": 29,
+          "id": "db:gen-home-price-events",
+          "command": "pnpm run db:gen-home-price-events",
+          "phase": "derive",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "not run: db:gen-home-flyover failed"
+        },
+        {
+          "seq": 30,
+          "id": "db:gen-home-feed",
+          "command": "pnpm run db:gen-home-feed",
+          "phase": "derive",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "not run: db:gen-home-flyover failed"
+        },
+        {
+          "seq": 31,
+          "id": "home:health",
+          "command": "pnpm run home:health",
+          "phase": "verify",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "not run: db:gen-home-flyover failed"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/home/hub_stats.json"
+      ],
+      "why": "db:gen-home-flyover failed"
+    },
+    {
+      "id": "post:check-generated",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 32,
+          "id": "db:check-generated",
+          "command": "pnpm run db:check-generated",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 1,
+          "durationMs": 1841,
+          "medianMs": 1577,
+          "log": "logs/pipeline/20261207T231436Z-6b75/032-db_check-generated.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    },
+    {
+      "id": "post:check-cloud",
+      "status": "failed",
+      "steps": [
+        {
+          "seq": 33,
+          "id": "db:check-cloud",
+          "command": "pnpm run db:check-cloud",
+          "phase": "verify",
+          "status": "error",
+          "exitCode": 2,
+          "durationMs": 602,
+          "medianMs": 2258.5,
+          "log": "logs/pipeline/20261207T231436Z-6b75/033-db_check-cloud.log",
+          "firstError": "could not read local (postgres://postgres:***@localhost:5433/electionsbg): the database system is not yet accepting connections",
+          "failure": {
+            "class": "unknown",
+            "retryable": false,
+            "hint": "Exit 2 with no recognisable error — read the full log."
+          },
+          "packet": "state/pipeline/runs/20261207T231436Z-6b75/failures/033-db_check-cloud.md"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [],
+      "why": "db:check-cloud failed"
+    }
+  ],
+  "needsOperator": [],
+  "needsAgent": [
+    {
+      "unit": "update-procurement",
+      "id": "run-runbook",
+      "instruction": "Run update-procurement for eop_procurement, ted_bg. Planned steps: pnpm exec tsx scripts/procurement/ingest_eop.ts --self-heal --apply → pnpm run procurement:ingest → pnpm exec tsx scripts/procurement/ingest_tenders.ts --apply → pnpm exec tsx scripts/procurement/eop_field_map.ts --apply → pnpm exec tsx scripts/procurement/by_id_shards.ts → pnpm exec tsx scripts/procurement/ingest_anexi.ts → pnpm exec tsx scripts/procurement/anexi_current_value.ts --apply → pnpm run proc:backfill-unp:apply → pnpm run proc:reconcile:apply → pnpm exec tsx scripts/procurement/rebuild_from_cache.ts → pnpm exec tsx scripts/procurement/contract_index.ts → pnpm exec tsx scripts/procurement/rebuild_derived.ts → pnpm run db:refresh → pnpm run ted:ingest --apply → pnpm run db:load:ted:pg.",
+      "doc": ".claude/skills/update-procurement/SKILL.md"
+    }
+  ],
+  "findings": [
+    "previous run 20261205T233139Z-2363 died without a report during ingest (step 7 db:load:vaccines:pg); last sign of life 2026-12-06T00:57:33.644Z — its live log is logs/pipeline/20261205T233139Z-2363/run.log, and its markers were not stamped for the unfinished work, so this run re-queues it",
+    "unrouted watcher sources: tender_document_route",
+    "update-persons › db:load:person-search:pg failed with db-local-down, but the environment answered again right after — a transient blip; later handlers ran (re-run update-persons)",
+    "db:check-generated exited 1: it found something — read logs/pipeline/20261207T231436Z-6b75/032-db_check-generated.log",
+    "post-step(s) owed to the next run: home, myarea-alerts, governance-hub-stats, check-cloud (state/pipeline/owed_post_steps.json)",
+    "left uncommitted (written by a failed handler or post-step): data/home/hub_stats.json"
+  ],
+  "publish": {
+    "decision": "held",
+    "heldBecause": [
+      "update-persons: db:load:person-search:pg failed",
+      "update-vaccines: db:load:vaccines:pg failed",
+      "post-step myarea-alerts: myarea:alerts failed",
+      "post-step governance-hub-stats: db:gen-governance-hub-stats failed",
+      "post-step home: db:gen-home-flyover failed",
+      "post-step check-cloud: db:check-cloud failed"
+    ]
+  },
+  "exitCode": 1,
+  "endedAt": "2026-12-07T23:54:14.470Z",
+  "verdict": "failed"
+}
