@@ -359,7 +359,9 @@ const readPreviousSignatures = (): Record<string, string> => {
       path.join(process.cwd(), "state", "watch", "capital_programs.json"),
       "utf8",
     );
-    const st = JSON.parse(raw) as { meta?: { signatures?: Record<string, string> } };
+    const st = JSON.parse(raw) as {
+      meta?: { signatures?: Record<string, string> };
+    };
     return st.meta?.signatures ?? {};
   } catch {
     return {};
