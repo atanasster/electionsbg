@@ -22,7 +22,11 @@
 // `pnpm exec tsx scripts/person/suppress_files.ts --apply` and
 // `scripts/person/suppress_db.ts --apply` (per database) to remove what is already stored.
 
-const crypto = require("crypto");
+// Not `require("crypto")`: vite.config.ts loads this file (through person_redirect.js and
+// vite/db-api.ts) inside an ESM bundle, where a CommonJS require of a builtin throws
+// „Dynamic require of "crypto" is not supported" and the whole build fails.
+// process.getBuiltinModule (Node ≥ 22.3) is not a require, so the bundler leaves it alone.
+const crypto = process.getBuiltinModule("node:crypto");
 const { entries } = require("./person_suppressions.json");
 
 const GUID_RE =
