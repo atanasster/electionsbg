@@ -30,5 +30,7 @@ export declare const handlePersonRequest: (
   deps: {
     resolve: (slug: string) => Promise<string | null>;
     loadShell: () => Promise<string>;
+    /** Removed on request (GDPR) → 410. Defaults to person_suppression.js. */
+    isSuppressed?: (slug: string) => boolean;
   },
 ) => Promise<boolean>;

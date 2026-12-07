@@ -54,6 +54,18 @@
  * (/person/<cyrillic name>, still honoured by PersonProfileScreen) simply misses the index
  * and falls through to the shell, exactly as it did when the pattern rejected it.
  */
+const { isSuppressedSlug } = require("./person_suppression.js");
+
+/** The body of a removed profile. Deliberately generic: it names nobody, so the 410 itself
+ *  does not republish what the person asked us to remove. */
+const GONE_HTML =
+  '<!doctype html><html lang="bg"><head><meta charset="utf-8">' +
+  '<meta name="robots" content="noindex">' +
+  "<title>Профилът е премахнат — Наясно</title></head><body>" +
+  "<h1>Профилът е премахнат</h1>" +
+  "<p>Този профил е премахнат по искане на лицето (чл. 17 и чл. 21 от ОРЗД).</p>" +
+  '<p><a href="/">Към началната страница</a></p></body></html>';
+
 const personPath = (path) => {
   const parts = String(path || "")
     .split("/")
@@ -72,16 +84,21 @@ const personPath = (path) => {
 };
 
 /**
- * Serve one /person request: 301 to the current slug, or hand back the SPA shell.
+ * Serve one /person request: 410 for a profile removed on request, 301 to the current
+ * slug, or hand back the SPA shell.
  *
  * @param {{path?: string, originalUrl?: string}} req
  * @param {object} res express-style response
- * @param {{resolve: (slug: string) => Promise<string|null>, loadShell: () => Promise<string>}} deps
+ * @param {{resolve: (slug: string) => Promise<string|null>, loadShell: () => Promise<string>, isSuppressed?: (slug: string) => boolean}} deps
  *   `resolve` maps a retired slug to its live target (null = not retired). `loadShell`
  *   returns the SPA shell HTML and must not reject — the caller owns the fallback.
  * @returns {Promise<boolean>} true when handled; false when this is not a /person URL.
  */
-const handlePersonRequest = async (req, res, { resolve, loadShell }) => {
+const handlePersonRequest = async (
+  req,
+  res,
+  { resolve, loadShell, isSuppressed = isSuppressedSlug },
+) => {
   const hit = personPath(req.path || "");
   if (!hit) return false;
 
@@ -90,6 +107,15 @@ const handlePersonRequest = async (req, res, { resolve, loadShell }) => {
   // only job is to stop that — the value that actually ships is this line. Same mechanism
   // as /officials/*, documented at length in officials_redirect.js.
   res.set("Cache-Control", "public, max-age=300, s-maxage=3600");
+
+  // Removed on request (GDPR art. 17/21) — see person_suppression.js. 410 rather than 404
+  // so search engines drop the URL instead of re-checking it, and checked BEFORE the
+  // retired-slug lookup so no redirect can ever lead back to a removed profile.
+  if (hit.slug && isSuppressed(hit.slug)) {
+    res.set("X-Robots-Tag", "noindex");
+    res.status(410).type("text/html; charset=utf-8").send(GONE_HTML);
+    return true;
+  }
 
   if (hit.slug) {
     const target = await resolve(hit.slug);

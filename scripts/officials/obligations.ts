@@ -17,6 +17,7 @@
 //   pnpm exec tsx scripts/officials/obligations.ts             # every folder the register lists
 //   pnpm exec tsx scripts/officials/obligations.ts --year 2025
 
+import { isSuppressedFiling } from "../lib/person_suppression";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -95,6 +96,8 @@ export const parseObligations = (xml: string, folder: string): Obligation[] => {
                 const sent = $(decl).find("Sent").first().text().trim();
                 const xmlFile =
                   $(decl).find("xmlFile").first().text().trim() || null;
+                // Removed on request (GDPR art. 17/21) — see functions/person_suppression.js.
+                if (xmlFile && isSuppressedFiling(xmlFile)) return;
                 out.push({
                   folder,
                   declarantName,

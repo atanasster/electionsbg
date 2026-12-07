@@ -49,6 +49,7 @@ import {
   reportCollateralDrops,
 } from "./lib/collateral_drop";
 import { copyRows } from "./lib/copy";
+import { isSuppressedFiling } from "../lib/person_suppression";
 import { recordIngestBatch } from "./lib/ingest_changelog";
 import {
   registerFolderYear,
@@ -340,6 +341,10 @@ const readShards = (
       console.warn(`[declarations] skipped unparseable shard ${dir}/${f}`);
       continue;
     }
+    // Removed on request (GDPR art. 17/21): never load a suppressed filing, even if a
+    // stale shard still carries it. See functions/person_suppression.js.
+    if (Array.isArray(decls))
+      decls = decls.filter((d) => !isSuppressedFiling(d.sourceUrl));
     if (Array.isArray(decls) && decls.length) out.push({ file: f, decls });
   }
   return out;

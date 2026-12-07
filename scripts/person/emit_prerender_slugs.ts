@@ -58,6 +58,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { allRows, end, isServingDatabase } from "../db/lib/pg";
+import { isSuppressedSlug } from "../lib/person_suppression";
 import {
   OFFICIALS_STATIC_PAGE_LIMIT,
   officialsForStaticPages,
@@ -391,17 +392,21 @@ export const computePersonSlugs = async (): Promise<
     );
   }
 
-  const payload: PersonSlugEntry[] = rows.map((r) => {
-    const entry: PersonSlugEntry = { slug: r.slug, indexable: r.indexable };
-    // A prerendered page must clear the content floor too — but every officials-role
-    // person does, so this is a guard, not a filter.
-    if (r.indexable && prerenderSet.has(r.slug)) {
-      entry.prerender = true;
-      const card = cardBySlug.get(r.slug);
-      if (card) entry.card = card;
-    }
-    return entry;
-  });
+  // Removed on request (GDPR art. 17/21): no manifest entry, so no prerendered page and
+  // no sitemap <loc>. See functions/person_suppression.js.
+  const payload: PersonSlugEntry[] = rows
+    .filter((r) => !isSuppressedSlug(r.slug))
+    .map((r) => {
+      const entry: PersonSlugEntry = { slug: r.slug, indexable: r.indexable };
+      // A prerendered page must clear the content floor too — but every officials-role
+      // person does, so this is a guard, not a filter.
+      if (r.indexable && prerenderSet.has(r.slug)) {
+        entry.prerender = true;
+        const card = cardBySlug.get(r.slug);
+        if (card) entry.card = card;
+      }
+      return entry;
+    });
 
   // POST-CONDITIONS — checked here, on the payload, rather than only in a data test.
   //

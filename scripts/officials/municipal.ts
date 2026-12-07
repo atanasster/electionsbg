@@ -16,6 +16,7 @@
 //   tsx scripts/officials/municipal.ts --dry-run      # no writes
 //   tsx scripts/officials/municipal.ts --name "Манолов" # debug: name filter
 
+import { isSuppressedFiling } from "../lib/person_suppression";
 import path from "path";
 import { load } from "cheerio";
 import {
@@ -194,6 +195,8 @@ const cmd = command({
 
     for (const entry of entries) {
       if (processed >= cap) break;
+      // Removed on request (GDPR art. 17/21) — see functions/person_suppression.js.
+      if (isSuppressedFiling(entry.xmlFile)) continue;
       const norm = normalize(entry.declarantName);
       if (filter && !norm.includes(filter)) continue;
 

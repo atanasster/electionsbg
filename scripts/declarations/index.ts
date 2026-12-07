@@ -16,6 +16,7 @@
  *                   this substring (debugging / Slice 1 single-MP runs)
  */
 
+import { isSuppressedFiling } from "../lib/person_suppression";
 import fs from "fs";
 import path from "path";
 import { load } from "cheerio";
@@ -263,6 +264,8 @@ export const parseFinancialDeclarations = async ({
     let missing = 0;
     for (const entry of entries) {
       if (processed >= limit) break;
+      // Removed on request (GDPR art. 17/21) — see functions/person_suppression.js.
+      if (isSuppressedFiling(entry.xmlFile)) continue;
       const norm = normalize(entry.declarantName);
       if (filter && !norm.includes(filter)) continue;
 

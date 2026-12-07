@@ -12,6 +12,10 @@
 //   tsx scripts/officials/index.ts --dry-run      # no writes
 //   tsx scripts/officials/index.ts --name "Дончев" # debug: substring filter
 
+import {
+  isSuppressedFiling,
+  isSuppressedSlug,
+} from "../lib/person_suppression";
 import fs from "fs";
 import path from "path";
 import { load } from "cheerio";
@@ -263,6 +267,8 @@ const cmd = command({
 
     for (const entry of entries) {
       if (processed >= cap) break;
+      // Removed on request (GDPR art. 17/21) — see functions/person_suppression.js.
+      if (isSuppressedFiling(entry.xmlFile)) continue;
       const norm = normalize(entry.declarantName);
       if (filter && !norm.includes(filter)) continue;
       const { xml, fromCache } = await fetchDeclaration(
@@ -493,7 +499,7 @@ const cmd = command({
     const indexPath = path.join(OUT_DIR, "index.json");
     const priorIndex = readJsonOr<OfficialIndexFile | null>(indexPath, null);
     const indexEntries = mergeIndexEntries(
-      priorIndex?.entries ?? [],
+      (priorIndex?.entries ?? []).filter((e) => !isSuppressedSlug(e.slug)),
       [...indexBySlug.values()].map((e) => ({
         ...e,
         latestDeclarationYear:
