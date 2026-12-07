@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-12-04",
+  "computedAt": "2026-12-06",
   "thresholds": {
     "basketPids": [
       1,
@@ -33,14 +33,14 @@
   },
   "basketMoves": [
     {
-      "peakDay": "2026-11-04",
-      "startDay": "2026-11-03",
+      "peakDay": "2026-11-05",
+      "startDay": "2026-11-05",
       "endDay": "2026-11-06",
-      "pctChange": -2.682,
+      "pctChange": -2.541,
       "costEur": 15.394,
-      "prevCostEur": 15.819,
-      "cohortCells": 1582,
-      "cohortShare": 0.8965
+      "prevCostEur": 15.796,
+      "cohortCells": 1581,
+      "cohortShare": 0.8954
     },
     {
       "peakDay": "2026-11-13",
@@ -79,29 +79,29 @@
       "title": "ЯБЪЛКИ ЗЛАТНА ПРЕВЪЗХОДНА",
       "atOrBelowSince": "2026-12-02",
       "promoEur": 0.6,
-      "regularEur": 1.52,
+      "regularEur": 1.54,
       "discountPct": 61,
-      "stores": 79,
-      "chains": 2
-    },
-    {
-      "slug": "portokali",
-      "title": "ПОРТОКАЛИ",
-      "atOrBelowSince": "2026-11-28",
-      "promoEur": 0.79,
-      "regularEur": 1.95,
-      "discountPct": 59,
-      "stores": 396,
+      "stores": 110,
       "chains": 3
     },
     {
-      "slug": "kartofi",
-      "title": "КАРТОФИ",
-      "atOrBelowSince": "2026-12-01",
-      "promoEur": 0.45,
-      "regularEur": 0.99,
+      "slug": "limoni",
+      "title": "ЛИМОНИ",
+      "atOrBelowSince": "2026-11-25",
+      "promoEur": 0.85,
+      "regularEur": 1.87,
       "discountPct": 55,
-      "stores": 33,
+      "stores": 335,
+      "chains": 6
+    },
+    {
+      "slug": "pleshka-svinska-bez-kost-pr-d-balgariya-mk-lovech-ad",
+      "title": "ПЛЕШКА СВИНСКА БЕЗ КОСТ МК ЛОВЕЧ АД ПР-Д БЪЛГАРИЯ",
+      "atOrBelowSince": "2026-12-03",
+      "promoEur": 3.49,
+      "regularEur": 7.19,
+      "discountPct": 51,
+      "stores": 39,
       "chains": 2
     }
   ]

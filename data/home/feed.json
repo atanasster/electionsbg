@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-12-04T23:59:59.999Z",
+  "computedAt": "2026-12-07T23:59:59.999Z",
   "windowDays": 30,
   "events": [
     {
@@ -8,8 +8,8 @@
       "id": "prices:promotion:yabalki-zlatna-prevazhodna",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-04T00:00:00.000Z",
-      "firstSeenAt": "2026-12-04T00:00:00.000Z",
+      "occurredAt": "2026-12-06T00:00:00.000Z",
+      "firstSeenAt": "2026-12-06T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -28,12 +28,45 @@
         "title": "ЯБЪЛКИ ЗЛАТНА ПРЕВЪЗХОДНА",
         "pct": 61,
         "promoEur": "0.60",
-        "regularEur": "1.52",
-        "chains": 2
+        "regularEur": "1.54",
+        "chains": 3
       },
       "backfill": false,
       "verification": "automatic",
       "materiality": 0.8714285714285714,
+      "actionability": 0.85
+    },
+    {
+      "schemaVersion": 1,
+      "id": "prices:promotion:limoni",
+      "kind": "promotion_started",
+      "category": "prices",
+      "occurredAt": "2026-12-06T00:00:00.000Z",
+      "firstSeenAt": "2026-12-06T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "prices_grid",
+        "labelKey": "home_source_prices"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_prices_partial"
+      },
+      "route": "/product/limoni",
+      "factKey": "home_fact_promotion",
+      "factArgs": {
+        "title": "ЛИМОНИ",
+        "pct": 55,
+        "promoEur": "0.85",
+        "regularEur": "1.87",
+        "chains": 6
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.7857142857142857,
       "actionability": 0.85
     },
     {
@@ -58,46 +91,13 @@
       "factKey": "home_fact_plenary_sittings",
       "factArgs": {
         "items": 5,
-        "sittings": 15,
+        "sittings": 13,
         "windowDays": 30
       },
       "backfill": false,
       "verification": "automatic",
       "materiality": 1,
       "actionability": 0.4
-    },
-    {
-      "schemaVersion": 1,
-      "id": "prices:promotion:portokali",
-      "kind": "promotion_started",
-      "category": "prices",
-      "occurredAt": "2026-12-04T00:00:00.000Z",
-      "firstSeenAt": "2026-12-04T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "national"
-      },
-      "source": {
-        "id": "prices_grid",
-        "labelKey": "home_source_prices"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_prices_partial"
-      },
-      "route": "/product/portokali",
-      "factKey": "home_fact_promotion",
-      "factArgs": {
-        "title": "ПОРТОКАЛИ",
-        "pct": 59,
-        "promoEur": "0.79",
-        "regularEur": "1.95",
-        "chains": 3
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.8428571428571429,
-      "actionability": 0.85
     },
     {
       "schemaVersion": 1,
@@ -197,11 +197,11 @@
     },
     {
       "schemaVersion": 1,
-      "id": "prices:promotion:kartofi",
+      "id": "prices:promotion:pleshka-svinska-bez-kost-pr-d-balgariya-mk-lovech-ad",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-04T00:00:00.000Z",
-      "firstSeenAt": "2026-12-04T00:00:00.000Z",
+      "occurredAt": "2026-12-06T00:00:00.000Z",
+      "firstSeenAt": "2026-12-06T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -214,18 +214,18 @@
         "complete": false,
         "noteKey": "home_coverage_prices_partial"
       },
-      "route": "/product/kartofi",
+      "route": "/product/pleshka-svinska-bez-kost-pr-d-balgariya-mk-lovech-ad",
       "factKey": "home_fact_promotion",
       "factArgs": {
-        "title": "КАРТОФИ",
-        "pct": 55,
-        "promoEur": "0.45",
-        "regularEur": "0.99",
+        "title": "ПЛЕШКА СВИНСКА БЕЗ КОСТ МК ЛОВЕЧ АД ПР-Д БЪЛГАРИЯ",
+        "pct": 51,
+        "promoEur": "3.49",
+        "regularEur": "7.19",
         "chains": 2
       },
       "backfill": false,
       "verification": "automatic",
-      "materiality": 0.7857142857142857,
+      "materiality": 0.7285714285714285,
       "actionability": 0.85
     },
     {
@@ -802,8 +802,8 @@
     },
     "opencalls": {
       "available": true,
-      "asOf": "2026-10-21",
-      "observedAt": "2026-11-26",
+      "asOf": "2026-11-12",
+      "observedAt": "2026-12-07",
       "staleAfterDays": 45,
       "stale": false
     },
@@ -815,8 +815,8 @@
     },
     "prices": {
       "available": true,
-      "asOf": "2026-12-04",
-      "observedAt": "2026-12-04",
+      "asOf": "2026-12-06",
+      "observedAt": "2026-12-06",
       "staleAfterDays": 5,
       "stale": false
     }
