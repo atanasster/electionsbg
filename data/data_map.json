@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "generatedAt": "2026-12-07T07:26:35.476Z",
+  "generatedAt": "2026-12-07T23:54:06.402Z",
   "nodes": [
     {
       "id": "src:water",
@@ -2123,7 +2123,7 @@
       "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_11_40/default/table",
       "origin": "intl",
       "cadence": "monthly",
-      "freshness": "2026-11-08T22:44:23.768Z",
+      "freshness": "2026-12-07T23:14:40.825Z",
       "skills": [],
       "sources": [
         {
@@ -2131,7 +2131,7 @@
           "label": "Eurostat road safety (BG): пътни жертви (sdg_11_40)",
           "url": "https://ec.europa.eu/eurostat/databrowser/view/sdg_11_40/default/table",
           "cadence": "monthly",
-          "freshness": "2026-11-08T22:44:23.768Z"
+          "freshness": "2026-12-07T23:14:40.825Z"
         }
       ],
       "x": 28,
@@ -2197,7 +2197,7 @@
       "url": "https://his.bg/",
       "origin": "state",
       "cadence": "hourly",
-      "freshness": "2026-12-07T03:14:21.140Z",
+      "freshness": "2026-12-07T23:14:40.825Z",
       "skills": [],
       "sources": [
         {
@@ -2205,7 +2205,7 @@
           "label": "НЗИС — имунизации от началото на годината (his.bg)",
           "url": "https://his.bg/bg/statistical-reports/immunizations/2026",
           "cadence": "hourly",
-          "freshness": "2026-12-07T03:14:21.140Z"
+          "freshness": "2026-12-07T23:14:40.825Z"
         },
         {
           "id": "his_immunization_app",
@@ -2439,7 +2439,7 @@
       "url": "https://ted.europa.eu/",
       "origin": "eu",
       "cadence": "hourly",
-      "freshness": "2026-12-07T03:14:21.140Z",
+      "freshness": "2026-12-07T23:14:40.825Z",
       "skills": [
         "update-procurement"
       ],
@@ -2449,7 +2449,7 @@
           "label": "TED — обявления за България (api.ted.europa.eu)",
           "url": "https://api.ted.europa.eu/v3/notices/search",
           "cadence": "hourly",
-          "freshness": "2026-12-07T03:14:21.140Z"
+          "freshness": "2026-12-07T23:14:40.825Z"
         }
       ],
       "issue": {
@@ -7733,8 +7733,8 @@
         {
           "node": "ds:connections",
           "text": {
-            "bg": "Този ЕИК е ключът към Търговския регистър — 19 256 изпълнителя се намират там като фирми със собственици и управители.",
-            "en": "That company number is the key into the Commerce Registry — 19,256 contractors are found there as companies with owners and directors."
+            "bg": "Този ЕИК е ключът към Търговския регистър — 19 262 изпълнителя се намират там като фирми със собственици и управители.",
+            "en": "That company number is the key into the Commerce Registry — 19,262 contractors are found there as companies with owners and directors."
           }
         },
         {
@@ -7897,7 +7897,7 @@
         "bg": "кой изпълнител на обществени поръчки е фирма от Търговския регистър",
         "en": "which procurement contractors are companies in the Commerce Registry"
       },
-      "overlap": 19256,
+      "overlap": 19262,
       "query": "contractors-in-the-registry"
     },
     {
@@ -7910,7 +7910,7 @@
         "bg": "кой е получил и обществени поръчки, и европейски средства",
         "en": "who received both public contracts and EU funds"
       },
-      "overlap": 5827,
+      "overlap": 5830,
       "query": "both-contracts-and-eu-funds"
     },
     {
@@ -7935,7 +7935,7 @@
         "bg": "кой взема и земеделски субсидии, и обществени поръчки",
         "en": "who takes both farm subsidies and public contracts"
       },
-      "overlap": 788
+      "overlap": 789
     },
     {
       "id": "agri|connections|eik",
