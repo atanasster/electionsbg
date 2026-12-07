@@ -1,0 +1,42 @@
+{
+  "session": "20261207T031416Z-a00e",
+  "createdAt": "2026-12-07T04:41:29.513Z",
+  "commit": "af1332bb84b2086ba955781b12bcede828fbe075",
+  "skills": [
+    "tr-daily-refresh",
+    "update-zdoi",
+    "update-macro",
+    "update-vaccines",
+    "update-energy",
+    "update-prices"
+  ],
+  "paths": [
+    "macro.json",
+    "macro_fdi.json",
+    "macro_peers.json",
+    "cofog.json",
+    "debt-emissions.json",
+    "debt-emissions-domestic.json",
+    "administration",
+    "social/poverty_impact.json",
+    "energy",
+    "data_map.json",
+    "governance/hub_stats.json"
+  ],
+  "cloudCommands": [
+    "pnpm run db:load:tr:pg:cloud",
+    "pnpm run db:load:cr-nkid:pg:cloud",
+    "pnpm run db:load:company-founded:pg:cloud",
+    "pnpm run db:refresh:risk:cloud",
+    "pnpm run db:load:tr-announced-acts:pg:cloud",
+    "pnpm run db:load:persons-browse:pg:cloud",
+    "pnpm run db:load:person-search:pg:cloud",
+    "pnpm run db:load:graph:pg:cloud",
+    "pnpm run db:load:tr-company-place:pg:cloud",
+    "pnpm run db:load:zdoi:pg:cloud",
+    "pnpm run db:load:place-dim:pg:cloud",
+    "pnpm run db:load:vaccines:pg:cloud",
+    "pnpm run prices:ingest:cloud",
+    "pnpm run myarea:alerts:cloud"
+  ]
+}
