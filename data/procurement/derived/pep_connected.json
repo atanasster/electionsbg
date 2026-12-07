@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T04:26:41.725Z",
+  "generatedAt": "2026-12-07T08:01:56.253Z",
   "total": 912,
   "officialCount": 836,
   "entries": [
@@ -6374,7 +6374,7 @@
       "role": "medical_center",
       "contractorEik": "205251243",
       "contractorName": "Света Марина фарма ЕООД",
-      "totalEur": 153556853.94,
+      "totalEur": 153556605.77,
       "totalOther": {},
       "contractCount": 79,
       "awardCount": 0,
@@ -6418,7 +6418,7 @@
         {
           "year": "2026",
           "contractCount": 28,
-          "totalEur": 294848.99,
+          "totalEur": 294600.82,
           "totalOther": {}
         }
       ],
@@ -6427,7 +6427,7 @@
           "eik": "103562052",
           "name": "Университетска многопрофилна болница за активно лечение \"Света Марина ЕАД",
           "contractCount": 72,
-          "totalEur": 153288425.69,
+          "totalEur": 153288177.52,
           "totalOther": {}
         },
         {
@@ -17804,9 +17804,9 @@
       "role": "hospital_head",
       "contractorEik": "175040885",
       "contractorName": "Ридаком ЕООД",
-      "totalEur": 23587127.64,
+      "totalEur": 23608594.64,
       "totalOther": {},
-      "contractCount": 1509,
+      "contractCount": 1513,
       "awardCount": 0,
       "relations": [
         {
@@ -17907,8 +17907,8 @@
         },
         {
           "year": "2026",
-          "contractCount": 100,
-          "totalEur": 1959091.17,
+          "contractCount": 104,
+          "totalEur": 1980558.17,
           "totalOther": {}
         }
       ],
@@ -47362,6 +47362,107 @@
       ]
     },
     {
+      "slug": "boryana-sashova-aleksova-424bb6",
+      "name": "Боряна Сашова Алексова",
+      "tier": "executive",
+      "role": "agency_head",
+      "contractorEik": "204030861",
+      "contractorName": "Проактив консултинг ЕООД",
+      "totalEur": 635489.25,
+      "totalOther": {},
+      "contractCount": 51,
+      "awardCount": 0,
+      "relations": [
+        {
+          "role": "manager",
+          "confidence": "high"
+        },
+        {
+          "role": "partner",
+          "confidence": "high"
+        },
+        {
+          "role": "sole_owner",
+          "confidence": "high"
+        },
+        {
+          "role": "stake",
+          "confidence": "high",
+          "shareSize": "100",
+          "valueEur": 511.29
+        }
+      ],
+      "byYear": [
+        {
+          "year": "2019",
+          "contractCount": 1,
+          "totalEur": 19997.14,
+          "totalOther": {}
+        },
+        {
+          "year": "2023",
+          "contractCount": 2,
+          "totalEur": 25155.57,
+          "totalOther": {}
+        },
+        {
+          "year": "2024",
+          "contractCount": 3,
+          "totalEur": 29092.51,
+          "totalOther": {}
+        },
+        {
+          "year": "2025",
+          "contractCount": 29,
+          "totalEur": 350630.31,
+          "totalOther": {}
+        },
+        {
+          "year": "2026",
+          "contractCount": 16,
+          "totalEur": 210613.72,
+          "totalOther": {}
+        }
+      ],
+      "topAwarders": [
+        {
+          "eik": "000235750",
+          "name": "Община Ардино",
+          "contractCount": 4,
+          "totalEur": 81781.66,
+          "totalOther": {}
+        },
+        {
+          "eik": "000235984",
+          "name": "Община Момчилград",
+          "contractCount": 8,
+          "totalEur": 79454.76,
+          "totalOther": {}
+        },
+        {
+          "eik": "000472200",
+          "name": "Община Родопи",
+          "contractCount": 10,
+          "totalEur": 77274.83,
+          "totalOther": {}
+        },
+        {
+          "eik": "000235913",
+          "name": "Община Крумовград",
+          "contractCount": 8,
+          "totalEur": 71625.1,
+          "totalOther": {}
+        },
+        {
+          "eik": "000614952",
+          "name": "Община Баните",
+          "contractCount": 3,
+          "totalEur": 53140.27,
+          "totalOther": {}
+        }
+      ]
+    },
+    {
       "slug": "dorina-iordanova-manahilova-ca98b7",
       "name": "Дорина Йорданова Манахилова",
       "tier": "public_sector",
@@ -47685,107 +47786,6 @@
           "name": "Община Пловдив",
           "contractCount": 2,
           "totalEur": 119301.44,
-          "totalOther": {}
-        }
-      ]
-    },
-    {
-      "slug": "boryana-sashova-aleksova-424bb6",
-      "name": "Боряна Сашова Алексова",
-      "tier": "executive",
-      "role": "agency_head",
-      "contractorEik": "204030861",
-      "contractorName": "Проактив консултинг ЕООД",
-      "totalEur": 587689.25,
-      "totalOther": {},
-      "contractCount": 50,
-      "awardCount": 0,
-      "relations": [
-        {
-          "role": "manager",
-          "confidence": "high"
-        },
-        {
-          "role": "partner",
-          "confidence": "high"
-        },
-        {
-          "role": "sole_owner",
-          "confidence": "high"
-        },
-        {
-          "role": "stake",
-          "confidence": "high",
-          "shareSize": "100",
-          "valueEur": 511.29
-        }
-      ],
-      "byYear": [
-        {
-          "year": "2019",
-          "contractCount": 1,
-          "totalEur": 19997.14,
-          "totalOther": {}
-        },
-        {
-          "year": "2023",
-          "contractCount": 2,
-          "totalEur": 25155.57,
-          "totalOther": {}
-        },
-        {
-          "year": "2024",
-          "contractCount": 3,
-          "totalEur": 29092.51,
-          "totalOther": {}
-        },
-        {
-          "year": "2025",
-          "contractCount": 29,
-          "totalEur": 350630.31,
-          "totalOther": {}
-        },
-        {
-          "year": "2026",
-          "contractCount": 15,
-          "totalEur": 162813.72,
-          "totalOther": {}
-        }
-      ],
-      "topAwarders": [
-        {
-          "eik": "000235750",
-          "name": "Община Ардино",
-          "contractCount": 4,
-          "totalEur": 81781.66,
-          "totalOther": {}
-        },
-        {
-          "eik": "000235984",
-          "name": "Община Момчилград",
-          "contractCount": 8,
-          "totalEur": 79454.76,
-          "totalOther": {}
-        },
-        {
-          "eik": "000472200",
-          "name": "Община Родопи",
-          "contractCount": 10,
-          "totalEur": 77274.83,
-          "totalOther": {}
-        },
-        {
-          "eik": "000235913",
-          "name": "Община Крумовград",
-          "contractCount": 8,
-          "totalEur": 71625.1,
-          "totalOther": {}
-        },
-        {
-          "eik": "000614952",
-          "name": "Община Баните",
-          "contractCount": 3,
-          "totalEur": 53140.27,
           "totalOther": {}
         }
       ]

@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-05T04:25:43.707Z",
+  "generatedAt": "2026-12-07T07:50:09.667Z",
   "source": "ЦАИС ЕОП (storage.eop.bg) — open-data поръчки feed; pre-2020 procedures backfilled from РОП (aop.bg cases register)",
   "valueSemantics": "estimatedValueEur is a FORECAST (прогнозна стойност), not contracted spend. Never sum it into contracted totals.",
   "coverage": {
     "firstDay": "2010-01-04",
-    "lastDay": "2026-12-03",
+    "lastDay": "2026-12-04",
     "months": [
       "2010-01",
       "2010-02",
@@ -213,11 +213,11 @@
     ]
   },
   "totals": {
-    "procedures": 243594,
-    "lots": 208427,
+    "procedures": 243671,
+    "lots": 208484,
     "cancelled": 19596,
-    "withEstimate": 221002,
-    "estimatedValueEur": 146678658365.59
+    "withEstimate": 221079,
+    "estimatedValueEur": 146735416015.56
   },
   "byYear": [
     {
@@ -318,9 +318,9 @@
     },
     {
       "year": "2026",
-      "procedures": 18567,
+      "procedures": 18644,
       "cancelled": 592,
-      "estimatedValueEur": 12568958713.34
+      "estimatedValueEur": 12625716363.31
     }
   ],
   "byProcedureType": [
@@ -331,18 +331,18 @@
     },
     {
       "type": "Открита процедура",
-      "procedures": 41226,
-      "estimatedValueEur": 62348307099.58
+      "procedures": 41248,
+      "estimatedValueEur": 62379693086.5
     },
     {
       "type": "Публично състезание",
-      "procedures": 38290,
-      "estimatedValueEur": 10882882477.59
+      "procedures": 38302,
+      "estimatedValueEur": 10885544843.44
     },
     {
       "type": "Събиране на оферти с обява",
-      "procedures": 36125,
-      "estimatedValueEur": 1552642179.1
+      "procedures": 36152,
+      "estimatedValueEur": 1554161187.09
     },
     {
       "type": "договаряне без предварително обявление",
@@ -356,8 +356,8 @@
     },
     {
       "type": "Договаряне без предварително обявление",
-      "procedures": 8821,
-      "estimatedValueEur": 5916950090.1
+      "procedures": 8829,
+      "estimatedValueEur": 5924428317.1
     },
     {
       "type": "НВМОП",
@@ -366,8 +366,8 @@
     },
     {
       "type": "Пряко договаряне",
-      "procedures": 7425,
-      "estimatedValueEur": 890704444.82
+      "procedures": 7428,
+      "estimatedValueEur": 895693261.87
     },
     {
       "type": "пряко договаряне",
@@ -381,18 +381,18 @@
     },
     {
       "type": "Покана до определени лица",
-      "procedures": 2267,
-      "estimatedValueEur": 64048475.77
+      "procedures": 2268,
+      "estimatedValueEur": 64087341.97
     },
     {
       "type": "Договаряне без предварителна покана за участие",
-      "procedures": 1026,
-      "estimatedValueEur": 1889980496.91
+      "procedures": 1027,
+      "estimatedValueEur": 1894863195.88
     },
     {
       "type": "Договаряне с предварителна покана за участие",
-      "procedures": 1026,
-      "estimatedValueEur": 2592917445.37
+      "procedures": 1027,
+      "estimatedValueEur": 2594217445.37
     },
     {
       "type": "Ограничена процедура по ДСП",
@@ -421,8 +421,8 @@
     },
     {
       "type": "Динамична система за покупки",
-      "procedures": 200,
-      "estimatedValueEur": 2080323780.36
+      "procedures": 202,
+      "estimatedValueEur": 2082825460.36
     },
     {
       "type": "ограничена",
@@ -3535,9 +3535,9 @@
     {
       "eik": "000696327",
       "name": "Столична Община",
-      "procedures": 5607,
+      "procedures": 5610,
       "cancelled": 426,
-      "estimatedValueEur": 4697292996.72
+      "estimatedValueEur": 4697573596.72
     },
     {
       "eik": "201619580",
@@ -3549,9 +3549,9 @@
     {
       "eik": "106513772",
       "name": "АЕЦ Козлодуй ЕАД",
-      "procedures": 4103,
+      "procedures": 4104,
       "cancelled": 338,
-      "estimatedValueEur": 2725451635.9
+      "estimatedValueEur": 2725586616.96
     },
     {
       "eik": "175201304",
@@ -3563,9 +3563,9 @@
     {
       "eik": "121082521",
       "name": "Териториално поделение на националния осигурителен институт - кърджали",
-      "procedures": 3317,
+      "procedures": 3318,
       "cancelled": 235,
-      "estimatedValueEur": 132246239.02
+      "estimatedValueEur": 132282029.02
     },
     {
       "eik": "123531939",
@@ -3577,16 +3577,16 @@
     {
       "eik": "201627506",
       "name": "Териториално поделение \"Държавно горско стопанство - трън\"",
-      "procedures": 2915,
+      "procedures": 2916,
       "cancelled": 227,
-      "estimatedValueEur": 177115868.81
+      "estimatedValueEur": 177721510.77
     },
     {
       "eik": "201617654",
       "name": "Териториално поделение \"Държавно ловно стопанство ропотамо\"",
-      "procedures": 2852,
+      "procedures": 2854,
       "cancelled": 412,
-      "estimatedValueEur": 74086670.31
+      "estimatedValueEur": 74092249
     },
     {
       "eik": "833017552",
@@ -3598,16 +3598,16 @@
     {
       "eik": "000471504",
       "name": "Община Пловдив",
-      "procedures": 2422,
+      "procedures": 2425,
       "cancelled": 164,
-      "estimatedValueEur": 1569425518.37
+      "estimatedValueEur": 1573470599.47
     },
     {
       "eik": "121858220",
       "name": "Районна здравноосигурителна каса - благоевград",
-      "procedures": 2310,
+      "procedures": 2311,
       "cancelled": 366,
-      "estimatedValueEur": 90536803.5
+      "estimatedValueEur": 90538082.67
     },
     {
       "eik": "201617412",
@@ -3633,9 +3633,9 @@
     {
       "eik": "115552190",
       "name": "Електроразпределение Юг ЕАД",
-      "procedures": 2031,
+      "procedures": 2034,
       "cancelled": 82,
-      "estimatedValueEur": 1484438348.45
+      "estimatedValueEur": 1485845482.45
     },
     {
       "eik": "130175000",
@@ -3668,9 +3668,9 @@
     {
       "eik": "000056814",
       "name": "Община Бургас",
-      "procedures": 1434,
+      "procedures": 1437,
       "cancelled": 81,
-      "estimatedValueEur": 1781333076.83
+      "estimatedValueEur": 1799366888.39
     },
     {
       "eik": "000818022",
@@ -3682,16 +3682,16 @@
     {
       "eik": "130277958",
       "name": "ЧЕЗ Разпределение българия АД",
-      "procedures": 1265,
+      "procedures": 1267,
       "cancelled": 56,
-      "estimatedValueEur": 1648213825.51
+      "estimatedValueEur": 1649803825.51
     },
     {
       "eik": "130823243",
       "name": "Национална компания \"Железопътна инфраструктура\" ДП",
-      "procedures": 1250,
+      "procedures": 1252,
       "cancelled": 84,
-      "estimatedValueEur": 5434715677.23
+      "estimatedValueEur": 5440803218.23
     },
     {
       "eik": "201617476",
@@ -3836,9 +3836,9 @@
     {
       "eik": "130020522",
       "name": "КонтурГлобал Марица Изток 3 АД",
-      "procedures": 805,
+      "procedures": 806,
       "cancelled": 59,
-      "estimatedValueEur": 388614716.82
+      "estimatedValueEur": 388834716.82
     },
     {
       "eik": "000903946",
@@ -3857,9 +3857,9 @@
     {
       "eik": "000261517",
       "name": "Община Кюстендил",
-      "procedures": 777,
+      "procedures": 778,
       "cancelled": 102,
-      "estimatedValueEur": 285711452.34
+      "estimatedValueEur": 285820288.34
     },
     {
       "eik": "201616805",
@@ -3934,9 +3934,23 @@
     {
       "eik": "000590654",
       "name": "Община Сливен",
-      "procedures": 668,
+      "procedures": 669,
       "cancelled": 51,
-      "estimatedValueEur": 454520514.83
+      "estimatedValueEur": 454645479.51
+    },
+    {
+      "eik": "831385737",
+      "name": "Медицински университет софия",
+      "procedures": 632,
+      "cancelled": 26,
+      "estimatedValueEur": 195063507.67
+    },
+    {
+      "eik": "812115210",
+      "name": "Водоснабдяване и канализация ЕАД - Бургас",
+      "procedures": 631,
+      "cancelled": 17,
+      "estimatedValueEur": 496461133.41
     },
     {
       "eik": "000471059",
@@ -3944,20 +3958,6 @@
       "procedures": 631,
       "cancelled": 124,
       "estimatedValueEur": 279336384.37
-    },
-    {
-      "eik": "831385737",
-      "name": "Медицински университет софия",
-      "procedures": 631,
-      "cancelled": 26,
-      "estimatedValueEur": 193063507.67
-    },
-    {
-      "eik": "812115210",
-      "name": "Водоснабдяване и канализация ЕАД - Бургас",
-      "procedures": 630,
-      "cancelled": 17,
-      "estimatedValueEur": 496046133.41
     },
     {
       "eik": "000505910",
@@ -4039,9 +4039,16 @@
     {
       "eik": "000970496",
       "name": "Община Ямбол",
-      "procedures": 603,
+      "procedures": 604,
       "cancelled": 40,
-      "estimatedValueEur": 400485418.14
+      "estimatedValueEur": 407425559.34
+    },
+    {
+      "eik": "000455471",
+      "name": "Медицински университет - пловдив",
+      "procedures": 601,
+      "cancelled": 39,
+      "estimatedValueEur": 159262069.28
     },
     {
       "eik": "000715054",
@@ -4049,13 +4056,6 @@
       "procedures": 600,
       "cancelled": 24,
       "estimatedValueEur": 2014608209.22
-    },
-    {
-      "eik": "000455471",
-      "name": "Медицински университет - пловдив",
-      "procedures": 600,
-      "cancelled": 39,
-      "estimatedValueEur": 159225069.28
     },
     {
       "eik": "129010164",
@@ -4081,9 +4081,9 @@
     {
       "eik": "000697371",
       "name": "Министерство на околната среда и водите",
-      "procedures": 565,
+      "procedures": 566,
       "cancelled": 25,
-      "estimatedValueEur": 135025430.07
+      "estimatedValueEur": 135754892.75
     },
     {
       "eik": "130316140",
@@ -4172,9 +4172,9 @@
     {
       "eik": "121100421",
       "name": "Държавен фонд \"Земеделие\"",
-      "procedures": 537,
+      "procedures": 538,
       "cancelled": 27,
-      "estimatedValueEur": 131438432.56
+      "estimatedValueEur": 131477298.76
     },
     {
       "eik": "121604974",
@@ -4193,9 +4193,9 @@
     {
       "eik": "000776491",
       "name": "Община Самоков",
-      "procedures": 520,
+      "procedures": 522,
       "cancelled": 71,
-      "estimatedValueEur": 183461791.82
+      "estimatedValueEur": 184512826.32
     },
     {
       "eik": "000235750",
@@ -4233,6 +4233,13 @@
       "estimatedValueEur": 121941619.72
     },
     {
+      "eik": "123535874",
+      "name": "Университетска многопрофилна болница за активно лечение - проф., Д-Р стоян киркович АД",
+      "procedures": 492,
+      "cancelled": 29,
+      "estimatedValueEur": 195668246.78
+    },
+    {
       "eik": "121683408",
       "name": "Столичен автотранспорт ЕАД",
       "procedures": 492,
@@ -4240,18 +4247,11 @@
       "estimatedValueEur": 643392709.81
     },
     {
-      "eik": "123535874",
-      "name": "Университетска многопрофилна болница за активно лечение - проф., Д-Р стоян киркович АД",
-      "procedures": 491,
-      "cancelled": 29,
-      "estimatedValueEur": 195618140.78
-    },
-    {
       "eik": "000024916",
       "name": "Община Петрич",
-      "procedures": 479,
+      "procedures": 481,
       "cancelled": 45,
-      "estimatedValueEur": 224237640.7
+      "estimatedValueEur": 224857409.91
     },
     {
       "eik": "121663601",
@@ -4275,6 +4275,13 @@
       "estimatedValueEur": 123966218.62
     },
     {
+      "eik": "115010670",
+      "name": "Водоснабдяване и канализация ЕООД",
+      "procedures": 468,
+      "cancelled": 34,
+      "estimatedValueEur": 353449348.48
+    },
+    {
       "eik": "000320872",
       "name": "Община Монтана",
       "procedures": 467,
@@ -4282,25 +4289,18 @@
       "estimatedValueEur": 188509770.36
     },
     {
-      "eik": "115010670",
-      "name": "Водоснабдяване и канализация ЕООД",
-      "procedures": 467,
-      "cancelled": 34,
-      "estimatedValueEur": 352449364.48
-    },
-    {
       "eik": "000351736",
       "name": "Община Пазарджик",
-      "procedures": 463,
+      "procedures": 464,
       "cancelled": 20,
-      "estimatedValueEur": 313466629.9
+      "estimatedValueEur": 313776629.9
     },
     {
       "eik": "000215889",
       "name": "Община Севлиево",
-      "procedures": 461,
+      "procedures": 462,
       "cancelled": 51,
-      "estimatedValueEur": 155775084.15
+      "estimatedValueEur": 155785917.48
     },
     {
       "eik": "000351580",
@@ -4347,16 +4347,16 @@
     {
       "eik": "831901762",
       "name": "Изпълнителна агенция по околна среда",
-      "procedures": 436,
+      "procedures": 437,
       "cancelled": 15,
-      "estimatedValueEur": 171541291.01
+      "estimatedValueEur": 171617984.01
     },
     {
       "eik": "129009070",
       "name": "Фонд затворно дело ДП",
-      "procedures": 434,
+      "procedures": 435,
       "cancelled": 41,
-      "estimatedValueEur": 234635959.25
+      "estimatedValueEur": 234835953.5
     },
     {
       "eik": "000320559",
@@ -4396,9 +4396,9 @@
     {
       "eik": "000931625",
       "name": "Община Велики преслав",
-      "procedures": 412,
+      "procedures": 413,
       "cancelled": 52,
-      "estimatedValueEur": 71165457.18
+      "estimatedValueEur": 71361290.52
     },
     {
       "eik": "000875856",
@@ -4417,9 +4417,9 @@
     {
       "eik": "833066300",
       "name": "Водоснабдяване и канализация ЕООД",
-      "procedures": 404,
+      "procedures": 405,
       "cancelled": 24,
-      "estimatedValueEur": 291480841.85
+      "estimatedValueEur": 296363540.82
     },
     {
       "eik": "103562052",
@@ -4457,18 +4457,18 @@
       "estimatedValueEur": 2252657024.64
     },
     {
+      "eik": "000133901",
+      "name": "Община Павликени",
+      "procedures": 393,
+      "cancelled": 52,
+      "estimatedValueEur": 105896987.56
+    },
+    {
       "eik": "123533834",
       "name": "ЕЙ и ЕС - 3с марица изток і ЕООД",
       "procedures": 392,
       "cancelled": 7,
       "estimatedValueEur": 198720520.19
-    },
-    {
-      "eik": "000133901",
-      "name": "Община Павликени",
-      "procedures": 392,
-      "cancelled": 52,
-      "estimatedValueEur": 105884589.23
     },
     {
       "eik": "000351743",
@@ -4480,9 +4480,9 @@
     {
       "eik": "000776502",
       "name": "Община Своге",
-      "procedures": 384,
+      "procedures": 385,
       "cancelled": 19,
-      "estimatedValueEur": 90916264.58
+      "estimatedValueEur": 91197104.58
     },
     {
       "eik": "000903533",
@@ -4536,9 +4536,9 @@
     {
       "eik": "000235913",
       "name": "Община Крумовград",
-      "procedures": 371,
+      "procedures": 372,
       "cancelled": 20,
-      "estimatedValueEur": 111271050.83
+      "estimatedValueEur": 111307388.83
     },
     {
       "eik": "000565626",
@@ -4627,9 +4627,9 @@
     {
       "eik": "175403856",
       "name": "БДЖ-ТОВАРНИ Превози ЕООД",
-      "procedures": 344,
+      "procedures": 345,
       "cancelled": 32,
-      "estimatedValueEur": 207254809.35
+      "estimatedValueEur": 208219129.35
     },
     {
       "eik": "102274111",
@@ -4723,18 +4723,18 @@
       "estimatedValueEur": 86128949.26
     },
     {
+      "eik": "000210319",
+      "name": "Технически УНИВЕРСИТЕТ-ГАБРОВО",
+      "procedures": 322,
+      "cancelled": 43,
+      "estimatedValueEur": 13519658.19
+    },
+    {
       "eik": "117505556",
       "name": "Университетска многопрофилна болница за активно лечение \"Канев\" АД",
       "procedures": 321,
       "cancelled": 14,
       "estimatedValueEur": 160183152.78
-    },
-    {
-      "eik": "000210319",
-      "name": "Технически УНИВЕРСИТЕТ-ГАБРОВО",
-      "procedures": 321,
-      "cancelled": 43,
-      "estimatedValueEur": 13508824.86
     },
     {
       "eik": "000776349",
@@ -4898,18 +4898,18 @@
       "estimatedValueEur": 172988904.59
     },
     {
+      "eik": "119502733",
+      "name": "\"Многопрофилна болница за активно лечение д - р Иван Селимински - Сливен\" АД",
+      "procedures": 294,
+      "cancelled": 16,
+      "estimatedValueEur": 69477953.29
+    },
+    {
       "eik": "000351864",
       "name": "Община Стрелча",
       "procedures": 293,
       "cancelled": 53,
       "estimatedValueEur": 63871410.88
-    },
-    {
-      "eik": "119502733",
-      "name": "\"Многопрофилна болница за активно лечение д - р Иван Селимински - Сливен\" АД",
-      "procedures": 293,
-      "cancelled": 16,
-      "estimatedValueEur": 68976273.29
     },
     {
       "eik": "000852544",
@@ -5087,18 +5087,18 @@
       "estimatedValueEur": 120916042.64
     },
     {
+      "eik": "000695146",
+      "name": "Национален Статистически институт",
+      "procedures": 261,
+      "cancelled": 16,
+      "estimatedValueEur": 35728501.65
+    },
+    {
       "eik": "000695388",
       "name": "Министерство на транспорта, Информационните технологии и съобщенията",
       "procedures": 261,
       "cancelled": 24,
       "estimatedValueEur": 7190748125.08
-    },
-    {
-      "eik": "000695146",
-      "name": "Национален Статистически институт",
-      "procedures": 260,
-      "cancelled": 16,
-      "estimatedValueEur": 35558501.65
     },
     {
       "eik": "000093524",
@@ -5157,18 +5157,18 @@
       "estimatedValueEur": 119515917
     },
     {
+      "eik": "129010196",
+      "name": "Командване на военноморските сили",
+      "procedures": 254,
+      "cancelled": 34,
+      "estimatedValueEur": 46494830.48
+    },
+    {
       "eik": "130072241",
       "name": "Многопрофилна болница за активно лечение - пазарджик АД",
       "procedures": 254,
       "cancelled": 9,
       "estimatedValueEur": 79898386.87
-    },
-    {
-      "eik": "129010196",
-      "name": "Командване на военноморските сили",
-      "procedures": 253,
-      "cancelled": 34,
-      "estimatedValueEur": 46443701.29
     },
     {
       "eik": "000235984",
@@ -5250,9 +5250,9 @@
     {
       "eik": "000770086",
       "name": "Многопрофилна болница за активно лечение - Самоков ЕООД",
-      "procedures": 237,
+      "procedures": 238,
       "cancelled": 15,
-      "estimatedValueEur": 27127914.66
+      "estimatedValueEur": 27327914.66
     },
     {
       "eik": "811047831",
@@ -5318,25 +5318,25 @@
       "estimatedValueEur": 287853988.37
     },
     {
+      "eik": "000471671",
+      "name": "Община Хисаря",
+      "procedures": 230,
+      "cancelled": 29,
+      "estimatedValueEur": 87255322.88
+    },
+    {
+      "eik": "000133762",
+      "name": "Община Елена",
+      "procedures": 230,
+      "cancelled": 22,
+      "estimatedValueEur": 62882087.64
+    },
+    {
       "eik": "000776363",
       "name": "Община Костинброд",
       "procedures": 229,
       "cancelled": 13,
       "estimatedValueEur": 136720740.75
-    },
-    {
-      "eik": "000471671",
-      "name": "Община Хисаря",
-      "procedures": 229,
-      "cancelled": 29,
-      "estimatedValueEur": 87206568.88
-    },
-    {
-      "eik": "000133762",
-      "name": "Община Елена",
-      "procedures": 229,
-      "cancelled": 22,
-      "estimatedValueEur": 62774404.79
     },
     {
       "eik": "130362903",
@@ -5472,18 +5472,18 @@
       "estimatedValueEur": 108268708.37
     },
     {
+      "eik": "000776071",
+      "name": "Община Божурище",
+      "procedures": 214,
+      "cancelled": 9,
+      "estimatedValueEur": 45959217.48
+    },
+    {
       "eik": "000852957",
       "name": "Община Шабла",
       "procedures": 213,
       "cancelled": 31,
       "estimatedValueEur": 53596974.52
-    },
-    {
-      "eik": "000776071",
-      "name": "Община Божурище",
-      "procedures": 213,
-      "cancelled": 9,
-      "estimatedValueEur": 45881516.65
     },
     {
       "eik": "000159458",
@@ -5607,9 +5607,9 @@
     {
       "eik": "000236164",
       "name": "Община Черноочене",
-      "procedures": 204,
+      "procedures": 205,
       "cancelled": 26,
-      "estimatedValueEur": 46073861.66
+      "estimatedValueEur": 46584915.37
     },
     {
       "eik": "115245280",
@@ -5745,6 +5745,13 @@
       "estimatedValueEur": 33834396.05
     },
     {
+      "eik": "000413691",
+      "name": "Община Гулянци",
+      "procedures": 195,
+      "cancelled": 0,
+      "estimatedValueEur": 66681040.84
+    },
+    {
       "eik": "205967328",
       "name": "Многопрофилна болница за активно лечение \" Лозенец \" ЕАД",
       "procedures": 194,
@@ -5759,11 +5766,11 @@
       "estimatedValueEur": 60422085.61
     },
     {
-      "eik": "000413691",
-      "name": "Община Гулянци",
+      "eik": "000471640",
+      "name": "Община Съединение",
       "procedures": 194,
-      "cancelled": 0,
-      "estimatedValueEur": 66601324.19
+      "cancelled": 10,
+      "estimatedValueEur": 192779416.61
     },
     {
       "eik": "000817931",
@@ -5778,13 +5785,6 @@
       "procedures": 192,
       "cancelled": 23,
       "estimatedValueEur": 142027363.6
-    },
-    {
-      "eik": "000471640",
-      "name": "Община Съединение",
-      "procedures": 192,
-      "cancelled": 10,
-      "estimatedValueEur": 192649106.61
     },
     {
       "eik": "000351565",
@@ -5838,9 +5838,9 @@
     {
       "eik": "111047073",
       "name": "Многопрофилна болница за активно лечение - Д-Р стамен Илиев АД",
-      "procedures": 187,
+      "procedures": 188,
       "cancelled": 8,
-      "estimatedValueEur": 41049415.59
+      "estimatedValueEur": 41601471.59
     },
     {
       "eik": "000565544",
@@ -5941,6 +5941,20 @@
       "estimatedValueEur": 26113870.59
     },
     {
+      "eik": "000615164",
+      "name": "Община Чепеларе",
+      "procedures": 176,
+      "cancelled": 19,
+      "estimatedValueEur": 71527457.81
+    },
+    {
+      "eik": "000817568",
+      "name": "Община Братя даскалови",
+      "procedures": 176,
+      "cancelled": 20,
+      "estimatedValueEur": 39636799.51
+    },
+    {
       "eik": "000776299",
       "name": "Общинско горско предприятие ихтиман",
       "procedures": 175,
@@ -5953,20 +5967,6 @@
       "procedures": 175,
       "cancelled": 22,
       "estimatedValueEur": 106563195.14
-    },
-    {
-      "eik": "000615164",
-      "name": "Община Чепеларе",
-      "procedures": 175,
-      "cancelled": 19,
-      "estimatedValueEur": 71093381.11
-    },
-    {
-      "eik": "000817568",
-      "name": "Община Братя даскалови",
-      "procedures": 175,
-      "cancelled": 20,
-      "estimatedValueEur": 39559692.85
     },
     {
       "eik": "103003668",
@@ -6069,9 +6069,9 @@
     {
       "eik": "000025039",
       "name": "Община Якоруда",
-      "procedures": 164,
+      "procedures": 165,
       "cancelled": 16,
-      "estimatedValueEur": 50280367.58
+      "estimatedValueEur": 50430367.58
     },
     {
       "eik": "110549443",
@@ -7026,6 +7026,13 @@
       "estimatedValueEur": 21123322.19
     },
     {
+      "eik": "131060676",
+      "name": "Комисия за Финансов надзор",
+      "procedures": 93,
+      "cancelled": 4,
+      "estimatedValueEur": 12435147.06
+    },
+    {
       "eik": "000770022",
       "name": "Многопрофилна болница за активно лечение - ботевград ЕООД",
       "procedures": 93,
@@ -7033,25 +7040,18 @@
       "estimatedValueEur": 8104531.6
     },
     {
+      "eik": "000261541",
+      "name": "Община Невестино",
+      "procedures": 93,
+      "cancelled": 19,
+      "estimatedValueEur": 31558492.37
+    },
+    {
       "eik": "102011085",
       "name": "Топлофикация - бургас ЕАД",
       "procedures": 92,
       "cancelled": 6,
       "estimatedValueEur": 10342236.41
-    },
-    {
-      "eik": "131060676",
-      "name": "Комисия за Финансов надзор",
-      "procedures": 92,
-      "cancelled": 4,
-      "estimatedValueEur": 12398709.06
-    },
-    {
-      "eik": "000261541",
-      "name": "Община Невестино",
-      "procedures": 92,
-      "cancelled": 19,
-      "estimatedValueEur": 31518042.37
     },
     {
       "eik": "000698427",
@@ -7355,6 +7355,13 @@
       "estimatedValueEur": 9155831.6
     },
     {
+      "eik": "131177220",
+      "name": "Национален институт на правосъдието",
+      "procedures": 75,
+      "cancelled": 3,
+      "estimatedValueEur": 10097205.77
+    },
+    {
       "eik": "000159700",
       "name": "Община Чупрене",
       "procedures": 75,
@@ -7374,13 +7381,6 @@
       "procedures": 74,
       "cancelled": 8,
       "estimatedValueEur": 34439332.18
-    },
-    {
-      "eik": "131177220",
-      "name": "Национален институт на правосъдието",
-      "procedures": 74,
-      "cancelled": 3,
-      "estimatedValueEur": 10062005.77
     },
     {
       "eik": "129009728",

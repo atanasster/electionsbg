@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T04:26:48.822Z",
+  "generatedAt": "2026-12-07T08:02:15.528Z",
   "nodes": [
     {
       "id": "awarder:000000281",
@@ -4124,7 +4124,7 @@
     {
       "id": "contractor:119020085",
       "type": "contractor",
-      "label": "МЕБЕЛЛУКС АД"
+      "label": "Мебеллукс АД"
     },
     {
       "id": "awarder:120503871",
@@ -9327,6 +9327,11 @@
       "label": "Емил Методиев Борисов"
     },
     {
+      "id": "official:boryana-sashova-aleksova-424bb6",
+      "type": "official",
+      "label": "Боряна Сашова Алексова"
+    },
+    {
       "id": "contractor:200276829",
       "type": "contractor",
       "label": "Трудова Медицина \"Свети георги\" ЕООД"
@@ -9345,11 +9350,6 @@
       "id": "official:velislav-rangelov-ionev-501b3d",
       "type": "official",
       "label": "Велислав Рангелов Йонев"
-    },
-    {
-      "id": "official:boryana-sashova-aleksova-424bb6",
-      "type": "official",
-      "label": "Боряна Сашова Алексова"
     },
     {
       "id": "official:rositsa-svilenova-itova-4deef7",
@@ -16306,7 +16306,7 @@
     {
       "source": "awarder:103562052",
       "target": "contractor:205251243",
-      "valueEur": 153288425.69
+      "valueEur": 153288177.52
     },
     {
       "source": "awarder:103562052",
@@ -17460,6 +17460,11 @@
     },
     {
       "source": "awarder:121267370",
+      "target": "contractor:119020085",
+      "valueEur": 112498.61
+    },
+    {
+      "source": "awarder:121267370",
       "target": "contractor:201640770",
       "valueEur": 101503.06
     },
@@ -17931,7 +17936,7 @@
     {
       "source": "awarder:123540775",
       "target": "contractor:175040885",
-      "valueEur": 67750.61
+      "valueEur": 89217.61
     },
     {
       "source": "awarder:123540775",
@@ -21196,7 +21201,7 @@
     {
       "source": "contractor:119020085",
       "target": "mp:990",
-      "valueEur": 1678477.35
+      "valueEur": 1790975.96
     },
     {
       "source": "contractor:115147345",
@@ -21861,7 +21866,7 @@
     {
       "source": "contractor:205251243",
       "target": "official:elitsa-aleksandrova-stoichev-5eed73",
-      "valueEur": 153556853.94
+      "valueEur": 153556605.77
     },
     {
       "source": "contractor:205615476",
@@ -22441,7 +22446,7 @@
     {
       "source": "contractor:175040885",
       "target": "official:decho-petrov-dechev-154400",
-      "valueEur": 23587127.64
+      "valueEur": 23608594.64
     },
     {
       "source": "contractor:103002253",
@@ -24009,6 +24014,11 @@
       "valueEur": 645217.9
     },
     {
+      "source": "contractor:204030861",
+      "target": "official:boryana-sashova-aleksova-424bb6",
+      "valueEur": 635489.25
+    },
+    {
       "source": "contractor:200276829",
       "target": "official:dorina-iordanova-manahilova-ca98b7",
       "valueEur": 631824.38
@@ -24022,11 +24032,6 @@
       "source": "contractor:121268102",
       "target": "official:velislav-rangelov-ionev-501b3d",
       "valueEur": 593673.7
-    },
-    {
-      "source": "contractor:204030861",
-      "target": "official:boryana-sashova-aleksova-424bb6",
-      "valueEur": 587689.25
     },
     {
       "source": "contractor:832046330",
