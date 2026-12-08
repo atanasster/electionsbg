@@ -835,18 +835,7 @@ export const loadTrPg = async (): Promise<{
     )
     .all(...scopeArgs) as Array<Record<string, string | number | null>>;
   phase(`read ${companies.length} companies (sqlite)`);
-  const companiesTotal =
-    plan.mode === "scoped"
-      ? Number(
-          (
-            tr
-              .prepare(
-                "SELECT count(*) AS n FROM companies WHERE name IS NOT NULL AND name <> ''",
-              )
-              .get() as { n: number }
-          ).n,
-        )
-      : companies.length;
+  let companiesTotal = companies.length;
   // One changelog row per refresh, covering the whole TR load (companies +
   // officers + person-roles + ngo_details are one dataset from one source, and
   // the company corpus is its headline entity — its EIK is the stable key that
@@ -889,15 +878,28 @@ export const loadTrPg = async (): Promise<{
         ];
     })(),
     // In-txn: the changelog commits with the companies it describes.
-    (c) =>
-      recordIngestBatch(c, {
+    async (c) => {
+      // The scoped path read only the changed companies, so the corpus size comes
+      // from the table, which now holds every company. Not from the SQLite state:
+      // that count scans the whole state file (8m54s measured on the USB drive,
+      // against 1 s here).
+      if (plan.mode === "scoped")
+        companiesTotal = Number(
+          (
+            await c.query<{ n: string }>(
+              "SELECT count(*) AS n FROM tr_companies",
+            )
+          ).rows[0].n,
+        );
+      return recordIngestBatch(c, {
         source: "tr_company",
         table: "tr_companies",
         keyExpr: "t.uic", // EIK — stable, survives the DROP+reload.
         rowsTotal: companiesTotal,
         threshold: 0,
         scopeKeys: plan.mode === "scoped" ? plan.uics : undefined,
-      }),
+      });
+    },
   );
   phase("copy tr_companies (+ changelog)");
 
