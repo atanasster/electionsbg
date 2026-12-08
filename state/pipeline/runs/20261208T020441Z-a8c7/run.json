@@ -1,0 +1,732 @@
+{
+  "schema": 1,
+  "session": "20261208T020441Z-a8c7",
+  "kind": "ingest",
+  "startedAt": "2026-12-08T02:04:44.082Z",
+  "git": {
+    "shaStart": "76a5330fd2af3a840140e93e2c9f3f33a89b047a",
+    "shaEnd": "dea917f7a17f99f1004d2d479a4ce2db55da90c2"
+  },
+  "env": {
+    "egress:bg": {
+      "ok": true,
+      "detail": "exit IP country US — met through the BG proxy mac:8118; КЗК, АСП and ГИТ answer only a Bulgarian exit"
+    },
+    "reach:gov-hosts": {
+      "ok": true,
+      "detail": "www.parliament.bg, www.mod.bg answer (exit US)"
+    },
+    "pg-local": {
+      "ok": true,
+      "detail": "docker Postgres answers SELECT 1 on 127.0.0.1:5433"
+    },
+    "headed": {
+      "ok": true,
+      "detail": "a display is available for headed Playwright"
+    },
+    "drive:prices": {
+      "ok": true,
+      "detail": "raw_data/prices → /Volumes/Storage/data-bg/raw_data/prices"
+    },
+    "tr-state": {
+      "ok": true,
+      "detail": "raw_data/tr/state.sqlite present"
+    },
+    "bin:pdftotext": {
+      "ok": true,
+      "detail": "pdftotext on PATH"
+    },
+    "bin:unzip": {
+      "ok": true,
+      "detail": "unzip on PATH"
+    },
+    "gemini": {
+      "ok": true,
+      "detail": "GEMINI_API_KEY is set"
+    },
+    "proxy": {
+      "ok": true,
+      "detail": "Cloud SQL proxy answers SELECT 1 on 127.0.0.1:5434"
+    },
+    "bin:gsutil": {
+      "ok": true,
+      "detail": "gsutil on PATH"
+    },
+    "git": {
+      "ok": true,
+      "detail": "on main; 4 tracked file(s) under data/ with uncommitted changes"
+    },
+    "lock": {
+      "ok": true,
+      "detail": "no pipeline run holds the lock"
+    },
+    "pending-manifest": {
+      "ok": true,
+      "detail": "an unpublished manifest is 2 h old"
+    },
+    "pg-shm": {
+      "ok": true,
+      "detail": "Postgres /dev/shm is 1024 MB"
+    },
+    "disk": {
+      "ok": true,
+      "detail": "repo volume 31.8 GB free (min 10); Docker VM 25.9 GB free (min 8; `docker builder prune -af` frees space)"
+    }
+  },
+  "units": [
+    {
+      "id": "update-persons",
+      "status": "ok",
+      "sources": [
+        "ivss_declarations"
+      ],
+      "steps": [
+        {
+          "seq": 1,
+          "id": "db:load:place-dim:pg",
+          "command": "pnpm run db:load:place-dim:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2992,
+          "medianMs": 573.5,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/001-db_load_place-dim_pg.log"
+        },
+        {
+          "seq": 2,
+          "id": "db:load:judicial-bodies:pg",
+          "command": "pnpm run db:load:judicial-bodies:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 5393,
+          "medianMs": 509,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/002-db_load_judicial-bodies_pg.log"
+        },
+        {
+          "seq": 3,
+          "id": "db:load:declarations:pg",
+          "command": "pnpm run db:load:declarations:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 63164,
+          "medianMs": 13755,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/003-db_load_declarations_pg.log"
+        },
+        {
+          "seq": 4,
+          "id": "db:load:employer-links:pg",
+          "command": "pnpm run db:load:employer-links:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 29569,
+          "medianMs": 9716,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/004-db_load_employer-links_pg.log"
+        },
+        {
+          "seq": 5,
+          "id": "db:load:tr-name-fold-people:pg",
+          "command": "pnpm run db:load:tr-name-fold-people:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 6245,
+          "medianMs": 1860,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/005-db_load_tr-name-fold-people_pg.log"
+        },
+        {
+          "seq": 6,
+          "id": "db:load:ds:pg",
+          "command": "pnpm run db:load:ds:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 46849,
+          "medianMs": 2010,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/006-db_load_ds_pg.log"
+        },
+        {
+          "seq": 7,
+          "id": "db:resolve:persons",
+          "command": "pnpm run db:resolve:persons --no-stamp",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 434978,
+          "medianMs": 158838,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/007-db_resolve_persons.log"
+        },
+        {
+          "seq": 8,
+          "id": "db:load:declarations:pg --resolve",
+          "command": "pnpm run db:load:declarations:pg --resolve",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 238868,
+          "medianMs": 63843,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/008-db_load_declarations_pg_--resolve.log"
+        },
+        {
+          "seq": 9,
+          "id": "db:load:company-politicians:pg",
+          "command": "pnpm run db:load:company-politicians:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 181615,
+          "medianMs": 54365,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/009-db_load_company-politicians_pg.log"
+        },
+        {
+          "seq": 10,
+          "id": "db:load:person-elections:pg",
+          "command": "pnpm run db:load:person-elections:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 259018,
+          "medianMs": 39122,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/010-db_load_person-elections_pg.log"
+        },
+        {
+          "seq": 11,
+          "id": "db:load:official-candidate-links:pg",
+          "command": "pnpm run db:load:official-candidate-links:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2459,
+          "medianMs": 1604.5,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/011-db_load_official-candidate-links_pg.log"
+        },
+        {
+          "seq": 12,
+          "id": "db:load:council:pg",
+          "command": "pnpm run db:load:council:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 34804,
+          "medianMs": 3255,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/012-db_load_council_pg.log"
+        },
+        {
+          "seq": 13,
+          "id": "db:load:persons-browse:pg",
+          "command": "pnpm run db:load:persons-browse:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 64734,
+          "medianMs": 14793,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/013-db_load_persons-browse_pg.log"
+        },
+        {
+          "seq": 14,
+          "id": "db:load:person-search:pg",
+          "command": "pnpm run db:load:person-search:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 120829,
+          "medianMs": 20317,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/014-db_load_person-search_pg.log"
+        },
+        {
+          "seq": 15,
+          "id": "db:load:graph:pg",
+          "command": "pnpm run db:load:graph:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 178663,
+          "medianMs": 12345,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/015-db_load_graph_pg.log"
+        },
+        {
+          "seq": 16,
+          "id": "db:load:agri-hub-stats:pg",
+          "command": "pnpm run db:load:agri-hub-stats:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1260814,
+          "medianMs": 19194,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/016-db_load_agri-hub-stats_pg.log"
+        },
+        {
+          "seq": 17,
+          "id": "db:load:tr-company-place:pg",
+          "command": "pnpm run db:load:tr-company-place:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 330855,
+          "medianMs": 9332.5,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/017-db_load_tr-company-place_pg.log"
+        },
+        {
+          "seq": 18,
+          "id": "data:local-person-refresh",
+          "command": "pnpm run data:local-person-refresh",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 52011,
+          "medianMs": 26036.5,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/018-data_local-person-refresh.log"
+        },
+        {
+          "seq": 19,
+          "id": "test:person",
+          "command": "pnpm run test:person",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 66435,
+          "medianMs": 29396,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/019-test_person.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [],
+      "summary": "19 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "eop_dossier",
+      "status": "failed",
+      "sources": [
+        "eop_procurement"
+      ],
+      "steps": [
+        {
+          "seq": 20,
+          "id": "ingest_eop_dossier",
+          "command": "pnpm exec tsx scripts/procurement/ingest_eop_dossier.ts --apply --refresh-open --from-year 2024",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3241604,
+          "medianMs": 341346.5,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/020-ingest_eop_dossier.log"
+        },
+        {
+          "seq": 21,
+          "id": "db:load:tender-dossier:pg",
+          "command": "pnpm run db:load:tender-dossier:pg --incremental",
+          "phase": "derive",
+          "status": "error",
+          "exitCode": 1,
+          "durationMs": 3441490,
+          "medianMs": 1182282.5,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/021-db_load_tender-dossier_pg.log",
+          "firstError": "at Client._handleErrorEvent (/Users/atanasster/data-bg/node_modules/pg/lib/client.js:417:10)",
+          "failure": {
+            "class": "db-local-down",
+            "retryable": false,
+            "hint": "Local Postgres is down — `pnpm run db:pg:up`. The step is pinned to the local database, so this dropped connection was the docker Postgres (restarted, OOM-killed, or its container removed) — `docker ps -a | grep electionsbg-pg`.",
+            "evidence": "Error: Connection terminated unexpectedly"
+          },
+          "packet": "state/pipeline/runs/20261208T020441Z-a8c7/failures/021-db_load_tender-dossier_pg.md"
+        },
+        {
+          "seq": 22,
+          "id": "db:load:subcontractors:pg",
+          "command": "pnpm run db:load:subcontractors:pg",
+          "phase": "derive",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "not run: db:load:tender-dossier:pg failed"
+        },
+        {
+          "seq": 23,
+          "id": "dossier:gates",
+          "command": "pnpm exec vitest run scripts/db/tests/procurement_dossiers.data.test.ts scripts/db/tests/subcontractors.data.test.ts scripts/db/tests/tender_dossier_reconcile.data.test.ts scripts/db/tests/tender_search_text.data.test.ts",
+          "phase": "verify",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "not run: db:load:tender-dossier:pg failed"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [],
+      "why": "db:load:tender-dossier:pg failed",
+      "stamped": false
+    },
+    {
+      "id": "update-vaccines",
+      "status": "failed",
+      "sources": [
+        "his_immunizations_daily"
+      ],
+      "steps": [
+        {
+          "seq": 24,
+          "id": "vaccines:snapshot --only his",
+          "command": "pnpm run vaccines:snapshot --only his",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3997,
+          "medianMs": 4020,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/024-vaccines_snapshot_--only_his.log"
+        },
+        {
+          "seq": 25,
+          "id": "db:load:vaccines:pg",
+          "command": "pnpm run db:load:vaccines:pg",
+          "phase": "derive",
+          "status": "error",
+          "exitCode": 1,
+          "durationMs": 39785,
+          "medianMs": 1590.5,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/025-db_load_vaccines_pg.log",
+          "firstError": "at Client._handleErrorEvent (/Users/atanasster/data-bg/node_modules/pg/lib/client.js:417:10)",
+          "failure": {
+            "class": "db-local-down",
+            "retryable": false,
+            "hint": "Local Postgres is down — `pnpm run db:pg:up`. The step is pinned to the local database, so this dropped connection was the docker Postgres (restarted, OOM-killed, or its container removed) — `docker ps -a | grep electionsbg-pg`.",
+            "evidence": "Error: Connection terminated unexpectedly"
+          },
+          "packet": "state/pipeline/runs/20261208T020441Z-a8c7/failures/025-db_load_vaccines_pg.md"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/health/vaccines/his_daily.jsonl"
+      ],
+      "why": "db:load:vaccines:pg failed",
+      "stamped": false
+    },
+    {
+      "id": "update-council-minutes",
+      "status": "ok",
+      "sources": [
+        "council_minutes"
+      ],
+      "steps": [
+        {
+          "seq": 26,
+          "id": "council:scrape",
+          "command": "pnpm run council:scrape --per-councillor",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1466144,
+          "medianMs": 651818,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/026-council_scrape.log"
+        },
+        {
+          "seq": 27,
+          "id": "db:load:council:pg",
+          "command": "pnpm run db:load:council:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 69946,
+          "medianMs": 3255,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/027-db_load_council_pg.log"
+        },
+        {
+          "seq": 28,
+          "id": "council:index_corpus.test",
+          "command": "pnpm exec vitest run scripts/council/lib/index_corpus.test.ts",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 26146,
+          "medianMs": 13113,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/028-council_index_corpus.test.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1115.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1116.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1117.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1119.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1120.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1121.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1123.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1124.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1125.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1126.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1127.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1128.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1129.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1130.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1131.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1132.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1133.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1134.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1135.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1136.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1137.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1138.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1139.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1140.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1141.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1142.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1143.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1144.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1145.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1146.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1147.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1148.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1149.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1150.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r1151.json",
+        "data/council/RSE01/2026/RSE01-2026-prot39-r118.json",
+        "data/council/index.json",
+        "state/ingest/council_BGS01.json",
+        "state/ingest/council_DOB28.json",
+        "state/ingest/council_GAB05.json",
+        "state/ingest/council_HKV09.json",
+        "state/ingest/council_PDV01.json",
+        "state/ingest/council_PER32.json",
+        "state/ingest/council_PVN01.json",
+        "state/ingest/council_RAZ26.json",
+        "state/ingest/council_RSE01.json",
+        "state/ingest/council_SLV01.json",
+        "state/ingest/council_SOF.json",
+        "state/ingest/council_SZR01.json",
+        "state/ingest/council_VAR01.json",
+        "state/ingest/council_VTR01.json"
+      ],
+      "summary": "3 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "post:funds-political-links",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 29,
+          "id": "funds:political-links",
+          "command": "pnpm run funds:political-links",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 43251,
+          "medianMs": 10942,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/029-funds_political-links.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/funds/derived/political_links.json"
+      ]
+    },
+    {
+      "id": "post:declarations-hub-stats",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 30,
+          "id": "db:gen-declarations-hub-stats",
+          "command": "pnpm run db:gen-declarations-hub-stats",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 113747,
+          "medianMs": 924,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/030-db_gen-declarations-hub-stats.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/governance/declarations_hub_stats.json"
+      ]
+    },
+    {
+      "id": "post:myarea-alerts",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 31,
+          "id": "myarea:alerts",
+          "command": "pnpm run myarea:alerts",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 453484,
+          "medianMs": 17836,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/031-myarea_alerts.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    },
+    {
+      "id": "post:data-map",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 32,
+          "id": "data:map",
+          "command": "pnpm run data:map",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 27170,
+          "medianMs": 5526,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/032-data_map.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    },
+    {
+      "id": "post:governance-hub-stats",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 33,
+          "id": "db:gen-governance-hub-stats",
+          "command": "pnpm run db:gen-governance-hub-stats",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2946,
+          "medianMs": 610.5,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/033-db_gen-governance-hub-stats.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/governance/hub_stats.json"
+      ]
+    },
+    {
+      "id": "post:home",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 34,
+          "id": "db:gen-home-hub-stats",
+          "command": "pnpm run db:gen-home-hub-stats",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 459,
+          "medianMs": 435,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/034-db_gen-home-hub-stats.log"
+        },
+        {
+          "seq": 35,
+          "id": "db:gen-home-flyover",
+          "command": "pnpm run db:gen-home-flyover",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 130709,
+          "medianMs": 6974,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/035-db_gen-home-flyover.log"
+        },
+        {
+          "seq": 36,
+          "id": "db:gen-home-price-events",
+          "command": "pnpm run db:gen-home-price-events",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 39084,
+          "medianMs": 3300.5,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/036-db_gen-home-price-events.log"
+        },
+        {
+          "seq": 37,
+          "id": "db:gen-home-feed",
+          "command": "pnpm run db:gen-home-feed",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2035,
+          "medianMs": 1096.5,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/037-db_gen-home-feed.log"
+        },
+        {
+          "seq": 38,
+          "id": "home:health",
+          "command": "pnpm run home:health",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 675,
+          "medianMs": 452.5,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/038-home_health.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/home/flyover.json",
+        "data/home/hub_stats.json"
+      ]
+    },
+    {
+      "id": "post:check-generated",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 39,
+          "id": "db:check-generated",
+          "command": "pnpm run db:check-generated",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 1,
+          "durationMs": 2168,
+          "medianMs": 1670.5,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/039-db_check-generated.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    },
+    {
+      "id": "post:check-cloud",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 40,
+          "id": "db:check-cloud",
+          "command": "pnpm run db:check-cloud",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2548,
+          "medianMs": 2258.5,
+          "log": "logs/pipeline/20261208T020441Z-a8c7/040-db_check-cloud.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    }
+  ],
+  "needsOperator": [],
+  "needsAgent": [],
+  "findings": [
+    "unrouted watcher sources: tender_document_route",
+    "eop_dossier › db:load:tender-dossier:pg failed with db-local-down, but the environment answered again right after — a transient blip; later handlers ran (re-run eop_dossier)",
+    "update-vaccines › db:load:vaccines:pg failed with db-local-down, but the environment answered again right after — a transient blip; later handlers ran (re-run update-vaccines)",
+    "db:check-generated exited 1: it found something — read logs/pipeline/20261208T020441Z-a8c7/039-db_check-generated.log",
+    "left uncommitted (written by a failed handler or post-step): data/health/vaccines/his_daily.jsonl"
+  ],
+  "publish": {
+    "decision": "held",
+    "heldBecause": [
+      "eop_dossier: db:load:tender-dossier:pg failed",
+      "update-vaccines: db:load:vaccines:pg failed"
+    ]
+  },
+  "exitCode": 1,
+  "endedAt": "2026-12-08T05:33:14.949Z",
+  "verdict": "failed"
+}

@@ -1,13 +1,59 @@
 {
-  "session": "20261207T231436Z-6b75",
+  "session": "20261208T020441Z-a8c7",
   "createdAt": "2026-12-07T23:53:57.912Z",
-  "commit": "ac2d22e1caaaf3b18d2e1a8dc5f24b4c4d55a722",
+  "commit": "dea917f7a17f99f1004d2d479a4ce2db55da90c2",
   "skills": [
-    "eurostat_road_safety"
+    "eurostat_road_safety",
+    "update-procurement",
+    "update-persons",
+    "update-council-minutes"
   ],
   "paths": [
     "security",
-    "data_map.json"
+    "data_map.json",
+    "procurement/roads.json",
+    "procurement/derived/mp_party.json",
+    "procurement/derived/hub_stats.json",
+    "procurement/derived/sector_stats.json",
+    "home",
+    "governance/hub_stats.json",
+    "home/flyover.json",
+    "home/hub_stats.json",
+    "governance/declarations_hub_stats.json"
   ],
-  "cloudCommands": []
+  "cloudCommands": [
+    "pnpm run db:load:pg:cloud",
+    "pnpm run db:load:tenders:pg:cloud",
+    "pnpm run db:load:awarder-seats:pg:cloud",
+    "pnpm run proc:verify-seats:cloud",
+    "pnpm run db:load:annexes:pg:cloud",
+    "pnpm run db:load:nzok-hospital-map:pg:cloud",
+    "pnpm run db:load:water-operator-map:pg:cloud",
+    "pnpm run db:load:mvr-directorate-map:pg:cloud",
+    "pnpm run db:load:transport-project-map:pg:cloud",
+    "pnpm run db:load:transport-facility-map:pg:cloud",
+    "pnpm run db:load:persons-browse:pg:cloud",
+    "pnpm run db:load:person-search:pg:cloud",
+    "pnpm run db:load:graph:pg:cloud",
+    "pnpm run db:load:agri-hub-stats:pg:cloud",
+    "pnpm run db:load:tr-company-place:pg:cloud",
+    "pnpm run db:load:employer-links:pg:cloud",
+    "pnpm run db:load:grant-links:pg:cloud",
+    "pnpm run db:load:procurement-scopes:pg:cloud",
+    "pnpm run db:load:ted:pg:cloud",
+    "pnpm run db:load:place-dim:pg:cloud",
+    "pnpm run db:load:magistrates:pg:cloud",
+    "pnpm run db:load:judicial-bodies:pg:cloud",
+    "pnpm run db:load:tr-name-fold-people:pg:cloud",
+    "pnpm run db:load:declarations:pg:cloud",
+    "pnpm run db:resolve:persons:cloud",
+    "pnpm run db:load:declarations:pg:cloud --resolve",
+    "pnpm run db:load:company-politicians:pg:cloud",
+    "pnpm run db:load:official-candidate-links:pg:cloud",
+    "pnpm run db:load:person-elections:pg:cloud",
+    "pnpm run db:load:council:pg:cloud",
+    "pnpm run person:slugs:cloud",
+    "pnpm run data:local-person-refresh:cloud",
+    "pnpm run myarea:alerts:cloud"
+  ]
 }
