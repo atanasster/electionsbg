@@ -281,6 +281,7 @@ export const loadTendersPg = async (): Promise<{
       nameExpr: "t.buyer_name",
       detailExpr: "t.subject",
       rowsTotal: rows.length,
+      scopeKeys: plan.mode === "scoped" ? staged.map((r) => r.unp) : undefined,
     });
   });
 

@@ -66,6 +66,13 @@ export interface IngestChangelogOpts {
   rowsTotal: number;
   /** Override the summary threshold for an unusually large or small dataset. */
   threshold?: number;
+  /** The only keys that can be new in this load — set it on a scoped reload that
+   *  replaced part of the table. The first-seen insert then probes those keys
+   *  instead of every row: on a ~1M-row table the full probe costs minutes even when
+   *  nothing changed. Rows outside the scope must already have been recorded by an
+   *  earlier batch (the full load that preceded the scoped ones does that). Omit it
+   *  on a full load. */
+  scopeKeys?: string[];
 }
 
 export interface IngestChangelogResult {
@@ -91,11 +98,13 @@ export const recordIngestBatch = async (
 
   // First-seen for new keys only. Rich columns stay NULL here; they're backfilled
   // below for detail batches only (a summary batch keeps just key+batch_id).
+  const scoped = opts.scopeKeys !== undefined;
   const ins = await c.query(
     `INSERT INTO ingest_first_seen (source, key, batch_id)
      SELECT $1, (${opts.keyExpr})::text, $2 FROM ${opts.table} t
+     ${scoped ? `WHERE (${opts.keyExpr})::text = ANY($3::text[])` : ""}
      ON CONFLICT (source, key) DO NOTHING`,
-    [opts.source, batchId],
+    scoped ? [opts.source, batchId, opts.scopeKeys] : [opts.source, batchId],
   );
   const rowsNew = ins.rowCount ?? 0;
   const mode: "detail" | "summary" = rowsNew > threshold ? "summary" : "detail";

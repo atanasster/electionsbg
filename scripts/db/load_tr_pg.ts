@@ -896,6 +896,7 @@ export const loadTrPg = async (): Promise<{
         keyExpr: "t.uic", // EIK — stable, survives the DROP+reload.
         rowsTotal: companiesTotal,
         threshold: 0,
+        scopeKeys: plan.mode === "scoped" ? plan.uics : undefined,
       }),
   );
   phase("copy tr_companies (+ changelog)");
