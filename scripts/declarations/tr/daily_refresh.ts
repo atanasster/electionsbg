@@ -12,19 +12,23 @@
  *      resiliently — a 302/HTML outage on one day is skipped, not fatal, so
  *      neither a transient blip nor the handful of permanently-302 resources
  *      (e.g. 2023-04-19, 2024-12-09, 2024-12-18) strands the rest,
- *   3. reconstructs raw_data/tr/state.sqlite from the merged daily/ + bulk
- *      sources,
+ *   3. brings raw_data/tr/state.sqlite up to date — by replaying only the NEW days
+ *      onto the companies they touch (reconstructIncremental), or, when that
+ *      cannot be trusted, on --full / FORCE_REBUILD=1 and every Sunday, by
+ *      reconstructing it from every daily/ + bulk source. Sundays compare the two
+ *      (the parity check, docs/plans/nightly-speed-v1.md B3),
  *   3b. folds in the CR Deeds captures (the pre-2021 owner backfill) —
- *       projectCrDeedsToState merges them into company_persons; skipped cleanly
- *       when no crawl has run (no cr_deeds.sqlite). Must run AFTER step 3 (which
- *       rewrites state.sqlite) and BEFORE step 4 / the PG load,
+ *       projectCrDeedsToState merges them into company_persons: every capture after
+ *       a full reconstruct (which rewrites state.sqlite), only the rewritten companies
+ *       and the new captures after an incremental one; skipped cleanly when no crawl
+ *       has run (no cr_deeds.sqlite). Must run BEFORE step 4 / the PG load,
  *   4. rebuilds the per-EIK company → people-in-power files.
  *
  * The `tr:daily-refresh` npm wrapper then loads state.sqlite into Postgres
  * (db:load:tr:pg) and folds the CR founding dates into company_founded
  * (db:load:cr-founding:pg) — those touch PG, so they live in the wrapper, not here.
  *
- * Steps 3 + 4 run every time (cheap, ~2 min + ~3 s) so the rebuild reflects
+ * Steps 3 + 4 run every time so the rebuild reflects
  * whatever was fetched plus any curated-graph change. The bucket upload is the
  * orchestrator's job (its final `bucket:sync`), not this script's.
  *
@@ -45,10 +49,15 @@ import {
   type DatasetIndexFile,
 } from "./fetch_dataset_index";
 import { fetchAllDailyResilient } from "./fetch_daily";
-import { reconstructState } from "./reconstruct_state";
-import { CrDeedsStore } from "./cr_deeds_store";
+import { DatabaseSync } from "node:sqlite";
+import {
+  reconstructIncremental,
+  reconstructState,
+  stateContentHash,
+  type IncrementalResult,
+} from "./reconstruct_state";
+import { projectCr } from "./project_cr_incremental";
 import { CR_DEEDS_DB } from "./fetch_cr_deeds";
-import { projectCrDeedsToState } from "./project_cr_deeds";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -76,6 +85,34 @@ const loadFreshIndex = async (): Promise<DatasetIndexFile> => {
       return JSON.parse(fs.readFileSync(cached, "utf-8")) as DatasetIndexFile;
     }
     throw err;
+  }
+};
+
+/** The weekly safety net: the incrementally maintained state must equal a full
+ *  rebuild of the same days. A mismatch means the incremental path has a bug; the
+ *  full state (now on disk) is the correct one, so the run continues — loudly. */
+const reportParity = (
+  statePath: string,
+  before: ReturnType<typeof stateContentHash>,
+): void => {
+  const after = stateContentHash(statePath);
+  const ok = before.hash === after.hash;
+  const line =
+    `incremental ${before.companies}/${before.persons} ${before.hash.slice(0, 12)} · ` +
+    `full ${after.companies}/${after.persons} ${after.hash.slice(0, 12)}`;
+  if (ok) console.log(`[tr/parity] OK — ${line}`);
+  else
+    console.error(
+      `[tr/parity] MISMATCH — the incremental TR state differs from a full rebuild (${line}). ` +
+        `The full state is now on disk; fix reconstructIncremental and bump TR_PROJECTION_VERSION.`,
+    );
+  const db = new DatabaseSync(statePath);
+  try {
+    db.prepare(
+      "INSERT OR REPLACE INTO meta (key, value) VALUES ('parity_last', ?)",
+    ).run(JSON.stringify({ at: new Date().toISOString(), ok, before, after }));
+  } finally {
+    db.close();
   }
 };
 
@@ -119,34 +156,36 @@ const main = async (): Promise<void> => {
       );
   }
 
-  // Always rebuild — reflects whatever was fetched + any curated-graph change.
-  const recon = await reconstructState({ rawFolder });
-  console.log(
-    `[tr/daily-refresh] reconstructed ${recon.companies.toLocaleString()} companies, ` +
-      `${recon.persons.toLocaleString()} person rows`,
-  );
+  // Rebuild the state. The daily path EXTENDS the stored state with the new days
+  // (B3, docs/plans/nightly-speed-v1.md); a full replay of every filing runs when the
+  // incremental path cannot be trusted (see reconstructIncremental), on --full /
+  // FORCE_REBUILD=1, and every Sunday — when the incremental result is first brought
+  // current and then compared against the full rebuild (the parity check).
+  const statePath = path.join(rawFolder, "tr", "state.sqlite");
+  const forced =
+    process.argv.includes("--full") || process.env.FORCE_REBUILD === "1";
+  const weekly = new Date().getDay() === 0;
+  const inc: IncrementalResult = forced
+    ? { mode: "full-required", reason: "forced" }
+    : await reconstructIncremental({ rawFolder });
+  if (inc.mode === "incremental") projectCr(statePath, CR_DEEDS_DB, inc);
 
-  // Fold in the CR Deeds captures (the pre-2021 owner backfill). reconstructState
-  // rewrites state.sqlite from scratch every run, so this MUST re-run here after it,
-  // before the PG load.
-  // Skipped cleanly when no crawl has run yet (no cr_deeds.sqlite). The founding-date
-  // fold to PG is a separate step (db:load:cr-founding:pg) — Postgres isn't up here.
-  if (fs.existsSync(CR_DEEDS_DB)) {
-    const store = new CrDeedsStore(CR_DEEDS_DB);
-    try {
-      const proj = projectCrDeedsToState(recon.outPath, store);
-      console.log(
-        `[tr/daily-refresh] CR Deeds projection: ${proj.companies.toLocaleString()} companies, ` +
-          `${proj.parties.toLocaleString()} owner/officer rows merged, ` +
-          `${proj.subjects.toLocaleString()} предмет-на-дейност gaps filled, ` +
-          `${proj.seats.toLocaleString()} седалище gaps filled ` +
-          `(of ${proj.seatsOffered.toLocaleString()} captures carrying a seat)`,
-      );
-    } finally {
-      store.close();
-    }
+  if (inc.mode === "full-required" || weekly) {
+    const before =
+      inc.mode === "incremental" ? stateContentHash(statePath) : null;
+    console.log(
+      `[tr/daily-refresh] full reconstruct (${inc.mode === "incremental" ? "weekly" : inc.reason})`,
+    );
+    const recon = await reconstructState({ rawFolder });
+    console.log(
+      `[tr/daily-refresh] reconstructed ${recon.companies.toLocaleString()} companies, ` +
+        `${recon.persons.toLocaleString()} person rows`,
+    );
+    // reconstructState rewrites state.sqlite from scratch, so the CR Deeds captures
+    // (the pre-2021 owner backfill) MUST be projected again here, before the PG load.
+    projectCr(statePath, CR_DEEDS_DB, null);
+    if (before) reportParity(statePath, before);
   }
-
   console.log(
     `[tr/daily-refresh] done in ${((Date.now() - t0) / 1000).toFixed(1)}s`,
   );

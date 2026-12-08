@@ -324,6 +324,60 @@ describe("projectCrDeedsToState — additive merge", () => {
     expect(stats.seats).toBe(1);
   });
 
+  it("marks a CR fill and lets a later capture replace its own fill, never the feed's", () => {
+    const db = new DatabaseSync(statePath);
+    db.prepare(`INSERT INTO companies (uic, name, seat) VALUES (?, ?, ?)`).run(
+      "121587769",
+      "EOOD ONE",
+      "БЪЛГАРИЯ, гр. Пловдив, 4000",
+    );
+    // A seat an earlier projection filled from an older capture.
+    db.prepare(`INSERT INTO companies (uic, name) VALUES (?, ?)`).run(
+      "203190680",
+      "OOD",
+    );
+    db.close();
+    store.putAnswer("203190680", loadFixture("ood"), 200, "t");
+    projectCrDeedsToState(statePath, store);
+    const fix = new DatabaseSync(statePath);
+    fix
+      .prepare(`UPDATE companies SET seat = 'OLD CAPTURE' WHERE uic = ?`)
+      .run("203190680");
+    fix.close();
+
+    store.putAnswer("121587769", loadFixture("eood1"), 200, "t");
+    const stats = projectCrDeedsToState(statePath, store);
+    const read = new DatabaseSync(statePath);
+    const row = (uic: string) =>
+      read
+        .prepare(`SELECT seat, seat_source FROM companies WHERE uic = ?`)
+        .get(uic) as { seat: string | null; seat_source: string | null };
+    expect(row("203190680")).toEqual({
+      seat: "БЪЛГАРИЯ, гр. София, 1784",
+      seat_source: "cr",
+    });
+    expect(row("121587769")).toEqual({
+      seat: "БЪЛГАРИЯ, гр. Пловдив, 4000",
+      seat_source: null,
+    });
+    read.close();
+    // Only the stale CR fill moved; re-stating the same value would not count.
+    expect(stats.seats).toBe(1);
+    expect(projectCrDeedsToState(statePath, store).seats).toBe(0);
+  });
+
+  it("projects only the companies it is given", () => {
+    store.putAnswer("121587769", loadFixture("eood1"), 200, "t");
+    store.putAnswer("203190680", loadFixture("ood"), 200, "t");
+    const stats = projectCrDeedsToState(
+      statePath,
+      store,
+      new Set(["203190680"]),
+    );
+    expect(stats.companies).toBe(1);
+    expect(projectCrDeedsToState(statePath, store).companies).toBe(2);
+  });
+
   it("a later capture that yields 0 parties leaves prior CR rows intact", () => {
     store.putAnswer("121587769", loadFixture("eood1"), 200, "t");
     const first = projectCrDeedsToState(statePath, store);

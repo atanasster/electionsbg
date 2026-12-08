@@ -174,6 +174,14 @@ export class CrDeedsStore {
     this.insFailure.run(uic, reason, httpStatus, attempts, failedAt);
   }
 
+  /** The newest capture time, or null on an empty store. */
+  maxFetchedAt(): string | null {
+    const row = this.db
+      .prepare("SELECT max(fetched_at) AS m FROM cr_deeds")
+      .get() as { m: string | null } | undefined;
+    return row?.m ?? null;
+  }
+
   /** Read a captured body back (gunzip). null when absent or a "no such company". */
   getBody(uic: string): string | null {
     const row = this.selBody.get(uic) as
@@ -188,15 +196,19 @@ export class CrDeedsStore {
    * as (uic, body, httpStatus), one gunzip at a time so the projection over ~478k
    * companies never holds them all in memory. The uic list is loaded up front;
    * bodies stream. httpStatus is yielded so the founding-date fold can record the
-   * REAL status rather than assuming 200.
+   * REAL status rather than assuming 200. `only` restricts it to those EIKs (the
+   * incremental TR refresh re-projects just the companies it rewrote).
    */
-  *captured(): Generator<{ uic: string; body: string; httpStatus: number }> {
+  *captured(
+    only?: ReadonlySet<string>,
+  ): Generator<{ uic: string; body: string; httpStatus: number }> {
     const rows = this.db
       .prepare(
         `SELECT uic, http_status FROM cr_deeds WHERE byte_len > 0 ORDER BY uic`,
       )
       .all() as Array<{ uic: string; http_status: number }>;
     for (const { uic, http_status } of rows) {
+      if (only && !only.has(uic)) continue;
       const body = this.getBody(uic);
       if (body) yield { uic, body, httpStatus: http_status };
     }

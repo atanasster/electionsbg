@@ -115,6 +115,18 @@ const ensurePersonsSourceColumn = (db: DatabaseSync): void => {
   }>;
   if (!cols.some((c) => c.name === "persons_source"))
     db.exec(`ALTER TABLE company_persons ADD COLUMN persons_source TEXT`);
+  // Provenance of the two gap-filled scalars (sqlite_writer.ts declares them on a
+  // fresh file; an older file gets them here).
+  const companyCols = new Set(
+    (
+      db.prepare(`PRAGMA table_info(companies)`).all() as Array<{
+        name: string;
+      }>
+    ).map((c) => c.name),
+  );
+  for (const col of ["seat_source", "subject_source"])
+    if (!companyCols.has(col))
+      db.exec(`ALTER TABLE companies ADD COLUMN ${col} TEXT`);
 };
 
 /** A founding-date answer, carrying the REAL capture status for provenance. */
@@ -154,6 +166,8 @@ export type ProjectStats = {
 export const projectCrDeedsToState = (
   stateDbPath: string,
   store: CrDeedsStore,
+  /** Project only these EIKs (the incremental TR refresh); default every capture. */
+  only?: ReadonlySet<string>,
 ): ProjectStats => {
   const db = new DatabaseSync(stateDbPath);
   const stats: ProjectStats = {
@@ -189,9 +203,16 @@ export const projectCrDeedsToState = (
     // while a capture is frozen at its `fetched_at`. So CR fills the silence (a company
     // that has not re-filed inside the 2021+ window) and never overwrites a live answer.
     // Unconditional, it would quietly roll ~30k companies back to their capture vintage.
+    //
+    // A CR fill is marked (`subject_source = 'cr'`) and a later capture may replace its
+    // OWN fill — never a feed value. That is what a full rebuild does (the feed left it
+    // empty, so the newest capture fills it), and what lets the incremental TR refresh
+    // re-project a refreshed capture without a full rebuild.
     const fillSubject = db.prepare(
-      `UPDATE companies SET subject_of_activity = ?
-        WHERE uic = ? AND (subject_of_activity IS NULL OR subject_of_activity = '')`,
+      `UPDATE companies SET subject_of_activity = ?1, subject_source = 'cr'
+        WHERE uic = ?2
+          AND (subject_of_activity IS NULL OR subject_of_activity = ''
+               OR (subject_source = 'cr' AND subject_of_activity IS NOT ?1))`,
     );
 
     // Седалище, GAP-FILL ONLY, on exactly the same precedence and for a reason that is
@@ -206,9 +227,12 @@ export const projectCrDeedsToState = (
     // ⚠️ IT STORES `seatCanonical`, NEVER `seat`. The raw CR text is a labelled block that
     // `parseSeat` reads as „Община: X Населено място: гр. X" — so it would fill the column,
     // place nobody, and reconcile perfectly. `crSeatToFeedForm`'s header has the rest.
+    // Marked and self-replaceable exactly like the предмет above.
     const fillSeat = db.prepare(
-      `UPDATE companies SET seat = ?
-        WHERE uic = ? AND (seat IS NULL OR seat = '')`,
+      `UPDATE companies SET seat = ?1, seat_source = 'cr'
+        WHERE uic = ?2
+          AND (seat IS NULL OR seat = ''
+               OR (seat_source = 'cr' AND seat IS NOT ?1))`,
     );
 
     // Every uic whose rows this run rewrote — the re-derivation pass below reads them
@@ -217,7 +241,7 @@ export const projectCrDeedsToState = (
 
     db.exec("BEGIN");
     try {
-      for (const { uic, body, httpStatus } of store.captured()) {
+      for (const { uic, body, httpStatus } of store.captured(only)) {
         const parsed = parseCrDeed(body);
         if (!parsed) continue; // unparseable — never touch this uic's rows
         // A founding date is an answer even for a party-less company (e.g. an ET).

@@ -27,6 +27,7 @@ import { recordIngestBatch } from "./lib/ingest_changelog";
 import { rebuildRiskGradeScoped } from "./lib/riskGradeScoped";
 import { OFFICIAL_DECLARATION_SOURCES } from "../../src/lib/officialSources";
 import { refreshScopedPrecomputes } from "./lib/scopedMatviews";
+import { readMark, sourceClosureSha, writeMark } from "./lib/input_mark";
 
 const TR_DB = fileURLToPath(
   new URL("../../raw_data/tr/state.sqlite", import.meta.url),
@@ -410,6 +411,88 @@ const replaceTable = async <T = void>(
   });
 };
 
+// UIC-scoped load (docs/plans/nightly-speed-v1.md B3). The TR state file stamps every
+// company it rewrites with a generation (uic_gen); this database records the state id
+// and generation it last loaded. When the state file is the same one (same state_id —
+// a full reconstruct mints a new id) and this loader's code is unchanged, only the
+// companies stamped since are replaced: a DELETE of their rows and a COPY of their
+// current ones, in one transaction per table. That takes RowExclusiveLock, so unlike
+// the full path's TRUNCATE readers are never rejected. The full path still runs on
+// --full / FORCE_REBUILD=1, on Sundays, and whenever the mark does not match.
+const TR_LOAD_MARK = "tr-load";
+const SCOPED_MAX_UICS = 150_000;
+// Literal per table, like TRUNCATE_SQL — no interpolated identifiers.
+const SCOPED_DELETE_SQL: Record<string, string> = {
+  tr_companies: "DELETE FROM tr_companies WHERE uic = ANY($1::text[])",
+  ngo_details: "DELETE FROM ngo_details WHERE uic = ANY($1::text[])",
+  tr_officers: "DELETE FROM tr_officers WHERE uic = ANY($1::text[])",
+  tr_person_roles: "DELETE FROM tr_person_roles WHERE uic = ANY($1::text[])",
+};
+
+type TrLoadPlan =
+  | { mode: "full"; reason: string; mark: string | null }
+  | { mode: "scoped"; uics: string[]; mark: string };
+
+const trLoadCodeSha = (): string =>
+  sourceClosureSha(fileURLToPath(import.meta.url));
+
+const planTrLoad = async (tr: DatabaseSync): Promise<TrLoadPlan> => {
+  const meta = new Map(
+    (
+      tr.prepare("SELECT key, value FROM meta").all() as Array<{
+        key: string;
+        value: string;
+      }>
+    ).map((r) => [r.key, r.value]),
+  );
+  const stateId = meta.get("state_id");
+  const gen = Number(meta.get("gen") ?? "0");
+  const mark = stateId
+    ? JSON.stringify({ stateId, gen, code: trLoadCodeSha() })
+    : null;
+  if (!mark) return { mode: "full", reason: "state has no state_id", mark };
+  if (process.argv.includes("--full") || process.env.FORCE_REBUILD === "1")
+    return { mode: "full", reason: "forced", mark };
+  if (new Date().getDay() === 0)
+    return { mode: "full", reason: "weekly", mark };
+  const prev = await withClient((c) => readMark(c, TR_LOAD_MARK));
+  const last = prev
+    ? (JSON.parse(prev) as { stateId: string; gen: number; code: string })
+    : null;
+  if (!last) return { mode: "full", reason: "no load mark", mark };
+  if (last.stateId !== stateId)
+    return { mode: "full", reason: "state was rebuilt", mark };
+  if (last.code !== trLoadCodeSha())
+    return { mode: "full", reason: "loader code changed", mark };
+  if (last.gen > gen)
+    return { mode: "full", reason: "mark is ahead of the state", mark };
+  const uics = (
+    tr.prepare("SELECT uic FROM uic_gen WHERE gen > ?").all(last.gen) as Array<{
+      uic: string;
+    }>
+  ).map((r) => r.uic);
+  if (uics.length > SCOPED_MAX_UICS)
+    return { mode: "full", reason: `${uics.length} companies changed`, mark };
+  return { mode: "scoped", uics, mark };
+};
+
+const replaceUics = async <T = void>(
+  table: string,
+  uics: string[],
+  cols: string[],
+  rows: Iterable<unknown[]>,
+  after?: (c: PoolClient) => Promise<T>,
+): Promise<T | undefined> => {
+  const del = SCOPED_DELETE_SQL[table];
+  if (!del)
+    throw new Error(`replaceUics: ${table} has no SCOPED_DELETE_SQL entry`);
+  return withTx(async (c) => {
+    await c.query(del, [uics]);
+    await copyRows(c, table, cols, rows);
+    return after ? await after(c) : undefined;
+  });
+};
+
 // Secondary indexes built ONCE after the bulk load — a one-shot GIN build is far
 // cheaper than maintaining the index across ~3M COPYed rows. They used to vanish
 // with 003's `DROP TABLE`; now that the tables persist, the loader drops them
@@ -718,6 +801,29 @@ export const loadTrPg = async (): Promise<{
   phase("apply 000/003/005");
 
   const tr = new DatabaseSync(TR_DB, { readOnly: true });
+  const plan = await planTrLoad(tr);
+  if (plan.mode === "scoped")
+    console.log(
+      `[tr] scoped load: ${plan.uics.length.toLocaleString()} changed companies`,
+    );
+  else console.log(`[tr] full load (${plan.reason})`);
+  // The SQLite reads and the table replacement, narrowed to the changed companies on
+  // the scoped path.
+  const scopeSql =
+    plan.mode === "scoped"
+      ? " AND uic IN (SELECT value FROM json_each(?))"
+      : "";
+  const scopeArgs: string[] =
+    plan.mode === "scoped" ? [JSON.stringify(plan.uics)] : [];
+  const load = <T = void>(
+    table: string,
+    cols: string[],
+    rows: Iterable<unknown[]>,
+    after?: (c: PoolClient) => Promise<T>,
+  ): Promise<T | undefined> =>
+    plan.mode === "scoped"
+      ? replaceUics(table, plan.uics, cols, rows, after)
+      : replaceTable(table, cols, rows, after);
 
   // NOTE: the secondary indexes are dropped per table INSIDE replaceTable's
   // transaction, not in a loop here. An autocommitted drop up front survives an
@@ -725,10 +831,22 @@ export const loadTrPg = async (): Promise<{
 
   const companies = tr
     .prepare(
-      "SELECT uic, name, legal_form, seat, subject_of_activity, status, funds_amount, funds_currency, last_updated, objectives, means, public_benefit, private_benefit FROM companies WHERE name IS NOT NULL AND name <> ''",
+      `SELECT uic, name, legal_form, seat, subject_of_activity, status, funds_amount, funds_currency, last_updated, objectives, means, public_benefit, private_benefit FROM companies WHERE name IS NOT NULL AND name <> ''${scopeSql}`,
     )
-    .all() as Array<Record<string, string | number | null>>;
+    .all(...scopeArgs) as Array<Record<string, string | number | null>>;
   phase(`read ${companies.length} companies (sqlite)`);
+  const companiesTotal =
+    plan.mode === "scoped"
+      ? Number(
+          (
+            tr
+              .prepare(
+                "SELECT count(*) AS n FROM companies WHERE name IS NOT NULL AND name <> ''",
+              )
+              .get() as { n: number }
+          ).n,
+        )
+      : companies.length;
   // One changelog row per refresh, covering the whole TR load (companies +
   // officers + person-roles + ngo_details are one dataset from one source, and
   // the company corpus is its headline entity — its EIK is the stable key that
@@ -743,7 +861,7 @@ export const loadTrPg = async (): Promise<{
   // lags by). The cold load is ~1M new keys, but a daily delta is only a few
   // hundred — under INGEST_SUMMARY_THRESHOLD — so leaving the default would put
   // the loader into detail mode every day and duplicate the feed.
-  const ingest = await replaceTable(
+  const ingest = await load(
     "tr_companies",
     [
       "uic",
@@ -776,7 +894,7 @@ export const loadTrPg = async (): Promise<{
         source: "tr_company",
         table: "tr_companies",
         keyExpr: "t.uic", // EIK — stable, survives the DROP+reload.
-        rowsTotal: companies.length,
+        rowsTotal: companiesTotal,
         threshold: 0,
       }),
   );
@@ -794,7 +912,7 @@ export const loadTrPg = async (): Promise<{
   // replaceTable, so guarding the call on `ngoDetails.length` would leave the
   // previous run's rows in place on a source that has stopped carrying NGO fields.
   // A zero-row COPY is a valid no-op (lib/copy.ts).
-  await replaceTable(
+  await load(
     "ngo_details",
     ["uic", "public_benefit", "private_benefit", "objectives", "means"],
     (function* () {
@@ -817,12 +935,12 @@ export const loadTrPg = async (): Promise<{
               MAX(CASE WHEN erased_at IS NULL THEN 1 ELSE 0 END) AS active,
               MAX(COALESCE(NULLIF(erased_at, ''), NULLIF(added_at, ''))) AS changed_at
        FROM company_persons
-       WHERE name IS NOT NULL AND name <> ''
+       WHERE name IS NOT NULL AND name <> ''${scopeSql}
        GROUP BY uic, name`,
     )
-    .all() as Array<Record<string, string | number | null>>;
+    .all(...scopeArgs) as Array<Record<string, string | number | null>>;
   phase(`read ${officers.length} officers (sqlite)`);
-  await replaceTable(
+  await load(
     "tr_officers",
     ["uic", "name", "roles", "active", "changed_at"],
     (function* () {
@@ -837,11 +955,11 @@ export const loadTrPg = async (): Promise<{
     .prepare(
       `SELECT uic, name, role, country, share_percent, share_amount, share_currency, added_at, erased_at, position_label
        FROM company_persons
-       WHERE name IS NOT NULL AND name <> ''`,
+       WHERE name IS NOT NULL AND name <> ''${scopeSql}`,
     )
-    .all() as Array<Record<string, string | number | null>>;
+    .all(...scopeArgs) as Array<Record<string, string | number | null>>;
   phase(`read ${roles.length} person roles (sqlite)`);
-  await replaceTable(
+  await load(
     "tr_person_roles",
     [
       "uic",
@@ -873,10 +991,33 @@ export const loadTrPg = async (): Promise<{
   );
   tr.close();
   phase("copy tr_person_roles");
+  const officersTotal =
+    plan.mode === "scoped"
+      ? Number(
+          (
+            await allRows<{ n: string }>(
+              "SELECT count(*) AS n FROM tr_officers",
+            )
+          )[0]?.n ?? 0,
+        )
+      : officers.length;
+
+  // The four tables now hold what the state file holds; record it so the next run
+  // can replace only what changes after this generation.
+  if (plan.mark)
+    await withClient((c) => writeMark(c, TR_LOAD_MARK, plan.mark as string));
 
   // One-shot index build (cheaper than incremental during load). Dropped above,
   // so these stay unconditional CREATEs — see LOAD_INDEXES for what each is for.
+  // The scoped path never drops them; it only rebuilds one an earlier run lost.
   for (const { name, ddl } of LOAD_INDEXES) {
+    if (plan.mode === "scoped") {
+      const present = await allRows<{ r: string | null }>(
+        "SELECT to_regclass('public.' || $1)::text AS r",
+        [name],
+      );
+      if (present[0]?.r) continue;
+    }
     await exec(ddl);
     phase(`index ${name}`);
   }
@@ -977,8 +1118,8 @@ export const loadTrPg = async (): Promise<{
       ["tr_schema_version", "pg/003_tr_search.sql"],
       ["tr_generated_at", new Date().toISOString()],
       ["tr_code_git_sha", gitSha()],
-      ["tr_companies", String(companies.length)],
-      ["tr_officers", String(officers.length)],
+      ["tr_companies", String(companiesTotal)],
+      ["tr_officers", String(officersTotal)],
     ])
       await c.query(
         "INSERT INTO meta (key, value) VALUES ($1,$2) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value",
@@ -987,8 +1128,8 @@ export const loadTrPg = async (): Promise<{
   });
 
   return {
-    companies: companies.length,
-    officers: officers.length,
+    companies: companiesTotal,
+    officers: officersTotal,
     companiesNew: ingest?.rowsNew ?? 0,
   };
 };
