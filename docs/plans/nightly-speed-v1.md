@@ -340,16 +340,15 @@ CLAUDE.md warns about throughout.
 
 - **A3 replacement**, in `docker-compose.yml` `command:`: `synchronous_commit=off`, `wal_compression=on`, `max_wal_size=8GB`, `checkpoint_timeout=30min`, `checkpoint_completion_target=0.9`. This is safe for a local rebuildable corpus: a crash loses at most the last ~600 ms of commits and never corrupts anything. Needs: the gate, then a commit. A background waiter from this session runs `docker compose up -d postgres` once the database has no clients, and that recreate applies both the healthcheck (A1) and these settings. Check afterwards with `docker exec electionsbg-pg psql -U postgres -Atc "show synchronous_commit"`.
 - **B10, incremental `bucket:gz`**:
-  - `scripts/bucket_gzip.ts` keeps a sha256 ledger in `.cache/bucket_gz_ledger.json` and takes the flags `--synced=<paths>` and `--all`. The ledger is written only for files that uploaded successfully.
+  - `scripts/bucket_gzip.ts` keeps a sha256 ledger in `.cache/bucket_gz_ledger.json`. The ledger is written only for files that uploaded successfully, and it is consulted only when `--synced=<paths>` is passed. A bare `pnpm run bucket:gz` still uploads everything: it is the documented repair after any `bucket:sync:paths`, and a sync re-uploads unchanged files too, which a hash ledger cannot see.
   - `scripts/pipeline/publish.ts` passes the paths the publish synced.
-  - `package.json` gained `bucket:sync:all`.
   - Tests: `bucket_gzip.test.ts` and `publish.test.ts`.
-  - Needs: the gate, then a commit.
 - **B10, rollcall batching**: `scripts/db/load_rollcall_pg.ts` replaces the per-row `mp_seat` upsert, `bill` insert and `bill` update loops (~3,400 round trips) with one `jsonb_to_recordset` statement each. Lint and `tsc -b` pass. Needs: a local `pnpm run db:load:rollcall:pg` plus `rollcall.data.test.ts` and `bill_and_topics.data.test.ts`, then the gate and a commit.
 
 ### Next, in order
 
-1. Finish B10: the agri-hub-stats input-fingerprint gate (skip the rebuild when its five inputs are unchanged since the last build), then commit B10.
+1. B10 agri-hub-stats gate: `scripts/db/lib/input_mark.ts` fingerprints each input by relfilenode plus the `pg_stat_all_tables` insert/update/delete counters and stores it in `pipeline_input_mark` (migration 211). `load_agri_hub_stats_pg.ts` skips both the apply and the refresh when the fingerprint is unchanged and all three outputs are populated; `--force` rebuilds. Measured: 4m04s build, then a 0.6 s skip. 211 was applied to Cloud SQL by hand on 2026-12-08 so `db:check-cloud` sees no drift:
+   `DATABASE_URL=postgres://postgres@127.0.0.1:5434/electionsbg pnpm exec tsx scripts/db/apply_functions.ts 211_pipeline_input_mark.sql`
 2. B4: dossier change journal / `fetched_at` index in `EopDossierStore`, so `changedTenders`/`readScope` do no full scan; drop the full summary count.
 3. B2: prices built once locally, deltas shipped to cloud.
 4. B6: input-fingerprint gate on `db:resolve:persons` and its chain.

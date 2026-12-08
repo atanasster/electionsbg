@@ -186,7 +186,12 @@ export const planPublish = (
     // A sync re-uploads any gzip-managed file UNCOMPRESSED (bucket_gzip.ts's
     // ordering caveat) — not only home/, but data_map.json, settlements.json
     // and the other globals too. Re-gzip after every bucket publish.
-    bucket("bucket:gz", "pnpm run bucket:gz");
+    // Only what that sync clobbered, plus anything changed since the last
+    // gzip upload (bucket_gzip.ts's ledger) — not all ~765 files.
+    bucket(
+      "bucket:gz",
+      `pnpm run bucket:gz --synced=${manifest.paths.join(",")}`,
+    );
   }
   for (const c of ordered)
     steps.push({

@@ -551,28 +551,39 @@ const run = async (): Promise<void> => {
       }
       if (missing.length) await loadParties();
 
-      for (const seat of build.seats.values()) {
-        await c.query(
-          `INSERT INTO mp_seat (ns, mp_id, name, party_id) VALUES ($1, $2, $3, $4)
+      // ONE statement per dimension, not one round trip per row. Over the Cloud SQL proxy
+      // this loader was bound by ~2,900 single-row round trips (2,366 seats + ~500 bill
+      // inserts + ~500 bill updates) before the COPY even started. The rows ride as one
+      // jsonb parameter; build.seats is keyed by (ns, mp_id) and bills by bill_id, so no
+      // statement can try to touch the same row twice (which ON CONFLICT DO UPDATE refuses).
+      await c.query(
+        `INSERT INTO mp_seat (ns, mp_id, name, party_id)
+           SELECT ns, mp_id, name, party_id
+             FROM jsonb_to_recordset($1::jsonb)
+               AS u(ns smallint, mp_id integer, name text, party_id smallint)
              ON CONFLICT (ns, mp_id) DO UPDATE SET name = EXCLUDED.name, party_id = EXCLUDED.party_id`,
-          [
-            seat.ns,
-            seat.mpId,
-            seat.name,
-            seat.party
-              ? (partyIds.get(`${seat.ns}|${seat.party}`) ?? null)
-              : null,
-          ],
-        );
-      }
+        [
+          JSON.stringify(
+            [...build.seats.values()].map((seat) => ({
+              ns: seat.ns,
+              mp_id: seat.mpId,
+              name: seat.name,
+              party_id: seat.party
+                ? (partyIds.get(`${seat.ns}|${seat.party}`) ?? null)
+                : null,
+            })),
+          ),
+        ],
+      );
 
       // BILLS BEFORE ITEMS, first_reading_item AFTER. bill.first_reading_item references
       // vote_item and vote_item.bill_id references bill, so the cycle is filled from both
       // ends: the row goes in with a NULL first reading, the items merge against it, then
       // the reference is set.
-      for (const b of build.bills) {
-        await c.query(
-          `INSERT INTO bill (bill_id, ns, stem) VALUES ($1, $2, $3)
+      await c.query(
+        `INSERT INTO bill (bill_id, ns, stem)
+           SELECT bill_id, ns, stem
+             FROM jsonb_to_recordset($1::jsonb) AS u(bill_id integer, ns smallint, stem text)
              ON CONFLICT (bill_id) DO UPDATE
                SET ns = EXCLUDED.ns, stem = EXCLUDED.stem,
                    -- CLEARED, not left in place. mergeFromStage ends with an anti-join
@@ -582,9 +593,16 @@ const run = async (): Promise<void> => {
                    -- 23503 and rolling back the entire load. It is re-set from the fresh
                    -- build a few lines below, so this window is the merge and nothing else.
                    first_reading_item = NULL`,
-          [b.billId, b.ns, b.stem],
-        );
-      }
+        [
+          JSON.stringify(
+            build.bills.map((b) => ({
+              bill_id: b.billId,
+              ns: b.ns,
+              stem: b.stem,
+            })),
+          ),
+        ],
+      );
 
       const itemSpec = {
         table: "vote_item",
@@ -632,21 +650,28 @@ const run = async (): Promise<void> => {
       await addStagePrimaryKey(c, itemSpec);
       await mergeFromStage(c, itemSpec);
 
-      for (const b of build.bills) {
-        await c.query(
-          `UPDATE bill SET first_reading_item = $2, adopted_on = $3, dv_issue = $4,
-                           dv_year = $5, parliament_bill_ids = $6
-            WHERE bill_id = $1`,
-          [
-            b.billId,
-            b.firstReadingItem,
-            b.adoptedOn,
-            b.dvIssue,
-            b.dvYear,
-            b.parliamentBillIds,
-          ],
-        );
-      }
+      await c.query(
+        `UPDATE bill
+            SET first_reading_item = u.first_reading_item, adopted_on = u.adopted_on,
+                dv_issue = u.dv_issue, dv_year = u.dv_year,
+                parliament_bill_ids = u.parliament_bill_ids
+           FROM jsonb_to_recordset($1::jsonb)
+             AS u(bill_id integer, first_reading_item integer, adopted_on date,
+                  dv_issue text, dv_year smallint, parliament_bill_ids integer[])
+          WHERE bill.bill_id = u.bill_id`,
+        [
+          JSON.stringify(
+            build.bills.map((b) => ({
+              bill_id: b.billId,
+              first_reading_item: b.firstReadingItem,
+              adopted_on: b.adoptedOn,
+              dv_issue: b.dvIssue,
+              dv_year: b.dvYear,
+              parliament_bill_ids: b.parliamentBillIds,
+            })),
+          ),
+        ],
+      );
 
       const castSpec = {
         table: "vote_cast",
@@ -699,10 +724,9 @@ const run = async (): Promise<void> => {
       // retraction. Revisit if dead links are ever observed; a `--drop-missing-pdf` flag is
       // the shape, not a change of default.
       //
-      // ONE multi-row INSERT, not 613 round trips. This loader is round-trip-bound over the
-      // Cloud SQL proxy (CLAUDE.md measures the facts half at ~10 min, dominated by ~2,900
-      // single-row round trips before the COPY starts); adding 613 more would be +18% on
-      // exactly the wrong axis.
+      // ONE multi-row INSERT, not 613 round trips — the same reason the seat and bill
+      // dimensions above are batched: over the Cloud SQL proxy this loader is
+      // round-trip-bound, not CPU-bound.
       const dayRows = raw.filter((f) => f.ns && f.date);
       if (dayRows.length) {
         const vals: unknown[] = [];

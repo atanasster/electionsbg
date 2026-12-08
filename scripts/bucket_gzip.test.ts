@@ -24,6 +24,7 @@
 import { describe, expect, test } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { isExcluded } from "./bucket_sync_paths";
+import { selectUploads } from "./bucket_gzip";
 import { CLEAVAGES_FILE } from "./parsers_presidential/build_demographics";
 import { SUSPICIOUS_FILE } from "./parsers_presidential/build_suspicious";
 import { NEIGHBORHOODS_FILE } from "./parsers_presidential/build_neighborhoods";
@@ -274,5 +275,68 @@ describe("the presidential tree this pass publishes", () => {
     expect(PER_CYCLE_FILES).toContain("runoff_transfer.json");
     // …and the split-ticket file, whose tile was removed, is not uploaded for nobody.
     expect(PER_CYCLE_FILES).not.toContain("split_ticket.json");
+  });
+});
+
+describe("selectUploads (incremental gzip upload)", () => {
+  const files = [
+    "data_map.json",
+    "home/feed.json",
+    "home/hub_stats.json",
+    "parliament/votes/index.json",
+  ];
+  const hash: Record<string, string> = {
+    "data_map.json": "a",
+    "home/feed.json": "b",
+    "home/hub_stats.json": "c",
+    "parliament/votes/index.json": "d",
+  };
+  const hashOf = (rel: string) => hash[rel];
+  const ledger = { ...hash };
+
+  test("uploads everything with no ledger, or when `all` is set", () => {
+    expect(
+      selectUploads(files, { ledger: null, synced: [], all: false, hashOf }),
+    ).toEqual(files);
+    expect(
+      selectUploads(files, { ledger, synced: [], all: true, hashOf }),
+    ).toEqual(files);
+  });
+
+  test("skips unchanged files that no sync touched", () => {
+    expect(
+      selectUploads(files, { ledger, synced: [], all: false, hashOf }),
+    ).toEqual([]);
+  });
+
+  test("re-uploads a changed file and everything under a synced path", () => {
+    const out = selectUploads(files, {
+      ledger: { ...ledger, "parliament/votes/index.json": "old" },
+      synced: ["home"],
+      all: false,
+      hashOf,
+    });
+    expect(out).toEqual([
+      "home/feed.json",
+      "home/hub_stats.json",
+      "parliament/votes/index.json",
+    ]);
+  });
+
+  test("a synced FILE covers itself and not its prefix-siblings", () => {
+    expect(
+      selectUploads(["home/feed.json", "home/feed.json.bak"], {
+        ledger: { "home/feed.json": "b", "home/feed.json.bak": "x" },
+        synced: ["home/feed.json"],
+        all: false,
+        hashOf: (r) => (r === "home/feed.json" ? "b" : "x"),
+      }),
+    ).toEqual(["home/feed.json"]);
+  });
+
+  test("a whole-tree sync re-uploads everything", () => {
+    expect(
+      selectUploads(files, { ledger, synced: ["."], all: false, hashOf }),
+    ).toEqual(files);
   });
 });

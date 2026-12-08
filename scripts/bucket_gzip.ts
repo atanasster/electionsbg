@@ -28,9 +28,17 @@
 // the gzip. RUN THIS AFTER `bucket:sync` (use `pnpm run bucket:sync:all`).
 
 import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
 import { gzipSync } from "node:zlib";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join, resolve } from "node:path";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isExcluded } from "./bucket_sync_paths";
 import { BUCKET_GS } from "./db/lib/bucket";
@@ -41,6 +49,67 @@ const CACHE_CONTROL = "public,max-age=300,must-revalidate";
 const CONCURRENCY = 12;
 const DATA = "data";
 const DRY = process.argv.includes("--dry-run") || process.argv.includes("-n");
+
+// ── Incremental upload (docs/plans/nightly-speed-v1.md B10) ──────────────────
+// Every publish used to re-upload all ~765 files (2.5–9 min). Only two kinds
+// need it: a file under a path the publish just rsync'd (the sync re-uploaded
+// it UNCOMPRESSED — the ordering caveat above), and a file whose bytes changed
+// since our last gzip upload of it. The ledger records the sha256 of each file
+// as last uploaded, written only after that upload succeeded; it is local,
+// gitignored host state, so a fresh machine has none and uploads everything.
+//
+//   --synced=home,procurement/derived   the paths this publish rsync'd
+//
+// The ledger is OPT-IN: only a run given --synced= consults it. A bare
+// `pnpm run bucket:gz` uploads everything, as it always has — it is the documented
+// repair after any `bucket:sync:paths` (home:publish, home:health, the ORDERING
+// note in bucket_sync_paths.ts), and a sync re-uploads UNCHANGED files too, which
+// a hash ledger cannot see. Every run still writes the ledger.
+export const LEDGER_FILE = ".cache/bucket_gz_ledger.json";
+const INCREMENTAL = process.argv.some((a) => a.startsWith("--synced="));
+const SYNCED = (
+  process.argv.find((a) => a.startsWith("--synced="))?.slice(9) ?? ""
+)
+  .split(",")
+  .map((p) => p.trim().replace(/^\/+|\/+$/g, ""))
+  .filter(Boolean);
+
+export type Ledger = Record<string, string>;
+
+/** Which of `files` must be (re-)uploaded. `ledger === null` (no ledger yet) or
+ *  `all` uploads everything. A synced path covers itself and everything under
+ *  it; `""` or `.` means the whole tree was synced. */
+export const selectUploads = (
+  files: readonly string[],
+  opts: {
+    ledger: Ledger | null;
+    synced: readonly string[];
+    all: boolean;
+    hashOf: (rel: string) => string;
+  },
+): string[] => {
+  if (opts.all || !opts.ledger) return [...files];
+  const ledger = opts.ledger;
+  const wholeTree = opts.synced.some((p) => p === "" || p === ".");
+  const underSynced = (rel: string): boolean =>
+    wholeTree || opts.synced.some((p) => rel === p || rel.startsWith(`${p}/`));
+  return files.filter(
+    (rel) => underSynced(rel) || ledger[rel] !== opts.hashOf(rel),
+  );
+};
+
+const readLedger = (): Ledger | null => {
+  try {
+    return JSON.parse(readFileSync(LEDGER_FILE, "utf8")) as Ledger;
+  } catch {
+    return null;
+  }
+};
+
+const sha = (rel: string): string =>
+  createHash("sha256")
+    .update(readFileSync(join(DATA, rel)))
+    .digest("hex");
 
 // Files present once at the data root (globals + cross-cutting indexes).
 const GLOBAL_FILES = [
@@ -327,7 +396,28 @@ const uploadOne = (rel: string): Promise<void> =>
 const mb = (n: number): string => (n / 1048576).toFixed(1);
 
 const run = async (): Promise<void> => {
-  const files = collect();
+  const all = collect();
+  const ledger = readLedger();
+  const hashes = new Map<string, string>();
+  const hashOf = (rel: string): string => {
+    let h = hashes.get(rel);
+    if (!h) hashes.set(rel, (h = sha(rel)));
+    return h;
+  };
+  const files = selectUploads(all, {
+    ledger,
+    synced: SYNCED,
+    all: !INCREMENTAL,
+    hashOf,
+  });
+  console.log(
+    `${files.length}/${all.length} gzip-managed file(s) to upload` +
+      (!INCREMENTAL
+        ? " (full run — pass --synced=<paths> for an incremental one)"
+        : !ledger
+          ? ` (no ledger at ${LEDGER_FILE} — uploading everything)`
+          : ` (changed since last upload${SYNCED.length ? `, or under --synced ${SYNCED.join(",")}` : ""})`),
+  );
   let raw = 0;
   let gz = 0;
   for (const rel of files) {
@@ -361,6 +451,11 @@ const run = async (): Promise<void> => {
 
   let done = 0;
   let failed = 0;
+  // Every collected file goes in; only successful uploads change their entry,
+  // so a failed one is retried next run. Entries for files no longer collected
+  // are dropped.
+  const next: Ledger = {};
+  for (const rel of all) if (ledger?.[rel]) next[rel] = ledger[rel];
   const queue = [...files];
   const worker = async (): Promise<void> => {
     for (;;) {
@@ -368,8 +463,10 @@ const run = async (): Promise<void> => {
       if (!rel) return;
       try {
         await uploadOne(rel);
+        next[rel] = hashOf(rel);
       } catch (e) {
         failed += 1;
+        delete next[rel];
         console.error(`  ✗ ${rel}: ${(e as Error).message}`);
         continue;
       }
@@ -380,6 +477,8 @@ const run = async (): Promise<void> => {
   await Promise.all(
     Array.from({ length: Math.min(CONCURRENCY, files.length) }, worker),
   );
+  mkdirSync(dirname(LEDGER_FILE), { recursive: true });
+  writeFileSync(LEDGER_FILE, JSON.stringify(next, null, 0) + "\n");
   console.log(
     `uploaded ${done}/${files.length} gzipped${failed ? `, ${failed} failed` : ""}.`,
   );

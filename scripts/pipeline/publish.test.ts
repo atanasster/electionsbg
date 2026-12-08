@@ -120,7 +120,7 @@ describe("planPublish", () => {
       "pnpm run bucket:sync:paths:dry procurement/derived/hub_stats.json home",
       "pnpm run bucket:sync:paths procurement/derived/hub_stats.json",
       "pnpm run bucket:sync:paths home",
-      "pnpm run bucket:gz",
+      "pnpm run bucket:gz --synced=procurement/derived/hub_stats.json,home",
       "pnpm run db:load:pg:cloud",
       "pnpm run db:load:graph:pg:cloud",
       "pnpm run db:check-generated",
@@ -333,12 +333,14 @@ describe("runPublish", () => {
       excluded: () => null,
     };
     const p = planPublish(manifest({ paths: ["data_map.json"] }), d, true);
-    expect(p.steps.map((s) => s.spec.run)).toContain("pnpm run bucket:gz");
+    expect(p.steps.map((s) => s.spec.run)).toContain(
+      "pnpm run bucket:gz --synced=data_map.json",
+    );
     expect(
-      planPublish(manifest({ paths: [] }), d, true).steps.map(
-        (s) => s.spec.run,
+      planPublish(manifest({ paths: [] }), d, true).steps.some((s) =>
+        s.spec.run.startsWith("pnpm run bucket:gz"),
       ),
-    ).not.toContain("pnpm run bucket:gz");
+    ).toBe(false);
   });
 
   it("keeps state/upload out of a held run's commit", async () => {

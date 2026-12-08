@@ -27,6 +27,34 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { exec, withClient, end, vacuumAfterReload } from "./lib/pg";
+import {
+  forceRebuild,
+  inputFingerprint,
+  matviewsPopulated,
+  readMark,
+  schemaFileSha,
+  writeMark,
+} from "./lib/input_mark";
+
+const MARK = "agri-hub-stats";
+// Every relation 162 and 163 read (the five inputs in the header, agri's two derived
+// relations among them). A new FROM in either file belongs here too, or a change to it
+// is skipped past.
+export const HUB_INPUTS = [
+  "agri_subsidies",
+  "agri_payloads",
+  "agri_beneficiary_year",
+  "person_role",
+  "person",
+  "fund_projects",
+  "contracts",
+  "budget_muni_transfer",
+] as const;
+const HUB_OUTPUTS = [
+  "agri_hub_stats_cache",
+  "agri_political_link",
+  "agri_cross_programme",
+];
 
 const SCHEMA_DIR = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -59,6 +87,34 @@ const main = async (): Promise<void> => {
         "The /subsidies hub will render without its figures until those load.",
     );
     return;
+  }
+
+  // INPUT GATE (docs/plans/nightly-speed-v1.md B10). The pipeline runs this on every
+  // night any of its five input skills ran — 16 of 43 nights — while its inputs moved on
+  // few of them, and on a bad disk night the rebuild took 21 minutes. Skip when nothing
+  // it reads has changed since the last build AND all three outputs are populated. The
+  // schema files are part of the fingerprint, so a definition change always rebuilds.
+  // Skipping must skip the APPLY too: 162/163 DROP and recreate their matviews WITH NO
+  // DATA, so applying without refreshing would blank the hub.
+  const fingerprint = await withClient((c) =>
+    inputFingerprint(c, HUB_INPUTS, [
+      schemaFileSha("162_agri_hub_stats.sql"),
+      schemaFileSha("163_agri_political.sql"),
+    ]),
+  );
+  if (!forceRebuild()) {
+    const skip = await withClient(
+      async (c) =>
+        (await readMark(c, MARK)) === fingerprint &&
+        (await matviewsPopulated(c, HUB_OUTPUTS)),
+    );
+    if (skip) {
+      console.log(
+        "[agri-hub-stats] inputs unchanged since the last build — skipped " +
+          "(--force rebuilds anyway).",
+      );
+      return;
+    }
   }
 
   for (const f of ["162_agri_hub_stats.sql", "163_agri_political.sql"])
@@ -98,6 +154,11 @@ const main = async (): Promise<void> => {
     );
     return rows[0].n;
   });
+  // The fingerprint taken BEFORE the build: a write that lands during it differs next run.
+  // Written only when the political arm is populated — an empty arm is the state this
+  // loader exists to fix, so the next run must not skip past it.
+  if (political !== null)
+    await withClient((c) => writeMark(c, MARK, fingerprint));
   console.log(
     `agri_hub_stats_cache rebuilt → ${n} scopes, ` +
       `${political ?? "no"} politically-linked companies (all scope)`,
