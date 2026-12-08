@@ -229,6 +229,39 @@ const main = async (args: {
       (limit ? ` (limited)` : ""),
   );
 
+  // Everything the walk below needs to know about a STORED tender, read once from
+  // indexes and the small meta table instead of per tender from its bodies. Reading
+  // the bodies was 54 min of a 2026-12-08 night that fetched 386 new answers
+  // (docs/plans/nightly-speed-v1.md B4). A store written by an older crawler gets
+  // its meta rows here, once; that one-off walk costs what every night used to.
+  if (store) {
+    const t0 = Date.now();
+    const n = store.backfillMeta((d, total) => {
+      if (d % 20_000 < 2_000 || d === total)
+        console.log(
+          `  … meta backfill ${d.toLocaleString()}/${total.toLocaleString()}`,
+        );
+    });
+    if (n)
+      console.log(
+        `→ backfilled ${n.toLocaleString()} meta row(s) in ${Math.round((Date.now() - t0) / 1000)}s (one-time)`,
+      );
+  }
+  const answered = new Map<DossierKind, Set<number>>(
+    // Tender kinds only. The two fan-out passes below keep their live has(): one
+    // announcement can be listed under two tenders, and only a live check skips
+    // the second fetch.
+    store ? TENDER_METHODS.map((m) => [m.kind, store.answeredIds(m.kind)]) : [],
+  );
+  const isStored = (kind: DossierKind, id: number): boolean =>
+    answered.get(kind)?.has(id) ?? false;
+  const details = store?.detailsMeta() ?? null;
+  const children = store?.announcementChildren() ?? null;
+  if (store && (!details || !children))
+    throw new Error(
+      "eop_dossier_meta is incomplete after backfillMeta — refusing to guess fan-out ids",
+    );
+
   const c = newCounters();
   const orgIds = new Set<number>();
   const annIds: number[] = [];
@@ -238,29 +271,24 @@ const main = async (args: {
     // --refresh-open: a stored tender whose dossier was fetched before it could
     // have settled is re-fetched WHOLE (all five kinds), so its award trail and its
     // details stay one vintage. A dry run has no store and so selects nothing.
+    const dm = details?.get(tenderId);
     const stale =
       args.refreshOpen &&
       !!store &&
       isUnsettled({
         publishedAt: publishedAt.get(tenderId),
-        fetchedAt: store.fetchedAt("details", tenderId),
-        explicitStatus: store.getJson<{ ExplicitTenderStatus?: number }>(
-          "details",
-          tenderId,
-        )?.ExplicitTenderStatus,
+        fetchedAt: dm?.fetchedAt ?? null,
+        explicitStatus: dm?.explicitStatus,
       });
     if (stale) c.refreshed++;
     for (const { kind, method } of TENDER_METHODS) {
-      if (!args.refresh && !stale && store?.has(kind, tenderId)) {
+      if (!args.refresh && !stale && isStored(kind, tenderId)) {
         c.skipped++;
-        // Still need the ids the later passes fan out over, so read them back
-        // from the store rather than re-fetching.
+        // Still need the ids the later passes fan out over: from meta, not bodies.
         if (kind === "details") {
-          const d = store.getJson<{ OrganizationId?: number }>(kind, tenderId);
-          if (d?.OrganizationId) orgIds.add(Number(d.OrganizationId));
+          if (dm?.orgId) orgIds.add(dm.orgId);
         } else if (kind === "announcements") {
-          const a = store.getJson<{ Id?: number }[]>(kind, tenderId);
-          for (const x of a ?? []) if (x?.Id) annIds.push(Number(x.Id));
+          for (const id of children?.get(tenderId) ?? []) annIds.push(id);
         }
         continue;
       }
@@ -344,7 +372,9 @@ const main = async (args: {
         "    Re-probe the surface before trusting the rest of this run (plan §1.1).",
     );
   if (store) {
-    const s = store.stats();
+    // counts(), not stats(): stats() also counts empty bodies and tier-B text, which
+    // is a scan of the bodies — the summary line was 16 min of a 2026-12-08 night.
+    const s = store.counts();
     console.log(
       `  store: ${s.answers.toLocaleString()} answers, ${s.failures.toLocaleString()} failures, ` +
         `kinds ${JSON.stringify(s.byKind)}`,

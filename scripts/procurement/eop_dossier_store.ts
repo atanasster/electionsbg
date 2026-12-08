@@ -74,6 +74,32 @@ CREATE TABLE IF NOT EXISTS eop_dossier (
   PRIMARY KEY (kind, subject_id)
 );
 
+-- One SMALL row per answer: what the crawler and the incremental loader need to know
+-- about it without decompressing its body. docs/plans/nightly-speed-v1.md B4.
+--
+-- ⚠️ Why it exists: eop_dossier's bodies sit inline (~34 KB gzipped per details row)
+-- and fetched_at is stored AFTER body_gz, so even "SELECT fetched_at" walks every
+-- row's overflow chain. On 2026-12-08 the crawl spent 54 min re-reading 65k details
+-- bodies for their OrganizationId, the final store summary 16 min, and the
+-- incremental load 57 min walking 137k bodies for each tender's УНП — all to find
+-- 386 new answers. Every reader below uses this table only when it is COMPLETE
+-- (one row per answer, see metaComplete) and falls back to the body walk otherwise,
+-- so a store an older crawler wrote is slower, never wrong.
+--
+-- Written in the SAME savepoint as the answer, so the two cannot disagree.
+CREATE TABLE IF NOT EXISTS eop_dossier_meta (
+  kind            TEXT    NOT NULL,
+  subject_id      INTEGER NOT NULL,
+  fetched_at      TEXT    NOT NULL,   -- == eop_dossier.fetched_at
+  byte_len        INTEGER NOT NULL,   -- == eop_dossier.byte_len
+  unp             TEXT,               -- details: trimmed SpecialNumber (null: lot stub)
+  org_id          INTEGER,            -- details: OrganizationId
+  explicit_status INTEGER,            -- details: ExplicitTenderStatus
+  child_ids       TEXT,               -- announcements: JSON array of announcement Ids
+  PRIMARY KEY (kind, subject_id)
+);
+CREATE INDEX IF NOT EXISTS eop_dossier_meta_fetched ON eop_dossier_meta (fetched_at);
+
 -- NON-ANSWERS. Never consulted by the resume query.
 CREATE TABLE IF NOT EXISTS eop_dossier_failed (
   kind        TEXT    NOT NULL,
@@ -156,6 +182,60 @@ export type DossierStats = {
 
 const sha256 = (s: string): string =>
   createHash("sha256").update(s).digest("hex");
+
+/** What eop_dossier_meta keeps about one answer, derived from its body. */
+export type DossierMeta = {
+  unp: string | null;
+  orgId: number | null;
+  explicitStatus: number | null;
+  childIds: number[] | null;
+};
+
+/** Pure: the meta fields of one stored body. A malformed or empty body yields all
+ *  nulls — exactly what the body walk it replaces treated it as (iterate() skips it). */
+export const metaOf = (kind: DossierKind, body: string): DossierMeta => {
+  const none: DossierMeta = {
+    unp: null,
+    orgId: null,
+    explicitStatus: null,
+    childIds: null,
+  };
+  if (body === "" || (kind !== "details" && kind !== "announcements"))
+    return none;
+  let v: unknown;
+  try {
+    v = JSON.parse(body);
+  } catch {
+    return none;
+  }
+  if (kind === "details") {
+    const d = (v ?? {}) as {
+      SpecialNumber?: string;
+      OrganizationId?: number;
+      ExplicitTenderStatus?: number;
+    };
+    const num = (x: unknown): number | null =>
+      typeof x === "number" && Number.isFinite(x) ? x : null;
+    return {
+      ...none,
+      unp:
+        typeof d.SpecialNumber === "string" && d.SpecialNumber.trim()
+          ? d.SpecialNumber.trim()
+          : null,
+      // `if (d?.OrganizationId)` in the crawler — 0 is not an organisation.
+      orgId: num(d.OrganizationId) || null,
+      explicitStatus: num(d.ExplicitTenderStatus),
+    };
+  }
+  return {
+    ...none,
+    childIds: Array.isArray(v)
+      ? (v as { Id?: number }[])
+          .filter((x) => x && x.Id)
+          .map((x) => Number(x.Id))
+      : [],
+  };
+};
 
 export class EopDossierStore {
   private db: DatabaseSync;
@@ -256,19 +336,23 @@ export class EopDossierStore {
   /** The newest answer's `fetched_at`, or null on an empty store. The watermark an
    *  incremental dossier load records (load_tender_dossier_pg.ts --incremental). */
   maxFetchedAt(): string | null {
+    // From the indexed meta table when it is complete; otherwise the full scan of
+    // eop_dossier (which walks every body's overflow chain — see eop_dossier_meta).
+    const table = this.metaComplete() ? "eop_dossier_meta" : "eop_dossier";
     const r = this.db
-      .prepare("SELECT max(fetched_at) AS m FROM eop_dossier")
+      .prepare(`SELECT max(fetched_at) AS m FROM ${table}`)
       .get() as { m: string | null } | undefined;
     return r?.m ?? null;
   }
 
   /** Every answer written AFTER `since` (ISO, compared as text — every writer stamps
-   *  `new Date().toISOString()`, so text order is time order). Reads no bodies.
-   *  Unindexed on purpose: a scan of row headers, run once per load, is cheaper than
-   *  an index the crawler would have to maintain on every write. */
+   *  `new Date().toISOString()`, so text order is time order). An index seek on
+   *  eop_dossier_meta when it is complete; otherwise a scan of eop_dossier, which
+   *  reads past every body to reach fetched_at (57 min on the USB drive). */
   changedSince(since: string): { kind: DossierKind; subjectId: number }[] {
+    const table = this.metaComplete() ? "eop_dossier_meta" : "eop_dossier";
     const rows = this.db
-      .prepare("SELECT kind, subject_id FROM eop_dossier WHERE fetched_at > ?")
+      .prepare(`SELECT kind, subject_id FROM ${table} WHERE fetched_at > ?`)
       .all(since) as { kind: DossierKind; subject_id: number }[];
     return rows.map((r) => ({ kind: r.kind, subjectId: Number(r.subject_id) }));
   }
@@ -292,32 +376,230 @@ export class EopDossierStore {
     httpStatus: number,
     apiVersion: string,
   ): void {
+    const fetchedAt = new Date().toISOString();
+    const byteLen = Buffer.byteLength(body, "utf8");
+    // One savepoint: the answer and its meta row commit together or not at all, so
+    // an interrupted crawl cannot leave meta naming a fetch the store does not hold.
+    this.db.exec("SAVEPOINT put_answer");
+    try {
+      this.db
+        .prepare(
+          `INSERT INTO eop_dossier
+             (kind, subject_id, body_gz, byte_len, content_hash, http_status, fetched_at, api_version)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT (kind, subject_id) DO UPDATE SET
+             body_gz = excluded.body_gz, byte_len = excluded.byte_len,
+             content_hash = excluded.content_hash, http_status = excluded.http_status,
+             fetched_at = excluded.fetched_at, api_version = excluded.api_version`,
+        )
+        .run(
+          kind,
+          subjectId,
+          gzipSync(Buffer.from(body, "utf8")),
+          byteLen,
+          sha256(body),
+          httpStatus,
+          fetchedAt,
+          apiVersion,
+        );
+      this.putMeta(kind, subjectId, fetchedAt, byteLen, metaOf(kind, body));
+      // An answer supersedes any earlier failure for the same subject.
+      this.db
+        .prepare(
+          "DELETE FROM eop_dossier_failed WHERE kind = ? AND subject_id = ?",
+        )
+        .run(kind, subjectId);
+      this.db.exec("RELEASE put_answer");
+    } catch (e) {
+      this.db.exec("ROLLBACK TO put_answer; RELEASE put_answer");
+      throw e;
+    }
+  }
+
+  private putMeta(
+    kind: DossierKind,
+    subjectId: number,
+    fetchedAt: string,
+    byteLen: number,
+    m: DossierMeta,
+  ): void {
     this.db
       .prepare(
-        `INSERT INTO eop_dossier
-           (kind, subject_id, body_gz, byte_len, content_hash, http_status, fetched_at, api_version)
+        `INSERT INTO eop_dossier_meta
+           (kind, subject_id, fetched_at, byte_len, unp, org_id, explicit_status, child_ids)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT (kind, subject_id) DO UPDATE SET
-           body_gz = excluded.body_gz, byte_len = excluded.byte_len,
-           content_hash = excluded.content_hash, http_status = excluded.http_status,
-           fetched_at = excluded.fetched_at, api_version = excluded.api_version`,
+           fetched_at = excluded.fetched_at, byte_len = excluded.byte_len,
+           unp = excluded.unp, org_id = excluded.org_id,
+           explicit_status = excluded.explicit_status, child_ids = excluded.child_ids`,
       )
       .run(
         kind,
         subjectId,
-        gzipSync(Buffer.from(body, "utf8")),
-        Buffer.byteLength(body, "utf8"),
-        sha256(body),
-        httpStatus,
-        new Date().toISOString(),
-        apiVersion,
+        fetchedAt,
+        byteLen,
+        m.unp,
+        m.orgId,
+        m.explicitStatus,
+        m.childIds ? JSON.stringify(m.childIds) : null,
       );
-    // An answer supersedes any earlier failure for the same subject.
-    this.db
-      .prepare(
-        "DELETE FROM eop_dossier_failed WHERE kind = ? AND subject_id = ?",
+  }
+
+  // ---- meta (B4) --------------------------------------------------------------
+
+  /** True when every answer has its meta row, i.e. the meta-backed readers below
+   *  give the same answer as a body walk. Both counts ride an index (the PK's), so
+   *  this costs no body reads. A row-count match is enough because meta is only ever
+   *  written beside its answer, and an answer is never deleted. */
+  metaComplete(): boolean {
+    const n = (sql: string): number =>
+      Number((this.db.prepare(sql).get() as { n: number }).n);
+    // A read-only open applies no SCHEMA, so a store no crawler has opened since
+    // this table was added does not have it at all.
+    if (
+      !n(
+        "SELECT count(*) AS n FROM sqlite_master WHERE type = 'table' AND name = 'eop_dossier_meta'",
       )
-      .run(kind, subjectId);
+    )
+      return false;
+    return (
+      n("SELECT count(*) AS n FROM eop_dossier") ===
+      n("SELECT count(*) AS n FROM eop_dossier_meta")
+    );
+  }
+
+  /** Write the meta row for every answer that lacks one — the one-time cost of
+   *  upgrading a store written before eop_dossier_meta existed (one full body walk,
+   *  the same walk every night used to make). Write mode only. Finding the missing
+   *  subjects reads two PK indexes, not bodies, so on a complete store it is free.
+   *  Returns how many rows it wrote. */
+  backfillMeta(onProgress?: (done: number, total: number) => void): number {
+    const missing = this.db
+      .prepare(
+        `SELECT e.kind, e.subject_id FROM eop_dossier e
+          WHERE NOT EXISTS (SELECT 1 FROM eop_dossier_meta m
+                             WHERE m.kind = e.kind AND m.subject_id = e.subject_id)`,
+      )
+      .all() as { kind: DossierKind; subject_id: number }[];
+    if (!missing.length) return 0;
+    const read = this.db.prepare(
+      `SELECT body_gz, byte_len, fetched_at FROM eop_dossier
+        WHERE kind = ? AND subject_id = ?`,
+    );
+    let done = 0;
+    // Commit in batches: one transaction per row is an fsync per row, and one for
+    // the whole walk would hold the write lock for its full length.
+    const BATCH = 2_000;
+    for (let i = 0; i < missing.length; i += BATCH) {
+      this.db.exec("BEGIN IMMEDIATE");
+      try {
+        for (const r of missing.slice(i, i + BATCH)) {
+          const row = read.get(r.kind, r.subject_id) as
+            | { body_gz: Uint8Array; byte_len: number; fetched_at: string }
+            | undefined;
+          if (!row) continue;
+          const body =
+            Number(row.byte_len) === 0
+              ? ""
+              : gunzipSync(Buffer.from(row.body_gz)).toString("utf8");
+          this.putMeta(
+            r.kind,
+            Number(r.subject_id),
+            row.fetched_at,
+            Number(row.byte_len),
+            metaOf(r.kind, body),
+          );
+          done++;
+        }
+        this.db.exec("COMMIT");
+      } catch (e) {
+        this.db.exec("ROLLBACK");
+        throw e;
+      }
+      onProgress?.(done, missing.length);
+    }
+    return done;
+  }
+
+  /** Per stored `details` answer: the fields the crawl and the loader need. Null when
+   *  meta is incomplete — the caller must then walk the bodies. */
+  detailsMeta(): Map<
+    number,
+    {
+      unp: string | null;
+      orgId: number | null;
+      explicitStatus: number | null;
+      fetchedAt: string;
+    }
+  > | null {
+    if (!this.metaComplete()) return null;
+    const rows = this.db
+      .prepare(
+        `SELECT subject_id, unp, org_id, explicit_status, fetched_at
+           FROM eop_dossier_meta WHERE kind = 'details'`,
+      )
+      .all() as {
+      subject_id: number;
+      unp: string | null;
+      org_id: number | null;
+      explicit_status: number | null;
+      fetched_at: string;
+    }[];
+    return new Map(
+      rows.map((r) => [
+        Number(r.subject_id),
+        {
+          unp: r.unp,
+          orgId: r.org_id === null ? null : Number(r.org_id),
+          explicitStatus:
+            r.explicit_status === null ? null : Number(r.explicit_status),
+          fetchedAt: r.fetched_at,
+        },
+      ]),
+    );
+  }
+
+  /** tenderId → the announcement ids its stored `announcements` answer lists. Null
+   *  when meta is incomplete. */
+  announcementChildren(): Map<number, number[]> | null {
+    if (!this.metaComplete()) return null;
+    const rows = this.db
+      .prepare(
+        `SELECT subject_id, child_ids FROM eop_dossier_meta
+          WHERE kind = 'announcements' AND child_ids IS NOT NULL`,
+      )
+      .all() as { subject_id: number; child_ids: string }[];
+    return new Map(
+      rows.map((r) => [
+        Number(r.subject_id),
+        JSON.parse(r.child_ids) as number[],
+      ]),
+    );
+  }
+
+  /** Cheap totals for a run summary — index-only counts, no body or text reads.
+   *  `stats()` adds the empty-body and tier-B text counts, which scan the bodies. */
+  counts(): {
+    answers: number;
+    failures: number;
+    byKind: Record<string, number>;
+  } {
+    const byKind: Record<string, number> = {};
+    let answers = 0;
+    for (const r of this.db
+      .prepare("SELECT kind, count(*) AS n FROM eop_dossier GROUP BY kind")
+      .all() as { kind: string; n: number }[]) {
+      byKind[r.kind] = Number(r.n);
+      answers += Number(r.n);
+    }
+    const failures = Number(
+      (
+        this.db
+          .prepare("SELECT count(*) AS n FROM eop_dossier_failed")
+          .get() as { n: number }
+      ).n,
+    );
+    return { answers, failures, byKind };
   }
 
   /** Record a NON-ANSWER. Increments fail_count so a persistently broken subject is
@@ -624,15 +906,14 @@ export class EopDossierStore {
   stats(): DossierStats {
     const one = (sql: string): number =>
       Number((this.db.prepare(sql).get() as { n: number } | undefined)?.n ?? 0);
-    const byKind: Record<string, number> = {};
-    for (const r of this.db
-      .prepare("SELECT kind, count(*) AS n FROM eop_dossier GROUP BY kind")
-      .all() as { kind: string; n: number }[])
-      byKind[r.kind] = Number(r.n);
+    const { answers, failures, byKind } = this.counts();
     return {
-      answers: one("SELECT count(*) AS n FROM eop_dossier"),
-      empty: one("SELECT count(*) AS n FROM eop_dossier WHERE byte_len = 0"),
-      failures: one("SELECT count(*) AS n FROM eop_dossier_failed"),
+      answers,
+      // byte_len sits after body_gz, so counting it on eop_dossier walks every body.
+      empty: one(
+        `SELECT count(*) AS n FROM ${this.metaComplete() ? "eop_dossier_meta" : "eop_dossier"} WHERE byte_len = 0`,
+      ),
+      failures,
       byKind,
       docText: one("SELECT count(*) AS n FROM eop_doc_text"),
       docTextEmpty: one(

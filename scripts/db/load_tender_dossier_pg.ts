@@ -45,6 +45,11 @@ import { classifyDocName } from "../procurement/eop_doc_kind";
 import { wcfDate } from "../procurement/eop_api";
 import { publicationFormType } from "../procurement/eop_enums";
 import { planSlices } from "../procurement/eop_dossier_slices";
+import {
+  changedTenders,
+  readScope,
+  type Scope,
+} from "../procurement/eop_dossier_scope";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const STORE_FILE = path.resolve(
@@ -67,14 +72,6 @@ const PROJECTION_VERSION = 2;
  *  re-projecting ten minutes of tenders twice costs nothing and writes nothing. */
 const MARK_OVERLAP_MS = 10 * 60_000;
 
-/** The tender-keyed store kinds — the ones whose subject_id IS a tenderId. */
-const TENDER_KINDS = new Set([
-  "details",
-  "announcements",
-  "contract_items",
-  "lots",
-  "exports",
-]);
 // 147 also carries the app_readonly GRANTs for 146's tables, which shipped without
 // any. Applied here so a cloud load repairs an already-deployed 146 (see 147's head).
 const SEARCH_SCHEMA_FILE = path.resolve(
@@ -154,13 +151,6 @@ const criteria = (xs: readonly string[]): string | null =>
 // The cost is re-reading `details` once per derived table. That is cheap (local
 // SQLite, no network) and is the right trade against holding the corpus twice.
 
-/** УНП per tenderId, plus the УНП set that scopes the merge. Small by construction —
- *  131k short strings, not 131k × 400 KB bodies. */
-interface Scope {
-  unpByTender: Map<number, string>;
-  unps: string[];
-}
-
 /** Half-open tenderId window `(after, upTo]` — the key the publish is sliced on.
  *  A tenderId range IS a УНП set here: measured on the full capture, 0 of 50,283
  *  УНП span more than one tenderId, so a slice can never cut a procedure in half
@@ -172,16 +162,6 @@ export interface IdRange {
   after: number;
   upTo: number;
 }
-
-const readScope = (store: EopDossierStore): Scope => {
-  const unpByTender = new Map<number, string>();
-  for (const { subjectId, body } of store.iterate<Details>("details")) {
-    const unp = body.SpecialNumber?.trim();
-    // A body with no УНП is a lot stub, not a procedure (eop_tender_class.ts).
-    if (unp) unpByTender.set(subjectId, unp);
-  }
-  return { unpByTender, unps: [...new Set(unpByTender.values())] };
-};
 
 const docRow = (
   d: DocEntry,
@@ -786,27 +766,6 @@ const refoldSearchText = async (args: { apply: boolean }): Promise<void> => {
       `${before.toLocaleString()} → ${after.toLocaleString()} row(s) carrying Cyrillic`,
   );
   await end();
-};
-
-/** Which tenders an incremental load must re-project: every tender with a changed
- *  tender-keyed row, plus the owner of every changed announcement_docs row (keyed on
- *  the announcement, so its tender is recoverable only from the announcements
- *  bodies — walked only when such a row exists). buyer_profile rows are keyed on
- *  the organisation and are upserted on every load regardless. */
-const changedTenders = (store: EopDossierStore, since: string): Set<number> => {
-  const out = new Set<number>();
-  const annIds = new Set<number>();
-  for (const { kind, subjectId } of store.changedSince(since)) {
-    if (TENDER_KINDS.has(kind)) out.add(subjectId);
-    else if (kind === "announcement_docs") annIds.add(subjectId);
-  }
-  if (annIds.size)
-    for (const { subjectId, body } of store.iterate<{ Id?: number }[]>(
-      "announcements",
-    ))
-      if (Array.isArray(body) && body.some((a) => a.Id && annIds.has(a.Id)))
-        out.add(subjectId);
-  return out;
 };
 
 const readMark = async (): Promise<{

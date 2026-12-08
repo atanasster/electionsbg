@@ -4,7 +4,8 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { gzipSync } from "node:zlib";
 import { describe, test, expect, beforeEach, afterEach } from "vitest";
-import { EopDossierStore } from "./eop_dossier_store";
+import { EopDossierStore, metaOf } from "./eop_dossier_store";
+import { changedTenders, readScope } from "./eop_dossier_scope";
 
 let dir: string;
 let store: EopDossierStore;
@@ -298,5 +299,239 @@ describe("read-only open", () => {
       /no dossier store/,
     );
     expect(fs.existsSync(file)).toBe(false);
+  });
+});
+
+describe("eop_dossier_meta (nightly-speed-v1 B4)", () => {
+  const details = (o: Record<string, unknown>) => JSON.stringify(o);
+
+  test("metaOf reads a details body and an announcements body", () => {
+    expect(
+      metaOf(
+        "details",
+        details({
+          SpecialNumber: " 00044-2024-0001 ",
+          OrganizationId: 7,
+          ExplicitTenderStatus: 3,
+        }),
+      ),
+    ).toEqual({
+      unp: "00044-2024-0001",
+      orgId: 7,
+      explicitStatus: 3,
+      childIds: null,
+    });
+    expect(
+      metaOf("announcements", JSON.stringify([{ Id: 5 }, {}, { Id: 9 }])),
+    ).toMatchObject({ childIds: [5, 9] });
+    // Empty, malformed and lot-stub bodies carry nothing — what the body walk did.
+    expect(metaOf("details", "").unp).toBeNull();
+    expect(metaOf("details", "{not json").unp).toBeNull();
+    expect(metaOf("details", details({ SpecialNumber: "  " })).unp).toBeNull();
+    expect(metaOf("details", details({ OrganizationId: 0 })).orgId).toBeNull();
+    expect(metaOf("lots", "[]")).toEqual({
+      unp: null,
+      orgId: null,
+      explicitStatus: null,
+      childIds: null,
+    });
+  });
+
+  test("putAnswer writes meta beside the answer, with the same fetched_at", () => {
+    store.putAnswer(
+      "details",
+      11,
+      details({ SpecialNumber: "U-11", OrganizationId: 4 }),
+      200,
+      "v1",
+    );
+    store.putAnswer(
+      "announcements",
+      11,
+      JSON.stringify([{ Id: 99 }]),
+      200,
+      "v1",
+    );
+    expect(store.metaComplete()).toBe(true);
+    const d = store.detailsMeta()!.get(11)!;
+    expect(d).toMatchObject({ unp: "U-11", orgId: 4 });
+    expect(d.fetchedAt).toBe(store.fetchedAt("details", 11));
+    expect(store.announcementChildren()!.get(11)).toEqual([99]);
+    expect(store.maxFetchedAt()).toBe(store.fetchedAt("announcements", 11));
+  });
+
+  test("a store missing meta rows falls back, then backfillMeta completes it", () => {
+    store.putAnswer("details", 1, details({ SpecialNumber: "U-1" }), 200, "v1");
+    store.putAnswer("details", 2, "", 200, "v1");
+    store.putAnswer("announcements", 1, JSON.stringify([{ Id: 3 }]), 200, "v1");
+    // Simulate a store an older crawler wrote: answers without meta.
+    const raw = new DatabaseSync(path.join(dir, "t.sqlite"));
+    raw.exec("DELETE FROM eop_dossier_meta WHERE subject_id = 1");
+    raw.close();
+
+    expect(store.metaComplete()).toBe(false);
+    expect(store.detailsMeta()).toBeNull();
+    expect(store.announcementChildren()).toBeNull();
+    // The fallback scan still answers changedSince / maxFetchedAt correctly.
+    expect(store.changedSince("").length).toBe(3);
+
+    expect(store.backfillMeta()).toBe(2);
+    expect(store.metaComplete()).toBe(true);
+    expect(store.detailsMeta()!.get(1)?.unp).toBe("U-1");
+    expect(store.detailsMeta()!.get(2)?.unp).toBeNull();
+    expect(store.announcementChildren()!.get(1)).toEqual([3]);
+    expect(store.backfillMeta()).toBe(0); // nothing left: free on a complete store
+    expect(store.stats().empty).toBe(1);
+  });
+
+  test("changedSince returns only answers written after `since`", () => {
+    store.putAnswer("details", 1, "{}", 200, "v1");
+    const mid = new Date().toISOString();
+    // fetched_at is millisecond text; make sure the next write is strictly later.
+    const until = Date.now() + 5;
+    while (Date.now() < until) {
+      /* spin */
+    }
+    store.putAnswer("lots", 2, "[]", 200, "v1");
+    expect(store.changedSince(mid)).toEqual([{ kind: "lots", subjectId: 2 }]);
+  });
+
+  test("a read-only open of a store with no meta table reports incomplete", () => {
+    const file = path.join(dir, "old.sqlite");
+    const raw = new DatabaseSync(file);
+    raw.exec(
+      `CREATE TABLE eop_dossier (kind TEXT NOT NULL, subject_id INTEGER NOT NULL,
+         body_gz BLOB NOT NULL, byte_len INTEGER NOT NULL, content_hash TEXT NOT NULL,
+         http_status INTEGER NOT NULL, fetched_at TEXT NOT NULL, api_version TEXT NOT NULL,
+         PRIMARY KEY (kind, subject_id))`,
+    );
+    raw
+      .prepare(
+        "INSERT INTO eop_dossier VALUES ('details', 1, ?, 2, 'h', 200, '2026-01-01T00:00:00Z', 'v')",
+      )
+      .run(gzipSync(Buffer.from("{}")));
+    raw.close();
+    const ro = new EopDossierStore(file, { readOnly: true });
+    try {
+      expect(ro.metaComplete()).toBe(false);
+      expect(ro.maxFetchedAt()).toBe("2026-01-01T00:00:00Z");
+    } finally {
+      ro.close();
+    }
+  });
+});
+
+describe("meta path == body-walk path (nightly-speed-v1 B4)", () => {
+  const seed = (): string => {
+    store.putAnswer(
+      "details",
+      1,
+      JSON.stringify({ SpecialNumber: "U-1" }),
+      200,
+      "v1",
+    );
+    store.putAnswer(
+      "details",
+      2,
+      JSON.stringify({ SpecialNumber: "U-2" }),
+      200,
+      "v1",
+    );
+    store.putAnswer("details", 3, "", 200, "v1"); // a draft: no УНП
+    store.putAnswer(
+      "announcements",
+      1,
+      JSON.stringify([{ Id: 50 }]),
+      200,
+      "v1",
+    );
+    store.putAnswer(
+      "announcements",
+      2,
+      JSON.stringify([{ Id: 60 }]),
+      200,
+      "v1",
+    );
+    const since = new Date().toISOString();
+    const until = Date.now() + 5;
+    while (Date.now() < until) {
+      /* spin: fetched_at is millisecond text */
+    }
+    store.putAnswer("lots", 1, "[]", 200, "v1");
+    store.putAnswer("announcement_docs", 60, "[]", 200, "v1");
+    return since;
+  };
+  /** Make meta incomplete, so every reader takes its body-walk fallback. */
+  const breakMeta = (): void => {
+    const raw = new DatabaseSync(path.join(dir, "t.sqlite"));
+    raw.exec("DELETE FROM eop_dossier_meta WHERE kind = 'lots'");
+    raw.close();
+  };
+  const sorted = (xs: { kind: string; subjectId: number }[]) =>
+    [...xs].sort(
+      (a, b) => a.kind.localeCompare(b.kind) || a.subjectId - b.subjectId,
+    );
+
+  test("changedSince, maxFetchedAt, readScope and changedTenders agree on both paths", () => {
+    const since = seed();
+    expect(store.metaComplete()).toBe(true);
+    const viaMeta = {
+      changed: sorted(store.changedSince(since)),
+      max: store.maxFetchedAt(),
+      scope: readScope(store),
+      tenders: [...changedTenders(store, since)].sort(),
+    };
+    breakMeta();
+    expect(store.metaComplete()).toBe(false);
+    expect(sorted(store.changedSince(since))).toEqual(viaMeta.changed);
+    expect(store.maxFetchedAt()).toBe(viaMeta.max);
+    expect(readScope(store)).toEqual(viaMeta.scope);
+    expect([...changedTenders(store, since)].sort()).toEqual(viaMeta.tenders);
+    // And the values themselves: lot 1 changed, and announcement 60's tender (2).
+    expect(viaMeta.tenders).toEqual([1, 2]);
+    expect([...viaMeta.scope.unpByTender]).toEqual([
+      [1, "U-1"],
+      [2, "U-2"],
+    ]);
+  });
+
+  test("re-storing an answer (--refresh) moves its meta row with it", () => {
+    store.putAnswer(
+      "details",
+      7,
+      JSON.stringify({ SpecialNumber: "A" }),
+      200,
+      "v1",
+    );
+    const first = store.detailsMeta()!.get(7)!.fetchedAt;
+    const until = Date.now() + 5;
+    while (Date.now() < until) {
+      /* spin */
+    }
+    store.putAnswer(
+      "details",
+      7,
+      JSON.stringify({ SpecialNumber: "A", ExplicitTenderStatus: 3 }),
+      200,
+      "v1",
+    );
+    const m = store.detailsMeta()!.get(7)!;
+    expect(m.fetchedAt > first).toBe(true);
+    expect(m.fetchedAt).toBe(store.fetchedAt("details", 7));
+    expect(m.explicitStatus).toBe(3);
+    expect(store.changedSince(first).map((r) => r.subjectId)).toEqual([7]);
+  });
+
+  test("a failed meta write rolls the answer back too", () => {
+    const raw = new DatabaseSync(path.join(dir, "t.sqlite"));
+    raw.exec(
+      `CREATE TRIGGER no_meta BEFORE INSERT ON eop_dossier_meta
+         BEGIN SELECT RAISE(ABORT, 'meta write refused'); END`,
+    );
+    raw.close();
+    expect(() => store.putAnswer("details", 8, "{}", 200, "v1")).toThrow(
+      /meta write refused/,
+    );
+    expect(store.has("details", 8)).toBe(false);
   });
 });
