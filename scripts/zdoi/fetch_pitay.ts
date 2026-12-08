@@ -1,7 +1,8 @@
 // Crawl pitay.government.bg application pages into raw_data/zdoi/pitay.sqlite.
 //
 //   pnpm run zdoi:fetch                       # every id not yet stored, 1..newest
-//   pnpm run zdoi:fetch --refresh             # + re-fetch non-final and stale requests
+//   pnpm run zdoi:fetch --refresh             # + re-read what the schedule says is due
+//                                             #   (isRefreshDue in pitay_store.ts)
 //   pnpm run zdoi:fetch --recheck-missing     # + re-ask every id stored as missing
 //   pnpm run zdoi:fetch --from-id 8900 --to-id 8910
 //
@@ -17,9 +18,6 @@ import { PitayStore } from "./pitay_store";
 export const BASE = "https://pitay.government.bg";
 const DELAY_MS = Number(process.env.PITAY_DELAY_MS ?? 400);
 const UA = "naiasno-data/1.0 (public-records crawler)";
-/** A final request is re-read after this long, so one the body later re-opens
- *  („Възобновено") is not frozen at its old status for ever. */
-const STALE_DAYS = 30;
 /** Consecutive failures that end the run — the site is down or refusing us, and
  *  marking the rest of the range failed would only cost a full re-ask. */
 const MAX_CONSECUTIVE_FAILURES = 20;
@@ -112,8 +110,7 @@ const main = async () => {
   for (let id = from; id <= to; id++) if (!answered.has(id)) todo.add(id);
   const inRange = (id: number) => id >= from && id <= to;
   if (refresh) {
-    const staleBefore = new Date(Date.now() - STALE_DAYS * 86_400_000);
-    for (const id of store.refreshIds(FINAL_STATUSES, staleBefore))
+    for (const id of store.refreshIds(FINAL_STATUSES))
       if (inRange(id)) todo.add(id);
   }
   if (process.argv.includes("--recheck-missing"))

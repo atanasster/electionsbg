@@ -32,8 +32,14 @@ Feeds the „Заявления по ЗДОИ" arm of the AI chat's mentions too
 pnpm run zdoi:fetch --refresh
 ```
 
-New ids up to the newest on the front page, plus every request whose status can still
-move and every one last read more than 30 days ago. Resumable; exit 2 means some ids
+New ids up to the newest on the front page, plus the stored requests the refresh
+schedule says are due (`isRefreshDue` in `scripts/zdoi/pitay_store.ts`): open requests
+under 45 days old every run, older open ones weekly, „Непроизнесени в срок" monthly, and
+final ones every 90 days. The weekly/monthly/90-day re-reads are spread by id
+(`id mod period`), so each night carries a slice instead of one big batch. Until 2026-12-08
+it re-read every non-final page each run and every page older than 30 days: ~6,100 pages,
+~95 min a night, and a ~23k-page night queued for 2026-12-24. The first open of an older
+store adds `submitted_on`/`status_since` and backfills them (~20 s, once). Resumable; exit 2 means some ids
 failed and are queued for the next run. The first run is ~23k pages (~3 h at the default
 400 ms delay) — run it by hand, not through the pipeline, whose step times out at 4 h; a
 timeout loses nothing, since every stored page stays and the next run resumes. `--recheck-missing` re-asks ids stored as the platform's real 404;

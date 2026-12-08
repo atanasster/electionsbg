@@ -191,6 +191,71 @@ describe("renderReport", () => {
   });
 });
 
+describe("performance regression alarm", () => {
+  const unit = (steps: StepRecord[]) => ({
+    id: "x",
+    status: "ok" as const,
+    steps,
+    gates: [],
+  });
+  const verdictBlock = (md: string): string =>
+    md.slice(md.indexOf("## Verdict"), md.indexOf("## Failures"));
+
+  it("puts a severe regression in the Verdict, not only at the bottom", () => {
+    // agri-hub-stats on 2026-12-08: 1,261 s against a 19 s median.
+    const md = renderReport(
+      record({
+        units: [
+          unit([
+            step({
+              id: "db:load:agri-hub-stats:pg",
+              durationMs: 1_261_000,
+              medianMs: 19_000,
+            }),
+          ]),
+        ],
+      }),
+    );
+    const v = verdictBlock(md);
+    expect(v).toMatch(/Performance regression:\*\* 1 step/);
+    expect(v).toMatch(
+      /db:load:agri-hub-stats:pg: 21m 01s vs median 19s \(66×\)/,
+    );
+    expect(v).not.toMatch(/suspect the machine/);
+  });
+
+  it("ignores a ratio whose absolute excess is small, and mild slowness", () => {
+    const md = renderReport(
+      record({
+        units: [
+          unit([
+            step({ id: "a", durationMs: 40_000, medianMs: 6_000 }), // 6.7× but +34 s
+            step({ id: "b", durationMs: 600_000, medianMs: 200_000 }), // +400 s but 3×
+          ]),
+        ],
+      }),
+    );
+    expect(verdictBlock(md)).not.toMatch(/Performance regression/);
+  });
+
+  it("names the machine when several unrelated steps regress together", () => {
+    const md = renderReport(
+      record({
+        units: [
+          unit([
+            step({ id: "a", durationMs: 1_000_000, medianMs: 20_000 }),
+            step({ id: "b", durationMs: 400_000, medianMs: 10_000 }),
+            step({ id: "c", durationMs: 2_000_000, medianMs: 200_000 }),
+          ]),
+        ],
+      }),
+    );
+    const v = verdictBlock(md);
+    expect(v).toMatch(/3 step\(s\)/);
+    expect(v).toMatch(/suspect the machine/);
+  });
+});
+
 describe("markdown helpers", () => {
   it("flattens, and fences around any backtick run", () => {
     expect(flat("a\n  b\tc")).toBe("a b c");

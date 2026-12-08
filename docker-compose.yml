@@ -64,11 +64,20 @@ services:
       - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    # The healthcheck opens a full backend every `interval`. At 3 s / 3 s it
+    # was the backend killed in every "exited with exit code 2" crash-reset
+    # logged after Docker.raw moved to the USB drive (2026-12-05): a startup
+    # that stalls on I/O past the timeout is reaped, and the postmaster then
+    # resets the whole cluster mid-load. Nothing needs a 3 s cadence —
+    # scripts/pipeline/cli/nightly.ts waits with its own `docker exec
+    # pg_isready` loop — so poll rarely and tolerate a slow disk.
+    # docs/plans/nightly-speed-v1.md §1 A1.
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d electionsbg"]
-      interval: 3s
-      timeout: 3s
-      retries: 20
+      interval: 30s
+      timeout: 15s
+      retries: 5
+      start_period: 120s
 
 volumes:
   pgdata:

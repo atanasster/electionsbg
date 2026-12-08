@@ -42,6 +42,23 @@ const isSlow = (s: StepRecord): boolean =>
   s.medianMs > 5_000 &&
   s.durationMs > s.medianMs * SLOW_FACTOR;
 
+/** A step this far over its median is a regression, not noise: the
+ *  2026-12-05 move of Docker.raw onto a USB drive took several loaders 10–60x
+ *  over theirs and the only signal was a list at the bottom of the report,
+ *  which nobody read for three nights. These are surfaced in the Verdict. */
+export const SEVERE_FACTOR = 4;
+/** …and only when the excess is large enough to matter on its own. */
+export const SEVERE_MIN_EXTRA_MS = 120_000;
+/** This many severe steps in one run point at the machine (disk, Docker VM,
+ *  memory), not at any one loader. */
+export const SYSTEMIC_COUNT = 3;
+
+export const isSevere = (s: StepRecord): boolean =>
+  s.medianMs !== undefined &&
+  s.medianMs > 5_000 &&
+  s.durationMs >= s.medianMs * SEVERE_FACTOR &&
+  s.durationMs - s.medianMs >= SEVERE_MIN_EXTRA_MS;
+
 /** The packet finalize wrote for a unit's failed gate(s), if any. */
 const gatePacket = (rec: RunRecord, unit: string): string | undefined =>
   rec.units.find((u) => u.id === unit)?.gatePacket;
@@ -80,6 +97,21 @@ export const renderReport = (rec: RunRecord): string => {
       `${rec.units.length} unit(s): ${count("ok")} ok · ${count("partial")} partial · ${count("failed")} failed · ` +
       `${count("blocked")} blocked · ${count("needs-operator")} needs operator · ${count("skipped")} skipped`,
   );
+  const severe = steps.filter(({ s }) => s.status !== "skipped" && isSevere(s));
+  if (severe.length) {
+    out.push(
+      "",
+      `**Performance regression:** ${severe.length} step(s) ran ${SEVERE_FACTOR}× or more over their median:`,
+    );
+    for (const { unit, s } of severe)
+      out.push(
+        `- ${flat(unit)} › ${flat(s.id)}: ${formatDuration(s.durationMs)} vs median ${formatDuration(s.medianMs ?? 0)} (${(s.durationMs / (s.medianMs ?? 1)).toFixed(0)}×)`,
+      );
+    if (severe.length >= SYSTEMIC_COUNT)
+      out.push(
+        "Several unrelated steps regressed together — suspect the machine, not the loaders: check the Docker VM disk/memory (`docker stats`, `docker system df`), local Postgres crash-resets (`docker logs electionsbg-pg | grep 'exit code'`) and whether pgdata is on the external drive.",
+      );
+  }
 
   out.push("", "## Failures");
   if (!failed.length && !failedGates.length && !failedBare.length)
