@@ -8,12 +8,13 @@ import { installProcurementQuery } from "./lib/installProcurementQuery";
 //
 // See docs/plans/postgres-migration-v1.md.
 
-import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { PROC_DIR } from "./lib/paths";
 import {
+  allRows,
   getPool,
   exec,
   withClient,
@@ -38,6 +39,14 @@ import {
 import { refreshScopedPrecomputes } from "./lib/scopedMatviews";
 import type { Contract } from "../procurement/types";
 import { execRebuildRiskCache } from "./lib/rebuildRiskCache";
+import {
+  planShardLoad,
+  readMonthShards,
+  writeShardMarks,
+  type ShardLoadPlan,
+} from "./lib/shard_ledger";
+import { sourceClosureSha } from "./lib/input_mark";
+import { createHash } from "node:crypto";
 
 const SCHEMA_DIR = path.join(
   PROC_DIR,
@@ -188,23 +197,19 @@ const gitSha = (): string => {
   }
 };
 
-const readShards = (): { rows: Contract[]; years: Set<string> } => {
-  const rows: Contract[] = [];
-  const years = new Set<string>();
-  for (const year of readdirSync(monthShardDir).sort()) {
-    const dir = path.join(monthShardDir, year);
-    if (year === "by-id" || !statSync(dir).isDirectory()) continue;
-    years.add(year);
-    for (const f of readdirSync(dir).sort()) {
-      if (!f.endsWith(".json")) continue;
-      for (const c of JSON.parse(
-        readFileSync(path.join(dir, f), "utf8"),
-      ) as Contract[])
-        rows.push(c);
-    }
-  }
-  return { rows, years };
-};
+// The month-shard ledger (B5): a contract is filed under `date`'s month by every
+// shard writer, and the scoped DELETE below selects database rows by the same rule.
+const SHARD_PREFIX = "contracts-shard:";
+const contractMonth = (r: unknown): string =>
+  ((r as Contract).date ?? "").slice(0, 7);
+// The ledger is invalidated by any change to how a shard row becomes a table row.
+// This loader's whole import closure (the row mapping, the COPY encoder, the merge)
+// plus the table DDL.
+const contractsCodeSha = (): string =>
+  createHash("sha256")
+    .update(sourceClosureSha(fileURLToPath(import.meta.url)))
+    .update(readFileSync(SCHEMA_FILE))
+    .digest("hex");
 
 const waitForPg = async (): Promise<void> => {
   for (let i = 0; i < 30; i++) {
@@ -284,7 +289,50 @@ export const loadPg = async (): Promise<{
   await exec(readFileSync(PROC_NORMALCY_FILE, "utf8"));
   await exec(readFileSync(PROC_NORMALCY_CACHE_FILE, "utf8"));
 
-  const { rows, years } = readShards();
+  const shards = readMonthShards(monthShardDir);
+  const rows = shards.flatMap((s) => s.rows as Contract[]);
+  const years = new Set(shards.map((s) => s.month.slice(0, 4)));
+  const codeSha = contractsCodeSha();
+  const plan: ShardLoadPlan = await withClient((c) =>
+    planShardLoad(c, {
+      prefix: SHARD_PREFIX,
+      shards,
+      codeSha,
+      monthOf: contractMonth,
+    }),
+  );
+  // A scoped load stages the changed months, plus the rows a previous load rewrote
+  // after the merge, so the upsert restores them to their shard state before the
+  // same post-merge steps run again:
+  //   - every row rebuild_consortium() rewrote (members zeroed, carriers re-valued,
+  //     frameworks tagged) — that function needs the WHOLE corpus in its fresh
+  //     equal-split state;
+  //   - every row whose shard carries no УНП but whose table row does —
+  //     resolve_contract_unp() filled it from `tenders` (and cais_id / lot_name
+  //     follow), and a full load re-derives that from the current tenders every time.
+  //     A row it has NOT filled needs nothing: the resolver revisits every NULL.
+  let staged: Contract[] = rows;
+  if (plan.mode === "scoped") {
+    const changed = new Set(plan.changed);
+    const rewritten = new Set(
+      (
+        await allRows<{ key: string }>(
+          `SELECT key FROM contracts
+            WHERE consortium_role IS NOT NULL OR joint_kind IS NOT NULL
+               OR (unp IS NOT NULL AND key = ANY($1::text[]))`,
+          [rows.filter((r) => !r.unp).map((r) => r.key)],
+        )
+      ).map((r) => r.key),
+    );
+    staged = rows.filter(
+      (r) => changed.has(contractMonth(r)) || rewritten.has(r.key),
+    );
+    console.log(
+      `[contracts] scoped load: ${plan.changed.length} changed month(s)` +
+        `${plan.changed.length ? ` (${plan.changed.join(", ")})` : ""}, ` +
+        `${staged.length.toLocaleString()} of ${rows.length.toLocaleString()} rows staged`,
+    );
+  } else console.log(`[contracts] full load (${plan.reason})`);
   let batchId = 0;
   let rowsNew = 0;
   let consortiumCarriers = 0;
@@ -307,7 +355,7 @@ export const loadPg = async (): Promise<{
       "contracts_stage",
       COLUMN_NAMES,
       (function* () {
-        for (const row of rows) yield contractToRow(row);
+        for (const row of staged) yield contractToRow(row);
       })(),
     );
     // PK both dedupes the corpus (the ADD fails loudly on a duplicate key, as the
@@ -322,17 +370,27 @@ export const loadPg = async (): Promise<{
     // concurrent /procurement reads never block — the fix for the reload-window
     // 500s (see reference_contracts_reload_lock; replaces TRUNCATE + COPY).
     await c.query(CONTRACTS_MERGE_UPSERT_SQL);
-    await c.query(CONTRACTS_MERGE_DELETE_SQL);
-    // Parity guard: after upsert-all + delete-absent, the live table must equal
-    // the staged corpus exactly. A mismatch means a merge bug — fail the load
-    // rather than silently serve a corrupted corpus.
-    const chk = await c.query(
-      "SELECT (SELECT count(*) FROM contracts) AS live, (SELECT count(*) FROM contracts_stage) AS staged",
+    if (plan.mode === "full") await c.query(CONTRACTS_MERGE_DELETE_SQL);
+    // Scoped: the anti-join only reaches the reloaded months. Every row a shard
+    // dropped lived in a month whose shard therefore changed, including a row that
+    // moved to another month (both files changed).
+    else
+      await c.query(
+        `${CONTRACTS_MERGE_DELETE_SQL} AND left(c.date, 7) = ANY($1::text[])`,
+        [plan.changed],
+      );
+    // Parity guard: after the merge the live table must hold exactly the shard
+    // corpus — every shard row, nothing else. Synthetic obed- carriers have no shard
+    // row (a scoped load keeps the previous load's until rebuild_consortium() below
+    // replaces them). A mismatch means a merge bug — fail the load rather than
+    // silently serve a corrupted corpus.
+    const chk = await c.query<{ live: string }>(
+      "SELECT count(*) AS live FROM contracts WHERE coalesce(contractor_eik, '') NOT LIKE 'obed-%'",
     );
-    const { live, staged } = chk.rows[0] as { live: string; staged: string };
-    if (live !== staged)
+    const live = Number(chk.rows[0].live);
+    if (live !== rows.length)
       throw new Error(
-        `contracts merge parity check failed: live=${live} staged=${staged}`,
+        `contracts merge parity check failed (${plan.mode}): live=${live} shards=${rows.length}`,
       );
 
     // Canonical ЦАИС join key (cais_id) — derived from unp/ocid so in-house /
@@ -359,9 +417,10 @@ export const loadPg = async (): Promise<{
     );
 
     // Consortium/framework attribution. The MERGE just restored every joint-award
-    // member row to its fresh equal split and anti-join-deleted prior synthetic
-    // carriers, so the corpus is in the equal-split state rebuild_consortium()
-    // needs: it moves each true consortium's full value onto one carrier entity
+    // member row to its fresh equal split (a scoped load restages them for exactly
+    // this), and rebuild_consortium() deletes every prior synthetic carrier itself
+    // (a scoped DELETE leaves those of unchanged months), so the corpus is in the
+    // equal-split state it needs: it moves each true consortium's full value onto one carrier entity
     // (real ДЗЗД or a synthetic obed-… keyed by member set), zeroes the members,
     // and tags рамк frameworks. Runs BEFORE the search rebuilds so the synthetic
     // carrier EIKs land in contractor_search. See 087_procurement_consortium.sql.
@@ -495,6 +554,8 @@ export const loadPg = async (): Promise<{
     );
     // Roll into the day-coalesced changelog history (same-day loads accumulate).
     await upsertChangelogDay(c, "shards", rowsNew, rows.length);
+    // The ledger records what this database now holds, committed with it.
+    await writeShardMarks(c, SHARD_PREFIX, shards, codeSha);
 
     // Upsert (not TRUNCATE) so the TR loader's meta stamps survive re-loads.
     const sorted = [...years].sort();

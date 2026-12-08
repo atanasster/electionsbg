@@ -122,8 +122,9 @@ $$;
 CREATE OR REPLACE FUNCTION rebuild_consortium() RETURNS void
 LANGUAGE plpgsql AS $$
 BEGIN
-  -- (0) Reset. Synthetic carriers from a prior transform are already gone after the
-  -- corpus MERGE (anti-join delete); this DELETE is a defensive no-op on that path.
+  -- (0) Reset. A full corpus MERGE has already anti-join-deleted the prior synthetic
+  -- carriers; a month-scoped load (load_pg.ts) leaves those of unchanged months, so on
+  -- that path this DELETE is what removes them.
   -- Flags are cleared so a contract that is no longer joint drops its old marker.
   DELETE FROM contracts WHERE contractor_eik LIKE 'obed-%';
   UPDATE contracts

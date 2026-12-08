@@ -1,7 +1,9 @@
 import { installProcurementQuery } from "./lib/installProcurementQuery";
 // Load the tenders (procedures) corpus into Postgres — the tender-stage sibling
-// of load_pg.ts. Full rebuild from the month shards (data/procurement/tenders/
-// YYYY/YYYY-MM.json), which stay the ingest artifact; PG becomes the queryable +
+// of load_pg.ts. Loaded from the month shards (data/procurement/tenders/
+// YYYY/YYYY-MM.json), which stay the ingest artifact — only the months whose shard
+// changed since this database last loaded them, with a full rebuild on Sundays and
+// whenever the ledger cannot vouch for that (lib/shard_ledger.ts); PG becomes the queryable +
 // joinable store and (next) the source the derived tenders JSON is generated
 // from. Reuses the shared column⇄field map (lib/tenders_schema).
 //
@@ -9,10 +11,10 @@ import { installProcurementQuery } from "./lib/installProcurementQuery";
 //
 // See docs/plans/pg-datasets-roadmap.md §0 (Tenders).
 
-import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { PROC_DIR } from "./lib/paths";
 import {
   allRows,
@@ -28,6 +30,13 @@ import { shipTable, targetIsCloud } from "./lib/shipTable";
 import { COLUMN_NAMES, tenderToRow } from "./lib/tenders_schema";
 import { recordIngestBatch } from "./lib/ingest_changelog";
 import type { Tender } from "../../src/lib/tenderTypes";
+import {
+  planShardLoad,
+  readMonthShards,
+  writeShardMarks,
+} from "./lib/shard_ledger";
+import { sourceClosureSha } from "./lib/input_mark";
+import { createHash } from "node:crypto";
 
 const SCHEMA_DIR = path.join(
   PROC_DIR,
@@ -156,26 +165,20 @@ const gitSha = (): string => {
   }
 };
 
-/** Walk only the YYYY/ month-shard dirs (skip by-ocid / by-tender / by_year and
- *  the top-level index / recent files — those are derived, not source rows). */
-const readShards = (): { rows: Tender[]; years: Set<string> } => {
-  const rows: Tender[] = [];
-  const years = new Set<string>();
-  for (const year of readdirSync(tendersDir).sort()) {
-    if (!/^\d{4}$/.test(year)) continue;
-    const dir = path.join(tendersDir, year);
-    if (!statSync(dir).isDirectory()) continue;
-    years.add(year);
-    for (const f of readdirSync(dir).sort()) {
-      if (!f.endsWith(".json")) continue;
-      for (const t of JSON.parse(
-        readFileSync(path.join(dir, f), "utf8"),
-      ) as Tender[])
-        rows.push(t);
-    }
-  }
-  return { rows, years };
-};
+// The month-shard ledger (B5): the shard writer files a tender under its
+// publicationDate's month, and the scoped DELETE below selects rows by the same rule.
+// readMonthShards walks only the YYYY/ dirs, so by-ocid / by-tender / by_year and the
+// top-level index files (derived, not source rows) stay out.
+const SHARD_PREFIX = "tenders-shard:";
+const tenderMonth = (r: unknown): string =>
+  ((r as Tender).publicationDate ?? "").slice(0, 7);
+// This loader's whole import closure (the row mapping, the COPY encoder) plus the
+// table DDL.
+const tendersCodeSha = (): string =>
+  createHash("sha256")
+    .update(sourceClosureSha(fileURLToPath(import.meta.url)))
+    .update(readFileSync(SCHEMA_FILE))
+    .digest("hex");
 
 const waitForPg = async (): Promise<void> => {
   for (let i = 0; i < 30; i++) {
@@ -202,10 +205,38 @@ export const loadTendersPg = async (): Promise<{
   await exec(readFileSync(TRACKING_FILE, "utf8"));
   await exec(readFileSync(SEARCH_TEXT_FILE, "utf8"));
 
-  const { rows, years } = readShards();
+  const shards = readMonthShards(tendersDir);
+  const rows = shards.flatMap((s) => s.rows as Tender[]);
+  const years = new Set(shards.map((s) => s.month.slice(0, 4)));
+  const codeSha = tendersCodeSha();
 
   await withTx(async (c) => {
-    await c.query("TRUNCATE tenders");
+    const plan = await planShardLoad(c, {
+      prefix: SHARD_PREFIX,
+      shards,
+      codeSha,
+      monthOf: tenderMonth,
+    });
+    let staged: Tender[] = rows;
+    if (plan.mode === "full") {
+      console.log(`[tenders] full load (${plan.reason})`);
+      await c.query("TRUNCATE tenders");
+    } else {
+      // Scoped: replace only the changed months. DELETE takes RowExclusiveLock, so
+      // unlike the full path's TRUNCATE it does not lock readers out. A tender that
+      // moved month changed both shard files, so both months are replaced.
+      const changed = new Set(plan.changed);
+      staged = rows.filter((r) => changed.has(tenderMonth(r)));
+      console.log(
+        `[tenders] scoped load: ${plan.changed.length} changed month(s)` +
+          `${plan.changed.length ? ` (${plan.changed.join(", ")})` : ""}, ` +
+          `${staged.length.toLocaleString()} of ${rows.length.toLocaleString()} rows staged`,
+      );
+      await c.query(
+        "DELETE FROM tenders WHERE left(publication_date, 7) = ANY($1::text[])",
+        [plan.changed],
+      );
+    }
     // Streamed COPY rather than batched multi-row INSERT. `tenders` is the
     // trickiest of the three: it carries a jsonb column (lots) and four booleans
     // alongside float8/int — all covered by tests/copy.data.test.ts. Lazy generator
@@ -215,9 +246,19 @@ export const loadTendersPg = async (): Promise<{
       "tenders",
       COLUMN_NAMES,
       (function* () {
-        for (const row of rows) yield tenderToRow(row);
+        for (const row of staged) yield tenderToRow(row);
       })(),
     );
+    // Parity guard: the table must now hold exactly the shard corpus.
+    const live = Number(
+      (await c.query<{ n: string }>("SELECT count(*) AS n FROM tenders"))
+        .rows[0].n,
+    );
+    if (live !== rows.length)
+      throw new Error(
+        `tenders load parity check failed (${plan.mode}): live=${live} shards=${rows.length}`,
+      );
+    await writeShardMarks(c, SHARD_PREFIX, shards, codeSha);
 
     const sorted = [...years].sort();
     for (const [k, v] of [
