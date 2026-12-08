@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-07T06:43:44.702Z",
+  "fetchedAt": "2026-12-08T12:57:55.113Z",
   "source": {
     "name": "Eurostat",
     "dataset": "gov_10a_main",
@@ -4973,7 +4973,7 @@
             "year": 2006,
             "quarter": 1,
             "period": "2006-Q1",
-            "value": 3.3
+            "value": 3.2
           },
           {
             "year": 2006,
@@ -5899,7 +5899,7 @@
             "year": 2022,
             "quarter": 4,
             "period": "2022-Q4",
-            "value": 6.6
+            "value": 6.5
           },
           {
             "year": 2023,
@@ -5923,7 +5923,7 @@
             "year": 2023,
             "quarter": 4,
             "period": "2023-Q4",
-            "value": 2.6
+            "value": 2.5
           },
           {
             "year": 2024,
@@ -5941,7 +5941,7 @@
             "year": 2024,
             "quarter": 3,
             "period": "2024-Q3",
-            "value": 0.6
+            "value": 0.5
           },
           {
             "year": 2024,
@@ -5959,13 +5959,13 @@
             "year": 2025,
             "quarter": 2,
             "period": "2025-Q2",
-            "value": 1.7
+            "value": 1.8
           },
           {
             "year": 2025,
             "quarter": 3,
             "period": "2025-Q3",
-            "value": 1.5
+            "value": 1.4
           },
           {
             "year": 2025,
@@ -5983,13 +5983,13 @@
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
-            "value": -1.9
+            "value": -1.8
           },
           {
             "year": 2026,
             "quarter": 3,
             "period": "2026-Q3",
-            "value": 0.3
+            "value": 0.4
           }
         ],
         "GR": [
@@ -6165,7 +6165,7 @@
             "year": 2012,
             "quarter": 1,
             "period": "2012-Q1",
-            "value": -9.2
+            "value": -9.1
           },
           {
             "year": 2012,
@@ -6399,7 +6399,7 @@
             "year": 2021,
             "quarter": 4,
             "period": "2021-Q4",
-            "value": 10.2
+            "value": 10.1
           },
           {
             "year": 2022,
@@ -6411,7 +6411,7 @@
             "year": 2022,
             "quarter": 2,
             "period": "2022-Q2",
-            "value": 6.5
+            "value": 6.4
           },
           {
             "year": 2022,
@@ -6423,13 +6423,13 @@
             "year": 2022,
             "quarter": 4,
             "period": "2022-Q4",
-            "value": 4.1
+            "value": 4.2
           },
           {
             "year": 2023,
             "quarter": 1,
             "period": "2023-Q1",
-            "value": 2.2
+            "value": 2.1
           },
           {
             "year": 2023,
@@ -6441,7 +6441,7 @@
             "year": 2023,
             "quarter": 3,
             "period": "2023-Q3",
-            "value": 1.8
+            "value": 1.7
           },
           {
             "year": 2023,
@@ -6453,13 +6453,13 @@
             "year": 2024,
             "quarter": 1,
             "period": "2024-Q1",
-            "value": 1.8
+            "value": 2.1
           },
           {
             "year": 2024,
             "quarter": 2,
             "period": "2024-Q2",
-            "value": 1.8
+            "value": 1.9
           },
           {
             "year": 2024,
@@ -6471,13 +6471,13 @@
             "year": 2024,
             "quarter": 4,
             "period": "2024-Q4",
-            "value": 2.2
+            "value": 2.1
           },
           {
             "year": 2025,
             "quarter": 1,
             "period": "2025-Q1",
-            "value": 2.4
+            "value": 2.3
           },
           {
             "year": 2025,
@@ -6489,25 +6489,31 @@
             "year": 2025,
             "quarter": 3,
             "period": "2025-Q3",
-            "value": 2.1
+            "value": 2.2
           },
           {
             "year": 2025,
             "quarter": 4,
             "period": "2025-Q4",
-            "value": 2.3
+            "value": 2.1
           },
           {
             "year": 2026,
             "quarter": 1,
             "period": "2026-Q1",
-            "value": 2
+            "value": 1.9
           },
           {
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
-            "value": 1.9
+            "value": 1.8
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 2
           }
         ],
         "HU": [
@@ -7566,7 +7572,7 @@
         "bgValue": 2.5,
         "euAverage": 1.5,
         "rank": 12,
-        "total": 25,
+        "total": 27,
         "direction": "higher"
       }
     },
@@ -33803,7 +33809,7 @@
     }
   },
   "wgi": {
-    "fetchedAt": "2026-12-07T06:43:44.697Z",
+    "fetchedAt": "2026-12-08T12:57:55.109Z",
     "latestYear": 2025,
     "source": {
       "name": "World Bank — Worldwide Governance Indicators",

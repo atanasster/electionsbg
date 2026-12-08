@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-12-07T23:59:59.999Z",
+  "computedAt": "2026-12-08T23:59:59.999Z",
   "windowDays": 30,
   "events": [
     {
@@ -8,8 +8,8 @@
       "id": "prices:promotion:yabalki-zlatna-prevazhodna",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-06T00:00:00.000Z",
-      "firstSeenAt": "2026-12-06T00:00:00.000Z",
+      "occurredAt": "2026-12-07T00:00:00.000Z",
+      "firstSeenAt": "2026-12-07T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -29,7 +29,7 @@
         "pct": 61,
         "promoEur": "0.60",
         "regularEur": "1.54",
-        "chains": 3
+        "chains": 2
       },
       "backfill": false,
       "verification": "automatic",
@@ -41,8 +41,8 @@
       "id": "prices:promotion:limoni",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-06T00:00:00.000Z",
-      "firstSeenAt": "2026-12-06T00:00:00.000Z",
+      "occurredAt": "2026-12-07T00:00:00.000Z",
+      "firstSeenAt": "2026-12-07T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -62,7 +62,7 @@
         "pct": 55,
         "promoEur": "0.85",
         "regularEur": "1.87",
-        "chains": 6
+        "chains": 5
       },
       "backfill": false,
       "verification": "automatic",
@@ -200,8 +200,8 @@
       "id": "prices:promotion:pleshka-svinska-bez-kost-pr-d-balgariya-mk-lovech-ad",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-06T00:00:00.000Z",
-      "firstSeenAt": "2026-12-06T00:00:00.000Z",
+      "occurredAt": "2026-12-07T00:00:00.000Z",
+      "firstSeenAt": "2026-12-07T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -803,7 +803,7 @@
     "opencalls": {
       "available": true,
       "asOf": "2026-11-12",
-      "observedAt": "2026-12-07",
+      "observedAt": "2026-12-08",
       "staleAfterDays": 45,
       "stale": false
     },
@@ -815,8 +815,8 @@
     },
     "prices": {
       "available": true,
-      "asOf": "2026-12-06",
-      "observedAt": "2026-12-06",
+      "asOf": "2026-12-07",
+      "observedAt": "2026-12-07",
       "staleAfterDays": 5,
       "stale": false
     }

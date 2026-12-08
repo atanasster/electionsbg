@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-12-06",
+  "computedAt": "2026-12-07",
   "thresholds": {
     "basketPids": [
       1,
@@ -33,14 +33,14 @@
   },
   "basketMoves": [
     {
-      "peakDay": "2026-11-05",
-      "startDay": "2026-11-05",
+      "peakDay": "2026-11-06",
+      "startDay": "2026-11-06",
       "endDay": "2026-11-06",
-      "pctChange": -2.541,
-      "costEur": 15.394,
-      "prevCostEur": 15.796,
-      "cohortCells": 1581,
-      "cohortShare": 0.8954
+      "pctChange": -2.094,
+      "costEur": 15.426,
+      "prevCostEur": 15.756,
+      "cohortCells": 1580,
+      "cohortShare": 0.8942
     },
     {
       "peakDay": "2026-11-13",
@@ -81,8 +81,8 @@
       "promoEur": 0.6,
       "regularEur": 1.54,
       "discountPct": 61,
-      "stores": 110,
-      "chains": 3
+      "stores": 79,
+      "chains": 2
     },
     {
       "slug": "limoni",
@@ -91,8 +91,8 @@
       "promoEur": 0.85,
       "regularEur": 1.87,
       "discountPct": 55,
-      "stores": 335,
-      "chains": 6
+      "stores": 294,
+      "chains": 5
     },
     {
       "slug": "pleshka-svinska-bez-kost-pr-d-balgariya-mk-lovech-ad",

@@ -1,6 +1,41 @@
 {
-  "updatedAt": "2026-12-08T05:19:34.606Z",
+  "updatedAt": "2026-12-08T14:19:22.183Z",
   "entries": [
+    {
+      "timestamp": "2026-12-08T14:19:22.183Z",
+      "date": "2026-12-08",
+      "skill": "update-prices",
+      "summary": "КЗП retail prices refreshed through 2026-12-07 (+1 daily archive; 923,957 store rows, 164 settlements, 60 chains)",
+      "source": "КЗП Колко струва (retail prices)",
+      "key": "2026-12-07"
+    },
+    {
+      "timestamp": "2026-12-08T12:58:23.473Z",
+      "date": "2026-12-08",
+      "skill": "update-vaccines",
+      "summary": "4 step(s) ok",
+      "source": "НЗИС — имунизации от началото на годината (his.bg); НЗИС — имунизации по месец, област, възраст (info-app); НЦЗПБ — седмична заболяемост от грип и ОРЗ (grippe.gateway.bg)"
+    },
+    {
+      "timestamp": "2026-12-08T12:57:58.305Z",
+      "date": "2026-12-08",
+      "skill": "update-macro",
+      "summary": "6 step(s) ok",
+      "source": "Eurostat macro (BG): 31 datasets",
+      "links": [
+        {
+          "to": "/demographics",
+          "labelKey": "data_changes_link_demographics"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-08T12:46:31.908Z",
+      "date": "2026-12-08",
+      "skill": "update-open-calls",
+      "summary": "4 step(s) ok",
+      "source": "Interreg — трансгранични покани"
+    },
     {
       "timestamp": "2026-12-08T05:19:34.606Z",
       "date": "2026-12-08",
