@@ -185,6 +185,15 @@ The Commerce Registry changes every business day. Refresh schedule:
 
 Both finish with `--reconstruct` to rebuild the SQLite.
 
+> **The daily path is `pnpm run tr:daily-refresh`, and it is INCREMENTAL since
+> 2026-12-08** (docs/plans/nightly-speed-v1.md B3): it replays only the days the
+> state file has not seen onto the companies they touch, re-projects CR Deeds for
+> those companies, and `db:load:tr:pg` then replaces only them. It rebuilds in full on
+> Sundays (and compares — a `[tr/parity] MISMATCH` line means the incremental path
+> has a bug), on `--full` / `FORCE_REBUILD=1`, and when a gap day is fetched late.
+> A bare `cli.ts --reconstruct` is always a full rebuild, wipes the CR projection
+> (CLAUDE.md, "The ЕТ owner…"), and makes the next `db:load:tr:pg` a full load.
+
 > **Per-resource download outage (June 2026).** data.egov.bg's per-resource
 > endpoint (`/resource/download/{uuid}/json`, the `--incremental` path) broke
 > server-side: it 302-redirects to the portal HTML shell with a "Грешка при

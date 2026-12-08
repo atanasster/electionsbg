@@ -755,15 +755,19 @@ Three things make this look like a local↔cloud asymmetry when it is not:
   **An older run's output still carries the bare shard count**, so a log quoted from before
   that date is the pre-fix form and is not evidence of a leak.
 - ⚠️ **The parity guard also compares at 407,464, and that is correct.** `load_pg.ts` opens
-  ONE `withTx` (line 302) that runs the merge upsert, `CONTRACTS_MERGE_DELETE_SQL`, the
-  live-vs-stage parity check, and then `rebuild_consortium()` — all before COMMIT. So the
-  guard sees the pre-transform state by design, and **407,464 is never observable in a
-  committed table**. Any reading of it came from `index.json` or from the log, not from SQL.
-- **The merge is NOT upsert-only.** `CONTRACTS_MERGE_DELETE_SQL` is a full unscoped anti-join
-  DELETE (`DELETE FROM contracts c WHERE NOT EXISTS (… contracts_stage s WHERE s.key = c.key)`),
-  so a row `reconcile_cross_source` evicts from the shards IS removed from the cloud table on
-  the next load. "Cloud needs no separate command — the pass rewrites shards" holds; evicted
-  rows do not accumulate on prod.
+  ONE `withTx` that runs the merge upsert, the anti-join DELETE, the parity check, and then
+  `rebuild_consortium()` — all before COMMIT. The check is `count(*) WHERE
+  coalesce(contractor_eik,'') NOT LIKE 'obed-%'` against the shard row count (since
+  2026-12-08 — a month-scoped load still holds the previous load's carriers at that point),
+  so **407,464 is never observable in a committed table**. Any reading of it came from
+  `index.json` or from the log, not from SQL.
+- **The merge is NOT upsert-only.** The anti-join DELETE (`DELETE FROM contracts c WHERE NOT
+  EXISTS (… contracts_stage s WHERE s.key = c.key)`) removes a row `reconcile_cross_source`
+  evicted from the shards on the next load, on cloud as well. "Cloud needs no separate
+  command — the pass rewrites shards" holds; evicted rows do not accumulate on prod. On a
+  month-scoped load (see "Nightly incremental paths" below) the DELETE reaches only the
+  reloaded months — which still covers an eviction, because evicting a row rewrites its
+  month's shard.
 
 **No money is over-stated by the extra rows.** 087 MOVES a joint award's value onto the
 carrier and zeroes the members, so the total is invariant — measured on both databases,
@@ -4232,7 +4236,13 @@ NOT MOVE.** It rewrites `state.sqlite` from the daily-filings replay and nothing
 bare reconstruct — rather than the full `pnpm run tr:daily-refresh` — drops every projected
 row and never restores it. `project_cr_deeds.ts`'s header states the rule ("must re-run
 after each reconstruct, before `db:load:tr:pg`"); what it does not give you is how to
-RECOGNISE the state afterwards, which is the expensive half.
+RECOGNISE the state afterwards, which is the expensive half. Since 2026-12-08 the daily
+path is incremental (see "Nightly incremental paths") and a full reconstruct runs on
+Sundays, `--full`, `FORCE_REBUILD=1`, or when the incremental path refuses (a late or
+vanished day, a `TR_PROJECTION_VERSION` change, a missing state file or replay ledger) —
+all inside `tr:daily-refresh`, which re-projects. A bare
+`reconstructState` is still the trap, and it also resets the state id, so the next
+`db:load:tr:pg` is a full load.
 
 Measured 2026-09-06, when exactly this happened: `tr_companies` was byte-identical at
 1,023,673 across the loss while `tr_officers` fell 895,095 → 858,545 and `tr_person_roles`
@@ -4944,6 +4954,61 @@ to 67145792 bytes`. **Since 2026-08-25 `docker-compose.yml` sets `shm_size: 1gb`
   has already committed and the data is fine, so the shortfall is worth reporting, not worth
   aborting a `db:refresh` chain over. On Cloud SQL, which serves traffic continuously, expect
   this to fire occasionally; re-run the VACUUM above when it does.
+
+### Nightly incremental paths — the marks that let a step skip work
+
+docs/plans/nightly-speed-v1.md (B2–B6, B10) made eight nightly steps do only what changed.
+Each keeps a mark of what the TARGET database (or state file) last absorbed, so local and
+Cloud SQL each decide for themselves. They are:
+
+| step | what it skips | mark | forced full |
+| ---- | ------------- | ---- | ----------- |
+| `db:load:agri-hub-stats:pg` | apply + refresh when no input moved | `pipeline_input_mark` `agri-hub-stats` (211) | `--force` |
+| `db:resolve:persons` | the DELETE + re-COPY resolve (not the repair chain) | `pipeline_input_mark` `resolve-persons` | `--force` |
+| `db:load:pg` | stages only changed month shards | `contracts-shard:<YYYY-MM>` + `:code` | `--full`, Sundays |
+| `db:load:tenders:pg` | replaces only changed months (DELETE + COPY, no TRUNCATE) | `tenders-shard:<YYYY-MM>` + `:code` | `--full`, Sundays |
+| `tr:daily-refresh` | replays only the new days | `state.sqlite` meta (`state_id`, `gen`, `applied_days`) + `uic_gen` | `--full`, Sundays |
+| `db:load:tr:pg` | replaces only companies stamped since its last load | `pipeline_input_mark` `tr-load` | `--full`, Sundays |
+| `prices` product-days | rebuilds each head product only from its mark's last day | `price_product_days_mark` (048) + `pipeline_input_mark` `price-product-days-code` | a code change; `load_day` re-loading an older day (it lowers the marks in its own transaction) |
+| `bucket:gz --synced=` | skips files outside the synced paths whose sha has not moved (files under a synced path always re-upload — the sync reverted their gzip) | `.cache/bucket_gz_ledger.json` | a bare `bucket:gz` |
+
+`FORCE_REBUILD=1` forces every one except `bucket:gz`, which does not read it. 211 (`pipeline_input_mark`) is created lazily on
+first use; it was applied to Cloud SQL by hand on 2026-12-08.
+
+Five things about them are easy to get backwards:
+
+- ⚠️ **Every mark errs toward rebuilding, and the one direction that must never happen is a
+  stale SKIP.** A skipped resolve or a missed month serves the previous vintage at a 200 with
+  every row count reconciling. So the resolver, contracts, tenders and TR marks include the
+  step's own code (the transitive import closure, `@/` imports included — `sourceClosureSha`
+  in `scripts/db/lib/input_mark.ts`), product-days hashes its own file, and each includes
+  its schema files. The agri-hub-stats mark covers its inputs and schema files only, so a
+  change to that loader needs `--force` once. Any doubt falls back to the full path.
+- **The two fingerprint kinds answer different questions.** `inputFingerprint` hashes
+  relfilenode + `pg_stat_all_tables` counters — cheap, but it moves on every reload even of
+  identical rows. `contentFingerprint` hashes the rows (count + sum of a 64-bit row hash),
+  for inputs that are reloaded nightly but rarely CHANGE. Its `exclude` drops columns the
+  consumer does not read: the resolver's gate excludes `person_id` from `declaration` and
+  `company_politicians`, which the repair chain rewrites after every resolve — hashing it
+  would make every real resolve force a second one the next night.
+- ⚠️ **`resolve_persons_inputs.test.ts` is what keeps the resolver's gate honest.** It derives
+  every relation the resolver's SQL reads (across its whole `scripts/` import closure) and
+  fails when the gate omits one. A new `FROM` in the resolver that is not in `RESOLVE_INPUTS`
+  (or `RESOLVE_MONEY_INPUTS`, hashed as the money-linked EIK set) fails there.
+- **A month-scoped contracts load restages more than the changed months**: every row a
+  previous load rewrote after the merge (`rebuild_consortium()` members, carriers and
+  frameworks; rows whose УНП the resolver filled), because the post-merge steps need them in
+  their shard state. A shard row filed under a month its own `date` does not give forces a
+  full load — the scoped DELETE selects rows by that rule.
+- ⚠️ **The incremental TR state round-trips through `loadCompanyStates`**, which rebuilds a
+  company's replay state from `state.sqlite`. CR-filled `seat` / `subject_of_activity` are
+  marked (`seat_source` / `subject_source = 'cr'`) and read back as absent, and a later
+  capture may replace its own fill but never the feed's. Any change to how a filing becomes
+  state — parser, replay, writer — must bump `TR_PROJECTION_VERSION` in
+  `reconstruct_state.ts`, or only the companies a new day touches move to the new rule.
+  Sundays bring the state current incrementally, then rebuild it in full and compare content
+  hashes: `[tr/parity] MISMATCH` in the log means the incremental path has a bug (the full
+  state is on disk, so the data is right).
 
 ### Bulgarian egress via the Mac mini — the fallback when a fetch fails from abroad
 

@@ -53,6 +53,14 @@ must not be broadened into a same-name heuristic. After editing it, run the full
 
 ## How to run
 
+`db:resolve:persons` SKIPS the resolve when nothing it reads has moved since the last one
+on that database (mark `resolve-persons` in `pipeline_input_mark`: its code, schema files,
+the input tables' content, and four curated files — `data/person/ds.json`,
+`link_overrides.json`, `regulators.json`, `sanctions.json`; a NEW curated file must be added
+to `RESOLVE_FILE_ROOTS` in `resolve_persons.ts` or editing it will not rebuild). It prints why it
+skipped; `--force` (or `FORCE_REBUILD=1`) resolves anyway. The repair chain below still
+runs either way.
+
 ```bash
 pnpm run db:resolve:persons        # applies 081+085+082-084 schema + resolves + rebuilds person_*
 pnpm run db:load:declarations:pg   # phase 1 rewrites declaration.subject_ref after roster re-slugging
