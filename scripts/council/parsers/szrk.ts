@@ -109,12 +109,18 @@ const bruteForceProbe = async (
   startYear: number,
   endYear: number,
   known: Set<string>,
+  window: { fromMonth?: string; toMonth?: string } = {},
 ): Promise<SessionRef[]> => {
   const out: SessionRef[] = [];
   for (let y = startYear; y <= endYear; y++) {
     for (let mo = 1; mo <= 12; mo++) {
       const monthStr = String(mo).padStart(2, "0");
       const dir = `${y}-${monthStr}`;
+      // Only months that can hold a protocol this run would keep: none before
+      // the watermark's month (the caller filters `date > sinceDate`, and a
+      // probe hit is dated the 1st of its month) and none in the future.
+      if (window.fromMonth && dir < window.fromMonth) continue;
+      if (window.toMonth && dir > window.toMonth) continue;
       for (let session = 1; session <= 60; session++) {
         // Only the most common 2024+ filename — keeps the probe within
         // budget. The CDX path already covers other patterns historically.
@@ -152,6 +158,22 @@ const bruteForceProbe = async (
   }
   return out;
 };
+
+/** The month directories the brute-force probe needs, as `YYYY-MM` bounds.
+ *  It walked every month of last year and this one — 1,440 HEADs, 20 min a
+ *  night against a slow host and the whole município budget (2026-12-08) —
+ *  though the caller then dropped everything at or before `sinceDate` and no
+ *  month after today can exist yet. docs/plans/nightly-speed-v1.md B8. */
+export const probeWindow = (
+  sinceDate: string | undefined,
+  now: Date,
+): { fromMonth?: string; toMonth: string } => ({
+  fromMonth:
+    sinceDate && /^\d{4}-\d{2}/.test(sinceDate)
+      ? sinceDate.slice(0, 7)
+      : undefined,
+  toMonth: now.toISOString().slice(0, 7),
+});
 
 const parseProtokolText = async (
   text: string,
@@ -270,6 +292,7 @@ export const scrapeSZRK = async (
       Math.max(startYear, currentYear - 1),
       currentYear,
       known,
+      probeWindow(opts.sinceDate, new Date()),
     );
   } catch (err) {
     errors.push({

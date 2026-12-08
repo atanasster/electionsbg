@@ -496,6 +496,36 @@ describe("município budget", () => {
     expect(muniBudgetExpired(budget!)).toBe(false);
     await expect(fetchHtml(`${base}/x`)).resolves.toContain("ok");
   });
+
+  it("keeps strikes per budget when municipalities run concurrently", async () => {
+    // The scrape runs several municipalities at once, each in its own
+    // budget. One shared strike map would add their timeouts together and
+    // trip the breaker for a host neither of them had written off.
+    const { base } = await startServer(() => "silent");
+    const a = createMuniBudget("AAA01", 60_000);
+    const b = createMuniBudget("BBB02", 60_000);
+    try {
+      __enterMuniBudgetForTests(a);
+      for (let i = 0; i < CONSECUTIVE_TIMEOUT_LIMIT - 1; i++) {
+        await expect(
+          fetchHead(`${base}/a-${i}`, { timeoutMs: 100, retries: 0 }),
+        ).rejects.toBeInstanceOf(FetchTimeoutError);
+      }
+      __enterMuniBudgetForTests(b);
+      for (let i = 0; i < CONSECUTIVE_TIMEOUT_LIMIT - 1; i++) {
+        await expect(
+          fetchHead(`${base}/b-${i}`, { timeoutMs: 100, retries: 0 }),
+        ).rejects.toBeInstanceOf(FetchTimeoutError);
+      }
+      // Still a plain timeout in both: neither budget reached the limit.
+      await expect(
+        fetchHead(`${base}/b-last`, { timeoutMs: 100, retries: 0 }),
+      ).rejects.toBeInstanceOf(FetchTimeoutError);
+    } finally {
+      endMuniBudget(a);
+      endMuniBudget(b);
+    }
+  });
 });
 
 describe("the tuning surface", () => {

@@ -49,6 +49,8 @@ import type {
   MuniScrapeError,
 } from "./lib/types";
 import { computeWatermark, type DeferredProtocol } from "./lib/watermark";
+import { poolKey } from "./lib/pool_keys";
+import { runPool } from "../watch/run_pool";
 import { classify, STATUS_LABEL, type RunStatus } from "./lib/status";
 import { mergeMuniResult } from "./lib/index_writer";
 import {
@@ -380,21 +382,33 @@ const cli = command({
       `→ council scrape · ${targets.length} município(s) · budget ${budgetMin}m each`,
     );
 
-    let index = 0;
-    for (const key of targets) {
-      index++;
+    // Municipalities run concurrently (docs/plans/nightly-speed-v1.md B8) —
+    // the per-município budget is an AsyncLocalStorage context (lib/fetch.ts),
+    // so concurrent dispatchers never read each other's. The pool key keeps
+    // each upstream to one crawl at a time (lib/pool_keys.ts), and the merge
+    // into the SHARED data/council/index.json is serialised below; everything
+    // else a run writes is per-município or a synchronous in-memory update.
+    // COUNCIL_CONCURRENCY=1 restores the old one-at-a-time run.
+    let mergeChain: Promise<unknown> = Promise.resolve();
+    const serialMerge = <T>(fn: () => Promise<T>): Promise<T> => {
+      const p = mergeChain.then(fn);
+      mergeChain = p.catch(() => undefined);
+      return p;
+    };
+
+    const scrapeOne = async (key: string, index: number): Promise<void> => {
       const recipe = sources.munisByObshtina[key];
       if (!recipe) {
         console.warn(`! unknown município key: ${key}`);
         setStatus(key, "failed", "unknown município key");
-        continue;
+        return;
       }
       if (recipe.phase1Defer) {
         console.log(
           `- skip ${key} (${recipe.name}) — phase1Defer: ${recipe.deferReason ?? ""}`,
         );
         setStatus(key, "skipped", `phase1Defer: ${recipe.deferReason ?? ""}`);
-        continue;
+        return;
       }
       const dispatcher = DISPATCHERS[key];
       if (!dispatcher) {
@@ -402,7 +416,7 @@ const cli = command({
           `- skip ${key} (${recipe.name}) — parser not yet shipped (tier ${recipe.tier})`,
         );
         setStatus(key, "skipped", `parser not shipped (tier ${recipe.tier})`);
-        continue;
+        return;
       }
 
       const prev = await readIngestState(key);
@@ -465,7 +479,7 @@ const cli = command({
             status,
             `${result.resolutions.length} resolution(s) across ${result.protocolsTouched} protocol(s)${errNote}`,
           );
-          continue;
+          return;
         }
         if (status === "unverified") {
           // Neither merged nor stamped. `lastSuccessfulIngest` is what the
@@ -494,9 +508,11 @@ const cli = command({
                 ? `\n${" ".repeat(16)}${why.join(`\n${" ".repeat(16)}`)}`
                 : ""),
           );
-          continue;
+          return;
         }
-        const merge = await mergeMuniResult(result, recipe.name);
+        const merge = await serialMerge(() =>
+          mergeMuniResult(result, recipe.name),
+        );
         // NOT "the newest date we parsed". A protocol that failed to
         // download caps the watermark below its own date, or the next run
         // filters it out (`date > sinceDate`) and it is lost for good.
@@ -584,7 +600,16 @@ const cli = command({
         if (hardTimer) clearTimeout(hardTimer);
         endMuniBudget(budget);
       }
-    }
+    };
+
+    await runPool(
+      targets,
+      {
+        concurrency: Number(process.env.COUNCIL_CONCURRENCY ?? 4) || 4,
+        key: (key) => poolKey(key, sources.munisByObshtina[key]?.indexUrl),
+      },
+      (key, i) => scrapeOne(key, i + 1),
+    );
 
     const notReached = printReport() ?? 0;
     const code = notReached > 0 ? 1 : 0;

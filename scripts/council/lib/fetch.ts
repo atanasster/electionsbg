@@ -276,6 +276,11 @@ const retryAfterMs = (raw: string | null): number | null => {
 
 type MuniBudget = {
   label: string;
+  /** This município's per-host strike counts. Per BUDGET, not process-wide:
+   *  municipalities now scrape concurrently, and a process-wide map that each
+   *  new budget cleared let one município wipe another's strikes mid-run, so a
+   *  host that accepts and never answers could never reach the breaker. */
+  strikes: Map<string, number>;
   ctrl: AbortController;
   timer: NodeJS.Timeout;
   deadline: number;
@@ -352,14 +357,14 @@ const blown = (): boolean => {
 
 /** Build a budget. It does nothing until `runInMuniBudget` enters it. */
 export const createMuniBudget = (label: string, ms: number): MuniBudget => {
-  // The strike map is process-wide (see `strikes`) but its LIFETIME is one
-  // município — a host that was dead for Казанлък deserves a fresh dial
-  // for Габрово. Cooldowns deliberately do NOT reset: a 429 is the host
+  // Strikes live ONE município — a host that was dead for Казанлък deserves a
+  // fresh dial for Габрово — so each budget opens its own map (see
+  // `strikeMap`). Cooldowns deliberately do NOT reset: a 429 is the host
   // telling every município to back off.
-  strikes.clear();
   const ctrl = new AbortController();
   const b: MuniBudget = {
     label,
+    strikes: new Map(),
     ctrl,
     deadline: Date.now() + ms,
     ms,
@@ -446,14 +451,17 @@ const hostOf = (url: string): string => {
 };
 
 /**
- * host → consecutive transport failures. Process-wide, like `cooldowns`,
- * and NOT a field on the budget: hung off the budget, every one of these
- * became a silent no-op for any caller that forgot to open one — a
- * one-off backfill script or a parser harness would walk all 1,440 of
- * Казанлък's probe URLs against a dead host with nothing stopping it,
- * which is precisely the 2026-08-09 hang. Only the RESET is per-município.
+ * host → consecutive transport failures, for callers with NO budget open.
+ * It must exist: with strikes only on the budget, every one of these became
+ * a silent no-op for any caller that forgot to open one — a one-off backfill
+ * script or a parser harness would walk all 1,440 of Казанлък's probe URLs
+ * against a dead host with nothing stopping it, which is precisely the
+ * 2026-08-09 hang. Inside a budget the budget's own map is used instead.
  */
 const strikes = new Map<string, number>();
+
+/** The strike map for the current async context. */
+const strikeMap = (): Map<string, number> => current()?.strikes ?? strikes;
 
 /**
  * Record one failed LOOKUP — never one failed attempt. `request` calls
@@ -474,7 +482,8 @@ const noteFailure = (url: string, reason: string): void => {
 /** A transport failure: counts toward the per-host breaker as well. */
 const recordStrike = (url: string, reason: string): void => {
   const h = hostOf(url);
-  strikes.set(h, (strikes.get(h) ?? 0) + 1);
+  const m = strikeMap();
+  m.set(h, (m.get(h) ?? 0) + 1);
   noteFailure(url, reason);
 };
 
@@ -495,10 +504,10 @@ const describe = (err: unknown): Error => {
 };
 
 const clearStrikes = (url: string): void => {
-  strikes.delete(hostOf(url));
+  strikeMap().delete(hostOf(url));
 };
 
-const hostStrikes = (url: string): number => strikes.get(hostOf(url)) ?? 0;
+const hostStrikes = (url: string): number => strikeMap().get(hostOf(url)) ?? 0;
 
 // ---------------------------------------------------------------------------
 // The one request path
