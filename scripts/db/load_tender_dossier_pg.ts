@@ -33,7 +33,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { command, run, optional, flag, boolean } from "cmd-ts";
-import { exec, getPool, vacuumAfterReload, withTx } from "./lib/pg";
+import { end, exec, getPool, vacuumAfterReload, withTx } from "./lib/pg";
 import { copyRows, pgTextArray } from "./lib/copy";
 import { EopDossierStore } from "../procurement/eop_dossier_store";
 import {
@@ -731,7 +731,7 @@ const refoldSearchText = async (args: { apply: boolean }): Promise<void> => {
   const unps = rows.map((r) => r.unp);
   if (unps.length === 0) {
     console.log("→ tender_dossier is empty; nothing to re-fold.");
-    await getPool().end();
+    await end();
     return;
   }
 
@@ -759,7 +759,7 @@ const refoldSearchText = async (args: { apply: boolean }): Promise<void> => {
       `→ dry run: would re-fold ${unps.length.toLocaleString()} procedure(s); ` +
         `${before.toLocaleString()} row(s) currently carry Cyrillic. Nothing written.`,
     );
-    await getPool().end();
+    await end();
     return;
   }
 
@@ -785,7 +785,7 @@ const refoldSearchText = async (args: { apply: boolean }): Promise<void> => {
     `✓ re-folded ${unps.length.toLocaleString()} procedure(s): ` +
       `${before.toLocaleString()} → ${after.toLocaleString()} row(s) carrying Cyrillic`,
   );
-  await getPool().end();
+  await end();
 };
 
 /** Which tenders an incremental load must re-project: every tender with a changed
@@ -842,9 +842,18 @@ const main = async (args: {
     console.log(
       `→ schema applied; no capture at ${STORE_FILE} — run ingest_eop_dossier.ts first.`,
     );
-    await getPool().end();
+    await end();
     return;
   }
+
+  // Hold NO connection across the store walk below. node:sqlite is synchronous,
+  // so the walk blocks the event loop for as long as it runs (57 min on the USB
+  // drive, 2026-12-08); a pooled connection left idle through it cannot answer a
+  // keepalive, and a server reset during the walk (the local crash-resets of
+  // 2026-12-07/08) surfaces only when the loop wakes, as "Connection terminated
+  // unexpectedly" — after the whole walk has been wasted. getPool() dials a
+  // fresh pool on the next query. docs/plans/nightly-speed-v1.md §1 A5.
+  await end();
 
   const store = new EopDossierStore(STORE_FILE, { readOnly: true });
   // Taken BEFORE the walk: a row the crawl writes while this load runs is stamped
@@ -875,7 +884,7 @@ const main = async (args: {
     );
     console.log("✓ dry run (omit --dry-run to write)");
     store.close();
-    await getPool().end();
+    await end();
     return;
   }
 
@@ -1019,7 +1028,7 @@ const main = async (args: {
   console.log(
     `✓ loaded → ${rows.map((r) => `${r.t}=${Number(r.n).toLocaleString()}`).join(", ")}`,
   );
-  await getPool().end();
+  await end();
 };
 
 run(
