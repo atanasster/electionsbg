@@ -257,6 +257,13 @@ const main = async (): Promise<void> => {
       !blockers.some((b) => b.startsWith("git:")),
     );
   }
+  // The shared Docker VM: crash-resets and crowding are not blockers, but a
+  // run that then loses a load to them should say why in its report.
+  const vm = doctor.checks.find((c) => c.id === "docker-vm");
+  if (vm && !vm.ok) {
+    log(`! ${vm.detail}`);
+    deadFindings.push(`preflight docker-vm: ${vm.detail}`);
+  }
   const pubWarn = publish ? publishWarnings(doctor) : [];
   for (const w of pubWarn)
     log(

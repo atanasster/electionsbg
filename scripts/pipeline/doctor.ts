@@ -9,7 +9,7 @@
 // Split in two so the rules are testable: gatherFacts() touches the machine,
 // evaluate() is pure.
 
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { Client } from "pg";
 import fs from "node:fs";
 import net from "node:net";
@@ -76,6 +76,16 @@ export interface Facts {
   /** Free GB on the Docker VM disk Postgres writes to (pgsql_tmp spills
    *  there — the 53100 incident), or null when unknown. */
   dockerDiskFreeGb?: number | null;
+  /** The shared Docker VM local Postgres runs in, or null when unknown. */
+  dockerVm?: DockerVmFact | null;
+}
+
+export interface DockerVmFact {
+  memTotalMb: number;
+  /** Every running container OTHER than electionsbg-pg, with its memory. */
+  others: { name: string; memMb: number }[];
+  /** "server process … exited with exit code" lines in the last 24 h. */
+  crashResets24h: number;
 }
 
 export type PendingManifestFact =
@@ -143,6 +153,10 @@ const MIN_SHM_MB = 256;
  *  fails every later step and can leave half-written shards. */
 export const MIN_DISK_FREE_GB = 10;
 export const MIN_DOCKER_DISK_FREE_GB = 8;
+/** Above this share of the Docker VM's memory held by OTHER projects'
+ *  containers, the `docker-vm` check warns — the VM is shared, and the OOM
+ *  kills of 2026-12-07 came from neighbours, not from Postgres. */
+export const MAX_OTHER_CONTAINER_SHARE = 0.4;
 const STALE_MANIFEST_H = 48;
 
 export const evaluate = (f: Facts, now: Date): DoctorResult => {
@@ -319,6 +333,32 @@ export const evaluate = (f: Facts, now: Date): DoctorResult => {
       (f.dockerDiskFreeGb ?? Infinity) >= MIN_DOCKER_DISK_FREE_GB,
     detail: `repo volume ${f.diskFreeGb == null ? "?" : f.diskFreeGb.toFixed(1)} GB free (min ${MIN_DISK_FREE_GB}); Docker VM ${f.dockerDiskFreeGb == null ? "?" : f.dockerDiskFreeGb.toFixed(1)} GB free (min ${MIN_DOCKER_DISK_FREE_GB}; \`docker builder prune -af\` frees space)`,
   });
+
+  if (f.dockerVm) {
+    const v = f.dockerVm;
+    const otherMb = v.others.reduce((n, o) => n + o.memMb, 0);
+    const crowded = otherMb > v.memTotalMb * MAX_OTHER_CONTAINER_SHARE;
+    const top = [...v.others]
+      .sort((a, b) => b.memMb - a.memMb)
+      .slice(0, 4)
+      .map((o) => `${o.name} ${Math.round(o.memMb)} MB`)
+      .join(", ");
+    add({
+      id: "docker-vm",
+      severity: "info",
+      ok: v.crashResets24h === 0 && !crowded,
+      detail:
+        `Docker VM ${(v.memTotalMb / 1024).toFixed(1)} GB; ${v.others.length} other container(s) use ${Math.round(otherMb)} MB` +
+        (top ? ` (${top})` : "") +
+        `; local Postgres crash-reset ${v.crashResets24h}× in 24 h` +
+        (v.crashResets24h
+          ? ' — loads will die with "Connection terminated unexpectedly"; see docs/plans/nightly-speed-v1.md §1'
+          : "") +
+        (crowded
+          ? ` — other projects hold over ${Math.round(MAX_OTHER_CONTAINER_SHARE * 100)}% of the VM's memory; stop what is idle before a heavy run`
+          : ""),
+    });
+  }
 
   const unmet = new Map<Need, string>();
   for (const c of checks) if (c.need && !c.ok) unmet.set(c.need, c.detail);
@@ -611,6 +651,84 @@ const dockerFreeGb = (): number | null => {
   }
 };
 
+/** `158.7MiB` / `1.2GiB` / `512kB` → MB. */
+export const parseDockerMem = (v: string): number | null => {
+  const m = /^([\d.]+)\s*([kKMG]i?B|B)$/.exec(v.trim());
+  if (!m) return null;
+  const n = Number(m[1]);
+  const unit = m[2].toLowerCase();
+  const mult = unit.startsWith("g")
+    ? 1024
+    : unit.startsWith("m")
+      ? 1
+      : unit.startsWith("k")
+        ? 1 / 1024
+        : 1 / 1024 ** 2;
+  return n * mult;
+};
+
+/** `docker stats --format '{{.Name}}\t{{.MemUsage}}'` → containers other than
+ *  local Postgres. */
+export const parseDockerStats = (
+  out: string,
+  self = "electionsbg-pg",
+): { name: string; memMb: number }[] =>
+  out
+    .split("\n")
+    .map((l) => l.split("\t"))
+    .filter(([name, use]) => name && use && name !== self)
+    .map(([name, use]) => ({
+      name,
+      memMb: parseDockerMem(use.split("/")[0]) ?? 0,
+    }));
+
+/** The shared VM's memory, its other tenants, and the crash-resets local
+ *  Postgres logged in the last day — the two things that turned into lost
+ *  nightly loads on 2026-12-07/08. Info only: stopping another project's
+ *  containers is that project's call. */
+const dockerVm = (): DockerVmFact | null => {
+  try {
+    const opts = {
+      encoding: "utf8" as const,
+      stdio: ["ignore", "pipe", "ignore"] as ["ignore", "pipe", "ignore"],
+      timeout: 15_000,
+    };
+    const memTotalMb =
+      Number(
+        execFileSync("docker", ["info", "--format", "{{.MemTotal}}"], opts),
+      ) /
+      1024 ** 2;
+    const others = parseDockerStats(
+      execFileSync(
+        "docker",
+        ["stats", "--no-stream", "--format", "{{.Name}}\t{{.MemUsage}}"],
+        opts,
+      ),
+    );
+    // Postgres logs to stderr, so take both streams.
+    const logs = spawnSync(
+      "docker",
+      ["logs", "--since", "24h", "electionsbg-pg"],
+      { encoding: "utf8", timeout: 15_000, maxBuffer: 256 * 1024 * 1024 },
+    );
+    const text = `${logs.stdout ?? ""}${logs.stderr ?? ""}`;
+    const crashResets24h = countCrashResets(text);
+    return Number.isFinite(memTotalMb) && memTotalMb > 0
+      ? { memTotalMb, others, crashResets24h }
+      : null;
+  } catch {
+    return null;
+  }
+};
+
+/** Crash-resets in a postmaster log: the line Postgres writes ONCE per reset,
+ *  whatever killed the backend (exit code 2, SIGKILL from the OOM killer, …).
+ *  Counting „exited with exit code" instead also matches a parallel worker
+ *  that exits 1 after an ordinary error or statement_timeout, and misses an
+ *  OOM kill, which is logged as „terminated by signal 9". */
+export const countCrashResets = (log: string): number =>
+  (log.match(/all server processes terminated; reinitializing/g) ?? []).length;
+
 const shmMb = (): number | null => {
   try {
     const out = execFileSync(
@@ -734,6 +852,7 @@ export const gatherFacts = async (now: Date): Promise<Facts> => {
     shmMb: pgLocal ? shmMb() : null,
     diskFreeGb: freeGb(REPO),
     dockerDiskFreeGb: pgLocal ? dockerFreeGb() : null,
+    dockerVm: pgLocal ? dockerVm() : null,
   };
 };
 

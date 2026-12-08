@@ -8,6 +8,9 @@ import {
   countTrackedChanges,
   envSetsKey,
   evaluate,
+  countCrashResets,
+  parseDockerMem,
+  parseDockerStats,
   parseCfTrace,
   pendingManifestFact,
   pgAnswers,
@@ -416,5 +419,85 @@ describe("pricesDrive", () => {
       mounted: false,
       problem: "missing",
     });
+  });
+});
+
+describe("docker-vm check", () => {
+  const vm = (over: Partial<NonNullable<typeof healthy.dockerVm>> = {}) =>
+    evaluate(
+      {
+        ...healthy,
+        dockerVm: {
+          memTotalMb: 12_000,
+          others: [{ name: "ravno120-postgres-1", memMb: 160 }],
+          crashResets24h: 0,
+          ...over,
+        },
+      },
+      NOW,
+    ).checks.find((c) => c.id === "docker-vm")!;
+
+  it("is quiet on a healthy VM and never a blocker", () => {
+    const c = vm();
+    expect(c.ok).toBe(true);
+    expect(c.severity).toBe("info");
+    expect(
+      preflightBlockers(
+        evaluate(
+          {
+            ...healthy,
+            dockerVm: { memTotalMb: 12_000, others: [], crashResets24h: 9 },
+          },
+          NOW,
+        ),
+      ),
+    ).toEqual([]);
+  });
+
+  it("warns on crash-resets and on crowded neighbours", () => {
+    expect(vm({ crashResets24h: 15 }).detail).toMatch(
+      /crash-reset 15× in 24 h/,
+    );
+    expect(vm({ crashResets24h: 15 }).ok).toBe(false);
+    const crowded = vm({ others: [{ name: "rust-ci", memMb: 6_000 }] });
+    expect(crowded.ok).toBe(false);
+    expect(crowded.detail).toMatch(/rust-ci 6000 MB/);
+  });
+
+  it("is absent when the facts could not be gathered", () => {
+    expect(
+      evaluate(healthy, NOW).checks.some((c) => c.id === "docker-vm"),
+    ).toBe(false);
+  });
+
+  it("parses docker's memory strings and skips local Postgres", () => {
+    expect(parseDockerMem("158.7MiB")).toBeCloseTo(158.7);
+    expect(parseDockerMem("1.5GiB")).toBe(1536);
+    expect(parseDockerMem("512kB")).toBe(0.5);
+    expect(parseDockerMem("junk")).toBeNull();
+    expect(
+      parseDockerStats(
+        "electionsbg-pg\t1.2GiB / 11.6GiB\nravno\t20MiB / 11.6GiB\n",
+      ),
+    ).toEqual([{ name: "ravno", memMb: 20 }]);
+  });
+});
+
+describe("countCrashResets", () => {
+  it("counts one per postmaster reset, whatever killed the backend", () => {
+    const log = [
+      "LOG:  server process (PID 1) exited with exit code 2",
+      "LOG:  terminating any other active server processes",
+      "LOG:  all server processes terminated; reinitializing",
+      "LOG:  server process (PID 2) was terminated by signal 9: Killed",
+      "LOG:  all server processes terminated; reinitializing",
+    ].join("\n");
+    expect(countCrashResets(log)).toBe(2);
+  });
+
+  it("ignores a parallel worker exiting after an ordinary error", () => {
+    const log =
+      'LOG:  background worker "parallel worker" (PID 3) exited with exit code 1';
+    expect(countCrashResets(log)).toBe(0);
   });
 });
