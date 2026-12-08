@@ -27,6 +27,8 @@ import { CADENCE_WINDOW_MS, dueForCheck } from "./cadence";
 import { rememberPollWatch } from "../polls/lib/capture";
 import { bgFallbackApplies, findBgProxy, proxyLabel } from "../lib/bg_egress";
 import { fingerprintViaBgProxy } from "./bg_fallback";
+import { hostKey, runPool } from "./run_pool";
+import { installFetchGate } from "./host_gate";
 import type {
   Fingerprint,
   ManualRequest,
@@ -40,6 +42,9 @@ const __dirname = path.dirname(__filename);
 const REPORTS_DIR = path.resolve(__dirname, "../../data-reports");
 
 const main = async (): Promise<number> => {
+  // Before anything fetches: one request at a time per host, whichever source
+  // sends it (host_gate.ts) — the concurrent pool below depends on it.
+  installFetchGate();
   const runAt = new Date().toISOString();
   const entries: ReportEntry[] = [];
   // The exit IP's country, once per run — only asked when some source
@@ -72,7 +77,10 @@ const main = async (): Promise<number> => {
     }
   };
 
-  for (const src of SOURCES) {
+  // One source's check. Everything it reports goes into its OWN slot, so the
+  // report keeps SOURCES order however the pool below schedules the work.
+  const checkSource = async (src: WatchSource): Promise<ReportEntry[]> => {
+    const out: ReportEntry[] = [];
     const prev = readState(src.id);
 
     if (!dueForCheck(prev, src.cadence, nowMs)) {
@@ -89,13 +97,13 @@ const main = async (): Promise<number> => {
       // outstanding download on 1 day in 29. That is the same silence the
       // design set out to prevent, reached through cadence instead of through
       // `changed`. `curr` is null here: nothing was fetched this run.
-      entries.push({
+      out.push({
         source: src,
         status: "skipped",
         line: `${prev!.detail} · next check ${nextDue}`,
         manual: askManual(src, prev, null),
       });
-      continue;
+      return out;
     }
 
     // A source behind the wrong exit would just time out after 300 s and
@@ -135,7 +143,7 @@ const main = async (): Promise<number> => {
       writeState(src.id, nextState(prev, curr, scope, runAt));
       // AFTER the state write: the request describes what is outstanding NOW,
       // so it must see the fingerprint this run produced, not the previous one.
-      entries.push({
+      out.push({
         source: src,
         status,
         line,
@@ -156,18 +164,18 @@ const main = async (): Promise<number> => {
         const t0 = Date.now();
         try {
           record(await fingerprintViaBgProxy(src.id, proxy), t0, proxy);
-          continue;
+          return out;
         } catch (e) {
           mismatch = `${mismatch}; ${e instanceof Error ? e.message : String(e)}`;
         }
       }
-      entries.push({
+      out.push({
         source: src,
         status: "blocked",
         line: mismatch,
         manual: askManual(src, prev, null),
       });
-      continue;
+      return out;
     }
 
     const t0 = Date.now();
@@ -191,12 +199,12 @@ const main = async (): Promise<number> => {
         const t1 = Date.now();
         try {
           record(await fingerprintViaBgProxy(src.id, proxy), t1, proxy);
-          continue;
+          return out;
         } catch (e2) {
           msg = `${msg} (retried: ${e2 instanceof Error ? e2.message : String(e2)})`;
         }
       }
-      entries.push({
+      out.push({
         source: src,
         status: "error",
         line: msg,
@@ -210,7 +218,21 @@ const main = async (): Promise<number> => {
       // Don't update state on error — leave previous fingerprint intact so the
       // next successful run can still detect "changed since last good".
     }
-  }
+    return out;
+  };
+
+  // Sources run concurrently, at most one per upstream host so a site sees the
+  // same request rate as before (docs/plans/nightly-speed-v1.md B7).
+  // WATCH_CONCURRENCY=1 restores the old one-at-a-time run.
+  const slots = await runPool(
+    SOURCES,
+    {
+      concurrency: Number(process.env.WATCH_CONCURRENCY ?? 8) || 8,
+      key: (src) => hostKey(src.url, src.id),
+    },
+    (src) => checkSource(src),
+  );
+  for (const slot of slots) entries.push(...slot);
 
   // The health ledger: consecutive failures per source, which the per-source
   // state cannot hold (it is deliberately not written on error).
