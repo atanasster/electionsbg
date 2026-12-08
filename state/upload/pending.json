@@ -1,12 +1,17 @@
 {
-  "session": "20261208T020441Z-a8c7",
+  "session": "20261208T123620Z-f537",
   "createdAt": "2026-12-07T23:53:57.912Z",
-  "commit": "dea917f7a17f99f1004d2d479a4ce2db55da90c2",
+  "commit": "94b6f31d75b747e0c26502512d19727312a30a60",
   "skills": [
     "eurostat_road_safety",
     "update-procurement",
     "update-persons",
-    "update-council-minutes"
+    "update-council-minutes",
+    "update-open-calls",
+    "update-zdoi",
+    "update-macro",
+    "update-vaccines",
+    "update-prices"
   ],
   "paths": [
     "security",
@@ -19,7 +24,17 @@
     "governance/hub_stats.json",
     "home/flyover.json",
     "home/hub_stats.json",
-    "governance/declarations_hub_stats.json"
+    "governance/declarations_hub_stats.json",
+    "macro.json",
+    "macro_fdi.json",
+    "macro_peers.json",
+    "cofog.json",
+    "debt-emissions.json",
+    "debt-emissions-domestic.json",
+    "administration",
+    "social/poverty_impact.json",
+    "home/price_events.json",
+    "home/feed.json"
   ],
   "cloudCommands": [
     "pnpm run db:load:pg:cloud",
@@ -54,6 +69,10 @@
     "pnpm run db:load:council:pg:cloud",
     "pnpm run person:slugs:cloud",
     "pnpm run data:local-person-refresh:cloud",
-    "pnpm run myarea:alerts:cloud"
+    "pnpm run myarea:alerts:cloud",
+    "pnpm run db:load:open-calls:pg:cloud",
+    "pnpm run db:load:zdoi:pg:cloud",
+    "pnpm run db:load:vaccines:pg:cloud",
+    "pnpm run prices:ingest:cloud"
   ]
 }
