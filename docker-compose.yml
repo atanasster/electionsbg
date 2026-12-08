@@ -26,6 +26,22 @@ services:
     # cloud with 53400. work_mem 16 MB and temp_file_limit 4,426,256 kB were read
     # with SHOW off the serving instance on 2026-12-02 (the trial tier it has run
     # on since 2026-11-30). Re-read both after a tier change.
+    # The last four settings exist because pgdata lives on an external USB drive
+    # (Docker.raw on /Volumes/Storage since 2026-12-05; the internal disk has no
+    # room for it) and every fsync there can stall for seconds. They cut how
+    # often Postgres waits on the device, not what it guarantees on disk:
+    # synchronous_commit=off can lose the last ~0.6 s of commits on a crash but
+    # never corrupts (fsync and full_page_writes stay on). Most of this database
+    # is rebuilt by its loaders; the exceptions are writes nothing re-derives
+    # (hand-seeded kzk_appeals rows, kzk_decisions, open_calls enrichment and
+    # promotions, filed_position) — a crash inside that window could drop the
+    # last of those, so re-check one after a crash-reset. The larger
+    # max_wal_size/checkpoint_timeout stop a bulk load forcing a checkpoint every
+    # few minutes, at the cost of a longer crash recovery (up to ~8 GB of WAL
+    # replayed from the USB disk) and up to ~8 GB of pg_wal inside the Docker VM
+    # disk; wal_compression shrinks the full-page images written after each
+    # checkpoint. NOT cloud settings — they make no claim about Cloud SQL.
+    # docs/plans/nightly-speed-v1.md §1 A3.
     # shared_buffers is well below cloud's on purpose (a laptop host). log_lock_waits logs any wait past
     # deadlock_timeout (1 s) — the signal for a reconcile that queued behind a
     # reader (docs/plans/postgres-lock-hygiene-v1.md). shared_buffers needs a
@@ -38,6 +54,10 @@ services:
       -c shared_buffers=1GB
       -c maintenance_work_mem=256MB
       -c log_lock_waits=on
+      -c synchronous_commit=off
+      -c wal_compression=on
+      -c max_wal_size=8GB
+      -c checkpoint_timeout=30min
     # Docker's default /dev/shm is 64 MB, and Postgres puts every parallel
     # query's and parallel vacuum's dynamic-shared-memory segment there. That is
     # far too small for this repo's workload: `pnpm run test:data` runs ~16
