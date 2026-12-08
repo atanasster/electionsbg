@@ -11,6 +11,11 @@ services:
   postgres:
     image: postgres:16
     container_name: electionsbg-pg
+    # A recreate (any change to this file, then `db:pg:up`) stops the server first.
+    # Docker's default 10 s grace kills it mid shutdown-checkpoint on the USB disk,
+    # and the next start then runs crash recovery (measured 2026-12-08: ~40 s
+    # before it accepted connections, past a loader's own 30 s wait).
+    stop_grace_period: 2m
     # Come back after a Docker Desktop restart. Without it the container was
     # left stopped (then found removed) after a restart on 2026-11-12, and the
     # pipeline's next load died mid-way with "Connection terminated
@@ -88,16 +93,18 @@ services:
     # was the backend killed in every "exited with exit code 2" crash-reset
     # logged after Docker.raw moved to the USB drive (2026-12-05): a startup
     # that stalls on I/O past the timeout is reaped, and the postmaster then
-    # resets the whole cluster mid-load. Nothing needs a 3 s cadence —
-    # scripts/pipeline/cli/nightly.ts waits with its own `docker exec
-    # pg_isready` loop — so poll rarely and tolerate a slow disk.
+    # resets the whole cluster mid-load. Nothing needs a 3 s cadence, so poll
+    # rarely and tolerate a slow disk.
     # docs/plans/nightly-speed-v1.md §1 A1.
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d electionsbg"]
       interval: 30s
       timeout: 15s
       retries: 5
-      start_period: 120s
+      # Long enough for crash recovery from the USB disk (up to ~8 GB of WAL, see
+      # the command comment below): `db:pg:up` runs `up --wait`, which fails the
+      # moment Docker marks the container unhealthy.
+      start_period: 600s
 
 volumes:
   pgdata:

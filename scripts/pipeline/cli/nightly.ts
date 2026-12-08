@@ -220,9 +220,11 @@ const main = async (): Promise<void> => {
     const up = await runStep(
       {
         id: "preflight:db:pg:up",
-        run: "pnpm run db:pg:up && for i in $(seq 1 30); do docker exec electionsbg-pg pg_isready -U postgres -q && exit 0; sleep 2; done; exit 1",
+        // `db:pg:up` waits for the healthcheck, whose start_period (600 s) covers
+        // crash recovery; the timeout sits above it.
+        run: "pnpm run db:pg:up",
         phase: "plan",
-        timeoutMin: 5,
+        timeoutMin: 15,
         db: "inherit",
       },
       {
