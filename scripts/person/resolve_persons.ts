@@ -41,7 +41,17 @@ import { oblastKeyFor } from "./oblastKey";
 import fs, { globSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { allRows, withTx, end, exec } from "../db/lib/pg";
+import { allRows, withTx, withClient, end, exec } from "../db/lib/pg";
+import {
+  contentFingerprint,
+  fileTreeFingerprint,
+  forceRebuild,
+  readMark,
+  schemaFileSha,
+  sourceClosureSha,
+  writeMark,
+} from "../db/lib/input_mark";
+import { createHash } from "node:crypto";
 import { collapseSlugRedirectChainsVerbose } from "./collapse_slug_chains";
 import {
   isOfficialSource,
@@ -1752,13 +1762,156 @@ export async function buildMentionBlocks(): Promise<{
   return { raw, mentions, blocks, regKeyed, aliased };
 }
 
+const RESOLVE_MARK = "resolve-persons";
+
+/** Every relation the rebuild reads (FROM/JOIN here and in bridgeB, tierV, dsJoin and
+ *  collapse_slug_chains),
+ *  content-hashed. resolve_persons_inputs.test.ts derives the set from the SQL, so a
+ *  new read that is missing here fails the test rather than being skipped past. */
+/** Every money row Tier V counts (the `money_eik` CTE below). The resolver reads the
+ *  money tables ONLY through this, and only for which EIKs have money, so the input
+ *  gate hashes that EIK set rather than the tables — contracts move nightly. */
+export const MONEY_ROWS_SQL = `
+  SELECT contractor_eik AS eik, amount_eur AS eur FROM contracts
+   WHERE contractor_eik <> '' AND tag='contract' AND consortium_role IS DISTINCT FROM 'member'
+  UNION ALL SELECT eik, total_eur FROM agri_subsidies     WHERE eik IS NOT NULL
+  UNION ALL SELECT eik, paid_eur  FROM fund_beneficiaries WHERE eik IS NOT NULL`;
+export const RESOLVE_MONEY_INPUTS = [
+  "agri_subsidies",
+  "contracts",
+  "fund_beneficiaries",
+] as const;
+
+export const RESOLVE_INPUTS = [
+  // person_id here is written AFTER the resolve (by the repair chain) and the resolver
+  // never reads it; hashing it would make every real resolve trigger a second one.
+  { table: "company_politicians", exclude: ["person_id"] },
+  { table: "declaration", exclude: ["person_id"] },
+  "declaration_asset",
+  "declaration_stake",
+  "declaration_subject_alias",
+  "ds_announcement",
+  "ds_decision",
+  "judicial_body",
+  "judicial_body_alias",
+  "judicial_body_source_name",
+  "magistrate",
+  "magistrate_company",
+  "officer_name_counts",
+  "official_roster",
+  "person_link_override",
+  "person_source",
+  "place_dim",
+  "tr_companies",
+  "tr_name_fold_people",
+  "tr_officers",
+  "tr_person_roles",
+] as const;
+
+/** What the rebuild writes — read back by it too, but as its own state, never as an
+ *  input (person_slug_lock is the one it reuses, and it reuses it identically). */
+export const RESOLVE_OUTPUTS = [
+  "person",
+  "person_role",
+  "person_alias",
+  "person_slug_lock",
+  "person_slug_retired",
+  "person_review_candidate",
+  "tmp_person_alias",
+  "tmp_tierv",
+] as const;
+
+/** The data files the resolver and its helpers read, as stat fingerprints. */
+const RESOLVE_FILE_ROOTS = [
+  "data/canonical_parties.json",
+  "data/parliament/index.json",
+  "data/parliament/votes/sessions",
+  // Not the whole data/person tree: person:slugs rewrites prerender_slugs.json after
+  // every resolve, which would force the next one.
+  "data/person/ds.json",
+  "data/person/link_overrides.json",
+  "data/person/regulators.json",
+  "data/person/sanctions.json",
+  "data/2*/candidates/by-slug",
+  "data/2*/parties/financing",
+  "data/*mi*/municipalities",
+  "src/data/json/elections.json",
+];
+
+const resolveFingerprint = async (raw: readonly Raw[]): Promise<string> => {
+  const h = createHash("sha256");
+  h.update(`code=${sourceClosureSha(fileURLToPath(import.meta.url))}\n`);
+  // 000 is not applied here but supplies translit_bg_latin(), which the rebuild calls.
+  for (const f of ["000_search_fns.sql", ...SCHEMA_FILES])
+    h.update(`${f}=${schemaFileSha(f)}\n`);
+  // The mentions as gathered — every file- and table-sourced mention the clustering
+  // sees. Sorted, because collect() reads some sources in no particular order.
+  const lines = raw.map((r) => JSON.stringify(r)).sort();
+  h.update(
+    `mentions=${createHash("sha256").update(lines.join("\n")).digest("hex")}\n`,
+  );
+  h.update(`files=${fileTreeFingerprint(REPO_ROOT, RESOLVE_FILE_ROOTS)}\n`);
+  await withClient(async (c) => {
+    h.update(`tables=${await contentFingerprint(c, RESOLVE_INPUTS)}\n`);
+    const money = await c.query<{ n: string; s: string }>(
+      `SELECT count(*)::text AS n,
+              coalesce(sum(hashtextextended(eik, 0)::numeric), 0)::text AS s
+         FROM (SELECT DISTINCT eik FROM (${MONEY_ROWS_SQL}) x WHERE eur IS NOT NULL) e`,
+    );
+    h.update(`money-eiks=${money.rows[0].n}:${money.rows[0].s}\n`);
+    // The one read that depends on the calendar: filings dated in the future are
+    // excluded until their day arrives (`filed_at … AND now()::date`).
+    const { rows } = await c.query<{ n: string }>(
+      `SELECT count(*)::text AS n FROM declaration
+        WHERE filed_at BETWEEN DATE '2000-01-01' AND now()::date`,
+    );
+    h.update(`filed-through-today=${rows[0].n}\n`);
+  });
+  return h.digest("hex");
+};
+
 async function main(): Promise<void> {
   console.log(
     "resolving persons (magistrate + officials + MPs + candidates + donors + local + tr-bridge)…",
   );
   for (const f of SCHEMA_FILES)
     await exec(fs.readFileSync(path.join(SCHEMA_DIR, f), "utf8"));
-  const { mentions, blocks, regKeyed, aliased } = await buildMentionBlocks();
+  const { raw, mentions, blocks, regKeyed, aliased } =
+    await buildMentionBlocks();
+
+  // INPUT GATE (docs/plans/nightly-speed-v1.md B6). The person layer is re-derived on
+  // every night any of its ~15 sources ran, and every run DELETEs and re-COPYs
+  // person/person_role — so even an identical rebuild reassigns no ids but rewrites
+  // everything. Skip when the mentions gathered above, every relation the rebuild
+  // reads below, the data files it reads, its own code and its schema are all
+  // unchanged since the last completed resolve against THIS database.
+  const fingerprint = await resolveFingerprint(raw);
+  if (!forceRebuild()) {
+    const skip = await withClient(
+      async (c) =>
+        (await readMark(c, RESOLVE_MARK)) === fingerprint &&
+        Number(
+          (
+            await c.query<{ n: string }>(
+              "SELECT count(*)::text AS n FROM person",
+            )
+          ).rows[0].n,
+        ) > 0,
+    );
+    if (skip) {
+      console.log(
+        "  inputs unchanged since the last resolve — person layer left as it is " +
+          "(--force rebuilds anyway).",
+      );
+      if (!skipStamp)
+        writeIngestState(INGEST_SKILL, {
+          summary:
+            "db:resolve:persons: inputs unchanged since the last resolve — skipped.",
+        });
+      await end();
+      return;
+    }
+  }
 
   // §6 privacy gate: a person is public only if some source they hold defaults public
   // (person_source.public_default). All current sources are public, but tr/donor/ngo
@@ -2585,12 +2738,8 @@ async function main(): Promise<void> {
     await c.query(
       `INSERT INTO tmp_tierv (name_fold, name, n_uic)
        WITH money_eik AS (
-         SELECT eik, sum(eur) AS eur FROM (
-           SELECT contractor_eik AS eik, amount_eur AS eur FROM contracts
-            WHERE contractor_eik <> '' AND tag='contract' AND consortium_role IS DISTINCT FROM 'member'
-           UNION ALL SELECT eik, total_eur FROM agri_subsidies     WHERE eik IS NOT NULL
-           UNION ALL SELECT eik, paid_eur  FROM fund_beneficiaries WHERE eik IS NOT NULL
-         ) x WHERE eur IS NOT NULL GROUP BY eik
+         SELECT eik, sum(eur) AS eur FROM (${MONEY_ROWS_SQL}) x
+          WHERE eur IS NOT NULL GROUP BY eik
        )
        -- LEFT JOIN + bool_or(money): the fold must be money-linked, but the ≤5 cap is on TOTAL
        -- firms (matching 120's browse companies_n ≤ 5 = the verified subset), NOT just the
@@ -2805,6 +2954,11 @@ async function main(): Promise<void> {
       dedupeSameDay: true,
     });
   }
+  // Last, after every write above committed: a failed run leaves the previous mark,
+  // which no longer matches, so the next run resolves again. An empty result is not
+  // recorded (see the stamp guard above for why that state must not look current).
+  if (personRows.length > 0)
+    await withClient((c) => writeMark(c, RESOLVE_MARK, fingerprint));
   await end();
 }
 

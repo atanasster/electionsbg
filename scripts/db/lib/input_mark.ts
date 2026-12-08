@@ -23,7 +23,7 @@
 // definition change forces a rebuild even when no input moved.
 
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { globSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { PoolClient } from "pg";
@@ -31,6 +31,10 @@ import type { PoolClient } from "pg";
 const SCHEMA_DIR = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../schema/pg",
+);
+const REPO_ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../../..",
 );
 
 /** `--force` on the command line, or FORCE_REBUILD=1, bypasses every gate. */
@@ -133,4 +137,174 @@ export const matviewsPopulated = async (
     [names],
   );
   return rows[0].ok;
+};
+
+// ── Content fingerprints (B6) ────────────────────────────────────────────────
+// The counters above move on every reload, including one that rewrites identical
+// rows — which most nightly loaders do (TR is TRUNCATE + COPY every night). For a
+// gate whose inputs are reloaded nightly but rarely CHANGE, fingerprint the content.
+
+/** Order-independent content hash of each relation: row count plus the sum of a
+ *  64-bit hash of every row's text. No sort, one sequential scan per table. A table
+ *  that is absent hashes as "absent". `predicate` narrows one table to the rows a
+ *  consumer reads (a SQL boolean over alias `t`); `exclude` drops columns the
+ *  consumer does not read — a `person_id` a later step rewrites, say — so a change
+ *  there does not count as a change of input. */
+export type ContentSpec =
+  | string
+  | { table: string; predicate?: string; exclude?: readonly string[] };
+
+export const contentFingerprint = async (
+  c: PoolClient,
+  tables: readonly ContentSpec[],
+): Promise<string> => {
+  const h = createHash("sha256");
+  for (const spec of tables) {
+    const s = typeof spec === "string" ? { table: spec } : spec;
+    const where = s.predicate ? ` WHERE ${s.predicate}` : "";
+    const present = (
+      await c.query<{ r: string | null }>(
+        "SELECT to_regclass('public.' || $1)::text AS r",
+        [s.table],
+      )
+    ).rows[0].r;
+    if (!present) {
+      h.update(`${s.table}=absent\n`);
+      continue;
+    }
+    let row = "t";
+    if (s.exclude?.length) {
+      const { rows: cols } = await c.query<{ attname: string }>(
+        `SELECT attname FROM pg_attribute
+          WHERE attrelid = to_regclass('public.' || $1) AND attnum > 0
+            AND NOT attisdropped AND NOT (attname = ANY($2::text[]))
+          ORDER BY attnum`,
+        [s.table, s.exclude],
+      );
+      row = `ROW(${cols.map((x) => `t."${x.attname.replace(/"/g, '""')}"`).join(", ")})`;
+    }
+    const { rows } = await c.query<{ n: string; s: string }>(
+      `SELECT count(*)::text AS n,
+              coalesce(sum(hashtextextended(${row}::text, 0)::numeric), 0)::text AS s
+         FROM ${s.table} t${where}`,
+    );
+    const label = s.exclude?.length ? `-${s.exclude.join(",")}` : "";
+    h.update(`${s.table}${label}${where}=${rows[0].n}:${rows[0].s}\n`);
+  }
+  return h.digest("hex");
+};
+
+/** sha256 over the (path, size, mtime) of every file under `roots` (files or
+ *  directories, relative to `repoRoot`; a `*` segment is a glob). Reads no file
+ *  content, so it costs a directory walk. A rewrite with identical bytes still moves
+ *  mtime — that rebuilds, which is the safe direction. */
+export const fileTreeFingerprint = (
+  repoRoot: string,
+  roots: readonly string[],
+): string => {
+  const h = createHash("sha256");
+  const walk = (p: string): void => {
+    let st: import("node:fs").Stats;
+    try {
+      st = statSync(p);
+    } catch {
+      h.update(`${path.relative(repoRoot, p)}=absent\n`);
+      return;
+    }
+    if (st.isDirectory()) {
+      for (const e of readdirSync(p).sort()) walk(path.join(p, e));
+      return;
+    }
+    h.update(`${path.relative(repoRoot, p)}=${st.size}:${st.mtimeMs}\n`);
+  };
+  for (const r of roots) {
+    const matches = r.includes("*")
+      ? globSync(r, { cwd: repoRoot }).sort()
+      : [r];
+    if (!matches.length) h.update(`${r}=no-match\n`);
+    for (const m of matches) walk(path.join(repoRoot, m));
+  }
+  return h.digest("hex");
+};
+
+/** sha256 over a module and every repo-local module it imports, transitively — so a
+ *  code change anywhere the build can reach rebuilds. Follows relative specifiers and
+ *  the `@/` alias (→ src/), in `from "…"`, `import("…")` and bare `import "…"`, to
+ *  .ts/.tsx files (a `.js` specifier resolves to its .ts source); packages are not
+ *  followed. */
+export const sourceClosure = (entry: string): string[] => {
+  const seen = new Set<string>();
+  const resolve = (from: string, spec: string): string | null => {
+    const raw = spec.startsWith("@/")
+      ? path.join(REPO_ROOT, "src", spec.slice(2))
+      : path.resolve(path.dirname(from), spec);
+    const base = raw.replace(/\.js$/, "");
+    for (const cand of [
+      base,
+      `${base}.ts`,
+      `${base}.tsx`,
+      path.join(base, "index.ts"),
+      path.join(base, "index.tsx"),
+    ])
+      try {
+        if (statSync(cand).isFile()) return cand;
+      } catch {
+        /* next */
+      }
+    return null;
+  };
+  const visit = (file: string): void => {
+    if (seen.has(file)) return;
+    seen.add(file);
+    if (!/\.tsx?$/.test(file)) return;
+    const src = readFileSync(file, "utf8");
+    for (const m of src.matchAll(
+      /(?:\bfrom\s+|\bimport\s*\(\s*|\bimport\s+)["']((?:\.{1,2}|@)\/[^"']+)["']/g,
+    )) {
+      const dep = resolve(file, m[1]);
+      if (dep) visit(dep);
+    }
+  };
+  visit(path.resolve(entry));
+  return [...seen].sort();
+};
+
+export const sourceClosureSha = (entry: string): string => {
+  const h = createHash("sha256");
+  // Paths relative to the repo root, so the same tree hashes the same from any checkout.
+  for (const f of sourceClosure(entry))
+    h.update(`${path.relative(REPO_ROOT, f)}\n`).update(readFileSync(f));
+  return h.digest("hex");
+};
+
+/** Every mark whose name starts with `prefix`, keyed by the rest of the name. */
+export const readMarksByPrefix = async (
+  c: PoolClient,
+  prefix: string,
+): Promise<Map<string, string>> => {
+  await ensureMarkTable(c);
+  const { rows } = await c.query<{ name: string; fingerprint: string }>(
+    "SELECT name, fingerprint FROM pipeline_input_mark WHERE starts_with(name, $1)",
+    [prefix],
+  );
+  return new Map(rows.map((r) => [r.name.slice(prefix.length), r.fingerprint]));
+};
+
+/** Replace every mark under `prefix` with `marks` (names relative to the prefix), so a
+ *  key that disappeared loses its mark. Run it inside the transaction that wrote the
+ *  data the marks describe, so the two commit together. */
+export const replaceMarksByPrefix = async (
+  c: PoolClient,
+  prefix: string,
+  marks: ReadonlyMap<string, string>,
+): Promise<void> => {
+  await ensureMarkTable(c);
+  await c.query("DELETE FROM pipeline_input_mark WHERE starts_with(name, $1)", [
+    prefix,
+  ]);
+  await c.query(
+    `INSERT INTO pipeline_input_mark (name, fingerprint)
+     SELECT $1 || k, v FROM unnest($2::text[], $3::text[]) AS m(k, v)`,
+    [prefix, [...marks.keys()], [...marks.values()]],
+  );
 };

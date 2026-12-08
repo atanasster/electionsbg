@@ -45,7 +45,7 @@ const SRC = stripComments(RAW);
 
 /** The `copyRows(c, "person_role", [ … ], roleRows)` column list, as source text. */
 const personRoleCopyList = (): string => {
-  const at = SRC.indexOf('"person_role",');
+  const at = SRC.search(/copyRows\(\s*\w+,\s*"person_role",/);
   expect(
     at,
     'resolve_persons.ts no longer COPYs into "person_role"',
