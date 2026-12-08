@@ -1,6 +1,6 @@
 # Nightly pipeline: Postgres crashes + speed — v1
 
-Status: PLAN (2026-12-08). Done 2026-12-08: A1 (compose edited; the container must be recreated to apply it), A2 (Spotlight off; Time Machine already excluded the drive), A6, B1. Everything else is open.
+Status: IN PROGRESS, paused 2026-12-08. Done: A1, A2, A4, A5, A6, B1, B7, B8. A3 is replaced by I/O tuning, because pgdata stays on USB (internal disk space is scarce). Work in flight and next steps are in §4.
 
 Sources for every figure below: `state/perf/process-watch-report.jsonl`,
 `state/perf/upload-watch-changes.jsonl`, `logs/pipeline/<run>/`,
@@ -79,7 +79,7 @@ measured as a cause, but indexing a 94 GB file that is rewritten all night costs
 time. Run `mdutil -i off /Volumes/Storage`, or add `/Volumes/Storage/Docker` to Spotlight
 Privacy, and exclude it from Time Machine.
 
-**A3. Get pgdata off USB. This is the real fix.** Options, best first:
+**A3. Get pgdata off USB. This is the real fix.** ⚠️ **Not possible: the internal disk has no room (decided 2026-12-08), so pgdata stays on USB.** A3 is replaced by Postgres settings that cut write I/O (see §4). The options below are kept for the record. Best first:
 
 1. **Run Postgres 16 natively** (`brew install postgresql@16`) with its data directory on
    the internal disk (39 GB). That removes the VM, the shared 12 GB memory cap, the
@@ -318,3 +318,44 @@ Every incremental path keeps a **weekly full rebuild and a parity check** agains
 The tender-dossier loader already works this way. Without that check, an incremental bug
 leaves every row count matching while the data is stale, which is the failure shape
 CLAUDE.md warns about throughout.
+
+## 4. Progress (paused 2026-12-08)
+
+### Committed
+
+| item | commit | note |
+| --- | --- | --- |
+| A1, A2, A6, B1 | `6735a8adc8` | healthcheck 30 s/15 s/5/120 s; Spotlight off; regression alarm in the report Verdict (4x median and +2 min; 3 or more steps = "suspect the machine"); ЗДОИ refresh schedule by status and age, spread by `id mod period` |
+| A5 | `cc17ab8677` | `load_tender_dossier_pg.ts` closes the pool before its SQLite walk |
+| B7 | `6a1f871890` | `scripts/watch/run_pool.ts` (8 at once, one per host key) and `host_gate.ts` (a request-level per-host slot, so composite sources are covered); `curlText` is async |
+| B8 | `a3b8226c77` | municipalities run through `runPool` (`COUNCIL_CONCURRENCY`, default 4); the four Wayback munis share one key; the `index.json` merge is serialized; szrk's brute-force probe skips months outside the watermark window; circuit-breaker strikes are kept per budget |
+| A4 | `66ebe3ebbd` | doctor check `docker-vm` (info only): VM memory against the share other containers hold, plus crash-resets in 24 h counted from the postmaster's reset line. `nightly.ts` records it as a finding. It warns and never stops containers, because other sessions run their own stacks |
+
+**Deviations from §1 to §3:**
+- B8: the `checkedThrough` floor was **dropped**. The review showed it could permanently skip protocols that Wayback archives late, and it saved almost nothing once municipalities run in parallel.
+- B8: no ETag caching. The hosts do not send ETags consistently.
+- A4: it warns instead of stopping the other stacks.
+
+### In flight (uncommitted, not yet reviewed)
+
+- **A3 replacement**, in `docker-compose.yml` `command:`: `synchronous_commit=off`, `wal_compression=on`, `max_wal_size=8GB`, `checkpoint_timeout=30min`, `checkpoint_completion_target=0.9`. This is safe for a local rebuildable corpus: a crash loses at most the last ~600 ms of commits and never corrupts anything. Needs: the gate, then a commit. A background waiter from this session runs `docker compose up -d postgres` once the database has no clients, and that recreate applies both the healthcheck (A1) and these settings. Check afterwards with `docker exec electionsbg-pg psql -U postgres -Atc "show synchronous_commit"`.
+- **B10, incremental `bucket:gz`**:
+  - `scripts/bucket_gzip.ts` keeps a sha256 ledger in `.cache/bucket_gz_ledger.json` and takes the flags `--synced=<paths>` and `--all`. The ledger is written only for files that uploaded successfully.
+  - `scripts/pipeline/publish.ts` passes the paths the publish synced.
+  - `package.json` gained `bucket:sync:all`.
+  - Tests: `bucket_gzip.test.ts` and `publish.test.ts`.
+  - Needs: the gate, then a commit.
+- **B10, rollcall batching**: `scripts/db/load_rollcall_pg.ts` replaces the per-row `mp_seat` upsert, `bill` insert and `bill` update loops (~3,400 round trips) with one `jsonb_to_recordset` statement each. Lint and `tsc -b` pass. Needs: a local `pnpm run db:load:rollcall:pg` plus `rollcall.data.test.ts` and `bill_and_topics.data.test.ts`, then the gate and a commit.
+
+### Next, in order
+
+1. Finish B10: the agri-hub-stats input-fingerprint gate (skip the rebuild when its five inputs are unchanged since the last build), then commit B10.
+2. B4: dossier change journal / `fetched_at` index in `EopDossierStore`, so `changedTenders`/`readScope` do no full scan; drop the full summary count.
+3. B2: prices built once locally, deltas shipped to cloud.
+4. B6: input-fingerprint gate on `db:resolve:persons` and its chain.
+5. B5: month-scoped contracts/tenders loads (shard hash ledger, scoped DELETE, full load whenever reconcile evicted anything).
+6. B3: incremental TR reconstruct/load by UIC, with a weekly full-rebuild parity check and `TR_PROJECTION_VERSION`.
+7. Commit the A3-replacement tuning.
+8. Wrap-up (CLAUDE.md / skill docs, plan audit), then the full `pnpm run test:unit`.
+
+B9 and stable `person_id` remain separate plans (Tier 4).
