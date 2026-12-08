@@ -1,6 +1,6 @@
 # Nightly pipeline: Postgres crashes + speed — v1
 
-Status: IN PROGRESS, paused 2026-12-08. Done: A1, A2, A4, A5, A6, B1, B7, B8. A3 is replaced by I/O tuning, because pgdata stays on USB (internal disk space is scarce). Work in flight and next steps are in §4.
+Status: DONE 2026-12-08, except B9 and a stable `person_id` (Tier 4, separate plans). A3 is replaced by I/O tuning plus a clean-shutdown grace, because pgdata stays on USB (internal disk space is scarce). Commits, deviations, the real-database check and what is still open are in §4.
 
 Sources for every figure below: `state/perf/process-watch-report.jsonl`,
 `state/perf/upload-watch-changes.jsonl`, `logs/pipeline/<run>/`,
@@ -319,42 +319,74 @@ The tender-dossier loader already works this way. Without that check, an increme
 leaves every row count matching while the data is stale, which is the failure shape
 CLAUDE.md warns about throughout.
 
-## 4. Progress (paused 2026-12-08)
+## 4. Progress (done 2026-12-08)
 
-### Committed
+Everything in §1–§3 except B9 and the stable `person_id` (Tier 4, separate plans) is
+committed.
 
 | item | commit | note |
 | --- | --- | --- |
 | A1, A2, A6, B1 | `6735a8adc8` | healthcheck 30 s/15 s/5/120 s; Spotlight off; regression alarm in the report Verdict (4x median and +2 min; 3 or more steps = "suspect the machine"); ЗДОИ refresh schedule by status and age, spread by `id mod period` |
 | A5 | `cc17ab8677` | `load_tender_dossier_pg.ts` closes the pool before its SQLite walk |
-| B7 | `6a1f871890` | `scripts/watch/run_pool.ts` (8 at once, one per host key) and `host_gate.ts` (a request-level per-host slot, so composite sources are covered); `curlText` is async |
-| B8 | `a3b8226c77` | municipalities run through `runPool` (`COUNCIL_CONCURRENCY`, default 4); the four Wayback munis share one key; the `index.json` merge is serialized; szrk's brute-force probe skips months outside the watermark window; circuit-breaker strikes are kept per budget |
-| A4 | `66ebe3ebbd` | doctor check `docker-vm` (info only): VM memory against the share other containers hold, plus crash-resets in 24 h counted from the postmaster's reset line. `nightly.ts` records it as a finding. It warns and never stops containers, because other sessions run their own stacks |
+| B7 | `6a1f871890` | `scripts/watch/run_pool.ts` (8 at once, one per host key) and `host_gate.ts` (a per-host slot at request level, so composite sources are covered); `curlText` is async |
+| B8 | `a3b8226c77` | municipalities run through `runPool` (`COUNCIL_CONCURRENCY`, default 4); the four Wayback munis share one key; the `index.json` merge is serialized; szrk's brute-force probe skips months outside the watermark window |
+| A4 | `66ebe3ebbd` | doctor check `docker-vm` (info only): VM memory against other containers, plus crash-resets in 24 h |
+| B10 | `8db56c4d29` | incremental `bucket:gz` (sha ledger, `--synced=`); rollcall dimensions in one `jsonb_to_recordset` statement each; agri-hub-stats input gate on `pipeline_input_mark` (211, applied to Cloud SQL by hand 2026-12-08) |
+| B4 | `3933f5fa3a` | dossier meta table: crawl, summary and incremental load stop walking every body |
+| A3 | `f217127af2`, `01f62c7c5f` | `synchronous_commit=off`, `wal_compression=on`, `max_wal_size=8GB`, `checkpoint_timeout=30min`; then `stop_grace_period: 2m` (the 10 s default SIGKILLed Postgres mid-checkpoint), healthcheck `start_period: 600s`, and `db:pg:up` = `docker compose up -d --wait`, which nightly's preflight now calls |
+| B2 | `30cb75f471` | `price_product_days` built incrementally from `price_product_days_mark`; `load_day` lowers the marks when it rewrites an old day |
+| B6 | `714c3d0848` | input-fingerprint gate on `db:resolve:persons` (`resolve_persons_inputs.test.ts` keeps the input list complete) |
+| B5 | `89018e6e3d` | month-scoped contracts and tenders loads on a shard-hash ledger; full on Sundays, `--full`, `FORCE_REBUILD`, no ledger or a code change, a row filed outside its date's month, or more than half the months changed |
+| B3 | `353dcbb4ab` | incremental TR reconstruct (`state.sqlite` meta + `uic_gen`) and UIC-scoped `db:load:tr:pg`; Sundays rebuild in full and compare hashes |
+| B3/B5 fix | `014c13c858`, `244a532417` | `recordIngestBatch` takes `scopeKeys`. The real-DB run showed a scoped TR load with 0 changed companies spending 745 s probing all 1,032,990 companies against `ingest_first_seen`; then the scoped corpus count moved from the SQLite state (8m54s cold on USB) to Postgres (1 s) |
+| docs | `57684cf450` | CLAUDE.md „Nightly incremental paths"; update-prices / update-connections / update-persons skills |
 
 **Deviations from §1 to §3:**
-- B8: the `checkedThrough` floor was **dropped**. The review showed it could permanently skip protocols that Wayback archives late, and it saved almost nothing once municipalities run in parallel.
-- B8: no ETag caching. The hosts do not send ETags consistently.
+- B8: the `checkedThrough` floor was **dropped** (it could skip protocols Wayback archives
+  late) and there is no ETag caching (the hosts do not send ETags consistently).
 - A4: it warns instead of stopping the other stacks.
+- A3: the original A3 (move pgdata off USB) became WAL tuning plus a clean-shutdown grace;
+  the exit-code-2 backend crashes still happen (one hit this run, 2026-12-08 19:35Z).
+- B2: only `price_product_days` is incremental, and each database builds it itself rather
+  than receiving shipped deltas: the serial ids differ per database. Catalogue and payload
+  delta-shipping stay open; the payload cost is the proxy streaming large result sets.
+- B6: it skips the resolve only, not the repair chain after it.
+- B5: the scoped matviews are refreshed whole, not per overlapping window. Evictions are
+  covered because evicting a row rewrites its month's shard.
+- B5: a scoped tenders load with 0 changed months still costs ~440 s locally, all in the
+  derived steps after the commit (API/КЗК/AI/award-criteria applies, `cpv_catalog`, browser
+  indexes, ANALYZE, the КЗК summary matview, the normalcy cache). They also read `contracts`,
+  so skipping them needs its own input gate. Open.
+- B3: `uic_gen` replaced the planned `tr_changed_uic` table; downstream loaders take no
+  `--uics` (they re-derive from Postgres). The Sunday parity check compares `state.sqlite`
+  against a full reconstruct (content hashes), not the Postgres `tr_*` tables.
+- B4: an `eop_dossier_meta` table replaced the planned `fetched_at` index plus change
+  journal; the crawl, summary and incremental load read it instead of the bodies.
 
-### In flight (uncommitted, not yet reviewed)
+**Real-database check, local, 2026-12-08:**
 
-- **A3 replacement**, in `docker-compose.yml` `command:`: `synchronous_commit=off`, `wal_compression=on`, `max_wal_size=8GB`, `checkpoint_timeout=30min`, `checkpoint_completion_target=0.9`. This is safe for a local rebuildable corpus: a crash loses at most the last ~600 ms of commits and never corrupts anything. Needs: the gate, then a commit. A background waiter from this session runs `docker compose up -d postgres` once the database has no clients, and that recreate applies both the healthcheck (A1) and these settings. Check afterwards with `docker exec electionsbg-pg psql -U postgres -Atc "show synchronous_commit"`.
-- **B10, incremental `bucket:gz`**:
-  - `scripts/bucket_gzip.ts` keeps a sha256 ledger in `.cache/bucket_gz_ledger.json`. The ledger is written only for files that uploaded successfully, and it is consulted only when `--synced=<paths>` is passed. A bare `pnpm run bucket:gz` still uploads everything: it is the documented repair after any `bucket:sync:paths`, and a sync re-uploads unchanged files too, which a hash ledger cannot see.
-  - `scripts/pipeline/publish.ts` passes the paths the publish synced.
-  - Tests: `bucket_gzip.test.ts` and `publish.test.ts`.
-- **B10, rollcall batching**: `scripts/db/load_rollcall_pg.ts` replaces the per-row `mp_seat` upsert, `bill` insert and `bill` update loops (~3,400 round trips) with one `jsonb_to_recordset` statement each. Lint and `tsc -b` pass. Needs: a local `pnpm run db:load:rollcall:pg` plus `rollcall.data.test.ts` and `bill_and_topics.data.test.ts`, then the gate and a commit.
+Measured on `electionsbg-pg` (Docker VM 11.6 GiB shared with seven other containers,
+pgdata on the USB drive). Wall-clock, so contention with the review and test runs is in it.
 
-### Next, in order
+| step | full | incremental, nothing changed |
+| --- | --- | --- |
+| `tr:daily-refresh` reconstruct | parity matched (1,032,990 companies, 1,380,847 person rows) | ‑ |
+| `db:load:tr:pg` | 1,404 s | 1,246 s → 1,127 s after `014c13c858`. The 745 s phase fell only to 328 s, because it also timed the SQLite corpus count (8m54s cold); `244a532417` moves that count to Postgres. Not re-measured yet |
+| `db:load:pg` (contracts) | 4,203 s / 4,027 s | scoped path correct (0 months, 14,018 post-merge rows restaged); both runs then lost Postgres in the local-only normalcy build (one OOM kill, one exit code 2) |
+| `db:load:tenders:pg` | 735 s | 440 s, 0 rows staged |
+| `db:resolve:persons` | 2,332 s | **267 s, skipped** |
+| `db:load:agri-hub-stats:pg` | ‑ | **1 s, skipped** |
+| declarations phase 1 + `--resolve`, 9-step repair chain | all passed | ‑ |
 
-1. B10 agri-hub-stats gate: `scripts/db/lib/input_mark.ts` fingerprints each input by relfilenode plus the `pg_stat_all_tables` insert/update/delete counters and stores it in `pipeline_input_mark` (migration 211). `load_agri_hub_stats_pg.ts` skips both the apply and the refresh when the fingerprint is unchanged and all three outputs are populated; `--force` rebuilds. Measured: 4m04s build, then a 0.6 s skip. 211 was applied to Cloud SQL by hand on 2026-12-08 so `db:check-cloud` sees no drift:
-   `DATABASE_URL=postgres://postgres@127.0.0.1:5434/electionsbg pnpm exec tsx scripts/db/apply_functions.ts 211_pipeline_input_mark.sql`
-2. B4: dossier change journal / `fetched_at` index in `EopDossierStore`, so `changedTenders`/`readScope` do no full scan; drop the full summary count.
-3. B2: prices built once locally, deltas shipped to cloud.
-4. B6: input-fingerprint gate on `db:resolve:persons` and its chain.
-5. B5: month-scoped contracts/tenders loads (shard hash ledger, scoped DELETE, full load whenever reconcile evicted anything).
-6. B3: incremental TR reconstruct/load by UIC, with a weekly full-rebuild parity check and `TR_PROJECTION_VERSION`.
-7. Commit the A3-replacement tuning.
-8. Wrap-up (CLAUDE.md / skill docs, plan audit), then the full `pnpm run test:unit`.
+Data gates afterwards: `pg_roundtrip`, `tr_owner_share`, `tr_sole_trader`,
+`cr_seat_projection`, `person_resolve`, `person_role_bridge`, `graph`, `input_mark`,
+`ingest_changelog_scope`, `price_product_days_incremental` and `reload_visibility_map`
+pass. The last needed `VACUUM contractor_search, awarder_search` first: the crashed
+contracts load died before its final vacuum.
+
+**Open:** a scoped load that changed nothing still runs every derived rebuild after its
+commit. That is ~440 s on tenders and the bulk of the scoped TR time (`company_person_roles`,
+`declaration_stake_company`, the NGO steps, the scoped precomputes). Skipping those needs an
+input gate per step, since several read other corpora too.
 
 B9 and stable `person_id` remain separate plans (Tier 4).
