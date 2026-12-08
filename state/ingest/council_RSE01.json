@@ -1,15 +1,15 @@
 {
   "skill": "council_RSE01",
-  "lastSuccessfulIngest": "2026-12-03T08:16:28.163Z",
-  "summary": "0 prot(s) → 0+/0=/492 total",
-  "sinceDate": "2026-10-29",
+  "lastSuccessfulIngest": "2026-12-08T04:54:42.552Z",
+  "summary": "1 prot(s) → 36+/0=/528 total",
+  "sinceDate": "2026-11-26",
   "deferred": [
     {
       "url": "https://obs.ruse-bg.eu/wp-content/uploads/2025/07/протокол_23_на_PDF.pdf",
       "kind": "content",
       "message": "PDF variant skipped (use --include-pdf when supported)",
       "firstSeen": "2026-08-09T14:09:10.184Z",
-      "attempts": 54,
+      "attempts": 55,
       "givenUp": true
     },
     {
@@ -17,7 +17,7 @@
       "kind": "content",
       "message": "PDF variant skipped (use --include-pdf when supported)",
       "firstSeen": "2026-08-09T14:09:10.184Z",
-      "attempts": 54,
+      "attempts": 55,
       "givenUp": true
     }
   ]

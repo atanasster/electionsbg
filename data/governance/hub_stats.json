@@ -1,9 +1,9 @@
 {
-  "computedAt": "2026-12-07T07:26:38.621Z",
+  "computedAt": "2026-12-08T05:30:15.796Z",
   "tiles": {
     "procurement": {
       "kind": "eur",
-      "value": 102611839609,
+      "value": 102690638976,
       "basis": "contracts"
     },
     "sectors": {
@@ -13,7 +13,7 @@
     },
     "persons": {
       "kind": "count",
-      "value": 63266,
+      "value": 63265,
       "basis": "public_register"
     },
     "budget": {
@@ -29,7 +29,7 @@
     },
     "council": {
       "kind": "count",
-      "value": 6060,
+      "value": 6096,
       "basis": "resolutions",
       "extra": 16
     },
@@ -45,12 +45,12 @@
     },
     "declarations": {
       "kind": "count",
-      "value": 61743,
+      "value": 61740,
       "basis": "filings"
     },
     "connections": {
       "kind": "count",
-      "value": 212188,
+      "value": 212196,
       "basis": "edges"
     }
   },
@@ -131,12 +131,12 @@
   "coverage": [
     {
       "id": "contracts",
-      "value": 432441,
+      "value": 432623,
       "to": "/procurement/contracts?pscope=all"
     },
     {
       "id": "tenders",
-      "value": 243594,
+      "value": 243671,
       "to": "/procurement/tenders?pscope=all"
     },
     {
