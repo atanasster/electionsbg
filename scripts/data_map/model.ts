@@ -1892,6 +1892,8 @@ export const UNCLAIMED: Record<string, string> = {
   tmp_all_slugs: "scratch, from a person-slug audit",
   tmp_rank_slugs: "scratch, from a person-slug audit",
   price_stage: "UNLOGGED staging table for the daily price load",
+  pipeline_input_mark:
+    "ingest plumbing — per-database marks that let a nightly step skip work whose inputs did not move (migration 211); holds no corpus data",
   tender_dossier_load_mark:
     "ingest plumbing — the watermark db:load:tender-dossier:pg --incremental reads (the last crawl time + PROJECTION_VERSION it projected); holds no corpus data",
   agri_subsidies_stage:
@@ -2806,6 +2808,7 @@ export const DATASETS: DatasetDef[] = [
       "price_last_seen",
       "price_payloads",
       "price_product_days",
+      "price_product_days_mark",
       "price_chain_days",
       "price_chain_grid_days",
       "price_grid_days",

@@ -155,6 +155,9 @@ const RELOADED: ReadonlyArray<{
   // straight after that seed: 0 of 8,829 pages all-visible.
   { table: "price_last_seen", loader: "pnpm run prices" },
   { table: "price_current", loader: "pnpm run prices" },
+  // `price_product_days` (048): a full rebuild deletes and re-inserts every head
+  // product's days, and build_product_days.ts vacuums it after one.
+  { table: "price_product_days", loader: "pnpm run prices" },
   // `price_products` is UPDATEd row-for-row by rebuild_catalog every day (chain_count and
   // current_min_eur are zeroed and re-set), so it accumulates a full generation of dead tuples
   // daily — and 048's `title_fold` (a STORED generated column) REWROTE the heap the first time

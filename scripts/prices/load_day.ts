@@ -650,6 +650,20 @@ export const loadDay = async (
         rowsTotal: rows.length,
       });
 
+      // ── product-days marks. Rewriting this day invalidates every product-days
+      // row built over it, so lower each mark that reaches it. In THIS transaction,
+      // so the record outlives a run that fails before the build or skips it
+      // (--no-build). A new day reaches no mark and updates nothing. A lowered mark
+      // no longer matches its SKU fingerprint for any SKU listed after it, so
+      // build_product_days.ts rebuilds those products in full — a re-load of an old
+      // day (--force, a backfill) costs a full build.
+      await c.query(
+        `UPDATE price_product_days_mark
+            SET built_through = $1::date - 1
+          WHERE built_through >= $1::date`,
+        [day],
+      );
+
       await c.query("TRUNCATE price_stage");
       await c.query("COMMIT");
       // Not optional: step 3b rewrites every observed row every day, so

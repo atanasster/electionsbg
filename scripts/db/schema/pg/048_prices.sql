@@ -241,6 +241,22 @@ CREATE TABLE IF NOT EXISTS price_product_days (
 -- Backfill column for DBs created before the promo series was added.
 SELECT ensure_column('price_product_days', 'min_promo_eur', 'ALTER TABLE price_product_days ADD COLUMN min_promo_eur double precision');
 
+-- What each head product's price_product_days rows were last built FROM, so a daily
+-- build recomputes only the days that can have moved (build_product_days.ts,
+-- docs/plans/nightly-speed-v1.md B2). A row is a cache: deleting it only makes the
+-- next build recompute that product in full.
+--   sku_fp         md5 over the product's SKUs (sku_id, first_seen, last_seen) and its
+--                  unit_priced flag, as they stood when the build ran.
+--   d0             the corpus's first day then (min(price_grid_days.day)).
+--   built_through  the last day the build covered; load_day lowers it to the day
+--                  before any day it rewrites.
+CREATE TABLE IF NOT EXISTS price_product_days_mark (
+  product_id    bigint PRIMARY KEY,
+  sku_fp        text NOT NULL,
+  d0            date NOT NULL,
+  built_through date NOT NULL
+);
+
 -- Hand-authored merge/split corrections, mirrored from
 -- data/prices/product_overrides.json. Human review beats a better regex.
 CREATE TABLE IF NOT EXISTS price_product_overrides (
