@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "session": "20261208T233152Z-edb3",
+  "kind": "ingest",
+  "startedAt": "2026-12-08T23:32:35.802Z",
+  "git": {
+    "shaStart": "a047d9736837cfca380cd0dec0690c71cad3ae8a",
+    "shaEnd": "297efb2589859d95659e34160b1f20f181004028"
+  },
+  "env": {
+    "egress:bg": {
+      "ok": true,
+      "detail": "exit IP country US — met through the BG proxy mac:8118; КЗК, АСП and ГИТ answer only a Bulgarian exit"
+    },
+    "reach:gov-hosts": {
+      "ok": true,
+      "detail": "www.parliament.bg, www.mod.bg answer (exit US)"
+    },
+    "pg-local": {
+      "ok": true,
+      "detail": "docker Postgres answers SELECT 1 on 127.0.0.1:5433"
+    },
+    "headed": {
+      "ok": true,
+      "detail": "a display is available for headed Playwright"
+    },
+    "drive:prices": {
+      "ok": true,
+      "detail": "raw_data/prices → /Volumes/Storage/data-bg/raw_data/prices"
+    },
+    "tr-state": {
+      "ok": true,
+      "detail": "raw_data/tr/state.sqlite present"
+    },
+    "bin:pdftotext": {
+      "ok": true,
+      "detail": "pdftotext on PATH"
+    },
+    "bin:unzip": {
+      "ok": true,
+      "detail": "unzip on PATH"
+    },
+    "gemini": {
+      "ok": true,
+      "detail": "GEMINI_API_KEY is set"
+    },
+    "proxy": {
+      "ok": true,
+      "detail": "Cloud SQL proxy answers SELECT 1 on 127.0.0.1:5434"
+    },
+    "bin:gsutil": {
+      "ok": true,
+      "detail": "gsutil on PATH"
+    },
+    "git": {
+      "ok": true,
+      "detail": "on main; 2 tracked file(s) under data/ with uncommitted changes"
+    },
+    "lock": {
+      "ok": true,
+      "detail": "held by this run (session 20261208T233152Z-edb3)"
+    },
+    "pending-manifest": {
+      "ok": true,
+      "detail": "an unpublished manifest is 24 h old"
+    },
+    "pg-shm": {
+      "ok": true,
+      "detail": "Postgres /dev/shm is 1024 MB"
+    },
+    "disk": {
+      "ok": true,
+      "detail": "repo volume 63.3 GB free (min 10); Docker VM 22.2 GB free (min 8; `docker builder prune -af` frees space)"
+    },
+    "docker-vm": {
+      "ok": false,
+      "detail": "Docker VM 11.6 GB; 7 other container(s) use 1780 MB (ravno120-extract-worker-qa 711 MB, ravno120-extract-worker-qa-desktop 596 MB, shipvitals-postgres-1 242 MB, ravno120-postgres-1 181 MB); local Postgres crash-reset 3× in 24 h — loads will die with \"Connection terminated unexpectedly\"; see docs/plans/nightly-speed-v1.md §1"
+    }
+  },
+  "units": [
+    {
+      "id": "watcher",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 1,
+          "id": "watch",
+          "command": "pnpm run watch",
+          "phase": "plan",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 6991,
+          "medianMs": 398872,
+          "log": "logs/pipeline/20261208T233152Z-edb3/001-watch.log"
+        }
+      ],
+      "gates": [],
+      "summary": "1 changed, 141 skipped, 2 unchanged"
+    },
+    {
+      "id": "update-procurement",
+      "status": "skipped",
+      "sources": [
+        "eop_procurement",
+        "ted_bg"
+      ],
+      "steps": [],
+      "gates": [],
+      "why": "delegated to the update-procurement runbook (not yet a script)"
+    },
+    {
+      "id": "eop_dossier",
+      "status": "blocked",
+      "sources": [
+        "eop_procurement"
+      ],
+      "steps": [],
+      "gates": [],
+      "why": "runs after update-procurement, which is delegated to an agent"
+    },
+    {
+      "id": "post:data-map",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 2,
+          "id": "data:map",
+          "command": "pnpm run data:map",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 482876,
+          "medianMs": 5526,
+          "log": "logs/pipeline/20261208T233152Z-edb3/002-data_map.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/data_map.json"
+      ]
+    }
+  ],
+  "needsOperator": [],
+  "needsAgent": [
+    {
+      "unit": "update-procurement",
+      "id": "run-runbook",
+      "instruction": "Run update-procurement for eop_procurement, ted_bg. Planned steps: pnpm exec tsx scripts/procurement/ingest_eop.ts --self-heal --apply → pnpm run procurement:ingest → pnpm exec tsx scripts/procurement/ingest_tenders.ts --apply → pnpm exec tsx scripts/procurement/eop_field_map.ts --apply → pnpm exec tsx scripts/procurement/by_id_shards.ts → pnpm exec tsx scripts/procurement/ingest_anexi.ts → pnpm exec tsx scripts/procurement/anexi_current_value.ts --apply → pnpm run proc:backfill-unp:apply → pnpm run proc:reconcile:apply → pnpm exec tsx scripts/procurement/rebuild_from_cache.ts → pnpm exec tsx scripts/procurement/contract_index.ts → pnpm exec tsx scripts/procurement/rebuild_derived.ts → pnpm run db:refresh → pnpm run ted:ingest --apply → pnpm run db:load:ted:pg.",
+      "doc": ".claude/skills/update-procurement/SKILL.md"
+    }
+  ],
+  "findings": [
+    "previous run 20261205T233139Z-2363 died without a report during ingest (step 7 db:load:vaccines:pg); last sign of life 2026-12-06T00:57:33.644Z — its live log is logs/pipeline/20261205T233139Z-2363/run.log, and its markers were not stamped for the unfinished work, so this run re-queues it",
+    "unrouted watcher sources: tender_document_route",
+    "post-step(s) owed by an earlier run, re-run now: data-map"
+  ],
+  "publish": {
+    "decision": "go",
+    "heldBecause": []
+  },
+  "exitCode": 0,
+  "endedAt": "2026-12-09T01:20:38.823Z",
+  "verdict": "degraded",
+  "published": {
+    "exitCode": 0,
+    "report": "state/pipeline/runs/20261208T234041Z-64fb/report.md"
+  }
+}
