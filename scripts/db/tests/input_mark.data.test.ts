@@ -24,16 +24,17 @@ const T = "zz_input_mark_probe";
 const MV = "zz_input_mark_mv";
 const MARK = "zz-input-mark-test";
 
-const reachable = async (): Promise<boolean> => {
+// The probe needs only a server: every relation it uses, the test creates itself.
+const probe = async (): Promise<string | false> => {
   try {
     await withClient((c) => c.query("SELECT 1"));
-    return true;
-  } catch {
     return false;
+  } catch {
+    return "Postgres unreachable — run pnpm run db:pg:up";
   }
 };
-const haveDb = await reachable();
-const skip = haveDb ? false : "Postgres unreachable";
+const skip = await probe();
+const haveDb = skip === false;
 reportSkip(import.meta.url, skip);
 
 /** A write from a separate backend that then exits — exit is what flushes its stats.
