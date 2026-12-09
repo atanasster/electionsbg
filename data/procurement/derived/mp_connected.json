@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T07:48:53.422Z",
+  "generatedAt": "2026-12-09T01:24:04.055Z",
   "total": 124,
   "entries": [
     {
@@ -3635,9 +3635,9 @@
           "isCurrent": true
         }
       ],
-      "totalEur": 3208984.47,
+      "totalEur": 3227984.47,
       "totalOther": {},
-      "contractCount": 40,
+      "contractCount": 41,
       "awardCount": 0,
       "byYear": [
         {
@@ -3690,8 +3690,8 @@
         },
         {
           "year": "2026",
-          "contractCount": 8,
-          "totalEur": 1495645.79,
+          "contractCount": 9,
+          "totalEur": 1514645.79,
           "totalOther": {}
         }
       ],
@@ -5095,39 +5095,6 @@
       ]
     },
     {
-      "mpId": 5296,
-      "mpName": "Рашко Георгиев Динков",
-      "contractorEik": "203904037",
-      "contractorName": "Билд инвест 2016 ЕООД",
-      "relations": [
-        {
-          "kind": "partner",
-          "isCurrent": false
-        }
-      ],
-      "totalEur": 775600.75,
-      "totalOther": {},
-      "contractCount": 8,
-      "awardCount": 0,
-      "byYear": [
-        {
-          "year": "2025",
-          "contractCount": 8,
-          "totalEur": 775600.75,
-          "totalOther": {}
-        }
-      ],
-      "topAwarders": [
-        {
-          "eik": "000024695",
-          "name": "Община Благоевград",
-          "contractCount": 8,
-          "totalEur": 775600.75,
-          "totalOther": {}
-        }
-      ]
-    },
-    {
       "mpId": 5098,
       "mpName": "Стоян Тонев Петров",
       "contractorEik": "204219357",
@@ -5138,9 +5105,9 @@
           "isCurrent": true
         }
       ],
-      "totalEur": 722814.73,
+      "totalEur": 793314.73,
       "totalOther": {},
-      "contractCount": 16,
+      "contractCount": 17,
       "awardCount": 0,
       "byYear": [
         {
@@ -5193,8 +5160,8 @@
         },
         {
           "year": "2026",
-          "contractCount": 2,
-          "totalEur": 32408.43,
+          "contractCount": 3,
+          "totalEur": 102908.43,
           "totalOther": {}
         }
       ],
@@ -5207,17 +5174,17 @@
           "totalOther": {}
         },
         {
+          "eik": "000852925",
+          "name": "Община Тервел",
+          "contractCount": 2,
+          "totalEur": 99427.02,
+          "totalOther": {}
+        },
+        {
           "eik": "000934863",
           "name": "Шуменски университет \"Епископ Константин Преславски\"",
           "contractCount": 1,
           "totalEur": 30678,
-          "totalOther": {}
-        },
-        {
-          "eik": "000852925",
-          "name": "Община Тервел",
-          "contractCount": 1,
-          "totalEur": 28927.02,
           "totalOther": {}
         },
         {
@@ -5232,6 +5199,39 @@
           "name": "Български пощи ЕАД",
           "contractCount": 2,
           "totalEur": 16673.74,
+          "totalOther": {}
+        }
+      ]
+    },
+    {
+      "mpId": 5296,
+      "mpName": "Рашко Георгиев Динков",
+      "contractorEik": "203904037",
+      "contractorName": "Билд инвест 2016 ЕООД",
+      "relations": [
+        {
+          "kind": "partner",
+          "isCurrent": false
+        }
+      ],
+      "totalEur": 775600.75,
+      "totalOther": {},
+      "contractCount": 8,
+      "awardCount": 0,
+      "byYear": [
+        {
+          "year": "2025",
+          "contractCount": 8,
+          "totalEur": 775600.75,
+          "totalOther": {}
+        }
+      ],
+      "topAwarders": [
+        {
+          "eik": "000024695",
+          "name": "Община Благоевград",
+          "contractCount": 8,
+          "totalEur": 775600.75,
           "totalOther": {}
         }
       ]
