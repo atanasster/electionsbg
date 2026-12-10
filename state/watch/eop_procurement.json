@@ -1,11 +1,15 @@
 {
-  "detail": "latest published day 2026-12-08; 11/12 recent days published, hash 4e9ee10edacef57b",
-  "fingerprint": "4e9ee10edacef57b",
-  "lastChanged": "2026-12-09T23:30:52.011Z",
-  "lastChecked": "2026-12-09T23:30:52.011Z",
+  "detail": "latest published day 2026-12-09; 11/12 recent days published, hash 2dbfc2b50a829ee4",
+  "fingerprint": "2dbfc2b50a829ee4",
+  "lastChanged": "2026-12-10T23:31:40.101Z",
+  "lastChecked": "2026-12-10T23:31:40.101Z",
   "meta": {
-    "latestDay": "2026-12-08",
+    "latestDay": "2026-12-09",
     "days": [
+      {
+        "day": "2026-12-09",
+        "len": 608619
+      },
       {
         "day": "2026-12-08",
         "len": 631882
@@ -45,10 +49,6 @@
       {
         "day": "2026-11-29",
         "len": 2
-      },
-      {
-        "day": "2026-11-28",
-        "len": 18949
       }
     ]
   }
