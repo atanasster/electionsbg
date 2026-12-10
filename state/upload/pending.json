@@ -1,7 +1,7 @@
 {
-  "session": "20261210T003408Z-d985",
+  "session": "20261209T233044Z-bb33",
   "createdAt": "2026-12-09T23:46:59.456Z",
-  "commit": "08960e83b7a444e33e905ae99b03dea4ffbd13ab",
+  "commit": "00f1d47ccb156f15baa46dc212f3d13660dd67b2",
   "skills": [
     "update-rollcall",
     "tr-daily-refresh",
@@ -15,7 +15,8 @@
     "update-zdoi",
     "update-budget",
     "update-vaccines",
-    "update-prices"
+    "update-prices",
+    "update-procurement"
   ],
   "paths": [
     "parliament/votes",
@@ -36,7 +37,8 @@
     "home/feed.json",
     "culture",
     "budget",
-    "home/price_events.json"
+    "home/price_events.json",
+    "procurement/derived/sector_stats.json"
   ],
   "cloudCommands": [
     "pnpm run db:load:rollcall:pg:cloud",
@@ -69,6 +71,18 @@
     "pnpm run db:load:budget-named:pg:cloud",
     "pnpm run db:load:budget-decrees:pg:cloud",
     "pnpm run db:load:vaccines:pg:cloud",
-    "pnpm run prices:ingest:cloud"
+    "pnpm run prices:ingest:cloud",
+    "pnpm run db:load:pg:cloud",
+    "pnpm run db:load:tenders:pg:cloud",
+    "pnpm run db:load:awarder-seats:pg:cloud",
+    "pnpm run proc:verify-seats:cloud",
+    "pnpm run db:load:annexes:pg:cloud",
+    "pnpm run db:load:nzok-hospital-map:pg:cloud",
+    "pnpm run db:load:water-operator-map:pg:cloud",
+    "pnpm run db:load:mvr-directorate-map:pg:cloud",
+    "pnpm run db:load:transport-project-map:pg:cloud",
+    "pnpm run db:load:transport-facility-map:pg:cloud",
+    "pnpm run db:load:employer-links:pg:cloud",
+    "pnpm run db:load:procurement-scopes:pg:cloud"
   ]
 }
