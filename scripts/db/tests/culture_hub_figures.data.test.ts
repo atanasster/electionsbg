@@ -27,7 +27,7 @@ import { allRows, dbReachable, end } from "../lib/pg";
 import { CULTURE_GROUP_EIKS } from "@/lib/kulturaReferenceData";
 import {
   chitalishteNameSql,
-  cultureNameSql,
+  isunCultureSql,
   interregThemeSql,
 } from "@/lib/cultureMatch";
 import type { CultureHubStats } from "@/data/culture/hubStats";
@@ -200,7 +200,7 @@ test.skipIf(skip)("the two funds bases match, and stay distinct", async () => {
   );
   const [byName] = await allRows<Record<string, string>>(
     `SELECT count(*) n, round(sum(grant_eur)::numeric, 0) eur
-       FROM fund_projects WHERE ${cultureNameSql("beneficiary_name")}`,
+       FROM fund_projects WHERE ${isunCultureSql("beneficiary_name", "program_code")}`,
   );
   near(Number(exact.eur), b.funds.eikExactEur, "ИСУН EIK-exact money");
   near(Number(byName.eur), b.funds.byNameEur, "ИСУН name-matched money");

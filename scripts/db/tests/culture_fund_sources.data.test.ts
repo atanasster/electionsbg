@@ -55,7 +55,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { allRows, dbReachable, end } from "../lib/pg";
 import {
-  cultureNameSql,
+  isunCultureSql,
   chitalishteNameSql,
   interregThemeSql,
 } from "@/lib/cultureMatch";
@@ -228,7 +228,7 @@ test.skipIf(skip)("ИСУН by EIK: the row count matches the blob", async () =>
 
 test.skipIf(skip)("ИСУН by name: the row count matches the blob", async () => {
   const [r] = await allRows<Record<string, string>>(
-    `SELECT count(*) n FROM fund_projects WHERE ${cultureNameSql("beneficiary_name")}`,
+    `SELECT count(*) n FROM fund_projects WHERE ${isunCultureSql("beneficiary_name", "program_code")}`,
   );
   assert.ok(num(r.n) > 0, "the ИСУН name arm is empty — run db:load:funds:pg");
   near(num(r.n), blob().funds.byNameProjects, "ИСУН by name rows");
@@ -267,7 +267,7 @@ test.skipIf(skip)(
   "the EIK arm is ALMOST a subset of the name arm, and the blob says by how much",
   async () => {
     const [r] = await allRows<Record<string, string>>(
-      `SELECT count(*) FILTER (WHERE ${cultureNameSql("beneficiary_name")}) both,
+      `SELECT count(*) FILTER (WHERE ${isunCultureSql("beneficiary_name", "program_code")}) both,
             count(*) all_eik
        FROM fund_projects WHERE beneficiary_eik = ANY($1)`,
       [eiks],
@@ -318,7 +318,7 @@ test.skipIf(skip)(
       `SELECT beneficiary_eik, beneficiary_name
        FROM fund_projects
       WHERE beneficiary_eik = ANY($1)
-        AND ${cultureNameSql("beneficiary_name")} IS NOT TRUE`,
+        AND ${isunCultureSql("beneficiary_name", "program_code")} IS NOT TRUE`,
       [eiks],
     );
     for (const r of rows) {
@@ -413,11 +413,11 @@ test.skipIf(skip)(
   "the ИСУН exclusions still move the ИСУН figure materially",
   async () => {
     const guarded = await countRows(
-      `SELECT count(*) n FROM fund_projects WHERE ${cultureNameSql("beneficiary_name")}`,
+      `SELECT count(*) n FROM fund_projects WHERE ${isunCultureSql("beneficiary_name", "program_code")}`,
     );
     const open = await countRows(
       `SELECT count(*) n FROM fund_projects
-        WHERE ${cultureNameSql("beneficiary_name", { withExclusions: false })}`,
+        WHERE ${isunCultureSql("beneficiary_name", "program_code", { withExclusions: false })}`,
     );
     const move = open / Math.max(guarded, 1) - 1;
     assert.ok(
@@ -488,7 +488,7 @@ test.skipIf(skip)(
 
     const [ref] = await allRows<Record<string, string>>(
       `SELECT count(*) FILTER (WHERE beneficiary_eik = ANY($1)) eik_n,
-              count(*) FILTER (WHERE ${cultureNameSql("beneficiary_name")}) name_n
+              count(*) FILTER (WHERE ${isunCultureSql("beneficiary_name", "program_code")}) name_n
          FROM fund_projects`,
       [eiks],
     );
@@ -501,7 +501,7 @@ test.skipIf(skip)(
     assert.equal(
       nameN,
       num(ref.name_n),
-      `culture_isun_by_name serves ${nameN} rows, cultureNameSql selects ${num(ref.name_n)}. ` +
+      `culture_isun_by_name serves ${nameN} rows, isunCultureSql selects ${num(ref.name_n)}. ` +
         `The applied view predates the current rule — run pnpm run gen:culture-sql ` +
         `and re-apply 189.`,
     );

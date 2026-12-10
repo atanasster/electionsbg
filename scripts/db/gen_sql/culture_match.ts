@@ -60,7 +60,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  cultureNameSql,
+  isunCultureSql,
   chitalishteNameSql,
   interregThemeSql,
   lit,
@@ -240,7 +240,7 @@ CREATE VIEW culture_isun_by_name AS
   SELECT
 ${cols(FUND_PROJECT_COLS)}
     FROM fund_projects
-   WHERE ${cultureNameSql("beneficiary_name")};
+   WHERE ${isunCultureSql("beneficiary_name", "program_code")};
 ${grant(["culture_isun_by_eik", "culture_isun_by_name"])}`,
   ),
 

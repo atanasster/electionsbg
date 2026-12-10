@@ -33,6 +33,8 @@ import assert from "node:assert/strict";
 import { allRows, dbReachable, end } from "../lib/pg";
 import {
   cultureNameSql,
+  isunCultureSql,
+  ISUN_RESEARCH_PROGRAMMES,
   chitalishteNameSql,
   interregThemeSql,
   CULTURE_NAME_INCLUDE,
@@ -138,7 +140,7 @@ const isunAdmits = async (needle: string) => {
 // ── 1. the published figures ─────────────────────────────────────────────────
 
 test.skipIf(skip)("the ИСУН culture arm matches its measurement", async () => {
-  const got = await isun(cultureNameSql("beneficiary_name"));
+  const got = await isun(isunCultureSql("beneficiary_name", "program_code"));
   assert.ok(got.rows > 0, "no ИСУН culture rows — is fund_projects loaded?");
   near(got, MEASURED.isunGuarded, "isunGuarded");
 });
@@ -199,13 +201,39 @@ const guardMoves = (raw: Agg, guarded: Agg, label: string, floor: number) => {
 };
 
 test.skipIf(skip)("the ИСУН exclusion list CHANGES the number", async () => {
-  const guarded = await isun(cultureNameSql("beneficiary_name"));
+  const guarded = await isun(
+    isunCultureSql("beneficiary_name", "program_code"),
+  );
   const raw = await isun(
-    cultureNameSql("beneficiary_name", { withExclusions: false }),
+    isunCultureSql("beneficiary_name", "program_code", {
+      withExclusions: false,
+    }),
   );
   near(raw, MEASURED.isunUnguarded, "isunUnguarded");
   guardMoves(raw, guarded, "ИСУН", 0.1);
 });
+
+// The research-programme exclusion is corpus scope, not lexical, so it gets its
+// own non-vacuity check: if it stopped removing anything, the figure above would
+// still pass whenever the research programmes happen to carry no culture names.
+test.skipIf(skip)(
+  "the ИСУН research-programme exclusion still removes rows",
+  async () => {
+    const [r] = await allRows<{ removed: string; present: string }>(
+      `SELECT count(*) FILTER (WHERE ${cultureNameSql("beneficiary_name")}
+                              AND NOT ${isunCultureSql("beneficiary_name", "program_code")}) removed,
+            count(*) FILTER (WHERE program_code = ANY($1)) present
+       FROM fund_projects`,
+      [[...ISUN_RESEARCH_PROGRAMMES]],
+    );
+    if (Number(r?.present ?? 0) === 0) return; // corpus predates the programmes
+    assert.ok(
+      Number(r?.removed ?? 0) > 0,
+      "the research programmes are loaded but the exclusion removes no culture-named row — " +
+        "either the programme codes changed or the predicate stopped applying it",
+    );
+  },
+);
 
 test.skipIf(skip)("the ДФЗ exclusion list CHANGES the number", async () => {
   const guarded = await agri(cultureNameSql("name"));

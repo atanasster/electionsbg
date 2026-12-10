@@ -241,6 +241,30 @@ const predicate = (
 export const cultureNameSql = (c: string, opts: MatchOpts = {}): string =>
   predicate(c, CULTURE_NAME_TERMS, CULTURE_NAME_EXCLUDE, opts);
 
+/** ИСУН programmes that fund RESEARCH, not culture. A corpus-scope exclusion,
+ *  not a lexical one, which is why it is not in `CULTURE_NAME_EXCLUDE`: the
+ *  names it removes are real culture stems on bodies whose money here is a
+ *  science grant. Measured 2026-12-10, when the 2026-12-03 funds ingest first
+ *  carried `BG-000695114` (МОН, 1,142 research projects, €77.7m) and more
+ *  `BNSF` (Фонд „Научни изследвания") rows: the name rule admitted 82 of them,
+ *  €5.4m, on „музе"/„изкуств" in БАН institute names („Институт по
+ *  експериментална морфология, патология и антропология с музей") and УниБИТ —
+ *  project titles such as „Синтез, фотофизично охарактеризиране…". The same
+ *  bodies stay in the arm when an EU culture programme funds them; only the
+ *  research instrument is out. */
+export const ISUN_RESEARCH_PROGRAMMES = ["BNSF", "BG-000695114"] as const;
+
+/** The ИСУН culture arm: the NAME predicate over `fund_projects`, minus the
+ *  research programmes above. Every `fund_projects` figure on the culture
+ *  surfaces goes through this, never through `cultureNameSql` directly. A NULL
+ *  programme code is kept (it is not a research programme). */
+export const isunCultureSql = (
+  nameCol: string,
+  programCol: string,
+  opts: MatchOpts = {},
+): string =>
+  `(${cultureNameSql(nameCol, opts)} AND coalesce(${col(programCol)}, '') <> ALL (ARRAY[${ISUN_RESEARCH_PROGRAMMES.map(lit).join(", ")}]))`;
+
 /** The Interreg THEMATIC predicate, over an operation title (`title_en`). */
 export const interregThemeSql = (c: string, opts: MatchOpts = {}): string =>
   predicate(c, INTERREG_THEME_TERMS, INTERREG_CULTURE_THEME_EXCLUDE, opts);

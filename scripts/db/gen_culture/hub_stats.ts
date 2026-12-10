@@ -61,7 +61,7 @@ const ROSTER_NAME = new Map<string, string>([
   ...DKI_CONFIRMED_INSTITUTES.map((b) => [b.eik, b.bg] as const),
 ]);
 import {
-  cultureNameSql,
+  isunCultureSql,
   chitalishteNameSql,
   interregThemeSql,
 } from "../../../src/lib/cultureMatch";
@@ -180,7 +180,7 @@ const main = async () => {
   const [fundsName] = await allRows<Record<string, string>>(
     `SELECT count(*) n, round(sum(grant_eur)::numeric, 0) eur,
             count(DISTINCT beneficiary_name) names
-       FROM fund_projects WHERE ${cultureNameSql("beneficiary_name")}`,
+       FROM fund_projects WHERE ${isunCultureSql("beneficiary_name", "program_code")}`,
   );
   // The single programme that dominates the name arm. Measured 2026-08-25 it is
   // 2021BG-RRP (the Recovery and Resilience Facility) at 1,292 of 1,560 rows and
@@ -194,7 +194,7 @@ const main = async () => {
   const [topProg] = await allRows<Record<string, string>>(
     `SELECT program_code code, max(program_name) name,
             count(*) n, round(sum(grant_eur)::numeric, 0) eur
-       FROM fund_projects WHERE ${cultureNameSql("beneficiary_name")}
+       FROM fund_projects WHERE ${isunCultureSql("beneficiary_name", "program_code")}
       GROUP BY program_code ORDER BY sum(grant_eur) DESC NULLS LAST LIMIT 1`,
   );
   // The overlap — measured rather than assumed, because the two arms are NOT
@@ -210,7 +210,7 @@ const main = async () => {
   const [fundsBoth] = await allRows<Record<string, string>>(
     `SELECT count(*) n
        FROM fund_projects
-      WHERE beneficiary_eik = ANY($1) AND ${cultureNameSql("beneficiary_name")}`,
+      WHERE beneficiary_eik = ANY($1) AND ${isunCultureSql("beneficiary_name", "program_code")}`,
     [eiks],
   );
   const [fundsChit] = await allRows<Record<string, string>>(
@@ -282,7 +282,7 @@ const main = async () => {
   const nameByProgram = await allRows<Record<string, string>>(
     `SELECT program_code code, max(program_name) name,
             round(sum(grant_eur)::numeric, 0) eur, count(*) n
-       FROM fund_projects WHERE ${cultureNameSql("beneficiary_name")}
+       FROM fund_projects WHERE ${isunCultureSql("beneficiary_name", "program_code")}
       GROUP BY 1 ORDER BY sum(grant_eur) DESC NULLS LAST LIMIT 12`,
   );
   const interregByProgramme = await allRows<Record<string, string>>(

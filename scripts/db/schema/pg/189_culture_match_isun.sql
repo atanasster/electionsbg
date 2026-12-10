@@ -67,7 +67,7 @@ CREATE VIEW culture_isun_by_name AS
          org_type,
          oblast AS oblast_code
     FROM fund_projects
-   WHERE (beneficiary_name ~* 'читалищ|музе|теат|галери|библиотек|филхармони|ансамб|художествен|изкуств|\yопера\y|\yоперен|\yоперна|\yкино\y|\yкинот|култур' AND beneficiary_name !~* 'аквакултур|агр[иоа]култур|фуражн|полск(и|а) култур|земеделск(и|а) култур|растителн|култури\y|изкуствен|оператор|операц|оператив|кооперат');
+   WHERE ((beneficiary_name ~* 'читалищ|музе|теат|галери|библиотек|филхармони|ансамб|художествен|изкуств|\yопера\y|\yоперен|\yоперна|\yкино\y|\yкинот|култур' AND beneficiary_name !~* 'аквакултур|агр[иоа]култур|фуражн|полск(и|а) култур|земеделск(и|а) култур|растителн|култури\y|изкуствен|оператор|операц|оператив|кооперат') AND coalesce(program_code, '') <> ALL (ARRAY['BNSF', 'BG-000695114']));
 
 DO $$ BEGIN
   IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'app_readonly') THEN
