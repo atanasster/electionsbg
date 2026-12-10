@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-03T09:44:09.521Z",
+  "generatedAt": "2026-12-10T00:36:50.754Z",
   "source": {
     "publisher": "Национален фонд „Култура“ (НФК)",
     "url": "https://ncf.bg/bg/novini",
     "description": "Класиране на проектите по програмите на Национален фонд „Култура“ — брой кандидатствали и финансирани проекти (успеваемост) и разпределените суми по област, от публикуваните класирания (PDF) и от електронната система за кандидатстване konkursi.ncf.bg. Сумите от класиранията в лева са конвертирани в евро по фиксирания курс; от 2026 г. класиранията са в евро. Проектите в резерва (финансирани само при наличие на средства) не се броят за финансирани."
   },
-  "totalApplied": 2297,
-  "totalFunded": 502,
-  "totalReserve": 1431,
-  "overallSuccessRate": 0.21854592947322596,
-  "totalFundedEur": 6297037,
-  "totalReserveEur": 16204626,
-  "totalRequestedEur": 30303969,
+  "totalApplied": 2462,
+  "totalFunded": 533,
+  "totalReserve": 1513,
+  "overallSuccessRate": 0.2164906580016247,
+  "totalFundedEur": 6701213,
+  "totalReserveEur": 17314316,
+  "totalRequestedEur": 32922383,
   "programs": [
     {
       "code": "SGP",
@@ -535,6 +535,70 @@
           "funded": 2,
           "reserve": 18,
           "fundedEur": 21868
+        }
+      ]
+    },
+    {
+      "code": "NOS",
+      "year": 2026,
+      "label": {
+        "bg": "Намеса в обществена среда 2026",
+        "en": "Намеса в обществена среда 2026"
+      },
+      "url": "https://konkursi.ncf.bg/api/competitions/Results/Competitions/41/Results/Public",
+      "currency": "EUR",
+      "applied": 121,
+      "funded": 12,
+      "reserve": 61,
+      "successRate": 0.09917355371900827,
+      "requestedEur": 2181028,
+      "fundedEur": 237797,
+      "reserveEur": 915417,
+      "ineligible": 7,
+      "withdrawn": 0,
+      "byDiscipline": [
+        {
+          "discipline": "other",
+          "label": {
+            "bg": "Друго",
+            "en": "Other"
+          },
+          "applied": 121,
+          "funded": 12,
+          "reserve": 61,
+          "fundedEur": 237797
+        }
+      ]
+    },
+    {
+      "code": "TRA",
+      "year": 2026,
+      "label": {
+        "bg": "Превод / Адаптация 2026",
+        "en": "Превод / Адаптация 2026"
+      },
+      "url": "https://konkursi.ncf.bg/api/competitions/Results/Competitions/45/Results/Public",
+      "currency": "EUR",
+      "applied": 44,
+      "funded": 19,
+      "reserve": 21,
+      "successRate": 0.4318181818181818,
+      "requestedEur": 437386,
+      "fundedEur": 166379,
+      "reserveEur": 194273,
+      "ineligible": 6,
+      "withdrawn": 0,
+      "byDiscipline": [
+        {
+          "discipline": "other",
+          "label": {
+            "bg": "Друго",
+            "en": "Other"
+          },
+          "applied": 44,
+          "funded": 19,
+          "reserve": 21,
+          "fundedEur": 166379
         }
       ]
     },
