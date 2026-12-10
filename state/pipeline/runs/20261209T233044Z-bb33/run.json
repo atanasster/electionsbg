@@ -1,0 +1,1726 @@
+{
+  "schema": 1,
+  "session": "20261209T233044Z-bb33",
+  "kind": "ingest",
+  "startedAt": "2026-12-09T23:35:13.667Z",
+  "git": {
+    "shaStart": "3b23c5a924af50aaa3ba83a26a7fb140343a3931",
+    "shaEnd": "28fbb004f108068f428ac991ef0402a1fe513a88"
+  },
+  "env": {
+    "egress:bg": {
+      "ok": true,
+      "detail": "exit IP country US — met through the BG proxy mac:8118; КЗК, АСП and ГИТ answer only a Bulgarian exit"
+    },
+    "reach:gov-hosts": {
+      "ok": true,
+      "detail": "www.parliament.bg, www.mod.bg answer (exit US)"
+    },
+    "pg-local": {
+      "ok": true,
+      "detail": "docker Postgres answers SELECT 1 on 127.0.0.1:5433"
+    },
+    "headed": {
+      "ok": true,
+      "detail": "a display is available for headed Playwright"
+    },
+    "drive:prices": {
+      "ok": true,
+      "detail": "raw_data/prices → /Volumes/Storage/data-bg/raw_data/prices"
+    },
+    "tr-state": {
+      "ok": true,
+      "detail": "raw_data/tr/state.sqlite present"
+    },
+    "bin:pdftotext": {
+      "ok": true,
+      "detail": "pdftotext on PATH"
+    },
+    "bin:unzip": {
+      "ok": true,
+      "detail": "unzip on PATH"
+    },
+    "gemini": {
+      "ok": true,
+      "detail": "GEMINI_API_KEY is set"
+    },
+    "proxy": {
+      "ok": true,
+      "detail": "Cloud SQL proxy answers SELECT 1 on 127.0.0.1:5434"
+    },
+    "bin:gsutil": {
+      "ok": true,
+      "detail": "gsutil on PATH"
+    },
+    "git": {
+      "ok": true,
+      "detail": "on main; 0 tracked file(s) under data/ with uncommitted changes"
+    },
+    "lock": {
+      "ok": true,
+      "detail": "held by this run (session 20261209T233044Z-bb33)"
+    },
+    "pending-manifest": {
+      "ok": true,
+      "detail": "no unpublished manifest"
+    },
+    "pg-shm": {
+      "ok": true,
+      "detail": "Postgres /dev/shm is 1024 MB"
+    },
+    "disk": {
+      "ok": true,
+      "detail": "repo volume 27.3 GB free (min 10); Docker VM 58.9 GB free (min 8; `docker builder prune -af` frees space)"
+    },
+    "docker-vm": {
+      "ok": true,
+      "detail": "Docker VM 11.6 GB; 6 other container(s) use 1706 MB (musing_engelbart 840 MB, agentgarm-ci-local-harm-eval-linux-61996 263 MB, ravno120-postgres-1 260 MB, ravno120-extract-worker-1 220 MB); local Postgres crash-reset 0× in 24 h"
+    }
+  },
+  "units": [
+    {
+      "id": "watcher",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 1,
+          "id": "watch",
+          "command": "pnpm run watch",
+          "phase": "plan",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 256950,
+          "medianMs": 398854,
+          "log": "logs/pipeline/20261209T233044Z-bb33/001-watch.log"
+        }
+      ],
+      "gates": [],
+      "summary": "22 changed, 4 error, 62 skipped, 56 unchanged"
+    },
+    {
+      "id": "update-rollcall",
+      "status": "ok",
+      "sources": [
+        "parliament_votes"
+      ],
+      "steps": [
+        {
+          "seq": 2,
+          "id": "rollcall:scrape",
+          "command": "pnpm run rollcall:scrape",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 311647,
+          "medianMs": 144087.5,
+          "log": "logs/pipeline/20261209T233044Z-bb33/002-rollcall_scrape.log"
+        },
+        {
+          "seq": 3,
+          "id": "parliament:bills",
+          "command": "pnpm run parliament:bills",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 308616,
+          "medianMs": 268051,
+          "log": "logs/pipeline/20261209T233044Z-bb33/003-parliament_bills.log"
+        },
+        {
+          "seq": 4,
+          "id": "db:load:rollcall:pg",
+          "command": "pnpm run db:load:rollcall:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 21209,
+          "medianMs": 19210.5,
+          "log": "logs/pipeline/20261209T233044Z-bb33/004-db_load_rollcall_pg.log"
+        },
+        {
+          "seq": 5,
+          "id": "db:load:rollcall-derived:pg",
+          "command": "pnpm run db:load:rollcall-derived:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 63744,
+          "medianMs": 103460.5,
+          "log": "logs/pipeline/20261209T233044Z-bb33/005-db_load_rollcall-derived_pg.log"
+        }
+      ],
+      "gates": [
+        {
+          "id": "rollcall-sessions",
+          "ok": true,
+          "expected": "data/parliament/votes/index.json: no more than 0% below its pre-run copy",
+          "observed": "657 → 658 (+0.2%)"
+        },
+        {
+          "id": "rollcall-announced-sessions-loaded",
+          "ok": true,
+          "expected": "every roll-call session in state/watch/parliament_votes.json meta.newSinceLast has data/parliament/votes/sessions/<date>.json",
+          "observed": "announced 2026-12-08; all loaded"
+        }
+      ],
+      "filesChanged": [
+        "data/parliament/bills/ns52.json",
+        "data/parliament/votes/derived/attendance.json",
+        "data/parliament/votes/derived/cohesion.json",
+        "data/parliament/votes/derived/dissents.json",
+        "data/parliament/votes/derived/embedding.json",
+        "data/parliament/votes/derived/hub_feed/44.json",
+        "data/parliament/votes/derived/hub_feed/45.json",
+        "data/parliament/votes/derived/hub_feed/46.json",
+        "data/parliament/votes/derived/hub_feed/47.json",
+        "data/parliament/votes/derived/hub_feed/48.json",
+        "data/parliament/votes/derived/hub_feed/49.json",
+        "data/parliament/votes/derived/hub_feed/50.json",
+        "data/parliament/votes/derived/hub_feed/51.json",
+        "data/parliament/votes/derived/hub_feed/52.json",
+        "data/parliament/votes/derived/hub_stats.json",
+        "data/parliament/votes/derived/important_votes/44.json",
+        "data/parliament/votes/derived/important_votes/45.json",
+        "data/parliament/votes/derived/important_votes/46.json",
+        "data/parliament/votes/derived/important_votes/47.json",
+        "data/parliament/votes/derived/important_votes/48.json",
+        "data/parliament/votes/derived/important_votes/49.json",
+        "data/parliament/votes/derived/important_votes/50.json",
+        "data/parliament/votes/derived/important_votes/51.json",
+        "data/parliament/votes/derived/important_votes/52.json",
+        "data/parliament/votes/derived/loyalty.json",
+        "data/parliament/votes/derived/party_correlation.json",
+        "data/parliament/votes/derived/party_pair_breaks.json",
+        "data/parliament/votes/derived/search_index.json",
+        "data/parliament/votes/derived/similarity.json",
+        "data/parliament/votes/derived/similarity_headline.json",
+        "data/parliament/votes/derived/topic_index.json",
+        "data/parliament/votes/index.json",
+        "data/parliament/votes/sessions/2026-10-07.json",
+        "data/parliament/votes/sessions/2026-10-08.json",
+        "data/parliament/votes/sessions/2026-10-09.json",
+        "data/parliament/votes/sessions/2026-10-13.json",
+        "data/parliament/votes/sessions/2026-10-14.json",
+        "data/parliament/votes/sessions/2026-10-15.json",
+        "data/parliament/votes/sessions/2026-10-16.json",
+        "data/parliament/votes/sessions/2026-10-21.json",
+        "data/parliament/votes/sessions/2026-10-28.json",
+        "data/parliament/votes/sessions/2026-11-04.json",
+        "data/parliament/votes/sessions/2026-11-05.json",
+        "data/parliament/votes/sessions/2026-11-06.json",
+        "data/parliament/votes/sessions/2026-11-11.json",
+        "data/parliament/votes/sessions/2026-11-12.json",
+        "data/parliament/votes/sessions/2026-11-13.json",
+        "data/parliament/votes/sessions/2026-11-18.json",
+        "data/parliament/votes/sessions/2026-11-19.json",
+        "data/parliament/votes/sessions/2026-11-20.json",
+        "data/parliament/votes/sessions/2026-11-25.json",
+        "data/parliament/votes/sessions/2026-11-26.json",
+        "data/parliament/votes/sessions/2026-11-27.json",
+        "data/parliament/votes/sessions/2026-12-01.json",
+        "data/parliament/votes/sessions/2026-12-02.json",
+        "data/parliament/votes/sessions/2026-12-03.json",
+        "data/parliament/votes/sessions/2026-12-04.json",
+        "data/parliament/votes/sessions/2026-12-08.json"
+      ],
+      "summary": "4 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "tr-daily-refresh",
+      "status": "ok",
+      "sources": [
+        "egov_commerce"
+      ],
+      "steps": [
+        {
+          "seq": 6,
+          "id": "tr:daily-refresh › tsx ./scripts/declarations/tr/daily_refresh.ts",
+          "command": "tsx ./scripts/declarations/tr/daily_refresh.ts",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 53749,
+          "medianMs": 455975,
+          "log": "logs/pipeline/20261209T233044Z-bb33/006-tr_daily-refresh_tsx_._scripts_declarations_tr_daily_refresh.ts.log",
+          "chainOf": "tr:daily-refresh"
+        },
+        {
+          "seq": 7,
+          "id": "tr:daily-refresh › db:pg:up",
+          "command": "pnpm run db:pg:up",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1163,
+          "medianMs": 627,
+          "log": "logs/pipeline/20261209T233044Z-bb33/007-tr_daily-refresh_db_pg_up.log",
+          "chainOf": "tr:daily-refresh"
+        },
+        {
+          "seq": 8,
+          "id": "tr:daily-refresh › db:load:tr:pg",
+          "command": "pnpm run db:load:tr:pg",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 229968,
+          "medianMs": 198659,
+          "log": "logs/pipeline/20261209T233044Z-bb33/008-tr_daily-refresh_db_load_tr_pg.log",
+          "chainOf": "tr:daily-refresh"
+        },
+        {
+          "seq": 9,
+          "id": "tr:daily-refresh › db:load:cr-founding:pg",
+          "command": "pnpm run db:load:cr-founding:pg",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 653,
+          "medianMs": 613,
+          "log": "logs/pipeline/20261209T233044Z-bb33/009-tr_daily-refresh_db_load_cr-founding_pg.log",
+          "chainOf": "tr:daily-refresh"
+        },
+        {
+          "seq": 10,
+          "id": "tr:daily-refresh › db:load:cr-nkid:pg",
+          "command": "pnpm run db:load:cr-nkid:pg",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 610,
+          "medianMs": 613,
+          "log": "logs/pipeline/20261209T233044Z-bb33/010-tr_daily-refresh_db_load_cr-nkid_pg.log",
+          "chainOf": "tr:daily-refresh"
+        },
+        {
+          "seq": 11,
+          "id": "tr:daily-refresh › db:load:graph:pg",
+          "command": "pnpm run db:load:graph:pg",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 29546,
+          "medianMs": 18254,
+          "log": "logs/pipeline/20261209T233044Z-bb33/011-tr_daily-refresh_db_load_graph_pg.log",
+          "chainOf": "tr:daily-refresh"
+        },
+        {
+          "seq": 12,
+          "id": "tr:daily-refresh › db:load:tr-company-place:pg",
+          "command": "pnpm run db:load:tr-company-place:pg",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 10092,
+          "medianMs": 10797,
+          "log": "logs/pipeline/20261209T233044Z-bb33/012-tr_daily-refresh_db_load_tr-company-place_pg.log",
+          "chainOf": "tr:daily-refresh"
+        },
+        {
+          "seq": 13,
+          "id": "tr:daily-refresh › db:load:tr-announced-acts:pg",
+          "command": "pnpm run db:load:tr-announced-acts:pg",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 4512,
+          "medianMs": 4274.5,
+          "log": "logs/pipeline/20261209T233044Z-bb33/013-tr_daily-refresh_db_load_tr-announced-acts_pg.log",
+          "chainOf": "tr:daily-refresh"
+        },
+        {
+          "seq": 14,
+          "id": "db:load:company-founded:pg",
+          "command": "pnpm run db:load:company-founded:pg",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 888,
+          "medianMs": 595.5,
+          "log": "logs/pipeline/20261209T233044Z-bb33/014-db_load_company-founded_pg.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [],
+      "summary": "9 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "update-procurement",
+      "status": "skipped",
+      "sources": [
+        "eop_procurement",
+        "ted_bg",
+        "adfi_inspections"
+      ],
+      "steps": [],
+      "gates": [],
+      "why": "delegated to the update-procurement runbook (not yet a script)"
+    },
+    {
+      "id": "kzk_appeals",
+      "status": "ok",
+      "sources": [
+        "kzk_appeals"
+      ],
+      "steps": [
+        {
+          "seq": 15,
+          "id": "kzk_appeals",
+          "command": "pnpm exec tsx scripts/procurement/kzk_appeals.ts --year 2026 --apply",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 41423,
+          "medianMs": 30505.5,
+          "log": "logs/pipeline/20261209T233044Z-bb33/015-kzk_appeals.log"
+        },
+        {
+          "seq": 16,
+          "id": "kzk:gates",
+          "command": "pnpm exec vitest run scripts/db/tests/kzk_appeals_provenance.data.test.ts scripts/db/tests/kzk_suspension.data.test.ts",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 40898,
+          "medianMs": 11507,
+          "log": "logs/pipeline/20261209T233044Z-bb33/016-kzk_gates.log"
+        },
+        {
+          "seq": 17,
+          "id": "kzk:summary",
+          "command": "pnpm run kzk:summary",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 976,
+          "medianMs": 533,
+          "log": "logs/pipeline/20261209T233044Z-bb33/017-kzk_summary.log"
+        }
+      ],
+      "gates": [
+        {
+          "id": "kzk-gates-armed",
+          "ok": true,
+          "expected": "no output line matching /\\bDISARMED\\b/ (a disarmed data gate proves nothing — its input is missing)",
+          "observed": "none"
+        }
+      ],
+      "filesChanged": [
+        "data/procurement/derived/kzk_appeals_summary.json"
+      ],
+      "summary": "3 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "kzk_decisions",
+      "status": "ok",
+      "sources": [
+        "kzk_decisions"
+      ],
+      "steps": [
+        {
+          "seq": 18,
+          "id": "kzk:decisions",
+          "command": "pnpm run kzk:decisions --year 2026 --apply",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 22791,
+          "medianMs": 11091,
+          "log": "logs/pipeline/20261209T233044Z-bb33/018-kzk_decisions.log"
+        },
+        {
+          "seq": 19,
+          "id": "db:load:kzk-decisions:pg",
+          "command": "pnpm run db:load:kzk-decisions:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1096,
+          "medianMs": 937.5,
+          "log": "logs/pipeline/20261209T233044Z-bb33/019-db_load_kzk-decisions_pg.log"
+        },
+        {
+          "seq": 20,
+          "id": "kzk:rejoin",
+          "command": "pnpm run kzk:rejoin --apply",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 49907,
+          "medianMs": 42014,
+          "log": "logs/pipeline/20261209T233044Z-bb33/020-kzk_rejoin.log"
+        },
+        {
+          "seq": 21,
+          "id": "kzk:gates",
+          "command": "pnpm exec vitest run scripts/db/tests/kzk_decisions.data.test.ts scripts/db/tests/kzk_appeals_provenance.data.test.ts scripts/db/tests/kzk_suspension.data.test.ts",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 34276,
+          "medianMs": 11507,
+          "log": "logs/pipeline/20261209T233044Z-bb33/021-kzk_gates.log"
+        },
+        {
+          "seq": 22,
+          "id": "kzk:summary",
+          "command": "pnpm run kzk:summary",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 853,
+          "medianMs": 533,
+          "log": "logs/pipeline/20261209T233044Z-bb33/022-kzk_summary.log"
+        }
+      ],
+      "gates": [
+        {
+          "id": "kzk-gates-armed",
+          "ok": true,
+          "expected": "no output line matching /\\bDISARMED\\b/ (a disarmed data gate proves nothing — its input is missing)",
+          "observed": "none"
+        }
+      ],
+      "filesChanged": [
+        "data/procurement/derived/kzk_appeals_summary.json",
+        "data/procurement/derived/kzk_baselines.json"
+      ],
+      "summary": "5 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "eop_dossier",
+      "status": "blocked",
+      "sources": [
+        "eop_procurement"
+      ],
+      "steps": [],
+      "gates": [],
+      "why": "runs after update-procurement, which is delegated to an agent"
+    },
+    {
+      "id": "update-funds",
+      "status": "ok",
+      "sources": [
+        "isun_eu_funds",
+        "isun_eu_funds_projects",
+        "isun_clean_delivery"
+      ],
+      "steps": [
+        {
+          "seq": 23,
+          "id": "funds:ingest",
+          "command": "pnpm run funds:ingest",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 47142,
+          "medianMs": 18557,
+          "log": "logs/pipeline/20261209T233044Z-bb33/023-funds_ingest.log"
+        },
+        {
+          "seq": 24,
+          "id": "funds:ingest-projects",
+          "command": "pnpm run funds:ingest-projects",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 254379,
+          "medianMs": 76227,
+          "log": "logs/pipeline/20261209T233044Z-bb33/024-funds_ingest-projects.log"
+        },
+        {
+          "seq": 25,
+          "id": "build_geo_pins",
+          "command": "pnpm exec tsx scripts/funds/build_geo_pins.ts",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1792,
+          "medianMs": 1179,
+          "log": "logs/pipeline/20261209T233044Z-bb33/025-build_geo_pins.log"
+        },
+        {
+          "seq": 26,
+          "id": "db:load:funds:pg",
+          "command": "pnpm run db:load:funds:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 34523,
+          "medianMs": 34381,
+          "log": "logs/pipeline/20261209T233044Z-bb33/026-db_load_funds_pg.log"
+        },
+        {
+          "seq": 27,
+          "id": "db:load:grant-links:pg",
+          "command": "pnpm run db:load:grant-links:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3017,
+          "medianMs": 1122,
+          "log": "logs/pipeline/20261209T233044Z-bb33/027-db_load_grant-links_pg.log"
+        },
+        {
+          "seq": 28,
+          "id": "db:load:funds-fit:pg",
+          "command": "pnpm run db:load:funds-fit:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1578,
+          "medianMs": 1477,
+          "log": "logs/pipeline/20261209T233044Z-bb33/028-db_load_funds-fit_pg.log"
+        },
+        {
+          "seq": 29,
+          "id": "funds:parity",
+          "command": "pnpm exec tsx scripts/db/gen_funds/parity.ts --full",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 73161,
+          "medianMs": 72521,
+          "log": "logs/pipeline/20261209T233044Z-bb33/029-funds_parity.log"
+        },
+        {
+          "seq": 30,
+          "id": "funds:clean-delivery",
+          "command": "pnpm run funds:clean-delivery --fetch",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 47620,
+          "medianMs": 13475,
+          "log": "logs/pipeline/20261209T233044Z-bb33/030-funds_clean-delivery.log"
+        },
+        {
+          "seq": 31,
+          "id": "db:load:clean-delivery:pg",
+          "command": "pnpm run db:load:clean-delivery:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1442,
+          "medianMs": 1212.5,
+          "log": "logs/pipeline/20261209T233044Z-bb33/031-db_load_clean-delivery_pg.log"
+        },
+        {
+          "seq": 32,
+          "id": "db:load:persons-browse:pg",
+          "command": "pnpm run db:load:persons-browse:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 61374,
+          "medianMs": 14793,
+          "log": "logs/pipeline/20261209T233044Z-bb33/032-db_load_persons-browse_pg.log"
+        },
+        {
+          "seq": 33,
+          "id": "db:load:person-search:pg",
+          "command": "pnpm run db:load:person-search:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 37631,
+          "medianMs": 20317,
+          "log": "logs/pipeline/20261209T233044Z-bb33/033-db_load_person-search_pg.log"
+        },
+        {
+          "seq": 34,
+          "id": "db:load:graph:pg",
+          "command": "pnpm run db:load:graph:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 29433,
+          "medianMs": 12345,
+          "log": "logs/pipeline/20261209T233044Z-bb33/034-db_load_graph_pg.log"
+        },
+        {
+          "seq": 35,
+          "id": "db:load:agri-hub-stats:pg",
+          "command": "pnpm run db:load:agri-hub-stats:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 27342,
+          "medianMs": 19194,
+          "log": "logs/pipeline/20261209T233044Z-bb33/035-db_load_agri-hub-stats_pg.log"
+        },
+        {
+          "seq": 36,
+          "id": "db:load:tr-company-place:pg",
+          "command": "pnpm run db:load:tr-company-place:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 9822,
+          "medianMs": 9673.5,
+          "log": "logs/pipeline/20261209T233044Z-bb33/036-db_load_tr-company-place_pg.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/funds/beneficiaries/0.json",
+        "data/funds/beneficiaries/1.json",
+        "data/funds/beneficiaries/2.json",
+        "data/funds/beneficiaries/3.json",
+        "data/funds/beneficiaries/4.json",
+        "data/funds/beneficiaries/5.json",
+        "data/funds/beneficiaries/6.json",
+        "data/funds/beneficiaries/7.json",
+        "data/funds/beneficiaries/8.json",
+        "data/funds/beneficiaries/9.json",
+        "data/funds/beneficiaries/_x.json",
+        "data/funds/clean_delivery.json",
+        "data/funds/derived/absorption.json",
+        "data/funds/derived/integrity.json",
+        "data/funds/derived/mp_connected.json",
+        "data/funds/derived/political_links.json",
+        "data/funds/derived/sankey.json",
+        "data/funds/index.json",
+        "data/funds/projects/changes/BGS01.json",
+        "data/funds/projects/changes/BGS04.json",
+        "data/funds/projects/changes/BGS06.json",
+        "data/funds/projects/changes/BGS08.json",
+        "data/funds/projects/changes/BGS09.json",
+        "data/funds/projects/changes/BGS12.json",
+        "data/funds/projects/changes/BGS13.json",
+        "data/funds/projects/changes/BGS15.json",
+        "data/funds/projects/changes/BGS17.json",
+        "data/funds/projects/changes/BGS21.json",
+        "data/funds/projects/changes/BGS27.json",
+        "data/funds/projects/changes/BLG01.json",
+        "data/funds/projects/changes/BLG03.json",
+        "data/funds/projects/changes/BLG11.json",
+        "data/funds/projects/changes/BLG13.json",
+        "data/funds/projects/changes/BLG33.json",
+        "data/funds/projects/changes/BLG37.json",
+        "data/funds/projects/changes/BLG40.json",
+        "data/funds/projects/changes/BLG42.json",
+        "data/funds/projects/changes/BLG44.json",
+        "data/funds/projects/changes/BLG52.json",
+        "data/funds/projects/changes/BLG53.json",
+        "data/funds/projects/changes/DOB03.json",
+        "data/funds/projects/changes/DOB12.json",
+        "data/funds/projects/changes/DOB15.json",
+        "data/funds/projects/changes/DOB17.json",
+        "data/funds/projects/changes/DOB20.json",
+        "data/funds/projects/changes/DOB27.json",
+        "data/funds/projects/changes/DOB28.json",
+        "data/funds/projects/changes/DOB29.json",
+        "data/funds/projects/changes/GAB05.json",
+        "data/funds/projects/changes/GAB12.json",
+        "data/funds/projects/changes/GAB29.json",
+        "data/funds/projects/changes/GAB35.json",
+        "data/funds/projects/changes/HKV09.json",
+        "data/funds/projects/changes/HKV11.json",
+        "data/funds/projects/changes/HKV18.json",
+        "data/funds/projects/changes/HKV19.json",
+        "data/funds/projects/changes/HKV28.json",
+        "data/funds/projects/changes/HKV30.json",
+        "data/funds/projects/changes/HKV32.json",
+        "data/funds/projects/changes/HKV33.json",
+        "data/funds/projects/changes/HKV34.json",
+        "data/funds/projects/changes/JAM03.json",
+        "data/funds/projects/changes/JAM07.json",
+        "data/funds/projects/changes/JAM22.json",
+        "data/funds/projects/changes/JAM25.json",
+        "data/funds/projects/changes/JAM26.json",
+        "data/funds/projects/changes/KNL04.json",
+        "data/funds/projects/changes/KNL29.json",
+        "data/funds/projects/changes/KNL38.json",
+        "data/funds/projects/changes/KNL41.json",
+        "data/funds/projects/changes/KNL48.json",
+        "data/funds/projects/changes/KRZ02.json",
+        "data/funds/projects/changes/KRZ08.json",
+        "data/funds/projects/changes/KRZ14.json",
+        "data/funds/projects/changes/KRZ15.json",
+        "data/funds/projects/changes/KRZ16.json",
+        "data/funds/projects/changes/KRZ21.json",
+        "data/funds/projects/changes/KRZ35.json",
+        "data/funds/projects/changes/LOV17.json",
+        "data/funds/projects/changes/LOV18.json",
+        "data/funds/projects/changes/LOV19.json",
+        "data/funds/projects/changes/LOV33.json",
+        "data/funds/projects/changes/LOV34.json",
+        "data/funds/projects/changes/LOV36.json",
+        "data/funds/projects/changes/LOV38.json",
+        "data/funds/projects/changes/MON02.json",
+        "data/funds/projects/changes/MON04.json",
+        "data/funds/projects/changes/MON11.json",
+        "data/funds/projects/changes/MON12.json",
+        "data/funds/projects/changes/MON24.json",
+        "data/funds/projects/changes/MON29.json",
+        "data/funds/projects/changes/PAZ03.json",
+        "data/funds/projects/changes/PAZ04.json",
+        "data/funds/projects/changes/PAZ06.json",
+        "data/funds/projects/changes/PAZ08.json",
+        "data/funds/projects/changes/PAZ14.json",
+        "data/funds/projects/changes/PAZ19.json",
+        "data/funds/projects/changes/PAZ20.json",
+        "data/funds/projects/changes/PAZ21.json",
+        "data/funds/projects/changes/PAZ24.json",
+        "data/funds/projects/changes/PAZ29.json",
+        "data/funds/projects/changes/PAZ39.json",
+        "data/funds/projects/changes/PDV01.json",
+        "data/funds/projects/changes/PDV07.json",
+        "data/funds/projects/changes/PDV12.json",
+        "data/funds/projects/changes/PDV13.json",
+        "data/funds/projects/changes/PDV17.json",
+        "data/funds/projects/changes/PDV22.json",
+        "data/funds/projects/changes/PDV23.json",
+        "data/funds/projects/changes/PDV25.json",
+        "data/funds/projects/changes/PDV26.json",
+        "data/funds/projects/changes/PDV28.json",
+        "data/funds/projects/changes/PDV33.json",
+        "data/funds/projects/changes/PDV37.json",
+        "data/funds/projects/changes/PDV41.json",
+        "data/funds/projects/changes/PDV42.json",
+        "data/funds/projects/changes/PDV43.json",
+        "data/funds/projects/changes/PER08.json",
+        "data/funds/projects/changes/PER19.json",
+        "data/funds/projects/changes/PER22.json",
+        "data/funds/projects/changes/PER32.json",
+        "data/funds/projects/changes/PER36.json",
+        "data/funds/projects/changes/PER51.json",
+        "data/funds/projects/changes/PVN03.json",
+        "data/funds/projects/changes/PVN08.json",
+        "data/funds/projects/changes/PVN10.json",
+        "data/funds/projects/changes/PVN16.json",
+        "data/funds/projects/changes/PVN21.json",
+        "data/funds/projects/changes/PVN23.json",
+        "data/funds/projects/changes/PVN24.json",
+        "data/funds/projects/changes/PVN27.json",
+        "data/funds/projects/changes/PVN37.json",
+        "data/funds/projects/changes/PVN39.json",
+        "data/funds/projects/changes/RAZ14.json",
+        "data/funds/projects/changes/RAZ16.json",
+        "data/funds/projects/changes/RAZ17.json",
+        "data/funds/projects/changes/RAZ26.json",
+        "data/funds/projects/changes/RSE03.json",
+        "data/funds/projects/changes/RSE04.json",
+        "data/funds/projects/changes/RSE05.json",
+        "data/funds/projects/changes/RSE08.json",
+        "data/funds/projects/changes/RSE13.json",
+        "data/funds/projects/changes/RSE27.json",
+        "data/funds/projects/changes/RSE33.json",
+        "data/funds/projects/changes/RSE37.json",
+        "data/funds/projects/changes/S22.json",
+        "data/funds/projects/changes/S2317.json",
+        "data/funds/projects/changes/S2323.json",
+        "data/funds/projects/changes/S2422.json",
+        "data/funds/projects/changes/S2520.json",
+        "data/funds/projects/changes/SFO06.json",
+        "data/funds/projects/changes/SFO07.json",
+        "data/funds/projects/changes/SFO09.json",
+        "data/funds/projects/changes/SFO10.json",
+        "data/funds/projects/changes/SFO16.json",
+        "data/funds/projects/changes/SFO17.json",
+        "data/funds/projects/changes/SFO18.json",
+        "data/funds/projects/changes/SFO24.json",
+        "data/funds/projects/changes/SFO25.json",
+        "data/funds/projects/changes/SFO26.json",
+        "data/funds/projects/changes/SFO34.json",
+        "data/funds/projects/changes/SFO39.json",
+        "data/funds/projects/changes/SFO43.json",
+        "data/funds/projects/changes/SFO45.json",
+        "data/funds/projects/changes/SFO55.json",
+        "data/funds/projects/changes/SFO57.json",
+        "data/funds/projects/changes/SFO58.json",
+        "data/funds/projects/changes/SFO59.json",
+        "data/funds/projects/changes/SHU07.json",
+        "data/funds/projects/changes/SHU10.json",
+        "data/funds/projects/changes/SHU11.json",
+        "data/funds/projects/changes/SHU18.json",
+        "data/funds/projects/changes/SHU19.json",
+        "data/funds/projects/changes/SHU21.json",
+        "data/funds/projects/changes/SHU22.json",
+        "data/funds/projects/changes/SHU23.json",
+        "data/funds/projects/changes/SHU25.json",
+        "data/funds/projects/changes/SHU30.json",
+        "data/funds/projects/changes/SLS01.json",
+        "data/funds/projects/changes/SLS07.json",
+        "data/funds/projects/changes/SLS10.json",
+        "data/funds/projects/changes/SLS15.json",
+        "data/funds/projects/changes/SLS31.json",
+        "data/funds/projects/changes/SLS32.json",
+        "data/funds/projects/changes/SLS34.json",
+        "data/funds/projects/changes/SLV11.json",
+        "data/funds/projects/changes/SLV16.json",
+        "data/funds/projects/changes/SLV20.json",
+        "data/funds/projects/changes/SLV24.json",
+        "data/funds/projects/changes/SML09.json",
+        "data/funds/projects/changes/SML10.json",
+        "data/funds/projects/changes/SML11.json",
+        "data/funds/projects/changes/SML27.json",
+        "data/funds/projects/changes/SML31.json",
+        "data/funds/projects/changes/SZR04.json",
+        "data/funds/projects/changes/SZR07.json",
+        "data/funds/projects/changes/SZR12.json",
+        "data/funds/projects/changes/SZR22.json",
+        "data/funds/projects/changes/SZR23.json",
+        "data/funds/projects/changes/SZR24.json",
+        "data/funds/projects/changes/SZR27.json",
+        "data/funds/projects/changes/SZR31.json",
+        "data/funds/projects/changes/SZR36.json",
+        "data/funds/projects/changes/SZR37.json",
+        "data/funds/projects/changes/SZR38.json",
+        "data/funds/projects/changes/TGV02.json",
+        "data/funds/projects/changes/TGV22.json",
+        "data/funds/projects/changes/TGV23.json",
+        "data/funds/projects/changes/TGV24.json",
+        "data/funds/projects/changes/TGV35.json",
+        "data/funds/projects/changes/VAR01.json",
+        "data/funds/projects/changes/VAR02.json",
+        "data/funds/projects/changes/VAR04.json",
+        "data/funds/projects/changes/VAR05.json",
+        "data/funds/projects/changes/VAR06.json",
+        "data/funds/projects/changes/VAR08.json",
+        "data/funds/projects/changes/VAR09.json",
+        "data/funds/projects/changes/VAR13.json",
+        "data/funds/projects/changes/VAR14.json",
+        "data/funds/projects/changes/VAR16.json",
+        "data/funds/projects/changes/VAR24.json",
+        "data/funds/projects/changes/VAR26.json",
+        "data/funds/projects/changes/VID01.json",
+        "data/funds/projects/changes/VID09.json",
+        "data/funds/projects/changes/VID16.json",
+        "data/funds/projects/changes/VID22.json",
+        "data/funds/projects/changes/VID25.json",
+        "data/funds/projects/changes/VID30.json",
+        "data/funds/projects/changes/VID33.json",
+        "data/funds/projects/changes/VID37.json",
+        "data/funds/projects/changes/VRC05.json",
+        "data/funds/projects/changes/VRC10.json",
+        "data/funds/projects/changes/VRC20.json",
+        "data/funds/projects/changes/VRC21.json",
+        "data/funds/projects/changes/VRC27.json",
+        "data/funds/projects/changes/VRC28.json",
+        "data/funds/projects/changes/VRC31.json",
+        "data/funds/projects/changes/VRC32.json",
+        "data/funds/projects/changes/VRC35.json",
+        "data/funds/projects/changes/VTR04.json",
+        "data/funds/projects/changes/VTR06.json",
+        "data/funds/projects/changes/VTR13.json",
+        "data/funds/projects/changes/VTR14.json",
+        "data/funds/projects/changes/VTR20.json",
+        "data/funds/projects/changes/VTR22.json",
+        "data/funds/projects/changes/VTR26.json",
+        "data/funds/projects/changes/VTR28.json",
+        "data/funds/projects/changes/VTR31.json",
+        "data/funds/projects/changes/VTR32.json",
+        "data/funds/projects/changes/index.json",
+        "data/funds/projects/index.json",
+        "data/funds/projects/multi_location.json",
+        "data/funds/projects/muni-map.json",
+        "data/funds/taxonomy.json"
+      ],
+      "summary": "14 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "update-open-calls",
+      "status": "ok",
+      "sources": [
+        "interreg_calls"
+      ],
+      "steps": [
+        {
+          "seq": 37,
+          "id": "opencalls:az",
+          "command": "pnpm run opencalls:az",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 22886,
+          "medianMs": 19802,
+          "log": "logs/pipeline/20261209T233044Z-bb33/037-opencalls_az.log"
+        },
+        {
+          "seq": 38,
+          "id": "opencalls:interreg",
+          "command": "pnpm run opencalls:interreg",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 319560,
+          "medianMs": 192133.5,
+          "log": "logs/pipeline/20261209T233044Z-bb33/038-opencalls_interreg.log"
+        },
+        {
+          "seq": 39,
+          "id": "db:load:open-calls:pg",
+          "command": "pnpm run db:load:open-calls:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 912,
+          "medianMs": 608,
+          "log": "logs/pipeline/20261209T233044Z-bb33/039-db_load_open-calls_pg.log"
+        },
+        {
+          "seq": 40,
+          "id": "open_calls.data.test",
+          "command": "pnpm exec vitest run scripts/db/tests/open_calls.data.test.ts",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 28342,
+          "medianMs": 27199.5,
+          "log": "logs/pipeline/20261209T233044Z-bb33/040-open_calls.data.test.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/opencalls/az.json",
+        "data/opencalls/interreg.json"
+      ],
+      "summary": "4 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "update-zdoi",
+      "status": "failed",
+      "sources": [
+        "zdoi_pitay"
+      ],
+      "steps": [
+        {
+          "seq": 41,
+          "id": "zdoi:fetch --refresh",
+          "command": "pnpm run zdoi:fetch --refresh",
+          "phase": "ingest",
+          "status": "error",
+          "exitCode": 1,
+          "durationMs": 378274,
+          "medianMs": 5575237.5,
+          "log": "logs/pipeline/20261209T233044Z-bb33/041-zdoi_fetch_--refresh.log",
+          "firstError": "disk I/O error",
+          "failure": {
+            "class": "unknown",
+            "retryable": false,
+            "hint": "Exit 1 with no recognisable error — read the full log."
+          },
+          "packet": "state/pipeline/runs/20261209T233044Z-bb33/failures/041-zdoi_fetch_--refresh.md"
+        },
+        {
+          "seq": 42,
+          "id": "db:load:zdoi:pg",
+          "command": "pnpm run db:load:zdoi:pg",
+          "phase": "derive",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "not run: zdoi:fetch --refresh failed"
+        },
+        {
+          "seq": 43,
+          "id": "zdoi.data.test",
+          "command": "pnpm exec vitest run scripts/db/tests/zdoi.data.test.ts",
+          "phase": "verify",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "not run: zdoi:fetch --refresh failed"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [],
+      "why": "zdoi:fetch --refresh failed",
+      "stamped": false
+    },
+    {
+      "id": "update-budget",
+      "status": "skipped",
+      "sources": [
+        "ipop_mrrb"
+      ],
+      "steps": [],
+      "gates": [],
+      "why": "delegated to the update-budget runbook (not yet a script)"
+    },
+    {
+      "id": "update-noi",
+      "status": "failed",
+      "sources": [
+        "nssi_yearbook"
+      ],
+      "steps": [
+        {
+          "seq": 44,
+          "id": "noi:write_pensions",
+          "command": "pnpm exec tsx scripts/budget/noi/__write_pensions.ts --fetch",
+          "phase": "ingest",
+          "status": "error",
+          "exitCode": 1,
+          "durationMs": 820,
+          "medianMs": 4503,
+          "log": "logs/pipeline/20261209T233044Z-bb33/044-noi_write_pensions.log",
+          "firstError": "Error: Cannot find module 'adm-zip'",
+          "failure": {
+            "class": "code-bug",
+            "retryable": false,
+            "hint": "A code error in the script — the stack's first frame under scripts/ is where to look.",
+            "evidence": "Error: Cannot find module 'adm-zip'"
+          },
+          "packet": "state/pipeline/runs/20261209T233044Z-bb33/failures/044-noi_write_pensions.md"
+        },
+        {
+          "seq": 45,
+          "id": "noi:pensioners-by-tp",
+          "command": "pnpm run noi:pensioners-by-tp",
+          "phase": "derive",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "not run: noi:write_pensions failed"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [],
+      "why": "noi:write_pensions failed",
+      "stamped": false
+    },
+    {
+      "id": "update-vaccines",
+      "status": "failed",
+      "sources": [
+        "his_immunizations_daily",
+        "his_immunization_app",
+        "ncipd_flu_weekly"
+      ],
+      "steps": [
+        {
+          "seq": 46,
+          "id": "vaccines:snapshot --only his",
+          "command": "pnpm run vaccines:snapshot --only his",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3421,
+          "medianMs": 4006.5,
+          "log": "logs/pipeline/20261209T233044Z-bb33/046-vaccines_snapshot_--only_his.log"
+        },
+        {
+          "seq": 47,
+          "id": "vaccines:snapshot --only infoapp",
+          "command": "pnpm run vaccines:snapshot --only infoapp",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3567,
+          "medianMs": 3922,
+          "log": "logs/pipeline/20261209T233044Z-bb33/047-vaccines_snapshot_--only_infoapp.log"
+        },
+        {
+          "seq": 48,
+          "id": "vaccines:snapshot --only ncipd",
+          "command": "pnpm run vaccines:snapshot --only ncipd",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2700,
+          "medianMs": 2655,
+          "log": "logs/pipeline/20261209T233044Z-bb33/048-vaccines_snapshot_--only_ncipd.log"
+        },
+        {
+          "seq": 49,
+          "id": "db:load:vaccines:pg",
+          "command": "pnpm run db:load:vaccines:pg",
+          "phase": "derive",
+          "status": "error",
+          "exitCode": 1,
+          "durationMs": 185587,
+          "medianMs": 1593,
+          "log": "logs/pipeline/20261209T233044Z-bb33/049-db_load_vaccines_pg.log",
+          "firstError": "read ECONNRESET",
+          "failure": {
+            "class": "upstream-down",
+            "retryable": true,
+            "hint": "The upstream is down or flaky — one retry later; persistent failure means a moved endpoint.",
+            "evidence": "read ECONNRESET"
+          },
+          "packet": "state/pipeline/runs/20261209T233044Z-bb33/failures/049-db_load_vaccines_pg.md"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/health/vaccines/flu_weeks.jsonl",
+        "data/health/vaccines/his_daily.jsonl"
+      ],
+      "why": "db:load:vaccines:pg failed",
+      "stamped": false
+    },
+    {
+      "id": "fiscal_council_bg",
+      "status": "ok",
+      "sources": [
+        "fiscal_council_bg"
+      ],
+      "steps": [
+        {
+          "seq": 50,
+          "id": "fiscal-council:triage",
+          "command": "pnpm run fiscal-council:triage",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 11385,
+          "medianMs": 14435,
+          "log": "logs/pipeline/20261209T233044Z-bb33/050-fiscal-council_triage.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "state/fiscal_council/triage.json"
+      ],
+      "summary": "1 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "update-financing",
+      "status": "ok",
+      "sources": [
+        "smetna_palata"
+      ],
+      "steps": [
+        {
+          "seq": 51,
+          "id": "financing:scrape_index",
+          "command": "pnpm exec tsx scripts/financing/scrape_index.ts",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1577,
+          "medianMs": 992.5,
+          "log": "logs/pipeline/20261209T233044Z-bb33/051-financing_scrape_index.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/financing/index.json"
+      ],
+      "summary": "1 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "update-culture",
+      "status": "skipped",
+      "sources": [
+        "ncf_grant_results"
+      ],
+      "steps": [],
+      "gates": [],
+      "why": "delegated to the update-culture runbook (not yet a script)"
+    },
+    {
+      "id": "update-prices",
+      "status": "failed",
+      "sources": [
+        "kzp_prices"
+      ],
+      "steps": [
+        {
+          "seq": 52,
+          "id": "prices",
+          "command": "pnpm run prices",
+          "phase": "ingest",
+          "status": "error",
+          "exitCode": 1,
+          "durationMs": 767,
+          "medianMs": 500336,
+          "log": "logs/pipeline/20261209T233044Z-bb33/052-prices.log",
+          "firstError": "code: 'ECONNREFUSED',",
+          "failure": {
+            "class": "db-local-down",
+            "retryable": false,
+            "hint": "Local Postgres is down — `pnpm run db:pg:up`.",
+            "evidence": "Error: connect ECONNREFUSED 127.0.0.1:5433"
+          },
+          "packet": "state/pipeline/runs/20261209T233044Z-bb33/failures/052-prices.md"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [],
+      "why": "prices failed",
+      "stamped": false
+    },
+    {
+      "id": "update-council-minutes",
+      "status": "ok",
+      "sources": [
+        "council_minutes"
+      ],
+      "steps": [
+        {
+          "seq": 53,
+          "id": "council:scrape",
+          "command": "pnpm run council:scrape --per-councillor",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 528229,
+          "medianMs": 659519,
+          "log": "logs/pipeline/20261209T233044Z-bb33/053-council_scrape.log"
+        },
+        {
+          "seq": 54,
+          "id": "db:load:council:pg",
+          "command": "pnpm run db:load:council:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3594,
+          "medianMs": 3363,
+          "log": "logs/pipeline/20261209T233044Z-bb33/054-db_load_council_pg.log"
+        },
+        {
+          "seq": 55,
+          "id": "council:index_corpus.test",
+          "command": "pnpm exec vitest run scripts/council/lib/index_corpus.test.ts",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 26918,
+          "medianMs": 17769,
+          "log": "logs/pipeline/20261209T233044Z-bb33/055-council_index_corpus.test.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/council/PER32/2026/PER32-2026-prot12-r1082.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1204.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1205.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1207.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1208.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1209.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1210.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1211.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1212.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1213.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1214.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1215.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1216.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1217.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1218.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1219.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1220.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1221.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1222.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1223.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1224.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1225.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1226.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1227.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1228.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1229.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1230.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1231.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1232.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1233.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1234.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1235.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1236.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1237.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1239.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1240.json",
+        "data/council/PER32/2026/PER32-2026-prot12-r1241.json",
+        "data/council/index.json",
+        "data/council/votes/PER32.json",
+        "state/ingest/council_BGS01.json",
+        "state/ingest/council_GAB05.json",
+        "state/ingest/council_HKV09.json",
+        "state/ingest/council_HKV34.json",
+        "state/ingest/council_PDV01.json",
+        "state/ingest/council_PER32.json",
+        "state/ingest/council_PVN01.json",
+        "state/ingest/council_RAZ26.json",
+        "state/ingest/council_RSE01.json",
+        "state/ingest/council_SLV01.json",
+        "state/ingest/council_SOF.json",
+        "state/ingest/council_SZR01.json",
+        "state/ingest/council_VAR01.json",
+        "state/ingest/council_VTR01.json"
+      ],
+      "summary": "3 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "post:procurement-hub-stats",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 56,
+          "id": "db:gen-hub-stats",
+          "command": "pnpm run db:gen-hub-stats",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 26908,
+          "medianMs": 15596,
+          "log": "logs/pipeline/20261209T233044Z-bb33/056-db_gen-hub-stats.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/procurement/derived/hub_stats.json"
+      ]
+    },
+    {
+      "id": "post:roads-hub-stats",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 57,
+          "id": "db:gen-roads-hub-stats",
+          "command": "pnpm run db:gen-roads-hub-stats",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2007,
+          "medianMs": 1341,
+          "log": "logs/pipeline/20261209T233044Z-bb33/057-db_gen-roads-hub-stats.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/roads/derived/hub_stats.json"
+      ]
+    },
+    {
+      "id": "post:water-hub-stats",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 58,
+          "id": "db:gen-water-flood",
+          "command": "pnpm run db:gen-water-flood",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 7789,
+          "medianMs": 5332.5,
+          "log": "logs/pipeline/20261209T233044Z-bb33/058-db_gen-water-flood.log"
+        },
+        {
+          "seq": 59,
+          "id": "db:gen-water-hub-stats",
+          "command": "pnpm run db:gen-water-hub-stats",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2291,
+          "medianMs": 1218,
+          "log": "logs/pipeline/20261209T233044Z-bb33/059-db_gen-water-hub-stats.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/water/derived/hub_stats.json",
+        "data/water/flood_maintenance.json"
+      ]
+    },
+    {
+      "id": "post:transport-hub-stats",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 60,
+          "id": "db:gen-transport-hub-stats",
+          "command": "pnpm run db:gen-transport-hub-stats",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2075,
+          "medianMs": 1168,
+          "log": "logs/pipeline/20261209T233044Z-bb33/060-db_gen-transport-hub-stats.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/transport/derived/hub_stats.json"
+      ]
+    },
+    {
+      "id": "post:edu-hub-stats",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 61,
+          "id": "db:gen-edu-hub-stats",
+          "command": "pnpm run db:gen-edu-hub-stats",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2312,
+          "medianMs": 1344,
+          "log": "logs/pipeline/20261209T233044Z-bb33/061-db_gen-edu-hub-stats.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/education/derived/hub_stats.json"
+      ]
+    },
+    {
+      "id": "post:health-hub-stats",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 62,
+          "id": "db:gen-health-hub-stats",
+          "command": "pnpm run db:gen-health-hub-stats",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1608,
+          "medianMs": 1081,
+          "log": "logs/pipeline/20261209T233044Z-bb33/062-db_gen-health-hub-stats.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/health/derived/hub_stats.json"
+      ]
+    },
+    {
+      "id": "post:myarea-alerts",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 63,
+          "id": "myarea:alerts",
+          "command": "pnpm run myarea:alerts",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 17010,
+          "medianMs": 18826,
+          "log": "logs/pipeline/20261209T233044Z-bb33/063-myarea_alerts.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    },
+    {
+      "id": "post:data-map",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 64,
+          "id": "data:map",
+          "command": "pnpm run data:map",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 4680,
+          "medianMs": 5526,
+          "log": "logs/pipeline/20261209T233044Z-bb33/064-data_map.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/data_map.json"
+      ]
+    },
+    {
+      "id": "post:governance-hub-stats",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 65,
+          "id": "db:gen-governance-hub-stats",
+          "command": "pnpm run db:gen-governance-hub-stats",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 599,
+          "medianMs": 619,
+          "log": "logs/pipeline/20261209T233044Z-bb33/065-db_gen-governance-hub-stats.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/governance/hub_stats.json"
+      ]
+    },
+    {
+      "id": "post:home",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 66,
+          "id": "db:gen-home-hub-stats",
+          "command": "pnpm run db:gen-home-hub-stats",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 207,
+          "medianMs": 440.5,
+          "log": "logs/pipeline/20261209T233044Z-bb33/066-db_gen-home-hub-stats.log"
+        },
+        {
+          "seq": 67,
+          "id": "db:gen-home-flyover",
+          "command": "pnpm run db:gen-home-flyover",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 8532,
+          "medianMs": 7370.5,
+          "log": "logs/pipeline/20261209T233044Z-bb33/067-db_gen-home-flyover.log"
+        },
+        {
+          "seq": 68,
+          "id": "db:gen-home-price-events",
+          "command": "pnpm run db:gen-home-price-events",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 12465,
+          "medianMs": 5422,
+          "log": "logs/pipeline/20261209T233044Z-bb33/068-db_gen-home-price-events.log"
+        },
+        {
+          "seq": 69,
+          "id": "db:gen-home-feed",
+          "command": "pnpm run db:gen-home-feed",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1116,
+          "medianMs": 1111.5,
+          "log": "logs/pipeline/20261209T233044Z-bb33/069-db_gen-home-feed.log"
+        },
+        {
+          "seq": 70,
+          "id": "home:health",
+          "command": "pnpm run home:health",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 234,
+          "medianMs": 448,
+          "log": "logs/pipeline/20261209T233044Z-bb33/070-home_health.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/home/feed.json",
+        "data/home/flyover.json",
+        "data/home/hub_stats.json"
+      ]
+    },
+    {
+      "id": "post:check-generated",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 71,
+          "id": "db:check-generated",
+          "command": "pnpm run db:check-generated",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 1,
+          "durationMs": 1725,
+          "medianMs": 1698,
+          "log": "logs/pipeline/20261209T233044Z-bb33/071-db_check-generated.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    },
+    {
+      "id": "post:check-cloud",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 72,
+          "id": "db:check-cloud",
+          "command": "pnpm run db:check-cloud",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2396,
+          "medianMs": 2332,
+          "log": "logs/pipeline/20261209T233044Z-bb33/072-db_check-cloud.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    }
+  ],
+  "needsOperator": [
+    {
+      "unit": "fiscal_council_bg",
+      "id": "fiscal_council_bg-manual",
+      "instruction": "The triage found an opinion that costs a simulator lever (or could not evidence its answer). Read state/fiscal_council/triage.json, update the simulator and docs/budget_simulator_grounding.md if warranted, then pnpm run fiscal-council:triage --resolve <slug> --note \"…\".",
+      "resolve": "Read the opinion (fiscalcouncil.bg) and state/fiscal_council/triage.json. A statistic-only note (monthly deficit, debt print) or an opinion that costs no lever the simulator models → `pnpm run fiscal-council:triage --resolve <slug> --note \"<why no lever>\"` (that closes it; no ack needed). An opinion that costs a modelled lever (new rate, threshold, measure with a € figure) → leave for the operator."
+    },
+    {
+      "unit": "update-culture",
+      "id": "ncf-grant-results-url",
+      "instruction": "Results on konkursi.ncf.bg are ingested automatically. Only if the post links a класиране PDF instead, add it to NCF_RESULTS in scripts/culture/ncf_grants.ts and re-run pnpm run culture:ncf-grants.",
+      "resolve": "Open the NCF post. If it links konkursi.ncf.bg (ingested automatically) or is not a results post (announcement, extension, commission), ack with that note. Only a post that publishes a класиране PDF not on konkursi needs NCF_RESULTS edited — leave that for the operator."
+    }
+  ],
+  "needsAgent": [
+    {
+      "unit": "update-rollcall",
+      "id": "pin-rollcall-counts",
+      "instruction": "Update the four pinned counts in scripts/db/tests/rollcall.data.test.ts from the loader output.",
+      "doc": ".claude/skills/update-rollcall/SKILL.md (Step 5c)"
+    },
+    {
+      "unit": "update-procurement",
+      "id": "run-runbook",
+      "instruction": "Run update-procurement for eop_procurement, ted_bg, adfi_inspections. Planned steps: pnpm exec tsx scripts/procurement/ingest_eop.ts --self-heal --apply → pnpm run procurement:ingest → pnpm exec tsx scripts/procurement/ingest_tenders.ts --apply → pnpm exec tsx scripts/procurement/eop_field_map.ts --apply → pnpm exec tsx scripts/procurement/by_id_shards.ts → pnpm exec tsx scripts/procurement/ingest_anexi.ts → pnpm exec tsx scripts/procurement/anexi_current_value.ts --apply → pnpm run proc:backfill-unp:apply → pnpm run proc:reconcile:apply → pnpm exec tsx scripts/procurement/rebuild_from_cache.ts → pnpm exec tsx scripts/procurement/contract_index.ts → pnpm exec tsx scripts/procurement/rebuild_derived.ts → pnpm run db:refresh → pnpm run ted:ingest --apply → pnpm run db:load:ted:pg → pnpm run adfi:ingest --apply → pnpm run db:load:adfi:pg.",
+      "doc": ".claude/skills/update-procurement/SKILL.md"
+    },
+    {
+      "unit": "update-budget",
+      "id": "run-runbook",
+      "instruction": "Run update-budget for ipop_mrrb. Planned steps: pnpm run ipop:fetch → pnpm exec tsx scripts/budget/ipop/ingest.ts --year 2026 → pnpm run db:load:budget:pg → pnpm run db:load:budget-muni:pg → pnpm run db:load:budget-hub:pg → pnpm run db:load:budget-named:pg → pnpm run budget:dv-decrees → pnpm run db:load:budget-decrees:pg.",
+      "doc": ".claude/skills/update-budget/SKILL.md"
+    },
+    {
+      "unit": "update-culture",
+      "id": "run-runbook",
+      "instruction": "Run update-culture for ncf_grant_results. Planned steps: pnpm run culture:ncf-grants → pnpm exec vitest run scripts/culture/ncf_konkursi.test.ts.",
+      "doc": ".claude/skills/update-culture/SKILL.md"
+    }
+  ],
+  "findings": [
+    "previous run 20261205T233139Z-2363 died without a report during ingest (step 7 db:load:vaccines:pg); last sign of life 2026-12-06T00:57:33.644Z — its live log is logs/pipeline/20261205T233139Z-2363/run.log, and its markers were not stamped for the unfinished work, so this run re-queues it",
+    "watcher: aop_experts errored (1 run(s) in a row): The operation was aborted due to timeout (retried: via BG proxy: The operation was aborted due to timeout)",
+    "watcher: tender_document_route errored (1 run(s) in a row): tender-document route signed nothing for 696186 (502, 502, 502); 1277436 (502, 502, 502) — every tender page's document links are down (retried: via BG proxy: tender-document route signed nothing for 696186 (502, 502, 502); 1277436 (502, 502, 502) — every tender page's document links are down)",
+    "watcher: eurostat errored (1 run(s) in a row): The operation was aborted due to timeout (retried: via BG proxy: The operation was aborted due to timeout)",
+    "watcher: budget_law errored (1 run(s) in a row): The operation was aborted due to timeout (retried: via BG proxy: The operation was aborted due to timeout)",
+    "unrouted watcher sources: tender_document_route",
+    "update-prices › prices failed with db-local-down, but the environment answered again right after — a transient blip; later handlers ran (re-run update-prices)",
+    "db:check-generated exited 1: it found something — read logs/pipeline/20261209T233044Z-bb33/071-db_check-generated.log",
+    "left uncommitted (written by a failed handler or post-step): data/health/vaccines/flu_weeks.jsonl, data/health/vaccines/his_daily.jsonl"
+  ],
+  "publish": {
+    "decision": "held",
+    "heldBecause": [
+      "update-zdoi: zdoi:fetch --refresh failed",
+      "update-noi: noi:write_pensions failed",
+      "update-vaccines: db:load:vaccines:pg failed",
+      "update-prices: prices failed"
+    ]
+  },
+  "exitCode": 1,
+  "endedAt": "2026-12-10T00:33:30.180Z",
+  "verdict": "failed"
+}
