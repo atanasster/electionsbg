@@ -1,7 +1,7 @@
 {
-  "session": "20261209T233044Z-bb33",
+  "session": "20261210T003408Z-d985",
   "createdAt": "2026-12-09T23:46:59.456Z",
-  "commit": "28fbb004f108068f428ac991ef0402a1fe513a88",
+  "commit": "08960e83b7a444e33e905ae99b03dea4ffbd13ab",
   "skills": [
     "update-rollcall",
     "tr-daily-refresh",
@@ -10,7 +10,12 @@
     "update-open-calls",
     "fiscal_council_bg",
     "update-financing",
-    "update-council-minutes"
+    "update-council-minutes",
+    "update-culture",
+    "update-zdoi",
+    "update-budget",
+    "update-vaccines",
+    "update-prices"
   ],
   "paths": [
     "parliament/votes",
@@ -28,7 +33,10 @@
     "governance/hub_stats.json",
     "home/flyover.json",
     "home/hub_stats.json",
-    "home/feed.json"
+    "home/feed.json",
+    "culture",
+    "budget",
+    "home/price_events.json"
   ],
   "cloudCommands": [
     "pnpm run db:load:rollcall:pg:cloud",
@@ -52,6 +60,15 @@
     "pnpm run db:load:agri-hub-stats:pg:cloud",
     "pnpm run db:load:open-calls:pg:cloud",
     "pnpm run db:load:council:pg:cloud",
-    "pnpm run myarea:alerts:cloud"
+    "pnpm run myarea:alerts:cloud",
+    "pnpm run db:load:zdoi:pg:cloud",
+    "pnpm run db:load:place-dim:pg:cloud",
+    "pnpm run db:load:budget:pg:cloud",
+    "pnpm run db:load:budget-muni:pg:cloud",
+    "pnpm run db:load:budget-hub:pg:cloud",
+    "pnpm run db:load:budget-named:pg:cloud",
+    "pnpm run db:load:budget-decrees:pg:cloud",
+    "pnpm run db:load:vaccines:pg:cloud",
+    "pnpm run prices:ingest:cloud"
   ]
 }
