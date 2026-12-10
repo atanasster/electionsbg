@@ -1,38 +1,65 @@
 {
   "obshtina": "KNL48",
-  "generatedAt": "2026-12-03T06:19:22.026Z",
+  "generatedAt": "2026-12-10T00:00:02.604Z",
   "changes": [
     {
-      "contractNumber": "BG16FFPR003-4.014-0007",
-      "title": "Подобряване на енергийната ефективност на съдебна сграда на Районен съд – Дупница",
-      "type": "modified",
-      "changedFields": [
-        "paidEur"
-      ],
-      "prevTotalEur": 589852.24,
-      "totalEur": 589852.24,
-      "paidEur": 206448.28,
+      "contractNumber": "BG16FFPR003-4.011-0018",
+      "title": "Внедряване на фотоволтаична система с капацитет 132 kWp и съоръжение за съхранение на енергия за повишаване на енергийната ефективност и собственото потребление",
+      "type": "new",
+      "totalEur": 186475.34,
+      "paidEur": 0,
       "status": "В изпълнение (от дата на стартиране)",
       "programCode": "2021BG16FFPR003",
       "programName": "Програма \"Развитие на регионите\" 2021-2027",
-      "beneficiaryName": "Районен СЪД - дупница",
-      "detectedAt": "2026-12-03"
+      "beneficiaryName": "Колор ООД",
+      "detectedAt": "2026-12-10"
     },
     {
-      "contractNumber": "BG16RFPR001-2.004-1537",
-      "title": "Повишаване на енергийната ефективност на \"СТАД - БЛИЗНАКОВ\" ЕООД",
-      "type": "modified",
-      "changedFields": [
-        "durationMonths"
-      ],
-      "prevTotalEur": 93487.04,
-      "totalEur": 93487.04,
+      "contractNumber": "BG16RFPR001-6.001-0157",
+      "title": "Повишаване на промишления капацитет на ИТРАНС ЕООД за производство на продукти, свързани с отбраната и изделия с двойна употреба",
+      "type": "new",
+      "totalEur": 182541,
       "paidEur": 0,
       "status": "В изпълнение (от дата на стартиране)",
       "programCode": "2021BG16RFPR001",
       "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "\"Стад - Близнаков\" ЕООД",
-      "detectedAt": "2026-12-03"
+      "beneficiaryName": "Итранс ЕООД",
+      "detectedAt": "2026-12-10"
+    },
+    {
+      "contractNumber": "BG06RDNP001-4.012-1692",
+      "title": "КОМПЛЕКСЕН ПРОЕКТ ЗА ИНВЕСТИЦИОННА ИНИЦИАТИВА /ПУП – ПЗ И ИНВЕСТИЦИОНЕН ПРОЕКТ ЗА: ИЗГРАЖДАНЕ НА ПТИЦЕФЕРМА ЗА ОТГЛЕЖДАНЕ НА БРОЙЛЕРИ В ПИ 34103.45.112 С. ЙОНКОВО, ОБЩИНА ИСПЕРИХ",
+      "type": "modified",
+      "changedFields": [
+        "grantEur"
+      ],
+      "prevTotalEur": 999589.94,
+      "totalEur": 999589.94,
+      "paidEur": 499794.97,
+      "status": "Сключен",
+      "programCode": "2014BG06RDNP001",
+      "programName": "Програма за развитие на селските райони",
+      "beneficiaryName": "\"Екофарм 04\" ЕООД",
+      "detectedAt": "2026-12-10"
+    },
+    {
+      "contractNumber": "BG16RFPR001-1.004-0173",
+      "title": "Подкрепа за семейното предприятие КМВ Лабс ООД",
+      "type": "modified",
+      "changedFields": [
+        "totalEur",
+        "grantEur",
+        "paidEur",
+        "status"
+      ],
+      "prevTotalEur": 102258.38,
+      "totalEur": 102258,
+      "paidEur": 76693.5,
+      "status": "Приключен (към датата на приключване)",
+      "programCode": "2021BG16RFPR001",
+      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
+      "beneficiaryName": "КМВ Лабс ООД",
+      "detectedAt": "2026-12-10"
     }
   ]
 }

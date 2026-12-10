@@ -1,73 +1,50 @@
 {
   "obshtina": "BGS17",
-  "generatedAt": "2026-12-03T06:19:22.026Z",
+  "generatedAt": "2026-12-10T00:00:02.604Z",
   "changes": [
     {
-      "contractNumber": "BG-176789478-2023-01-0016",
-      "title": "Поморие - непознатата туристическа дестинация в България",
+      "contractNumber": "BG14MFPR001-2.017-0032",
+      "title": "Компенсиране на „РОКШЕЛ“ ЕООД за пропуснати доходи и допълнителни разходи при преработката на продукти от риболов вследствие на кризата в Близкия изток",
       "type": "new",
-      "totalEur": 204516.75,
+      "totalEur": 24895.51,
       "paidEur": 0,
-      "status": "Сключен",
-      "programCode": "MT",
-      "programName": "Министерство на туризма",
-      "beneficiaryName": "Община Поморие",
-      "detectedAt": "2026-12-03"
+      "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG14MFPR001",
+      "programName": "Програма за морско дело, рибарство и аквакултури 2021-2027 г.",
+      "beneficiaryName": "Рокшел ЕООД",
+      "detectedAt": "2026-12-10"
     },
     {
-      "contractNumber": "BG-176789478-2023-01-0017",
-      "title": "Поморие - соленият път на щастието",
-      "type": "new",
-      "totalEur": 204516.75,
-      "paidEur": 0,
-      "status": "Сключен",
-      "programCode": "MT",
-      "programName": "Министерство на туризма",
-      "beneficiaryName": "Община Поморие",
-      "detectedAt": "2026-12-03"
-    },
-    {
-      "contractNumber": "BG-176789478-2023-01-0014",
-      "title": "Промотиране на дестинация Бургас на туристически пазар Великобритания",
-      "type": "new",
-      "totalEur": 202074.42,
-      "paidEur": 0,
-      "status": "Сключен",
-      "programCode": "MT",
-      "programName": "Министерство на туризма",
-      "beneficiaryName": "Община Бургас",
-      "detectedAt": "2026-12-03"
-    },
-    {
-      "contractNumber": "BG-176789478-2023-01-0015",
-      "title": "Промотиране на дестинация „Бургас“ на туристически пазар Полша",
-      "type": "new",
-      "totalEur": 202021.66,
-      "paidEur": 0,
-      "status": "Сключен",
-      "programCode": "MT",
-      "programName": "Министерство на туризма",
-      "beneficiaryName": "Община Бургас",
-      "detectedAt": "2026-12-03"
-    },
-    {
-      "contractNumber": "BG16RFPR001-1.001-0219",
-      "title": "\"Здравко\" - иновативна ИКТ услуга в областта на здравословното хранене за деца",
+      "contractNumber": "BG05SFPR001-1.010-0145",
+      "title": "„Училище на уважението: заедно срещу агресията и тормоза“",
       "type": "modified",
       "changedFields": [
-        "totalEur",
-        "grantEur",
-        "paidEur",
-        "status"
+        "paidEur"
       ],
-      "prevTotalEur": 163613.4,
-      "totalEur": 149753.06,
-      "paidEur": 89851.84,
-      "status": "Приключен (към датата на приключване)",
+      "prevTotalEur": 102983.1,
+      "totalEur": 102983.1,
+      "paidEur": 20596,
+      "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG05SFPR001",
+      "programName": "Програма \"Образование\" 2021-2027",
+      "beneficiaryName": "Основно училище \"Христо Ботев\", град Ахелой",
+      "detectedAt": "2026-12-10"
+    },
+    {
+      "contractNumber": "BG16RFPR001-2.004-0026",
+      "title": "Енергийна оптимизация на Зора ООД",
+      "type": "modified",
+      "changedFields": [
+        "durationMonths"
+      ],
+      "prevTotalEur": 65896.83,
+      "totalEur": 65896.83,
+      "paidEur": 0,
+      "status": "В изпълнение (от дата на стартиране)",
       "programCode": "2021BG16RFPR001",
       "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "Инфокол ООД",
-      "detectedAt": "2026-12-03"
+      "beneficiaryName": "Зора ООД",
+      "detectedAt": "2026-12-10"
     }
   ]
 }

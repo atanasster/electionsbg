@@ -1,54 +1,24 @@
 {
   "obshtina": "KRZ08",
-  "generatedAt": "2026-12-03T06:19:22.026Z",
+  "generatedAt": "2026-12-10T00:00:02.604Z",
   "changes": [
     {
       "contractNumber": "BG05SFPR002-1.004-1664",
       "title": "Повишаване на здравословните и безопасни условия на труд в \"Кяшиф\" ЕООД",
       "type": "modified",
       "changedFields": [
-        "paidEur"
+        "totalEur",
+        "grantEur",
+        "status"
       ],
       "prevTotalEur": 231901.09,
-      "totalEur": 231901.09,
+      "totalEur": 228760.86,
       "paidEur": 183008.68,
-      "status": "В изпълнение (от дата на стартиране)",
+      "status": "Приключен (към датата на приключване)",
       "programCode": "2021BG05SFPR002",
       "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
       "beneficiaryName": "Кяшиф ЕООД",
-      "detectedAt": "2026-12-03"
-    },
-    {
-      "contractNumber": "BG05SFPR002-1.035-0024",
-      "title": "Повишаване готовността на област Кърджали за предотвратяване и овладяване на бедствия, пожари и извънредни ситуации",
-      "type": "modified",
-      "changedFields": [
-        "paidEur"
-      ],
-      "prevTotalEur": 217606.68,
-      "totalEur": 217606.68,
-      "paidEur": 109853.13,
-      "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG05SFPR002",
-      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "beneficiaryName": "Регионална дирекция \"Пожарна безопасност и защита на населението\" - Кърджали",
-      "detectedAt": "2026-12-03"
-    },
-    {
-      "contractNumber": "BG05SFPR002-2.012-0221",
-      "title": "Иновативни здравно-социални услуги в община Джебел",
-      "type": "modified",
-      "changedFields": [
-        "paidEur"
-      ],
-      "prevTotalEur": 201902.49,
-      "totalEur": 201902.49,
-      "paidEur": 157266.2,
-      "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG05SFPR002",
-      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "beneficiaryName": "Община Джебел",
-      "detectedAt": "2026-12-03"
+      "detectedAt": "2026-12-10"
     }
   ]
 }

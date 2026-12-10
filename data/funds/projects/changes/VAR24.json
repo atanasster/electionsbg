@@ -1,38 +1,56 @@
 {
   "obshtina": "VAR24",
-  "generatedAt": "2026-12-03T06:19:22.026Z",
+  "generatedAt": "2026-12-10T00:00:02.604Z",
   "changes": [
     {
-      "contractNumber": "BG05SFPR002-1.035-0020",
-      "title": "Повишаване готовността за преодоляване и овладяване на бедствия, пожари и извънредни ситуации в област Варна",
+      "contractNumber": "BG16FFPR002-2.003-0013",
+      "title": "„Изграждане на система за разделно събиране и оползотворяване на зелени и биоразградими отпадъци за РСУО Провадия на територията на общините Долни Чифлик, Провадия, Дългопол и Аврен“",
       "type": "modified",
       "changedFields": [
         "paidEur"
       ],
-      "prevTotalEur": 426149.97,
-      "totalEur": 426149.97,
-      "paidEur": 150113.67,
+      "prevTotalEur": 2469970.17,
+      "totalEur": 2469970.17,
+      "paidEur": 634613.89,
       "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG05SFPR002",
-      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "beneficiaryName": "Регионална дирекция \"Пожарна безопасност и защита на населението\" - Варна",
-      "detectedAt": "2026-12-03"
+      "programCode": "2021BG16FFPR002",
+      "programName": "Програма \"Околна среда\" 2021-2027",
+      "beneficiaryName": "Община Долни чифлик",
+      "detectedAt": "2026-12-10"
     },
     {
-      "contractNumber": "BG05SFPR002-2.012-0191",
-      "title": "Иновативни здравно-социални услуги в община Провадия",
+      "contractNumber": "BG05SFPR002-1.004-1576",
+      "title": "Адаптирана работна среда в Черноморска Газова Компания ЕООД",
+      "type": "modified",
+      "changedFields": [
+        "totalEur",
+        "grantEur",
+        "status"
+      ],
+      "prevTotalEur": 157011.2,
+      "totalEur": 152509.52,
+      "paidEur": 122007.62,
+      "status": "Приключен (към датата на приключване)",
+      "programCode": "2021BG05SFPR002",
+      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
+      "beneficiaryName": "Черноморска Газова компания ЕООД",
+      "detectedAt": "2026-12-10"
+    },
+    {
+      "contractNumber": "BG16FFPR002-3.011-0013",
+      "title": "Подобряване състоянието на защитени видове птици Черен лешояд (А079 Aegypius monachus), Кръстат орел (А404 Aquila heliaca), Белоглав лешояд (А078 Gyps fulvus), Египетски лешояд (А077 Neophron percnopterus) чрез извършване на подхранвания в площадка в с. Кривня, общ. Провадия",
       "type": "modified",
       "changedFields": [
         "paidEur"
       ],
-      "prevTotalEur": 241916.1,
-      "totalEur": 241916.1,
-      "paidEur": 186414.55,
+      "prevTotalEur": 142012.96,
+      "totalEur": 142012.96,
+      "paidEur": 46307.01,
       "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG05SFPR002",
-      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "beneficiaryName": "Община Провадия",
-      "detectedAt": "2026-12-03"
+      "programCode": "2021BG16FFPR002",
+      "programName": "Програма \"Околна среда\" 2021-2027",
+      "beneficiaryName": "Българско екологично дружество Сдружение",
+      "detectedAt": "2026-12-10"
     }
   ]
 }

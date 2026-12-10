@@ -1,107 +1,67 @@
 {
   "obshtina": "PER32",
-  "generatedAt": "2026-12-03T06:19:22.026Z",
+  "generatedAt": "2026-12-10T00:00:02.604Z",
   "changes": [
     {
-      "contractNumber": "BG05SFPR002-2.012-0132",
-      "title": "Иновативни здравно-социални услуги в община Перник",
+      "contractNumber": "BG05SFPR001-1.012-0009",
+      "title": "„Образование без граници - партньорства за приобщаване и равен достъп“",
+      "type": "new",
+      "totalEur": 127823,
+      "paidEur": 0,
+      "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG05SFPR001",
+      "programName": "Програма \"Образование\" 2021-2027",
+      "beneficiaryName": "МоМенТор Сдружение",
+      "detectedAt": "2026-12-10"
+    },
+    {
+      "contractNumber": "BG05SFPR003-1.001-0176",
+      "title": "Топъл обяд в община Перник",
       "type": "modified",
       "changedFields": [
         "paidEur"
       ],
-      "prevTotalEur": 752397.07,
-      "totalEur": 752397.07,
-      "paidEur": 542645.09,
-      "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG05SFPR002",
-      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
+      "prevTotalEur": 243674.05,
+      "totalEur": 243674.05,
+      "paidEur": 193028.99,
+      "status": "Сключен",
+      "programCode": "2021BG05SFPR003",
+      "programName": "Програма \"Храни и основно материално подпомагане\" 2021-2027",
       "beneficiaryName": "Община Перник",
-      "detectedAt": "2026-12-03"
+      "detectedAt": "2026-12-10"
     },
     {
-      "contractNumber": "BG16RFPR001-1.004-1218",
-      "title": "Подкрепа за Саунд Майнд ЕООД като предприятие от творческите индустрии",
+      "contractNumber": "BG16RFPR001-2.004-0967",
+      "title": "Енергийна ефективност в МИКРОПАК ООД",
       "type": "modified",
       "changedFields": [
-        "totalEur",
-        "grantEur",
         "paidEur",
         "status"
       ],
-      "prevTotalEur": 101828.89,
-      "totalEur": 101824,
-      "paidEur": 76368.02,
+      "prevTotalEur": 74037.62,
+      "totalEur": 74037.62,
+      "paidEur": 37018.81,
       "status": "Приключен (към датата на приключване)",
       "programCode": "2021BG16RFPR001",
       "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "Саунд Майнд ЕООД",
-      "detectedAt": "2026-12-03"
+      "beneficiaryName": "Микропак ООД",
+      "detectedAt": "2026-12-10"
     },
     {
-      "contractNumber": "BG16RFPR001-2.004-1477",
-      "title": "Инвестиция в закупуването на енергийно ефективни активи, вкл. за производството и използването на енергия от възобновяеми източници за нуждите на Колор Стил ЕООД",
-      "type": "modified",
-      "changedFields": [
-        "paidEur"
-      ],
-      "prevTotalEur": 65781.31,
-      "totalEur": 65781.31,
-      "paidEur": 27190.41,
-      "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG16RFPR001",
-      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "Колор стил ЕООД",
-      "detectedAt": "2026-12-03"
-    },
-    {
-      "contractNumber": "BG16RFPR001-1.012-0533",
+      "contractNumber": "BG16RFPR001-1.012-0270",
       "title": "Дигитализация на предприятията",
       "type": "modified",
       "changedFields": [
         "durationMonths"
       ],
-      "prevTotalEur": 37749.7,
-      "totalEur": 37749.7,
+      "prevTotalEur": 24322.15,
+      "totalEur": 24322.15,
       "paidEur": 0,
       "status": "В изпълнение (от дата на стартиране)",
       "programCode": "2021BG16RFPR001",
       "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "Май Грийн ЕООД",
-      "detectedAt": "2026-12-03"
-    },
-    {
-      "contractNumber": "BG16RFPR002-1.005-0095",
-      "title": "Разработване на покрития и технологии за производство на панирани продукти",
-      "type": "modified",
-      "changedFields": [
-        "paidEur",
-        "status"
-      ],
-      "prevTotalEur": 15042.21,
-      "totalEur": 15042.21,
-      "paidEur": 15042.21,
-      "status": "Приключен (към датата на приключване)",
-      "programCode": "2021BG16RFPR002",
-      "programName": "Програма \"Научни изследвания, иновации и дигитализация за интелигентна трансформация\"",
-      "beneficiaryName": "САМИ-М ЕООД",
-      "detectedAt": "2026-12-03"
-    },
-    {
-      "contractNumber": "BG16RFPR001-1.012-0007",
-      "title": "Дигитализация на предприятията",
-      "type": "modified",
-      "changedFields": [
-        "paidEur",
-        "status"
-      ],
-      "prevTotalEur": 8085.57,
-      "totalEur": 8085.57,
-      "paidEur": 5659.9,
-      "status": "Приключен (към датата на приключване)",
-      "programCode": "2021BG16RFPR001",
-      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "ЕТ „Били 555 Сибин Христов“",
-      "detectedAt": "2026-12-03"
+      "beneficiaryName": "Гранд съпорт СОД ЕООД",
+      "detectedAt": "2026-12-10"
     }
   ]
 }

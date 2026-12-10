@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "generatedAt": "2026-12-08T23:40:30.432Z",
+  "generatedAt": "2026-12-10T00:32:57.773Z",
   "nodes": [
     {
       "id": "src:water",
@@ -135,7 +135,7 @@
       "url": "https://www.parliament.bg/",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-12-05T00:11:40.887Z",
+      "freshness": "2026-12-09T23:30:52.011Z",
       "skills": [
         "update-rollcall",
         "parliament-scrape"
@@ -146,7 +146,7 @@
           "label": "Parliament roll-call votes",
           "url": "https://www.parliament.bg/api/v1/pl-sten/{id}",
           "cadence": "daily",
-          "freshness": "2026-12-05T00:11:40.887Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         },
         {
           "id": "parliament_mps",
@@ -245,7 +245,7 @@
       "url": "https://pitay.government.bg/",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-12-08T12:36:25.745Z",
+      "freshness": "2026-12-09T23:30:52.011Z",
       "skills": [
         "update-zdoi"
       ],
@@ -255,7 +255,7 @@
           "label": "Платформа за достъп до обществена информация (pitay.government.bg) — заявления по ЗДОИ",
           "url": "https://pitay.government.bg/",
           "cadence": "daily",
-          "freshness": "2026-12-08T12:36:25.745Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         }
       ],
       "x": 28,
@@ -286,7 +286,7 @@
       "url": "https://register.cacbg.bg/",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-12-03T05:41:21.617Z",
+      "freshness": "2026-12-09T23:30:52.011Z",
       "skills": [
         "update-connections",
         "update-officials",
@@ -298,7 +298,7 @@
           "label": "Сметна палата party financing",
           "url": "https://www.bulnao.government.bg/bg/kontrol-partii/",
           "cadence": "weekly",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         },
         {
           "id": "financing_reports",
@@ -518,7 +518,7 @@
       "url": "https://data.egov.bg/",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-12-07T03:14:21.140Z",
+      "freshness": "2026-12-09T23:30:52.011Z",
       "skills": [
         "update-procurement",
         "update-connections",
@@ -540,7 +540,7 @@
           "label": "data.egov.bg Commerce Registry (Търговски регистър)",
           "url": "https://data.egov.bg/organisation/dataset/2df0c2af-e769-4397-be33-fcbe269806f3?rpage=1",
           "cadence": "daily",
-          "freshness": "2026-12-07T03:14:21.140Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         },
         {
           "id": "egov_budget_execution",
@@ -628,7 +628,7 @@
       "url": "https://storage.eop.bg/",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-12-08T12:36:25.745Z",
+      "freshness": "2026-12-09T23:30:52.011Z",
       "skills": [
         "update-procurement"
       ],
@@ -638,7 +638,7 @@
           "label": "ЦАИС ЕОП open data (storage.eop.bg — договори + поръчки + OCDS обявления)",
           "url": "https://storage.eop.bg",
           "cadence": "daily",
-          "freshness": "2026-12-08T12:36:25.745Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         }
       ],
       "x": 28,
@@ -716,7 +716,7 @@
       "url": "https://reg.cpc.bg/AllComplaints.aspx?dt=2",
       "origin": "state",
       "cadence": "weekly",
-      "freshness": "2026-12-03T05:41:21.617Z",
+      "freshness": "2026-12-09T23:30:52.011Z",
       "skills": [
         "update-kzk-appeals"
       ],
@@ -726,14 +726,14 @@
           "label": "КЗК procurement-appeals register (жалби по ЗОП)",
           "url": "https://reg.cpc.bg/AllComplaints.aspx?dt=2",
           "cadence": "weekly",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         },
         {
           "id": "kzk_decisions",
           "label": "КЗК decisions register (решения и определения по ЗОП)",
           "url": "https://reg.cpc.bg/AllResolutions.aspx?dt=2&ot=2",
           "cadence": "weekly",
-          "freshness": "2026-11-19T22:40:52.850Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         }
       ],
       "issue": {
@@ -773,7 +773,7 @@
       "url": "https://2020.eufunds.bg/",
       "origin": "state",
       "cadence": "weekly",
-      "freshness": "2026-12-03T05:41:21.617Z",
+      "freshness": "2026-12-09T23:30:52.011Z",
       "skills": [
         "update-funds"
       ],
@@ -783,14 +783,14 @@
           "label": "ИСУН EU funds (beneficiaries)",
           "url": "https://2020.eufunds.bg/bg/0/0/Beneficiary/ExportToExcel",
           "cadence": "weekly",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         },
         {
           "id": "isun_eu_funds_projects",
           "label": "ИСУН EU funds (projects)",
           "url": "https://2020.eufunds.bg/bg/0/0/Project/ExportToExcel",
           "cadence": "weekly",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         }
       ],
       "issue": {
@@ -830,7 +830,7 @@
       "url": "https://eumis2020.government.bg/bg/s/Procedure/Active",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-12-08T12:36:25.745Z",
+      "freshness": "2026-12-09T23:30:52.011Z",
       "skills": [
         "update-open-calls"
       ],
@@ -854,7 +854,7 @@
           "label": "Interreg — трансгранични покани",
           "url": "https://www.greece-bulgaria.eu/calls/",
           "cadence": "daily",
-          "freshness": "2026-12-08T12:36:25.745Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         },
         {
           "id": "ahu_calls",
@@ -1036,7 +1036,7 @@
       "url": "https://www.minfin.bg/",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-12-05T00:11:40.887Z",
+      "freshness": "2026-12-09T23:30:52.011Z",
       "skills": [
         "update-budget",
         "update-noi",
@@ -1113,7 +1113,7 @@
           "label": "НОИ — статистически годишник „Пенсии“ (ZIP)",
           "url": "https://nssi.bg/publikacii/statistika/pensii-statistika/",
           "cadence": "weekly",
-          "freshness": "2026-11-19T22:40:52.850Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         },
         {
           "id": "kfn_pensions",
@@ -1183,7 +1183,7 @@
           "label": "МРРБ — ИПОП (Инвестиционна програма за общински проекти) изпълнение",
           "url": "https://ipop.mrrb.bg/",
           "cadence": "daily",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         },
         {
           "id": "iisda_doklad",
@@ -1249,7 +1249,7 @@
       "url": "https://www.namrb.org/",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-12-07T03:14:21.140Z",
+      "freshness": "2026-12-09T23:30:52.011Z",
       "skills": [
         "update-budget",
         "update-council-minutes",
@@ -1268,7 +1268,7 @@
           "label": "Council resolutions + vote tallies",
           "url": "data/council/sources.json",
           "cadence": "daily",
-          "freshness": "2026-12-07T03:14:21.140Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         },
         {
           "id": "municipal_naredba",
@@ -1678,7 +1678,7 @@
       "url": "https://www.nsi.bg/bg/content/2432/",
       "origin": "state",
       "cadence": "weekly",
-      "freshness": "2026-12-03T05:41:21.617Z",
+      "freshness": "2026-12-09T23:30:52.011Z",
       "skills": [],
       "sources": [
         {
@@ -1693,7 +1693,7 @@
           "label": "Фискален съвет — publications",
           "url": "https://www.fiscal-council.bg/bg/publikacii",
           "cadence": "weekly",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         },
         {
           "id": "api_road_charges",
@@ -1822,7 +1822,7 @@
       "url": "https://kolkostruva.bg/opendata",
       "origin": "state",
       "cadence": "daily",
-      "freshness": "2026-12-08T12:36:25.745Z",
+      "freshness": "2026-12-09T23:30:52.011Z",
       "skills": [
         "update-prices"
       ],
@@ -1832,7 +1832,7 @@
           "label": "КЗП Колко струва (retail prices, kolkostruva.bg)",
           "url": "https://kolkostruva.bg/opendata",
           "cadence": "daily",
-          "freshness": "2026-12-08T12:36:25.745Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         }
       ],
       "issue": {
@@ -2197,7 +2197,7 @@
       "url": "https://his.bg/",
       "origin": "state",
       "cadence": "hourly",
-      "freshness": "2026-12-08T12:36:25.745Z",
+      "freshness": "2026-12-09T23:30:52.011Z",
       "skills": [],
       "sources": [
         {
@@ -2205,14 +2205,14 @@
           "label": "НЗИС — имунизации от началото на годината (his.bg)",
           "url": "https://his.bg/bg/statistical-reports/immunizations/2026",
           "cadence": "hourly",
-          "freshness": "2026-12-08T12:36:25.745Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         },
         {
           "id": "his_immunization_app",
           "label": "НЗИС — имунизации по месец, област, възраст (info-app)",
           "url": "https://his.bg/infoapps/immunization_bg/results-immunization_bg.html",
           "cadence": "daily",
-          "freshness": "2026-12-08T12:36:25.745Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         },
         {
           "id": "ial_shortage_list",
@@ -2226,7 +2226,7 @@
           "label": "НЦЗПБ — седмична заболяемост от грип и ОРЗ (grippe.gateway.bg)",
           "url": "https://grippe.gateway.bg/table.php?offset=1",
           "cadence": "daily",
-          "freshness": "2026-12-08T12:36:25.745Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         },
         {
           "id": "eurostat_vaccine_trade",
@@ -2390,7 +2390,7 @@
       "url": "https://adfi.minfin.bg/bg/34",
       "origin": "state",
       "cadence": "weekly",
-      "freshness": "2026-12-03T05:41:21.617Z",
+      "freshness": "2026-12-09T23:30:52.011Z",
       "skills": [
         "update-procurement"
       ],
@@ -2400,7 +2400,7 @@
           "label": "АДФИ — доклади от финансови инспекции (adfi.minfin.bg)",
           "url": "https://adfi.minfin.bg/bg/34",
           "cadence": "weekly",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         }
       ],
       "issue": {
@@ -2439,7 +2439,7 @@
       "url": "https://ted.europa.eu/",
       "origin": "eu",
       "cadence": "hourly",
-      "freshness": "2026-12-08T23:32:19.642Z",
+      "freshness": "2026-12-09T23:30:52.011Z",
       "skills": [
         "update-procurement"
       ],
@@ -2449,7 +2449,7 @@
           "label": "TED — обявления за България (api.ted.europa.eu)",
           "url": "https://api.ted.europa.eu/v3/notices/search",
           "cadence": "hourly",
-          "freshness": "2026-12-08T23:32:19.642Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         }
       ],
       "issue": {
@@ -2586,7 +2586,7 @@
       "url": "https://2020.eufunds.bg/bg/0/0/ExecutedContracts?ShowRes=True",
       "origin": "state",
       "cadence": "weekly",
-      "freshness": "2026-12-03T05:41:21.617Z",
+      "freshness": "2026-12-09T23:30:52.011Z",
       "skills": [
         "update-funds"
       ],
@@ -2596,7 +2596,7 @@
           "label": "ИСУН 2020 — приключени без финансова корекция (2020.eufunds.bg)",
           "url": "https://2020.eufunds.bg/bg/0/0/ExecutedContracts?ShowRes=True",
           "cadence": "weekly",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         }
       ],
       "issue": {
@@ -2635,7 +2635,7 @@
       "url": "https://www.nfc.bg/статистика-публичен-регистър/единен-публичен-регистър/",
       "origin": "state",
       "cadence": "weekly",
-      "freshness": "2026-12-03T05:41:21.617Z",
+      "freshness": "2026-12-09T23:30:52.011Z",
       "skills": [
         "update-culture"
       ],
@@ -2652,7 +2652,7 @@
           "label": "НФК news feed (grant results, ncf.bg)",
           "url": "https://ncf.bg/bg/novini",
           "cadence": "weekly",
-          "freshness": "2026-12-03T05:41:21.617Z"
+          "freshness": "2026-12-09T23:30:52.011Z"
         },
         {
           "id": "nfc_commissions",
@@ -7741,8 +7741,8 @@
         {
           "node": "ds:funds",
           "text": {
-            "bg": "Същият ключ показва кой получава и европейски средства: 40 346 фирми се появяват и в двата масива.",
-            "en": "The same key shows who also receives EU money: 40,346 companies appear in both corpora."
+            "bg": "Същият ключ показва кой получава и европейски средства: 40 369 фирми се появяват и в двата масива.",
+            "en": "The same key shows who also receives EU money: 40,369 companies appear in both corpora."
           }
         },
         {
@@ -7911,7 +7911,7 @@
         "bg": "кой е получил и обществени поръчки, и европейски средства",
         "en": "who received both public contracts and EU funds"
       },
-      "overlap": 5830,
+      "overlap": 5837,
       "query": "both-contracts-and-eu-funds"
     },
     {
@@ -7924,7 +7924,7 @@
         "bg": "бенефициентите по еврофондове като фирми в регистъра",
         "en": "EU-funds beneficiaries as registered companies"
       },
-      "overlap": 40346
+      "overlap": 40369
     },
     {
       "id": "agri|procurement|eik",
@@ -8019,7 +8019,7 @@
         "bg": "какво се е случило с кандидатствалите по същата процедура преди",
         "en": "what happened to everyone who applied to this same procedure before"
       },
-      "overlap": 35
+      "overlap": 37
     },
     {
       "id": "funds|opencalls|programme",

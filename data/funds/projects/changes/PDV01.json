@@ -1,58 +1,56 @@
 {
   "obshtina": "PDV01",
-  "generatedAt": "2026-12-03T06:19:22.026Z",
+  "generatedAt": "2026-12-10T00:00:02.604Z",
   "changes": [
     {
-      "contractNumber": "BG-RRP-4.020-0047",
-      "title": "Внедряване на мерки за енергийна ефективност на сградата на Градска библиотека \"Паисий Хилендарски\", гр. Асеновград",
+      "contractNumber": "BG16FFPR002-5.008-0005",
+      "title": "Намаляване на вторичното разпрашаване и замърсяване на въздуха в община Асеновград, чрез създаване на зелена инфраструктура в градска среда.",
       "type": "modified",
       "changedFields": [
-        "paidEur",
-        "durationMonths"
+        "paidEur"
       ],
-      "prevTotalEur": 1049795.24,
-      "totalEur": 1049795.24,
-      "paidEur": 928610.98,
+      "prevTotalEur": 2479863.14,
+      "totalEur": 2479863.14,
+      "paidEur": 923956.07,
       "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG-RRP",
-      "programName": "Национален план за възстановяване и устойчивост",
+      "programCode": "2021BG16FFPR002",
+      "programName": "Програма \"Околна среда\" 2021-2027",
       "beneficiaryName": "Община Асеновград",
-      "detectedAt": "2026-12-03"
+      "detectedAt": "2026-12-10"
     },
     {
-      "contractNumber": "BG05SFPR002-1.004-1126",
-      "title": "Адаптирана работна среда в ЕКОБЕЛАН ООД",
+      "contractNumber": "BG05SFPR003-1.001-0009",
+      "title": "Топъл обяд в Община Асеновград",
       "type": "modified",
       "changedFields": [
-        "totalEur",
-        "grantEur",
-        "paidEur",
-        "status"
+        "paidEur"
       ],
-      "prevTotalEur": 68460.98,
-      "totalEur": 65652.05,
-      "paidEur": 65652.06,
-      "status": "Приключен (към датата на приключване)",
-      "programCode": "2021BG05SFPR002",
-      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "beneficiaryName": "Екобелан ООД",
-      "detectedAt": "2026-12-03"
+      "prevTotalEur": 744329.09,
+      "totalEur": 744329.09,
+      "paidEur": 599970.89,
+      "status": "Сключен",
+      "programCode": "2021BG05SFPR003",
+      "programName": "Програма \"Храни и основно материално подпомагане\" 2021-2027",
+      "beneficiaryName": "Община Асеновград",
+      "detectedAt": "2026-12-10"
     },
     {
       "contractNumber": "BG05SFPR002-1.004-0298",
       "title": "Адаптирана работна среда",
       "type": "modified",
       "changedFields": [
-        "paidEur"
+        "totalEur",
+        "grantEur",
+        "status"
       ],
       "prevTotalEur": 30679.61,
-      "totalEur": 30679.61,
+      "totalEur": 30485.04,
       "paidEur": 30485.04,
-      "status": "В изпълнение (от дата на стартиране)",
+      "status": "Приключен (към датата на приключване)",
       "programCode": "2021BG05SFPR002",
       "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
       "beneficiaryName": "Алфа СОТ 2000 ООД",
-      "detectedAt": "2026-12-03"
+      "detectedAt": "2026-12-10"
     }
   ]
 }

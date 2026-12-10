@@ -1,9 +1,9 @@
 {
-  "computedAt": "2026-12-08T14:23:55.070Z",
+  "computedAt": "2026-12-10T00:32:58.456Z",
   "tiles": {
     "procurement": {
       "kind": "eur",
-      "value": 102690638976,
+      "value": 102716289044,
       "basis": "contracts"
     },
     "sectors": {
@@ -29,13 +29,13 @@
     },
     "council": {
       "kind": "count",
-      "value": 6096,
+      "value": 6133,
       "basis": "resolutions",
       "extra": 16
     },
     "funds": {
       "kind": "eur",
-      "value": 46417902440,
+      "value": 46577919420,
       "basis": "contracted"
     },
     "municipal-finance": {
@@ -122,21 +122,21 @@
     "52": {
       "parliament": {
         "kind": "count",
-        "value": 83,
+        "value": 84,
         "basis": "sessions",
-        "extra": 2215
+        "extra": 2332
       }
     }
   },
   "coverage": [
     {
       "id": "contracts",
-      "value": 432623,
+      "value": 432733,
       "to": "/procurement/contracts?pscope=all"
     },
     {
       "id": "tenders",
-      "value": 243671,
+      "value": 243771,
       "to": "/procurement/tenders?pscope=all"
     },
     {
@@ -146,7 +146,7 @@
     },
     {
       "id": "fundsProjects",
-      "value": 84706,
+      "value": 84840,
       "to": "/funds/beneficiaries"
     }
   ],

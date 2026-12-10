@@ -1,58 +1,38 @@
 {
   "obshtina": "VTR06",
-  "generatedAt": "2026-12-03T06:19:22.026Z",
+  "generatedAt": "2026-12-10T00:00:02.604Z",
   "changes": [
     {
-      "contractNumber": "BG05SFPR002-1.004-2319",
-      "title": "Адаптирана работна среда в \"Каменица\" АД",
+      "contractNumber": "BG16FFPR002-5.008-0004",
+      "title": "Намаляване замърсяването на въздуха в община Горна Оряховица чрез реализиране на зелена инфраструктура в градска среда",
       "type": "modified",
       "changedFields": [
         "paidEur"
       ],
-      "prevTotalEur": 126475.97,
-      "totalEur": 126475.97,
-      "paidEur": 95126.8,
+      "prevTotalEur": 1410033.77,
+      "totalEur": 1410033.77,
+      "paidEur": 97062.28,
       "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG05SFPR002",
-      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "beneficiaryName": "Каменица АД",
-      "detectedAt": "2026-12-03"
+      "programCode": "2021BG16FFPR002",
+      "programName": "Програма \"Околна среда\" 2021-2027",
+      "beneficiaryName": "Община Горна Оряховица",
+      "detectedAt": "2026-12-10"
     },
     {
-      "contractNumber": "BG-RRP-13.011-0001",
-      "title": "Закупуване на електрически превозни средства, включително свързани зарядни станции за предоставяне на социални услуги в Община Горна Оряховица",
+      "contractNumber": "BG05SFPR003-1.001-0194",
+      "title": "Топъл обяд в община Горна Оряховица",
       "type": "modified",
       "changedFields": [
-        "totalEur",
-        "grantEur",
-        "status"
+        "paidEur"
       ],
-      "prevTotalEur": 88442.76,
-      "totalEur": 83632.18,
-      "paidEur": 83632.18,
-      "status": "Приключен (към датата на приключване)",
-      "programCode": "2021BG-RRP",
-      "programName": "Национален план за възстановяване и устойчивост",
+      "prevTotalEur": 1232407.7,
+      "totalEur": 1232407.7,
+      "paidEur": 982186.83,
+      "status": "Сключен",
+      "programCode": "2021BG05SFPR003",
+      "programName": "Програма \"Храни и основно материално подпомагане\" 2021-2027",
       "beneficiaryName": "Община Горна оряховица",
-      "detectedAt": "2026-12-03"
-    },
-    {
-      "contractNumber": "BG-RRP-13.009-0131",
-      "title": "Зелена трансформация на социалните услуги чрез електрическа мобилност",
-      "type": "modified",
-      "changedFields": [
-        "totalEur",
-        "grantEur",
-        "status"
-      ],
-      "prevTotalEur": 58082.76,
-      "totalEur": 49850.96,
-      "paidEur": 49850.96,
-      "status": "Приключен (към датата на приключване)",
-      "programCode": "2021BG-RRP",
-      "programName": "Национален план за възстановяване и устойчивост",
-      "beneficiaryName": "Община Горна оряховица",
-      "detectedAt": "2026-12-03"
+      "detectedAt": "2026-12-10"
     }
   ]
 }

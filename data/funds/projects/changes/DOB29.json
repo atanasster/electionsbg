@@ -1,30 +1,22 @@
 {
   "obshtina": "DOB29",
-  "generatedAt": "2026-12-03T06:19:22.026Z",
+  "generatedAt": "2026-12-10T00:00:02.604Z",
   "changes": [
     {
-      "contractNumber": "BG-176789478-2023-01-0004",
-      "title": "Фламенко Фестивал Шабла 2024",
-      "type": "new",
-      "totalEur": 204516.76,
-      "paidEur": 0,
-      "status": "Сключен",
-      "programCode": "MT",
-      "programName": "Министерство на туризма",
+      "contractNumber": "BG05SFPR002-2.016-0023",
+      "title": "Осигуряване на подкрепа за уязвими и маргинализирани общности на територията на община Шабла",
+      "type": "modified",
+      "changedFields": [
+        "paidEur"
+      ],
+      "prevTotalEur": 293191.11,
+      "totalEur": 293191.11,
+      "paidEur": 58638.22,
+      "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG05SFPR002",
+      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
       "beneficiaryName": "Община Шабла",
-      "detectedAt": "2026-12-03"
-    },
-    {
-      "contractNumber": "BG-176789478-2023-01-0003",
-      "title": "Популяризиране на Община Шабла на територията на Федерална Република Германия като средство за развитие на входящия туризъм",
-      "type": "new",
-      "totalEur": 123999.99,
-      "paidEur": 0,
-      "status": "Сключен",
-      "programCode": "MT",
-      "programName": "Министерство на туризма",
-      "beneficiaryName": "Община Шабла",
-      "detectedAt": "2026-12-03"
+      "detectedAt": "2026-12-10"
     }
   ]
 }

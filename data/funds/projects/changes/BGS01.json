@@ -1,54 +1,36 @@
 {
   "obshtina": "BGS01",
-  "generatedAt": "2026-12-03T06:19:22.026Z",
+  "generatedAt": "2026-12-10T00:00:02.604Z",
   "changes": [
     {
-      "contractNumber": "BG16FFPR003-2.006-0041",
-      "title": "Нов модел на интегрирана здравна грижа за деца в Югоизточния регион",
-      "type": "modified",
-      "changedFields": [
-        "paidEur"
-      ],
-      "prevTotalEur": 2354556.07,
-      "totalEur": 2354556.07,
-      "paidEur": 1316704.71,
+      "contractNumber": "BG14MFPR001-2.017-0004",
+      "title": "Компенсации за пропуснати доходи и допълнителни разходи, в резултат от пазарните смущения, настъпили между 28 февруари 2026 г. и 31 декември 2026 г., произтичащи от кризата в Близкия Изток",
+      "type": "new",
+      "totalEur": 300000,
+      "paidEur": 0,
       "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG16FFPR003",
-      "programName": "Програма \"Развитие на регионите\" 2021-2027",
-      "beneficiaryName": "Община Айтос",
-      "detectedAt": "2026-12-03"
+      "programCode": "2021BG14MFPR001",
+      "programName": "Програма за морско дело, рибарство и аквакултури 2021-2027 г.",
+      "beneficiaryName": "Алмар сийфуд АД",
+      "detectedAt": "2026-12-10"
     },
     {
-      "contractNumber": "BG05SFPR002-2.012-0068",
-      "title": "Иновативни здравно-социални услуги в община Айтос.",
+      "contractNumber": "BG16RFTA001-1.010-0044",
+      "title": "Партньорство, прозрачност и хоризонтални принципи – път към ефективно прилагане на политиката на сближаване",
       "type": "modified",
       "changedFields": [
-        "paidEur"
+        "totalEur",
+        "grantEur",
+        "status"
       ],
-      "prevTotalEur": 287894.88,
-      "totalEur": 287894.88,
-      "paidEur": 230315.9,
-      "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG05SFPR002",
-      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "beneficiaryName": "Община Айтос",
-      "detectedAt": "2026-12-03"
-    },
-    {
-      "contractNumber": "BG05SFPR002-1.004-2308",
-      "title": "Адаптиране на работната среда във фирма ЕН БИ ПИ ГРУП ООД.",
-      "type": "modified",
-      "changedFields": [
-        "paidEur"
-      ],
-      "prevTotalEur": 6771.52,
-      "totalEur": 6771.52,
-      "paidEur": 6771.52,
+      "prevTotalEur": 50461.19,
+      "totalEur": 44988.88,
+      "paidEur": 31121.68,
       "status": "Приключен (към датата на приключване)",
-      "programCode": "2021BG05SFPR002",
-      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "beneficiaryName": "ЕН БИ ПИ Груп ООД",
-      "detectedAt": "2026-12-03"
+      "programCode": "2021BG16RFTA001",
+      "programName": "Програма \"Техническа помощ\" 2021-2027",
+      "beneficiaryName": "Сдружение „Инициативи за местно и регионално развитие“",
+      "detectedAt": "2026-12-10"
     }
   ]
 }

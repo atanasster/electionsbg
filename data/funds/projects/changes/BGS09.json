@@ -1,41 +1,22 @@
 {
   "obshtina": "BGS09",
-  "generatedAt": "2026-12-03T06:19:22.026Z",
+  "generatedAt": "2026-12-10T00:00:02.604Z",
   "changes": [
     {
-      "contractNumber": "BG-RRP-13.009-0211",
-      "title": "\"Инсталиране на фотоволтаични системи (ФЕЦ) в съществуващи социални услуги на територията на община Карнобат и закупуване на електрическо превозно средство, включително зарядна станция за предоставяне на социални услуги\"",
+      "contractNumber": "BG05SFPR003-1.001-0086",
+      "title": "Топъл обяд за гражданите на Карнобат 2022-2025 г.",
       "type": "modified",
       "changedFields": [
-        "totalEur",
-        "grantEur",
-        "status"
+        "paidEur"
       ],
-      "prevTotalEur": 385380.83,
-      "totalEur": 224606.38,
-      "paidEur": 224606.38,
-      "status": "Приключен (към датата на приключване)",
-      "programCode": "2021BG-RRP",
-      "programName": "Национален план за възстановяване и устойчивост",
+      "prevTotalEur": 111613,
+      "totalEur": 111613,
+      "paidEur": 89880.25,
+      "status": "Сключен",
+      "programCode": "2021BG05SFPR003",
+      "programName": "Програма \"Храни и основно материално подпомагане\" 2021-2027",
       "beneficiaryName": "Община Карнобат",
-      "detectedAt": "2026-12-03"
-    },
-    {
-      "contractNumber": "BG16RFPR001-1.012-0032",
-      "title": "Дигитализация на предприятията",
-      "type": "modified",
-      "changedFields": [
-        "paidEur",
-        "status"
-      ],
-      "prevTotalEur": 14067.17,
-      "totalEur": 14067.17,
-      "paidEur": 9847.02,
-      "status": "Приключен (към датата на приключване)",
-      "programCode": "2021BG16RFPR001",
-      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "Бургас комерс АД",
-      "detectedAt": "2026-12-03"
+      "detectedAt": "2026-12-10"
     }
   ]
 }

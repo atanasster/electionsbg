@@ -1,23 +1,101 @@
 {
   "obshtina": "VID09",
-  "generatedAt": "2026-12-03T06:19:22.026Z",
+  "generatedAt": "2026-12-10T00:00:02.604Z",
   "changes": [
     {
-      "contractNumber": "BG16RFPR001-2.004-0270",
-      "title": "Подобряване на енергийната ефективност на ЕН ТИ ЕН - БЪЛГАРИЯ ЕООД",
+      "contractNumber": "BG65BVPR001-1.012-0005",
+      "title": "Следгаранционна поддръжка на видеонаблюдението на ГКПП",
+      "type": "new",
+      "totalEur": 3168679.89,
+      "paidEur": 0,
+      "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG65BVPR001",
+      "programName": "Програма на Република България по Инструмента за финансова подкрепа за управлението на границите и визовата политика",
+      "beneficiaryName": "Дирекция \"Комуникационни и информационни системи\" - МВР",
+      "detectedAt": "2026-12-10"
+    },
+    {
+      "contractNumber": "BG16FFPR002-2.004-0001",
+      "title": "Модернизиране на компостираща инсталация за разделно събрани битови биоразградими отпадъци, находяща се на територията на РДНО-Видин, за нуждите на общините Видин и Кула",
       "type": "modified",
       "changedFields": [
+        "paidEur"
+      ],
+      "prevTotalEur": 1686492.49,
+      "totalEur": 1686492.49,
+      "paidEur": 469184.98,
+      "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG16FFPR002",
+      "programName": "Програма \"Околна среда\" 2021-2027",
+      "beneficiaryName": "Община Видин",
+      "detectedAt": "2026-12-10"
+    },
+    {
+      "contractNumber": "BG05SFPR003-1.001-0067",
+      "title": "Топъл обяд в Община Видин",
+      "type": "modified",
+      "changedFields": [
+        "paidEur"
+      ],
+      "prevTotalEur": 1244900.28,
+      "totalEur": 1244900.28,
+      "paidEur": 1004303.28,
+      "status": "Сключен",
+      "programCode": "2021BG05SFPR003",
+      "programName": "Програма \"Храни и основно материално подпомагане\" 2021-2027",
+      "beneficiaryName": "Община Видин",
+      "detectedAt": "2026-12-10"
+    },
+    {
+      "contractNumber": "BG05SFPR002-2.012-0056",
+      "title": "Иновативни здравно-социални услуги в община Видин",
+      "type": "modified",
+      "changedFields": [
+        "paidEur"
+      ],
+      "prevTotalEur": 728246.74,
+      "totalEur": 728246.74,
+      "paidEur": 565768.48,
+      "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG05SFPR002",
+      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
+      "beneficiaryName": "Община Видин",
+      "detectedAt": "2026-12-10"
+    },
+    {
+      "contractNumber": "BG05SFPR001-1.010-0193",
+      "title": "„АЗ СЪМ ТУК“: Комплексен подход за изграждане на сигурна и приобщаваща училищна среда чрез развитие на социално-емоционални умения, медиация и активно партньорство с родителите и местната общност.",
+      "type": "modified",
+      "changedFields": [
+        "paidEur"
+      ],
+      "prevTotalEur": 178860.53,
+      "totalEur": 178860.53,
+      "paidEur": 35772.11,
+      "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG05SFPR001",
+      "programName": "Програма \"Образование\" 2021-2027",
+      "beneficiaryName": "Основно училище \"Любен Каравелов\"",
+      "detectedAt": "2026-12-10"
+    },
+    {
+      "contractNumber": "BG16RFPR001-1.004-2509",
+      "title": "Подобряване на производствения капацитет на РЕНТ 4 ИВЕНТ ЕООД",
+      "type": "modified",
+      "changedFields": [
+        "totalEur",
+        "grantEur",
         "paidEur",
         "status"
       ],
-      "prevTotalEur": 34449.83,
-      "totalEur": 34449.83,
-      "paidEur": 22392.39,
+      "prevTotalEur": 101172.9,
+      "totalEur": 99285.08,
+      "paidEur": 74463.81,
       "status": "Приключен (към датата на приключване)",
       "programCode": "2021BG16RFPR001",
       "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "ЕН ТИ ЕН - България ЕООД",
-      "detectedAt": "2026-12-03"
+      "beneficiaryName": "Рент 4 Ивент ЕООД",
+      "detectedAt": "2026-12-10"
     }
   ]
 }

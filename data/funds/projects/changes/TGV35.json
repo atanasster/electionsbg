@@ -1,71 +1,144 @@
 {
   "obshtina": "TGV35",
-  "generatedAt": "2026-12-03T06:19:22.026Z",
+  "generatedAt": "2026-12-10T00:00:02.604Z",
   "changes": [
     {
-      "contractNumber": "BG05SFPR002-2.012-0055",
-      "title": "Иновативни здравно-социални услуги в община Търговище",
+      "contractNumber": "BG16FFPR003-2.006-0102",
+      "title": "Икономика и мобилност в интерес на хората",
       "type": "modified",
       "changedFields": [
         "paidEur"
       ],
-      "prevTotalEur": 477285.99,
-      "totalEur": 477285.99,
-      "paidEur": 381828.79,
+      "prevTotalEur": 4015694.65,
+      "totalEur": 4015694.65,
+      "paidEur": 1341635.14,
       "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG16FFPR003",
+      "programName": "Програма \"Развитие на регионите\" 2021-2027",
+      "beneficiaryName": "Община Търговище",
+      "detectedAt": "2026-12-10"
+    },
+    {
+      "contractNumber": "BG-RRP-4.023-0391",
+      "title": "ЕНЕРГИЙНО ОБНОВЯВАНЕ НА МНОГОФАМИЛНА ЖИЛИЩНА СГРАДА В ГР.ТЪРГОВИЩЕ, УЛ.\"АЛЕКСАНДЪР СТАМБОЛИЙСКИ\" ,БЛ.1",
+      "type": "modified",
+      "changedFields": [
+        "totalEur",
+        "grantEur",
+        "status"
+      ],
+      "prevTotalEur": 383225.03,
+      "totalEur": 382301.91,
+      "paidEur": 381207.75,
+      "status": "Приключен (към датата на приключване)",
+      "programCode": "2021BG-RRP",
+      "programName": "Национален план за възстановяване и устойчивост",
+      "beneficiaryName": "Община Търговище",
+      "detectedAt": "2026-12-10"
+    },
+    {
+      "contractNumber": "BG05SFPR002-1.004-1576",
+      "title": "Адаптирана работна среда в Черноморска Газова Компания ЕООД",
+      "type": "modified",
+      "changedFields": [
+        "totalEur",
+        "grantEur",
+        "status"
+      ],
+      "prevTotalEur": 157011.2,
+      "totalEur": 152509.52,
+      "paidEur": 122007.62,
+      "status": "Приключен (към датата на приключване)",
       "programCode": "2021BG05SFPR002",
       "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "beneficiaryName": "Община Търговище",
-      "detectedAt": "2026-12-03"
+      "beneficiaryName": "Черноморска Газова компания ЕООД",
+      "detectedAt": "2026-12-10"
     },
     {
       "contractNumber": "BG05SFPR002-1.004-2232",
       "title": "Адаптирана работна среда в ПЕСТИЦИД ЕООД",
       "type": "modified",
       "changedFields": [
-        "paidEur"
+        "totalEur",
+        "grantEur",
+        "status"
       ],
       "prevTotalEur": 172065.56,
-      "totalEur": 172065.56,
+      "totalEur": 136443.46,
       "paidEur": 136443.46,
-      "status": "В изпълнение (от дата на стартиране)",
+      "status": "Приключен (към датата на приключване)",
       "programCode": "2021BG05SFPR002",
       "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
       "beneficiaryName": "Пестицид ЕООД",
-      "detectedAt": "2026-12-03"
+      "detectedAt": "2026-12-10"
     },
     {
-      "contractNumber": "BG05SFPR002-1.035-0005",
-      "title": "Повишаване готовността на област Търговище за предотвратяване и овладяване на бедствия, пожари и извънредни ситуации",
+      "contractNumber": "BG16RFPR001-2.004-0546",
+      "title": "Подобряване на енергийната ефективност на ОЛИМПМИР ООД",
       "type": "modified",
       "changedFields": [
-        "paidEur"
+        "durationMonths"
       ],
-      "prevTotalEur": 104727.73,
-      "totalEur": 104727.73,
-      "paidEur": 44113.51,
+      "prevTotalEur": 78638.89,
+      "totalEur": 78638.89,
+      "paidEur": 0,
       "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG05SFPR002",
-      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "beneficiaryName": "Регионална дирекция \"Пожарна безопасност и защита на населението\" - Търговище",
-      "detectedAt": "2026-12-03"
-    },
-    {
-      "contractNumber": "BG16RFPR001-2.004-1692",
-      "title": "Подобряване на енергийната ефективност в предприятието на „НИКОЛА СИМОВ - 99“ ООД",
-      "type": "modified",
-      "changedFields": [
-        "paidEur",
-        "status"
-      ],
-      "prevTotalEur": 79320.45,
-      "totalEur": 79320.45,
-      "paidEur": 51129.19,
-      "status": "Приключен (към датата на приключване)",
       "programCode": "2021BG16RFPR001",
       "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "„Никола Симов - 99“ ООД",
-      "detectedAt": "2026-12-03"
+      "beneficiaryName": "Олимпмир ООД",
+      "detectedAt": "2026-12-10"
+    },
+    {
+      "contractNumber": "BG16RFPR001-1.012-0404",
+      "title": "Дигитализация на предприятията",
+      "type": "modified",
+      "changedFields": [
+        "durationMonths"
+      ],
+      "prevTotalEur": 34399.72,
+      "totalEur": 34399.72,
+      "paidEur": 0,
+      "status": "В изпълнение (от дата на стартиране)",
+      "programCode": "2021BG16RFPR001",
+      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
+      "beneficiaryName": "ЕнЕф Консултанти ЕООД",
+      "detectedAt": "2026-12-10"
+    },
+    {
+      "contractNumber": "BG16FFPR003-2.005-0033",
+      "title": "Техническа подкрепа за Община Търговище за изпълнение на ИТИ инструмента",
+      "type": "modified",
+      "changedFields": [
+        "totalEur",
+        "grantEur",
+        "status"
+      ],
+      "prevTotalEur": 31840.19,
+      "totalEur": 31840.18,
+      "paidEur": 31840.18,
+      "status": "Приключен (към датата на приключване)",
+      "programCode": "2021BG16FFPR003",
+      "programName": "Програма \"Развитие на регионите\" 2021-2027",
+      "beneficiaryName": "Община Търговище",
+      "detectedAt": "2026-12-10"
+    },
+    {
+      "contractNumber": "BG-RRP-1.024-1337",
+      "title": "Село Баячево в дигиталния свят.",
+      "type": "modified",
+      "changedFields": [
+        "totalEur",
+        "grantEur",
+        "status"
+      ],
+      "prevTotalEur": 12577.79,
+      "totalEur": 11352.63,
+      "paidEur": 11352.63,
+      "status": "Приключен (към датата на приключване)",
+      "programCode": "2021BG-RRP",
+      "programName": "Национален план за възстановяване и устойчивост",
+      "beneficiaryName": "Народно читалище ,,Будител-1927\"",
+      "detectedAt": "2026-12-10"
     }
   ]
 }

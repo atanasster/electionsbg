@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-08T05:20:08.105Z",
+  "generatedAt": "2026-12-09T23:56:30.442Z",
   "totals": {
     "flaggedEiks": 306,
     "mpOnly": 167,
     "officialOnly": 119,
     "both": 20,
     "debarredFlagged": 0,
-    "contractedEur": 7956148625.1,
-    "paidEur": 3428468945.49,
-    "procurementEur": 2740570351.71
+    "contractedEur": 7964840614.48,
+    "paidEur": 3430213661.77,
+    "procurementEur": 2740660460.15
   },
   "top": [
     {
@@ -546,8 +546,8 @@
           ]
         }
       ],
-      "procurementEur": 3208984.47,
-      "procurementContractCount": 40,
+      "procurementEur": 3227984.47,
+      "procurementContractCount": 41,
       "debarred": false,
       "exposureScore": 25.74
     },
@@ -557,7 +557,7 @@
       "orgType": "Компания",
       "contractCount": 3,
       "contractedEur": 108567045.57,
-      "paidEur": 32027432.47,
+      "paidEur": 32140371.93,
       "mps": [],
       "officials": [
         {
@@ -854,10 +854,10 @@
           ]
         }
       ],
-      "procurementEur": 722814.73,
-      "procurementContractCount": 16,
+      "procurementEur": 793314.73,
+      "procurementContractCount": 17,
       "debarred": false,
-      "exposureScore": 24.72
+      "exposureScore": 24.75
     },
     {
       "eik": "103002253",
@@ -986,7 +986,7 @@
       "orgType": "Компания",
       "contractCount": 24,
       "contractedEur": 55023459.24,
-      "paidEur": 49484788.67,
+      "paidEur": 49636416.44,
       "mps": [
         {
           "mpId": 3067,
@@ -1558,7 +1558,7 @@
       "name": "\"Мини Марица - изток\" ЕАД",
       "orgType": "Компания",
       "contractCount": 22,
-      "contractedEur": 46503797.42,
+      "contractedEur": 46493376.1,
       "paidEur": 0,
       "mps": [
         {
@@ -2437,11 +2437,11 @@
     },
     {
       "eik": "121399226",
-      "name": "Национално сдружение на общините в Република България",
+      "name": "Национално сдружение на общините в република българия",
       "orgType": "Нестопанска организация",
       "contractCount": 7,
       "contractedEur": 15666826.46,
-      "paidEur": 12832633.3,
+      "paidEur": 13281003.36,
       "mps": [
         {
           "mpId": 63,
@@ -3583,6 +3583,217 @@
       "exposureScore": 20.24
     },
     {
+      "eik": "129007111",
+      "name": "Вазовски машиностроителни заводи ЕАД",
+      "orgType": "Компания",
+      "contractCount": 2,
+      "contractedEur": 7640528.01,
+      "paidEur": 305843.2,
+      "mps": [],
+      "officials": [
+        {
+          "slug": "asen-nikolaev-nenchev-1aa83d",
+          "name": "Асен Николаев Ненчев",
+          "category": "state_enterprise",
+          "tier": "executive",
+          "role": "state_enterprise",
+          "institution": "Държавни предприятия",
+          "municipality": null,
+          "confidence": "high",
+          "latestDeclarationYear": 2026,
+          "roles": [
+            {
+              "source": "tr",
+              "trRole": "director",
+              "shareSize": null,
+              "valueEur": null
+            }
+          ]
+        },
+        {
+          "slug": "ivan-atanasov-stoenchev-4f4c4f",
+          "name": "Иван Атанасов Стоенчев",
+          "category": "state_enterprise",
+          "tier": "executive",
+          "role": "state_enterprise",
+          "institution": "Държавни предприятия",
+          "municipality": null,
+          "confidence": "high",
+          "latestDeclarationYear": 2026,
+          "roles": [
+            {
+              "source": "tr",
+              "trRole": "director",
+              "shareSize": null,
+              "valueEur": null
+            },
+            {
+              "source": "tr",
+              "trRole": "representative",
+              "shareSize": null,
+              "valueEur": null
+            }
+          ]
+        },
+        {
+          "slug": "anastasiya-dimitrova-mircheva-nikolova-d52fab",
+          "name": "Анастасия Димитрова Мирчева-Николова",
+          "category": "state_enterprise",
+          "tier": "executive",
+          "role": "state_enterprise",
+          "institution": "Държавни предприятия",
+          "municipality": null,
+          "confidence": "high",
+          "latestDeclarationYear": 2026,
+          "roles": [
+            {
+              "source": "tr",
+              "trRole": "director",
+              "shareSize": null,
+              "valueEur": null
+            }
+          ]
+        },
+        {
+          "slug": "stela-lyubcheva-kostova-5fc974",
+          "name": "Стела Любчева Костова",
+          "category": "state_enterprise",
+          "tier": "executive",
+          "role": "state_enterprise",
+          "institution": "Държавни предприятия",
+          "municipality": null,
+          "confidence": "high",
+          "latestDeclarationYear": 2025,
+          "roles": [
+            {
+              "source": "tr",
+              "trRole": "director",
+              "shareSize": null,
+              "valueEur": null
+            }
+          ]
+        },
+        {
+          "slug": "nikola-rumenov-stoyanov-328b01",
+          "name": "Никола Руменов Стоянов",
+          "category": "cabinet",
+          "tier": "executive",
+          "role": "cabinet",
+          "institution": "Министерство на икономиката и индустрията",
+          "municipality": null,
+          "confidence": "high",
+          "latestDeclarationYear": 2023,
+          "roles": [
+            {
+              "source": "tr",
+              "trRole": "director",
+              "shareSize": null,
+              "valueEur": null
+            }
+          ]
+        },
+        {
+          "slug": "lchezar-ivanov-chotov-c6b333",
+          "name": "Лъчезар Иванов Чотов",
+          "category": "state_enterprise",
+          "tier": "executive",
+          "role": "state_enterprise",
+          "institution": "Държавни предприятия",
+          "municipality": null,
+          "confidence": "high",
+          "latestDeclarationYear": 2026,
+          "roles": [
+            {
+              "source": "tr",
+              "trRole": "director",
+              "shareSize": null,
+              "valueEur": null
+            }
+          ]
+        },
+        {
+          "slug": "ivailo-stefanov-knev-2c82bb",
+          "name": "Ивайло Стефанов Кънев",
+          "category": "state_enterprise",
+          "tier": "executive",
+          "role": "state_enterprise",
+          "institution": "Държавни предприятия",
+          "municipality": null,
+          "confidence": "high",
+          "latestDeclarationYear": 2026,
+          "roles": [
+            {
+              "source": "tr",
+              "trRole": "director",
+              "shareSize": null,
+              "valueEur": null
+            }
+          ]
+        },
+        {
+          "slug": "hristiyan-plamenov-sultanov-a86ade",
+          "name": "Християн Пламенов Султанов",
+          "category": "eu_funds_controller",
+          "tier": "executive",
+          "role": "eu_funds_controller",
+          "institution": "Финсово управление на средства от ЕС",
+          "municipality": null,
+          "confidence": "high",
+          "latestDeclarationYear": 2019,
+          "roles": [
+            {
+              "source": "tr",
+              "trRole": "director",
+              "shareSize": null,
+              "valueEur": null
+            }
+          ]
+        },
+        {
+          "slug": "ivan-delev-angelov-377fe7",
+          "name": "Иван Делев Ангелов",
+          "category": "state_enterprise",
+          "tier": "executive",
+          "role": "state_enterprise",
+          "institution": "Държавни предприятия",
+          "municipality": null,
+          "confidence": "high",
+          "latestDeclarationYear": 2024,
+          "roles": [
+            {
+              "source": "tr",
+              "trRole": "director",
+              "shareSize": null,
+              "valueEur": null
+            }
+          ]
+        },
+        {
+          "slug": "venelin-stefanov-georgiev-086555",
+          "name": "Венелин Стефанов Георгиев",
+          "category": "state_enterprise",
+          "tier": "executive",
+          "role": "state_enterprise",
+          "institution": "Държавни предприятия",
+          "municipality": null,
+          "confidence": "high",
+          "latestDeclarationYear": 2026,
+          "roles": [
+            {
+              "source": "tr",
+              "trRole": "director",
+              "shareSize": null,
+              "valueEur": null
+            }
+          ]
+        }
+      ],
+      "procurementEur": 2169400,
+      "procurementContractCount": 1,
+      "debarred": false,
+      "exposureScore": 22.62
+    },
+    {
       "eik": "201616805",
       "name": "Северноцентрално държавно предприятие ДП",
       "orgType": "Държавна администрация",
@@ -3641,7 +3852,7 @@
       "orgType": "Компания",
       "contractCount": 3,
       "contractedEur": 7137374.1,
-      "paidEur": 0,
+      "paidEur": 248611.5,
       "mps": [],
       "officials": [
         {
@@ -3690,7 +3901,7 @@
     },
     {
       "eik": "200712697",
-      "name": "ПАК Дизайн ЕООД",
+      "name": "ПАК дизайн ЕООД",
       "orgType": "Компания",
       "contractCount": 12,
       "contractedEur": 7025790.53,
@@ -3727,7 +3938,7 @@
       "orgType": "Научноизследователска организация",
       "contractCount": 1,
       "contractedEur": 6315789.21,
-      "paidEur": 1096620.35,
+      "paidEur": 1635250.04,
       "mps": [],
       "officials": [
         {
@@ -3780,7 +3991,7 @@
       "orgType": "Държавна администрация",
       "contractCount": 2,
       "contractedEur": 6215737.46,
-      "paidEur": 3283728.83,
+      "paidEur": 3417364.78,
       "mps": [],
       "officials": [
         {
@@ -3988,90 +4199,6 @@
       "procurementContractCount": 6,
       "debarred": false,
       "exposureScore": 19.47
-    },
-    {
-      "eik": "000715054",
-      "name": "Университетска многопрофилна болница \"Св. Ив. Рилски\" ЕАД - София",
-      "orgType": "Медицинско заведение",
-      "contractCount": 2,
-      "contractedEur": 3476722.77,
-      "paidEur": 0,
-      "mps": [],
-      "officials": [
-        {
-          "slug": "atanas-ivanov-kundurdzhiev-3093b4",
-          "name": "Атанас Иванов Кундурджиев",
-          "category": "hospital_head",
-          "tier": "executive",
-          "role": "hospital_head",
-          "institution": "УМБАЛ “Св.Иван Рилски” ЕАД, гр.София",
-          "municipality": null,
-          "confidence": "high",
-          "latestDeclarationYear": 2026,
-          "roles": [
-            {
-              "source": "tr",
-              "trRole": "director",
-              "shareSize": null,
-              "valueEur": null
-            }
-          ]
-        },
-        {
-          "slug": "nikolai-rumenov-stoilov-8657a0",
-          "name": "Николай Руменов Стоилов",
-          "category": "hospital_head",
-          "tier": "executive",
-          "role": "hospital_head",
-          "institution": "УМБАЛ “Св.Иван Рилски” ЕАД, гр.София",
-          "municipality": null,
-          "confidence": "high",
-          "latestDeclarationYear": 2026,
-          "roles": [
-            {
-              "source": "tr",
-              "trRole": "director",
-              "shareSize": null,
-              "valueEur": null
-            },
-            {
-              "source": "tr",
-              "trRole": "representative",
-              "shareSize": null,
-              "valueEur": null
-            }
-          ]
-        },
-        {
-          "slug": "decho-petrov-dechev-154400",
-          "name": "Дечо Петров Дечев",
-          "category": "hospital_head",
-          "tier": "executive",
-          "role": "hospital_head",
-          "institution": "УМБАЛ “Св.Иван Рилски” ЕАД, гр.София",
-          "municipality": null,
-          "confidence": "high",
-          "latestDeclarationYear": 2024,
-          "roles": [
-            {
-              "source": "tr",
-              "trRole": "director",
-              "shareSize": null,
-              "valueEur": null
-            },
-            {
-              "source": "tr",
-              "trRole": "representative",
-              "shareSize": null,
-              "valueEur": null
-            }
-          ]
-        }
-      ],
-      "procurementEur": 298078.05,
-      "procurementContractCount": 5,
-      "debarred": false,
-      "exposureScore": 20.23
     }
   ],
   "flaggedEiks": [
@@ -4114,6 +4241,7 @@
     "115576405",
     "201617476",
     "201617654",
+    "129007111",
     "201616805",
     "123535874",
     "200712697",
@@ -4141,6 +4269,7 @@
     "102093591",
     "831453003",
     "117690845",
+    "833038336",
     "114078736",
     "207324124",
     "831622969",
@@ -4163,10 +4292,10 @@
     "116003561",
     "111006653",
     "131336103",
+    "200765778",
     "202918009",
     "123139451",
     "208041435",
-    "129007111",
     "103929677",
     "201609173",
     "107515210",
@@ -4180,22 +4309,21 @@
     "119020085",
     "125537379",
     "120549872",
-    "833038336",
     "831656220",
     "831605845",
     "124607935",
     "114063022",
-    "204669364",
     "201596509",
+    "204669364",
     "119538398",
     "831646048",
     "831284154",
     "205388313",
     "040454345",
     "204233598",
-    "115813904",
     "177122217",
     "102274111",
+    "115813904",
     "101536112",
     "104607187",
     "831635354",
@@ -4241,7 +4369,6 @@
     "131066056",
     "108501669",
     "830173891",
-    "200765778",
     "000923169",
     "112629703",
     "104510514",

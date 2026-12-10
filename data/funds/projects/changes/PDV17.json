@@ -1,104 +1,40 @@
 {
   "obshtina": "PDV17",
-  "generatedAt": "2026-12-03T06:19:22.026Z",
+  "generatedAt": "2026-12-10T00:00:02.604Z",
   "changes": [
     {
-      "contractNumber": "BG-131304835-2022-01-0081",
-      "title": "КОЗМЕТИЧНИ ПРОДУКТИ С ПРЕБИОТИК ОТ ОТПАДЕН РОЗОВ ЦВЯТ",
-      "type": "new",
-      "totalEur": 23268.56,
-      "paidEur": 14255.61,
-      "status": "Приключен (към датата на приключване)",
-      "programCode": "MIG",
-      "programName": "Министерство на иновациите и растежа",
-      "beneficiaryName": "Боди - бюти ЕООД",
-      "detectedAt": "2026-12-03"
-    },
-    {
-      "contractNumber": "BG16RFPR001-1.008-0113",
-      "title": "Въвеждане на технологии от областта на Индустрия 4.0 в \"ДИЕМ 2\" EООД",
+      "contractNumber": "BG16RFPR001-2.004-0590",
+      "title": "Повишаване на енергийна ефективност на НЮ ФУУДС ЕНД ДРИНКС ООД чрез използване на енергия от възобновяеми източници",
       "type": "modified",
       "changedFields": [
-        "paidEur"
-      ],
-      "prevTotalEur": 867314.64,
-      "totalEur": 867314.64,
-      "paidEur": 173400,
-      "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG16RFPR001",
-      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "Дием 2 ЕООД",
-      "detectedAt": "2026-12-03"
-    },
-    {
-      "contractNumber": "BG05SFPR002-2.012-0011",
-      "title": "Иновативни здравно-социални услуги в община Марица",
-      "type": "modified",
-      "changedFields": [
-        "paidEur"
-      ],
-      "prevTotalEur": 438701.94,
-      "totalEur": 438701.94,
-      "paidEur": 198608.61,
-      "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG05SFPR002",
-      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "beneficiaryName": "Община Марица",
-      "detectedAt": "2026-12-03"
-    },
-    {
-      "contractNumber": "BG16RFPR001-1.001-0205",
-      "title": "Разработване на иновативен продукт",
-      "type": "modified",
-      "changedFields": [
-        "totalEur",
-        "grantEur",
         "paidEur",
         "status"
       ],
-      "prevTotalEur": 311376.76,
-      "totalEur": 310830.92,
-      "paidEur": 186498.56,
+      "prevTotalEur": 107782.84,
+      "totalEur": 107782.84,
+      "paidEur": 51121.4,
       "status": "Приключен (към датата на приключване)",
       "programCode": "2021BG16RFPR001",
       "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "Амек тойс ООД",
-      "detectedAt": "2026-12-03"
+      "beneficiaryName": "НЮ Фуудс ЕНД дринкс ООД",
+      "detectedAt": "2026-12-10"
     },
     {
-      "contractNumber": "BG16RFPR001-1.001-0041",
-      "title": "Разработване на серия веган пробиотици в \"КРИОБИОТИКА\" ООД",
+      "contractNumber": "BG16RFPR001-1.012-0345",
+      "title": "Дигитализация на предприятията",
       "type": "modified",
       "changedFields": [
-        "totalEur",
-        "grantEur",
         "paidEur",
         "status"
       ],
-      "prevTotalEur": 214910.81,
-      "totalEur": 161099.63,
-      "paidEur": 96659.77,
+      "prevTotalEur": 23272.98,
+      "totalEur": 23272.98,
+      "paidEur": 16291.09,
       "status": "Приключен (към датата на приключване)",
       "programCode": "2021BG16RFPR001",
       "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "Криобиотика ООД",
-      "detectedAt": "2026-12-03"
-    },
-    {
-      "contractNumber": "BG16RFPR001-2.004-2757",
-      "title": "Енергийна ефективност и използване на енергия от възобновяеми източници в предприятията",
-      "type": "modified",
-      "changedFields": [
-        "durationMonths"
-      ],
-      "prevTotalEur": 97886.32,
-      "totalEur": 97886.32,
-      "paidEur": 0,
-      "status": "В изпълнение (от дата на стартиране)",
-      "programCode": "2021BG16RFPR001",
-      "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
-      "beneficiaryName": "КИА 2005 ЕООД",
-      "detectedAt": "2026-12-03"
+      "beneficiaryName": "\"Ендореп\" ЕООД",
+      "detectedAt": "2026-12-10"
     }
   ]
 }

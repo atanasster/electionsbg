@@ -1,6 +1,67 @@
 {
-  "updatedAt": "2026-12-08T19:34:30.354Z",
+  "updatedAt": "2026-12-10T00:31:50.180Z",
   "entries": [
+    {
+      "timestamp": "2026-12-10T00:31:50.180Z",
+      "date": "2026-12-10",
+      "skill": "update-council-minutes",
+      "summary": "3 step(s) ok",
+      "source": "Council resolutions + vote tallies"
+    },
+    {
+      "timestamp": "2026-12-10T00:22:19.921Z",
+      "date": "2026-12-10",
+      "skill": "update-financing",
+      "summary": "1 step(s) ok",
+      "source": "Сметна палата party financing",
+      "links": [
+        {
+          "to": "/financing",
+          "labelKey": "data_changes_link_financing"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-10T00:12:25.939Z",
+      "date": "2026-12-10",
+      "skill": "update-open-calls",
+      "summary": "4 step(s) ok",
+      "source": "Interreg — трансгранични покани"
+    },
+    {
+      "timestamp": "2026-12-10T00:06:14.080Z",
+      "date": "2026-12-10",
+      "skill": "update-funds",
+      "summary": "14 step(s) ok",
+      "source": "ИСУН EU funds (beneficiaries); ИСУН EU funds (projects); ИСУН 2020 — приключени без финансова корекция (2020.eufunds.bg)"
+    },
+    {
+      "timestamp": "2026-12-09T23:55:43.372Z",
+      "date": "2026-12-09",
+      "skill": "update-kzk-appeals",
+      "summary": "5 step(s) ok",
+      "source": "КЗК decisions register (решения и определения по ЗОП)"
+    },
+    {
+      "timestamp": "2026-12-09T23:53:54.284Z",
+      "date": "2026-12-09",
+      "skill": "update-kzk-appeals",
+      "summary": "3 step(s) ok",
+      "source": "КЗК procurement-appeals register (жалби по ЗОП)"
+    },
+    {
+      "timestamp": "2026-12-09T23:46:59.451Z",
+      "date": "2026-12-09",
+      "skill": "update-rollcall",
+      "summary": "4 step(s) ok",
+      "source": "Parliament roll-call votes",
+      "links": [
+        {
+          "to": "/connections",
+          "labelKey": "data_changes_link_parliament"
+        }
+      ]
+    },
     {
       "timestamp": "2026-12-08T19:34:30.354Z",
       "date": "2026-12-08",

@@ -1,66 +1,66 @@
 {
-  "generatedAt": "2026-12-03T06:16:25.990Z",
-  "lastIngest": "2026-12-03T06:16:25.990Z",
+  "generatedAt": "2026-12-09T23:56:30.533Z",
+  "lastIngest": "2026-12-09T23:56:30.533Z",
   "source": {
     "label": "ИСУН 2020 — публичен модул, Бенефициенти (2020.eufunds.bg)",
     "url": "https://2020.eufunds.bg/bg/0/0/Beneficiary"
   },
   "totals": {
-    "beneficiaries": 53251,
-    "contractCount": 84706,
-    "contractedEur": 46417902440.02,
-    "paidEur": 20354391280.67,
-    "withEik": 46354
+    "beneficiaries": 53274,
+    "contractCount": 84840,
+    "contractedEur": 46577919420.21,
+    "paidEur": 20510022706.68,
+    "withEik": 46377
   },
   "byOrgType": [
     {
       "key": "Държавна администрация",
       "beneficiaries": 562,
-      "contractCount": 11494,
-      "contractedEur": 29281031204.5,
-      "paidEur": 12453187816.03
+      "contractCount": 11502,
+      "contractedEur": 29307191877.41,
+      "paidEur": 12589771838.22
     },
     {
       "key": "Компания",
-      "beneficiaries": 38896,
-      "contractCount": 55937,
-      "contractedEur": 14556932881.93,
-      "paidEur": 6305389273.09
+      "beneficiaries": 38919,
+      "contractCount": 56056,
+      "contractedEur": 14689961008.93,
+      "paidEur": 6319408522.77
     },
     {
       "key": "Учебно заведение",
       "beneficiaries": 2340,
-      "contractCount": 3619,
-      "contractedEur": 955993014.01,
-      "paidEur": 604895159.52
+      "contractCount": 3624,
+      "contractedEur": 956462895.89,
+      "paidEur": 607042903.13
     },
     {
       "key": "Друга",
       "beneficiaries": 9164,
-      "contractCount": 9842,
-      "contractedEur": 937654403.77,
-      "paidEur": 658192160.32
+      "contractCount": 9843,
+      "contractedEur": 937897720.01,
+      "paidEur": 658688479.26
     },
     {
       "key": "Нестопанска организация",
       "beneficiaries": 2140,
-      "contractCount": 3207,
-      "contractedEur": 485793691.01,
-      "paidEur": 273661949.6
+      "contractCount": 3208,
+      "contractedEur": 485908673.17,
+      "paidEur": 275312090.21
     },
     {
       "key": "Научноизследователска организация",
       "beneficiaries": 37,
       "contractCount": 459,
       "contractedEur": 103770463.53,
-      "paidEur": 19061296.71
+      "paidEur": 19733892.67
     },
     {
       "key": "Медицинско заведение",
       "beneficiaries": 92,
       "contractCount": 116,
       "contractedEur": 59954602.91,
-      "paidEur": 17910588.44
+      "paidEur": 17971943.46
     },
     {
       "key": "Съдебна система",
@@ -87,17 +87,17 @@
   "byOrgForm": [
     {
       "key": "Публично правна",
-      "beneficiaries": 7566,
-      "contractCount": 23242,
-      "contractedEur": 37889737257.09,
-      "paidEur": 16624304904.3
+      "beneficiaries": 7569,
+      "contractCount": 23281,
+      "contractedEur": 37936025806.52,
+      "paidEur": 16766418237.73
     },
     {
       "key": "Частно правна",
-      "beneficiaries": 45646,
-      "contractCount": 61397,
-      "contractedEur": 8524630231.96,
-      "paidEur": 3729745942.05
+      "beneficiaries": 45666,
+      "contractCount": 61492,
+      "contractedEur": 8638358662.72,
+      "paidEur": 3743264034.63
     },
     {
       "key": "(не е посочено)",
@@ -167,7 +167,7 @@
       "orgType": "Държавна администрация",
       "contractCount": 49,
       "contractedEur": 1788512733.47,
-      "paidEur": 683163360.79,
+      "paidEur": 683300951.07,
       "mpTied": false,
       "mpIds": []
     },
@@ -177,7 +177,7 @@
       "orgType": "Държавна администрация",
       "contractCount": 37,
       "contractedEur": 1579196025.68,
-      "paidEur": 1097411757.22,
+      "paidEur": 1105749964.94,
       "mpTied": false,
       "mpIds": []
     },
@@ -227,7 +227,7 @@
       "orgType": "Държавна администрация",
       "contractCount": 38,
       "contractedEur": 769121465.53,
-      "paidEur": 586026407.02,
+      "paidEur": 589598952.62,
       "mpTied": false,
       "mpIds": []
     },
@@ -236,8 +236,8 @@
       "name": "Главна дирекция \"Европейски фондове, международни програми и проекти\", Министерство на труда и социалната политика",
       "orgType": "Държавна администрация",
       "contractCount": 37,
-      "contractedEur": 675815861.24,
-      "paidEur": 123013491.71,
+      "contractedEur": 672975956.29,
+      "paidEur": 123296597.78,
       "mpTied": false,
       "mpIds": []
     },
@@ -246,8 +246,8 @@
       "name": "Община Бургас",
       "orgType": "Държавна администрация",
       "contractCount": 197,
-      "contractedEur": 511628464.19,
-      "paidEur": 236472451.07,
+      "contractedEur": 521007691.77,
+      "paidEur": 247467275.36,
       "mpTied": false,
       "mpIds": []
     },
@@ -257,7 +257,7 @@
       "orgType": "Държавна администрация",
       "contractCount": 28,
       "contractedEur": 503694664.93,
-      "paidEur": 329886488.47,
+      "paidEur": 416913521.72,
       "mpTied": false,
       "mpIds": []
     },
@@ -295,9 +295,9 @@
       "eik": "129010125",
       "name": "Главна дирекция \"Гранична полиция\"",
       "orgType": "Държавна администрация",
-      "contractCount": 90,
-      "contractedEur": 356929602.35,
-      "paidEur": 188817926.18,
+      "contractCount": 92,
+      "contractedEur": 360972332.05,
+      "paidEur": 192150876.21,
       "mpTied": false,
       "mpIds": []
     },
@@ -317,7 +317,7 @@
       "orgType": "Държавна администрация",
       "contractCount": 75,
       "contractedEur": 255698761.05,
-      "paidEur": 154774886.4,
+      "paidEur": 155297049.27,
       "mpTied": false,
       "mpIds": []
     },
@@ -326,8 +326,8 @@
       "name": "Община Варна",
       "orgType": "Държавна администрация",
       "contractCount": 135,
-      "contractedEur": 229753582.41,
-      "paidEur": 137832161.19,
+      "contractedEur": 241643832.78,
+      "paidEur": 137869079.69,
       "mpTied": false,
       "mpIds": []
     },
@@ -349,7 +349,7 @@
       "orgType": "Държавна администрация",
       "contractCount": 129,
       "contractedEur": 211293629.57,
-      "paidEur": 102607746.16,
+      "paidEur": 105413836.79,
       "mpTied": false,
       "mpIds": []
     },
@@ -359,18 +359,18 @@
       "orgType": "Държавна администрация",
       "contractCount": 103,
       "contractedEur": 185495611.31,
-      "paidEur": 104388901.81,
+      "paidEur": 104987616.2,
       "mpTied": false,
       "mpIds": []
     }
   ],
   "crossReference": {
-    "generatedAt": "2026-12-03T06:16:25.503Z",
+    "generatedAt": "2026-12-09T23:56:29.788Z",
     "mpCount": 167,
     "beneficiaryCount": 187,
     "pairCount": 200,
-    "contractedEur": 4885330992.62,
-    "paidEur": 2274868059.28
+    "contractedEur": 4885311074.33,
+    "paidEur": 2277399848.2
   },
   "shards": [
     "0",
