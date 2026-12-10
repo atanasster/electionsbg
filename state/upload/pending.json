@@ -1,7 +1,7 @@
 {
   "session": "20261209T233044Z-bb33",
   "createdAt": "2026-12-09T23:46:59.456Z",
-  "commit": "00f1d47ccb156f15baa46dc212f3d13660dd67b2",
+  "commit": "fc17ae44ef1688f969c48233025b1ae04901e997",
   "skills": [
     "update-rollcall",
     "tr-daily-refresh",
@@ -38,7 +38,10 @@
     "culture",
     "budget",
     "home/price_events.json",
-    "procurement/derived/sector_stats.json"
+    "procurement/derived/sector_stats.json",
+    "governance/declarations_hub_stats.json",
+    "data-changes.json",
+    "culture/derived/hub_stats.json"
   ],
   "cloudCommands": [
     "pnpm run db:load:rollcall:pg:cloud",
@@ -83,6 +86,8 @@
     "pnpm run db:load:transport-project-map:pg:cloud",
     "pnpm run db:load:transport-facility-map:pg:cloud",
     "pnpm run db:load:employer-links:pg:cloud",
-    "pnpm run db:load:procurement-scopes:pg:cloud"
+    "pnpm run db:load:procurement-scopes:pg:cloud",
+    "pnpm run db:load:ted:pg:cloud",
+    "pnpm run db:load:adfi:pg:cloud"
   ]
 }

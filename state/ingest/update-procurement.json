@@ -1,5 +1,5 @@
 {
-  "lastSuccessfulIngest": "2026-12-05T05:43:50.000Z",
+  "lastSuccessfulIngest": "2026-12-10T02:22:52.591Z",
   "skill": "update-procurement",
-  "summary": "ЦАИС ЕОП self-heal (+139 rows) + поръчки + анекси + reconcile + TED (226,075 notices); db:refresh (test:data: 4 pinned-measurement gates red, unrelated to this ingest)"
+  "summary": "ЦАИС ЕОП self-heal (1 shard) + tenders; TED 226,542 notices; ADFI 2,297 inspections; db:refresh completed after drive reconnect"
 }
