@@ -1,6 +1,6 @@
 {
   "fiscalYear": 2026,
-  "generatedAt": "2026-12-03T09:32:34.766Z",
+  "generatedAt": "2026-12-10T00:39:06.371Z",
   "obshtinaCode": "HKV28",
   "municipalityName": "Свиленград",
   "oblastCode": "HKV",
@@ -11,16 +11,32 @@
     "oblastCode": "HKV",
     "oblastName": "Хасково",
     "projectCount": 20,
-    "stalledCount": 4,
-    "agreementEur": 25480230.9,
+    "stalledCount": 7,
+    "agreementEur": 42574763.66,
     "submittedEur": 0,
     "awaitingEur": 3,
-    "paidEur": 7007546.089999999,
+    "paidEur": 3048756.5500000003,
     "mrrbPaidEur": 2376495.29,
-    "bbrPaidEur": 4631050.799999999,
-    "paidPct": 27.5
+    "bbrPaidEur": 672261.26,
+    "paidPct": 7.16
   },
   "projects": [
+    {
+      "id": "OP-25.001-0681",
+      "description": "Основен ремонт на път HKV 3140 Левка – Лисово",
+      "oblastCode": "HKV",
+      "oblastName": "Хасково",
+      "obshtinaCode": "HKV28",
+      "municipalityName": "Свиленград",
+      "agreementEur": 17094532.76,
+      "submittedEur": 0,
+      "awaitingEur": 0,
+      "paidEur": 0,
+      "mrrbPaidEur": 0,
+      "bbrPaidEur": 0,
+      "paidPct": 0,
+      "stalled": true
+    },
     {
       "id": "OP-25.001-0680",
       "description": "Основен ремонт на водопроводна мрежа в гр. Свиленград – Етап I и Етап II",
@@ -47,11 +63,11 @@
       "agreementEur": 5333848.03,
       "submittedEur": 0,
       "awaitingEur": 2.99,
-      "paidEur": 1066738.93,
+      "paidEur": 0,
       "mrrbPaidEur": 0,
-      "bbrPaidEur": 1066738.93,
-      "paidPct": 20,
-      "stalled": false
+      "bbrPaidEur": 0,
+      "paidPct": 0,
+      "stalled": true
     },
     {
       "id": "OP-24.001-1521",
@@ -63,11 +79,11 @@
       "agreementEur": 3221138.85,
       "submittedEur": 0,
       "awaitingEur": 0,
-      "paidEur": 2892050.61,
+      "paidEur": 0,
       "mrrbPaidEur": 0,
-      "bbrPaidEur": 2892050.61,
-      "paidPct": 89.78,
-      "stalled": false
+      "bbrPaidEur": 0,
+      "paidPct": 0,
+      "stalled": true
     },
     {
       "id": "OP-25.001-0684",
@@ -291,22 +307,6 @@
       "mrrbPaidEur": 93334.92,
       "bbrPaidEur": 0,
       "paidPct": 99.43,
-      "stalled": false
-    },
-    {
-      "id": "OP-25.001-0681",
-      "description": "Основен ремонт на път HKV 3140 Левка – Лисово",
-      "oblastCode": "HKV",
-      "oblastName": "Хасково",
-      "obshtinaCode": "HKV28",
-      "municipalityName": "Свиленград",
-      "agreementEur": 0,
-      "submittedEur": 0,
-      "awaitingEur": 0,
-      "paidEur": 0,
-      "mrrbPaidEur": 0,
-      "bbrPaidEur": 0,
-      "paidPct": 0,
       "stalled": false
     },
     {

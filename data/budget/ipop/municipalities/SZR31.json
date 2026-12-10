@@ -1,6 +1,6 @@
 {
   "fiscalYear": 2026,
-  "generatedAt": "2026-12-03T09:32:34.765Z",
+  "generatedAt": "2026-12-10T00:39:06.370Z",
   "obshtinaCode": "SZR31",
   "municipalityName": "Стара Загора",
   "oblastCode": "SZR",
@@ -12,13 +12,13 @@
     "oblastName": "Стара Загора",
     "projectCount": 14,
     "stalledCount": 2,
-    "agreementEur": 27906850.56,
+    "agreementEur": 28267311.339999996,
     "submittedEur": 1015453.61,
     "awaitingEur": 425653.93000000005,
-    "paidEur": 17070414.89,
-    "mrrbPaidEur": 14344645.259999998,
+    "paidEur": 16692573.51,
+    "mrrbPaidEur": 13966803.879999999,
     "bbrPaidEur": 2725769.63,
-    "paidPct": 61.17
+    "paidPct": 59.05
   },
   "projects": [
     {
@@ -134,6 +134,22 @@
       "stalled": false
     },
     {
+      "id": "OP-24.001-1445",
+      "description": "Реконструкция, благоустрояване и подобряване на физическата среда на ул. \"Граф Игнатиев\" (от ул. \"Димитър Наумов\" до бул. \"Св. Патриарх Евтимий)",
+      "oblastCode": "SZR",
+      "oblastName": "Стара Загора",
+      "obshtinaCode": "SZR31",
+      "municipalityName": "Стара Загора",
+      "agreementEur": 1035366.06,
+      "submittedEur": 0,
+      "awaitingEur": 165209.13,
+      "paidEur": 210090.82,
+      "mrrbPaidEur": 0,
+      "bbrPaidEur": 210090.82,
+      "paidPct": 20.29,
+      "stalled": false
+    },
+    {
       "id": "OP-24.001-1444",
       "description": "Реконструкция, благоустрояване и подобряване на физическата среда на ул. \"Свети Княз Борис\" от ул. \"Свети Отец Паисий\" до бул. \"Митрополит Методий Кусев\" – II етап",
       "oblastCode": "SZR",
@@ -147,22 +163,6 @@
       "mrrbPaidEur": 597256.66,
       "bbrPaidEur": 0,
       "paidPct": 76.75,
-      "stalled": false
-    },
-    {
-      "id": "OP-24.001-1445",
-      "description": "Реконструкция, благоустрояване и подобряване на физическата среда на ул. \"Граф Игнатиев\" (от ул. \"Димитър Наумов\" до бул. \"Св. Патриарх Евтимий)",
-      "oblastCode": "SZR",
-      "oblastName": "Стара Загора",
-      "obshtinaCode": "SZR31",
-      "municipalityName": "Стара Загора",
-      "agreementEur": 674905.28,
-      "submittedEur": 0,
-      "awaitingEur": 165209.13,
-      "paidEur": 210090.82,
-      "mrrbPaidEur": 0,
-      "bbrPaidEur": 210090.82,
-      "paidPct": 31.13,
       "stalled": false
     },
     {
@@ -239,8 +239,8 @@
       "agreementEur": 0,
       "submittedEur": 0,
       "awaitingEur": 0,
-      "paidEur": 852655.4,
-      "mrrbPaidEur": 426327.7,
+      "paidEur": 474814.02,
+      "mrrbPaidEur": 48486.32,
       "bbrPaidEur": 426327.7,
       "paidPct": 0,
       "stalled": false

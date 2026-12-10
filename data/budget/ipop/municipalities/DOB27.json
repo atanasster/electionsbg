@@ -1,6 +1,6 @@
 {
   "fiscalYear": 2026,
-  "generatedAt": "2026-12-03T09:32:34.747Z",
+  "generatedAt": "2026-12-10T00:39:06.342Z",
   "obshtinaCode": "DOB27",
   "municipalityName": "Тервел",
   "oblastCode": "DOB",
@@ -11,14 +11,14 @@
     "oblastCode": "DOB",
     "oblastName": "Добрич",
     "projectCount": 14,
-    "stalledCount": 3,
+    "stalledCount": 2,
     "agreementEur": 9555022.69,
-    "submittedEur": 1198833.96,
-    "awaitingEur": 1182198.83,
-    "paidEur": 5074878.45,
-    "mrrbPaidEur": 3389453.5999999996,
+    "submittedEur": 238654.6,
+    "awaitingEur": 1315110.2799999998,
+    "paidEur": 5902146.360000001,
+    "mrrbPaidEur": 4216721.51,
     "bbrPaidEur": 1685424.85,
-    "paidPct": 53.11
+    "paidPct": 61.77
   },
   "projects": [
     {
@@ -29,8 +29,8 @@
       "obshtinaCode": "DOB27",
       "municipalityName": "Тервел",
       "agreementEur": 2534985.15,
-      "submittedEur": 960179.36,
-      "awaitingEur": 0,
+      "submittedEur": 0,
+      "awaitingEur": 960179.36,
       "paidEur": 1212884.52,
       "mrrbPaidEur": 252705.16,
       "bbrPaidEur": 960179.36,
@@ -46,12 +46,12 @@
       "municipalityName": "Тервел",
       "agreementEur": 1891268.67,
       "submittedEur": 0,
-      "awaitingEur": 825496.11,
-      "paidEur": 0,
-      "mrrbPaidEur": 0,
+      "awaitingEur": 0,
+      "paidEur": 825496.11,
+      "mrrbPaidEur": 825496.11,
       "bbrPaidEur": 0,
-      "paidPct": 0,
-      "stalled": true
+      "paidPct": 43.65,
+      "stalled": false
     },
     {
       "id": "OP-24.001-0553",
@@ -158,11 +158,11 @@
       "municipalityName": "Тервел",
       "agreementEur": 137026.22,
       "submittedEur": 0,
-      "awaitingEur": 1771.8,
-      "paidEur": 125563.56,
-      "mrrbPaidEur": 125563.56,
+      "awaitingEur": 0,
+      "paidEur": 127335.36,
+      "mrrbPaidEur": 127335.36,
       "bbrPaidEur": 0,
-      "paidPct": 91.63,
+      "paidPct": 92.93,
       "stalled": false
     },
     {
