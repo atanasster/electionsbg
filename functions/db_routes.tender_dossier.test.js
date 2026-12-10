@@ -222,6 +222,52 @@ test("tender-document: a register outage is a 502, not a 500", async () => {
   assert.equal(r.status, 502);
 });
 
+test("tender-document: a dropped connection is retried once, then signs", async () => {
+  // undici reports a reset/refused connection as `TypeError: fetch failed` —
+  // the shape behind most of the route's daily 502s (2026-12 Cloud Run logs).
+  let calls = 0;
+  global.fetch = async () => {
+    calls++;
+    if (calls === 1) throw new TypeError("fetch failed");
+    return {
+      ok: true,
+      json: async () => ({ Url: "https://storage.eop.bg/user-1/retried" }),
+    };
+  };
+  const r = await document(knownDoc, { id: "424242" });
+  assert.equal(calls, 2);
+  assert.equal(r.redirect, "https://storage.eop.bg/user-1/retried");
+});
+
+test("tender-document: two dropped connections are a 502, after exactly one retry", async () => {
+  let calls = 0;
+  global.fetch = async () => {
+    calls++;
+    throw new TypeError("fetch failed");
+  };
+  const r = await document(knownDoc, { id: "434343" });
+  assert.equal(calls, 2);
+  assert.equal(r.status, 502);
+});
+
+test("tender-document: an HTTP error or a timeout is NOT retried", async () => {
+  let calls = 0;
+  global.fetch = async () => {
+    calls++;
+    return { ok: false, status: 503, json: async () => ({}) };
+  };
+  assert.equal((await document(knownDoc, { id: "444444" })).status, 502);
+  assert.equal(calls, 1, "an HTTP status is the register's answer");
+
+  calls = 0;
+  global.fetch = async () => {
+    calls++;
+    throw new DOMException("The operation was aborted due to timeout", "TimeoutError");
+  };
+  assert.equal((await document(knownDoc, { id: "454545" })).status, 502);
+  assert.equal(calls, 1, "a timeout has already spent the 8 s budget");
+});
+
 test("tender-document: the signed URL is cached, so a second click does not re-sign", async () => {
   let calls = 0;
   global.fetch = async () => {

@@ -2721,19 +2721,35 @@ const DB_ROUTES = {
       // ЦАИС retired its WCF surface (`POST /NX1Service.svc/<Method>`, now a 401
       // for every method) for REST GETs on `/api/v1/<Controller>/<Method>` — the
       // shape app.eop.bg itself calls. scripts/procurement/eop_api.ts holds the map.
-      const r = await fetch(
-        `https://service.eop.bg/api/v1/DefaultDocument/GetSignedUrlByDocumentId?documentId=${Number(raw)}`,
-        {
-          method: "GET",
-          headers: {
-            Accept: "application/json",
-            Origin: "https://app.eop.bg",
-            Referer: "https://app.eop.bg/",
-            "User-Agent": `${SITE_ORIGIN.replace(/^https:\/\//, "")} (procurement/tender-document)`,
+      const sign = () =>
+        fetch(
+          `https://service.eop.bg/api/v1/DefaultDocument/GetSignedUrlByDocumentId?documentId=${Number(raw)}`,
+          {
+            method: "GET",
+            headers: {
+              Accept: "application/json",
+              Origin: "https://app.eop.bg",
+              Referer: "https://app.eop.bg/",
+              "User-Agent": `${SITE_ORIGIN.replace(/^https:\/\//, "")} (procurement/tender-document)`,
+            },
+            signal: AbortSignal.timeout(8000),
           },
-          signal: AbortSignal.timeout(8000),
-        },
-      );
+        );
+      // ONE retry, and only for a NETWORK-level failure. Measured 2026-12-01 →
+      // 12-09 in the Cloud Run logs: 3–25% of signs a day died as
+      // `fetch failed` (undici's TypeError for a reset/refused connection to
+      // service.eop.bg), against 302s on the same ids seconds later. An HTTP
+      // error status is the register's own answer and a TimeoutError has
+      // already spent 8 s, so neither is retried — a second 8 s wait would
+      // hold a connection for a click that is about to fail anyway.
+      let r;
+      try {
+        r = await sign();
+      } catch (e) {
+        if (!(e instanceof TypeError)) throw e;
+        await new Promise((res) => setTimeout(res, 300));
+        r = await sign();
+      }
       if (!r.ok) throw new Error(`sign ${r.status}`);
       signed = await r.json();
     } catch (e) {

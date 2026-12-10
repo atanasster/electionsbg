@@ -25,7 +25,9 @@ import type { Fingerprint, WatchSource } from "../types";
 const ORIGIN = "https://naiasno.bg";
 // Two documents from different 2021 procedures, both in the August capture that
 // Cloud SQL has held since 2026-08 — so a 404 here means the INDEX lost them, which is
-// itself worth an error. Both sign to blob.eop.bg (BlobStorageId 2).
+// itself worth an error. Both signed to blob.eop.bg (BlobStorageId 2) until the
+// register moved them; on 2026-12-10 both sign to storage.eop.bg. TARGET accepts
+// either, so that move shows as a host-set flip, not an error.
 const DOCUMENT_IDS = [696186, 1277436];
 const ATTEMPTS = 3;
 const TARGET = /^https:\/\/(storage|blob)\.eop\.bg\//;
