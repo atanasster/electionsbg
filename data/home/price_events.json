@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-12-07",
+  "computedAt": "2026-12-09",
   "thresholds": {
     "basketPids": [
       1,
@@ -32,16 +32,6 @@
     "promoMaxEvents": 3
   },
   "basketMoves": [
-    {
-      "peakDay": "2026-11-06",
-      "startDay": "2026-11-06",
-      "endDay": "2026-11-06",
-      "pctChange": -2.094,
-      "costEur": 15.426,
-      "prevCostEur": 15.756,
-      "cohortCells": 1580,
-      "cohortShare": 0.8942
-    },
     {
       "peakDay": "2026-11-13",
       "startDay": "2026-11-12",
@@ -75,33 +65,33 @@
   ],
   "promotions": [
     {
-      "slug": "yabalki-zlatna-prevazhodna",
-      "title": "ЯБЪЛКИ ЗЛАТНА ПРЕВЪЗХОДНА",
-      "atOrBelowSince": "2026-12-02",
-      "promoEur": 0.6,
-      "regularEur": 1.54,
+      "slug": "500g-pasirani-domati-the-chefs",
+      "title": "500Г ПАСИРАНИ ДОМАТИ THE CHEFS",
+      "atOrBelowSince": "2026-11-26",
+      "promoEur": 0.68,
+      "regularEur": 1.73,
       "discountPct": 61,
-      "stores": 79,
+      "stores": 5,
       "chains": 2
     },
     {
-      "slug": "limoni",
-      "title": "ЛИМОНИ",
-      "atOrBelowSince": "2026-11-25",
-      "promoEur": 0.85,
-      "regularEur": 1.87,
-      "discountPct": 55,
-      "stores": 294,
-      "chains": 5
+      "slug": "domati-cherveni",
+      "title": "ДОМАТИ ЧЕРВЕНИ",
+      "atOrBelowSince": "2026-12-09",
+      "promoEur": 1,
+      "regularEur": 2.35,
+      "discountPct": 57,
+      "stores": 5,
+      "chains": 2
     },
     {
-      "slug": "pleshka-svinska-bez-kost-pr-d-balgariya-mk-lovech-ad",
-      "title": "ПЛЕШКА СВИНСКА БЕЗ КОСТ МК ЛОВЕЧ АД ПР-Д БЪЛГАРИЯ",
-      "atOrBelowSince": "2026-12-03",
-      "promoEur": 3.49,
-      "regularEur": 7.19,
-      "discountPct": 51,
-      "stores": 39,
+      "slug": "portokali",
+      "title": "ПОРТОКАЛИ",
+      "atOrBelowSince": "2026-12-09",
+      "promoEur": 0.79,
+      "regularEur": 1.79,
+      "discountPct": 56,
+      "stores": 326,
       "chains": 2
     }
   ]
