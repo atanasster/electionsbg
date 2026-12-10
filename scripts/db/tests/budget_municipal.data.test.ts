@@ -138,9 +138,9 @@ test.skipIf(skip)(
     // 657 on the 2026-09-25 one, as more projects crossed the 5%-paid line, with
     // munis and projects unmoved; 657 → 622 on the 2026-11-13 re-upload, same
     // shape; 622 → 628 on the 2026-11-26 refresh — UP, still munis and projects
-    // unmoved, so a re-export revised payments rather than adding projects). Re-pin after an ipop ingest; a change here is the corpus moving, not
+    // unmoved, so a re-export revised payments rather than adding projects; 628 → 609 on the 2026-12-10 refresh, munis and projects unmoved). Re-pin after an ipop ingest; a change here is the corpus moving, not
     // the load failing.
-    assert.equal(Number(ipop.stalled), 628);
+    assert.equal(Number(ipop.stalled), 609);
 
     const [cap] = await allRows<{ munis: string }>(
       "SELECT count(DISTINCT obshtina)::text munis FROM budget_muni_capital_project",
