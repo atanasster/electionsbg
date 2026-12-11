@@ -6,31 +6,31 @@
   },
   "latestYear": 2026,
   "total": {
-    "eur": 62224763,
-    "contracts": 10855,
-    "suppliers": 70,
-    "schoolBuyers": 651
+    "eur": 64751517,
+    "contracts": 11450,
+    "suppliers": 71,
+    "schoolBuyers": 656
   },
   "concentration": {
-    "hhiGroup": 3009,
-    "top1Pct": 37.9,
-    "top2Pct": 75,
+    "hhiGroup": 3018,
+    "top1Pct": 38.2,
+    "top2Pct": 75.1,
     "cr4Pct": 91.3
   },
   "groups": [
     {
       "id": "prosveta",
-      "eur": 23590368,
-      "pct": 37.9,
-      "contracts": 2318,
-      "entityCount": 7,
-      "restEur": 4474,
+      "eur": 24752995,
+      "pct": 38.2,
+      "contracts": 2426,
+      "entityCount": 8,
+      "restEur": 18556,
       "entities": [
         {
           "eik": "131106522",
           "name": "Просвета-София АД",
-          "eur": 20891264,
-          "contracts": 1898
+          "eur": 22036681,
+          "contracts": 2002
         },
         {
           "eik": "206339963",
@@ -53,8 +53,8 @@
         {
           "eik": "113106522",
           "name": "Просвета",
-          "eur": 34491,
-          "contracts": 4
+          "eur": 37619,
+          "contracts": 5
         },
         {
           "eik": "131106552",
@@ -66,23 +66,23 @@
     },
     {
       "id": "klett",
-      "eur": 23052550,
-      "pct": 37,
-      "contracts": 2018,
+      "eur": 23907610,
+      "pct": 36.9,
+      "contracts": 2116,
       "entityCount": 4,
       "restEur": 0,
       "entities": [
         {
           "eik": "130878827",
           "name": "Клет България ООД",
-          "eur": 20600302,
-          "contracts": 1698
+          "eur": 21446417,
+          "contracts": 1795
         },
         {
           "eik": "131576447",
           "name": "Анубис-Булвест ООД",
-          "eur": 2303533,
-          "contracts": 292
+          "eur": 2312478,
+          "contracts": 293
         },
         {
           "eik": "831473703",
@@ -100,51 +100,51 @@
     },
     {
       "id": "distributor",
-      "eur": 8192698,
-      "pct": 13.2,
-      "contracts": 2413,
+      "eur": 8381667,
+      "pct": 12.9,
+      "contracts": 2533,
       "entityCount": 4,
       "restEur": 0,
       "entities": [
         {
           "eik": "813044200",
           "name": "С.А.Н.-ПРО ООД",
-          "eur": 3166734,
-          "contracts": 1037
+          "eur": 3281537,
+          "contracts": 1105
         },
         {
           "eik": "115749729",
           "name": "Юнивърс ЕООД",
-          "eur": 2208326,
-          "contracts": 531
+          "eur": 2236424,
+          "contracts": 549
         },
         {
           "eik": "201264752",
           "name": "Издателство БГ учебник ЕООД",
-          "eur": 1852677,
-          "contracts": 607
+          "eur": 1891504,
+          "contracts": 636
         },
         {
           "eik": "121377750",
           "name": "Едюкейшънъл център ЕООД",
-          "eur": 964962,
-          "contracts": 238
+          "eur": 972202,
+          "contracts": 243
         }
       ]
     },
     {
       "id": "arhimed",
-      "eur": 2006571,
+      "eur": 2067225,
       "pct": 3.2,
-      "contracts": 875,
+      "contracts": 919,
       "entityCount": 3,
       "restEur": 0,
       "entities": [
         {
           "eik": "202097555",
           "name": "Архимед 2 ЕООД",
-          "eur": 1982740,
-          "contracts": 851
+          "eur": 2043394,
+          "contracts": 895
         },
         {
           "eik": "175209698",
@@ -162,11 +162,11 @@
     },
     {
       "id": "other",
-      "eur": 1728856,
-      "pct": 2.8,
-      "contracts": 597,
+      "eur": 1761105,
+      "pct": 2.7,
+      "contracts": 665,
       "entityCount": 42,
-      "restEur": 626787,
+      "restEur": 643737,
       "entities": [
         {
           "eik": "204599819",
@@ -195,8 +195,8 @@
         {
           "eik": "128526690",
           "name": "Изкуства EООД",
-          "eur": 122849,
-          "contracts": 84
+          "eur": 138148,
+          "contracts": 119
         },
         {
           "eik": "130043325",
@@ -208,49 +208,49 @@
     },
     {
       "id": "bit",
-      "eur": 1123330,
-      "pct": 1.8,
-      "contracts": 949,
+      "eur": 1258886,
+      "pct": 1.9,
+      "contracts": 1027,
       "entityCount": 1,
       "restEur": 0,
       "entities": [
         {
           "eik": "103795327",
           "name": "Бит и техника ООД",
-          "eur": 1123330,
-          "contracts": 949
+          "eur": 1258886,
+          "contracts": 1027
         }
       ]
     },
     {
       "id": "pedagog6",
-      "eur": 1068637,
+      "eur": 1081938,
       "pct": 1.7,
-      "contracts": 695,
+      "contracts": 719,
       "entityCount": 1,
       "restEur": 0,
       "entities": [
         {
           "eik": "831408470",
           "name": "СД Педагог 6",
-          "eur": 1068637,
-          "contracts": 695
+          "eur": 1081938,
+          "contracts": 719
         }
       ]
     },
     {
       "id": "domino",
-      "eur": 626445,
+      "eur": 632961,
       "pct": 1,
-      "contracts": 572,
+      "contracts": 592,
       "entityCount": 3,
       "restEur": 0,
       "entities": [
         {
           "eik": "833105041",
           "name": "Домино ЕООД",
-          "eur": 624938,
-          "contracts": 569
+          "eur": 631454,
+          "contracts": 589
         },
         {
           "eik": "130871035",
@@ -268,17 +268,17 @@
     },
     {
       "id": "kolibri",
-      "eur": 539700,
+      "eur": 582124,
       "pct": 0.9,
-      "contracts": 171,
+      "contracts": 178,
       "entityCount": 2,
       "restEur": 0,
       "entities": [
         {
           "eik": "040780729",
           "name": "Колибри ООД",
-          "eur": 525231,
-          "contracts": 167
+          "eur": 567655,
+          "contracts": 174
         },
         {
           "eik": "123130580",
@@ -290,17 +290,17 @@
     },
     {
       "id": "riva",
-      "eur": 295609,
+      "eur": 325006,
       "pct": 0.5,
-      "contracts": 247,
+      "contracts": 275,
       "entityCount": 3,
       "restEur": 0,
       "entities": [
         {
           "eik": "204152370",
           "name": "Издателска къща Рива АД",
-          "eur": 283768,
-          "contracts": 241
+          "eur": 313165,
+          "contracts": 269
         },
         {
           "eik": "175451737",
@@ -320,21 +320,21 @@
   "byBuyerType": [
     {
       "type": "school",
-      "eur": 57967696,
-      "contracts": 10276,
-      "buyers": 651
+      "eur": 60417414,
+      "contracts": 10858,
+      "buyers": 656
     },
     {
       "type": "other",
-      "eur": 3378223,
-      "contracts": 417,
-      "buyers": 26
+      "eur": 3433513,
+      "contracts": 424,
+      "buyers": 28
     },
     {
       "type": "municipality",
-      "eur": 833814,
-      "contracts": 158,
-      "buyers": 8
+      "eur": 855559,
+      "contracts": 164,
+      "buyers": 9
     },
     {
       "type": "ministry",
@@ -390,6 +390,11 @@
       "contracts": 82
     },
     {
+      "year": 2020,
+      "eur": 2426773,
+      "contracts": 572
+    },
+    {
       "year": 2021,
       "eur": 2024650,
       "contracts": 570
@@ -406,7 +411,7 @@
     },
     {
       "year": 2024,
-      "eur": 27255819,
+      "eur": 27256402,
       "contracts": 3871
     },
     {
@@ -416,8 +421,8 @@
     },
     {
       "year": 2026,
-      "eur": 10490403,
-      "contracts": 1565
+      "eur": 10589801,
+      "contracts": 1588
     }
   ],
   "yearly": {
@@ -2349,6 +2354,274 @@
         }
       ]
     },
+    "2020": {
+      "total": {
+        "eur": 2426773,
+        "contracts": 572,
+        "suppliers": 22,
+        "schoolBuyers": 94
+      },
+      "concentration": {
+        "hhiGroup": 3432,
+        "top1Pct": 47,
+        "top2Pct": 80.7,
+        "cr4Pct": 93.1
+      },
+      "groups": [
+        {
+          "id": "prosveta",
+          "eur": 1140863,
+          "pct": 47,
+          "contracts": 105,
+          "entityCount": 4,
+          "restEur": 0,
+          "entities": [
+            {
+              "eik": "131106522",
+              "name": "Просвета-София АД",
+              "eur": 1123652,
+              "contracts": 101
+            },
+            {
+              "eik": "130148012",
+              "name": "Просвета плюс Eоод",
+              "eur": 10578,
+              "contracts": 2
+            },
+            {
+              "eik": null,
+              "name": "Просвета",
+              "eur": 3504,
+              "contracts": 1
+            },
+            {
+              "eik": "113106522",
+              "name": "Просвета",
+              "eur": 3128,
+              "contracts": 1
+            }
+          ]
+        },
+        {
+          "id": "klett",
+          "eur": 816987,
+          "pct": 33.7,
+          "contracts": 95,
+          "entityCount": 2,
+          "restEur": 0,
+          "entities": [
+            {
+              "eik": "130878827",
+              "name": "Клет България ООД",
+              "eur": 808042,
+              "contracts": 94
+            },
+            {
+              "eik": "131576447",
+              "name": "Анубис-Булвест ООД",
+              "eur": 8945,
+              "contracts": 1
+            }
+          ]
+        },
+        {
+          "id": "distributor",
+          "eur": 167602,
+          "pct": 6.9,
+          "contracts": 114,
+          "entityCount": 4,
+          "restEur": 0,
+          "entities": [
+            {
+              "eik": "813044200",
+              "name": "С.А.Н.-ПРО ООД",
+              "eur": 114759,
+              "contracts": 67
+            },
+            {
+              "eik": "201264752",
+              "name": "Издателство БГ учебник ЕООД",
+              "eur": 33979,
+              "contracts": 27
+            },
+            {
+              "eik": "115749729",
+              "name": "Юнивърс ЕООД",
+              "eur": 11866,
+              "contracts": 16
+            },
+            {
+              "eik": "121377750",
+              "name": "Едюкейшънъл център ЕООД",
+              "eur": 6998,
+              "contracts": 4
+            }
+          ]
+        },
+        {
+          "id": "bit",
+          "eur": 133058,
+          "pct": 5.5,
+          "contracts": 77,
+          "entityCount": 1,
+          "restEur": 0,
+          "entities": [
+            {
+              "eik": "103795327",
+              "name": "Бит и техника ООД",
+              "eur": 133058,
+              "contracts": 77
+            }
+          ]
+        },
+        {
+          "id": "arhimed",
+          "eur": 55131,
+          "pct": 2.3,
+          "contracts": 41,
+          "entityCount": 1,
+          "restEur": 0,
+          "entities": [
+            {
+              "eik": "202097555",
+              "name": "Архимед 2 ЕООД",
+              "eur": 55131,
+              "contracts": 41
+            }
+          ]
+        },
+        {
+          "id": "kolibri",
+          "eur": 39410,
+          "pct": 1.6,
+          "contracts": 6,
+          "entityCount": 1,
+          "restEur": 0,
+          "entities": [
+            {
+              "eik": "040780729",
+              "name": "Колибри ООД",
+              "eur": 39410,
+              "contracts": 6
+            }
+          ]
+        },
+        {
+          "id": "other",
+          "eur": 30965,
+          "pct": 1.3,
+          "contracts": 67,
+          "entityCount": 6,
+          "restEur": 0,
+          "entities": [
+            {
+              "eik": "128526690",
+              "name": "Изкуства Eоод",
+              "eur": 15299,
+              "contracts": 35
+            },
+            {
+              "eik": "030210887",
+              "name": "ЕТ Даниела Убенова",
+              "eur": 5768,
+              "contracts": 5
+            },
+            {
+              "eik": "030037129",
+              "name": "СД ВТ-КОМС- Издателство Слово-Крусев и СИЕ (Ново наименование)",
+              "eur": 5224,
+              "contracts": 6
+            },
+            {
+              "eik": "121768602",
+              "name": "Нова звезда 2000 ЕООД",
+              "eur": 4125,
+              "contracts": 18
+            },
+            {
+              "eik": "831228593",
+              "name": "Инглиш Бук Сентър ООД",
+              "eur": 345,
+              "contracts": 2
+            },
+            {
+              "eik": "203831817",
+              "name": "Издателство Питагор",
+              "eur": 204,
+              "contracts": 1
+            }
+          ]
+        },
+        {
+          "id": "riva",
+          "eur": 28347,
+          "pct": 1.2,
+          "contracts": 25,
+          "entityCount": 1,
+          "restEur": 0,
+          "entities": [
+            {
+              "eik": "204152370",
+              "name": "Издателска къща Рива АД",
+              "eur": 28347,
+              "contracts": 25
+            }
+          ]
+        },
+        {
+          "id": "pedagog6",
+          "eur": 9072,
+          "pct": 0.4,
+          "contracts": 23,
+          "entityCount": 1,
+          "restEur": 0,
+          "entities": [
+            {
+              "eik": "831408470",
+              "name": "СД Педагог 6",
+              "eur": 9072,
+              "contracts": 23
+            }
+          ]
+        },
+        {
+          "id": "domino",
+          "eur": 5337,
+          "pct": 0.2,
+          "contracts": 19,
+          "entityCount": 1,
+          "restEur": 0,
+          "entities": [
+            {
+              "eik": "833105041",
+              "name": "Домино ЕООД",
+              "eur": 5337,
+              "contracts": 19
+            }
+          ]
+        }
+      ],
+      "byBuyerType": [
+        {
+          "type": "school",
+          "eur": 2349737,
+          "contracts": 559,
+          "buyers": 94
+        },
+        {
+          "type": "other",
+          "eur": 55291,
+          "contracts": 7,
+          "buyers": 2
+        },
+        {
+          "type": "municipality",
+          "eur": 21745,
+          "contracts": 6,
+          "buyers": 1
+        }
+      ]
+    },
     "2021": {
       "total": {
         "eur": 2024650,
@@ -3125,22 +3398,22 @@
     },
     "2024": {
       "total": {
-        "eur": 27255819,
+        "eur": 27256402,
         "contracts": 3871,
         "suppliers": 31,
         "schoolBuyers": 490
       },
       "concentration": {
         "hhiGroup": 2870,
-        "top1Pct": 41,
+        "top1Pct": 40.9,
         "top2Pct": 69.4,
-        "cr4Pct": 92.5
+        "cr4Pct": 92.6
       },
       "groups": [
         {
           "id": "klett",
           "eur": 11161488,
-          "pct": 41,
+          "pct": 40.9,
           "contracts": 690,
           "entityCount": 1,
           "restEur": 0,
@@ -3155,8 +3428,8 @@
         },
         {
           "id": "prosveta",
-          "eur": 7754170,
-          "pct": 28.4,
+          "eur": 7754752,
+          "pct": 28.5,
           "contracts": 810,
           "entityCount": 4,
           "restEur": 0,
@@ -3164,7 +3437,7 @@
             {
               "eik": "131106522",
               "name": "ПРОСВЕТА-СОФИЯ АД",
-              "eur": 7197801,
+              "eur": 7198384,
               "contracts": 685
             },
             {
@@ -3379,7 +3652,7 @@
       "byBuyerType": [
         {
           "type": "school",
-          "eur": 25890862,
+          "eur": 25891444,
           "contracts": 3690,
           "buyers": 490
         },
@@ -3643,31 +3916,31 @@
     },
     "2026": {
       "total": {
-        "eur": 10490403,
-        "contracts": 1565,
+        "eur": 10589801,
+        "contracts": 1588,
         "suppliers": 25,
-        "schoolBuyers": 261
+        "schoolBuyers": 263
       },
       "concentration": {
-        "hhiGroup": 3350,
-        "top1Pct": 42.9,
-        "top2Pct": 80.1,
-        "cr4Pct": 93.8
+        "hhiGroup": 3336,
+        "top1Pct": 42.7,
+        "top2Pct": 79.9,
+        "cr4Pct": 93.7
       },
       "groups": [
         {
           "id": "prosveta",
-          "eur": 4505240,
-          "pct": 42.9,
-          "contracts": 325,
+          "eur": 4526423,
+          "pct": 42.7,
+          "contracts": 328,
           "entityCount": 3,
           "restEur": 0,
           "entities": [
             {
               "eik": "131106522",
               "name": "ПРОСВЕТА-СОФИЯ АД",
-              "eur": 3946372,
-              "contracts": 263
+              "eur": 3967555,
+              "contracts": 266
             },
             {
               "eik": "206339963",
@@ -3685,115 +3958,115 @@
         },
         {
           "id": "klett",
-          "eur": 3895129,
+          "eur": 3933202,
           "pct": 37.1,
-          "contracts": 285,
+          "contracts": 288,
           "entityCount": 1,
           "restEur": 0,
           "entities": [
             {
               "eik": "130878827",
               "name": "Клет българия ООД",
-              "eur": 3895129,
-              "contracts": 285
+              "eur": 3933202,
+              "contracts": 288
             }
           ]
         },
         {
           "id": "distributor",
-          "eur": 1074960,
-          "pct": 10.2,
-          "contracts": 386,
+          "eur": 1096327,
+          "pct": 10.4,
+          "contracts": 392,
           "entityCount": 4,
           "restEur": 0,
           "entities": [
             {
               "eik": "813044200",
               "name": "С.А.Н.-ПРО ЕООД",
-              "eur": 536305,
-              "contracts": 157
+              "eur": 536350,
+              "contracts": 158
             },
             {
               "eik": "115749729",
               "name": "Юнивърс ЕООД",
-              "eur": 239862,
-              "contracts": 81
+              "eur": 256094,
+              "contracts": 83
             },
             {
               "eik": "201264752",
               "name": "БГ Учебник ЕООД",
-              "eur": 212722,
-              "contracts": 113
+              "eur": 217571,
+              "contracts": 115
             },
             {
               "eik": "121377750",
               "name": "Едюкейшънъл център ЕООД",
-              "eur": 86071,
-              "contracts": 35
+              "eur": 86313,
+              "contracts": 36
             }
           ]
         },
         {
           "id": "arhimed",
-          "eur": 360935,
-          "pct": 3.4,
-          "contracts": 138,
+          "eur": 366458,
+          "pct": 3.5,
+          "contracts": 141,
           "entityCount": 1,
           "restEur": 0,
           "entities": [
             {
               "eik": "202097555",
               "name": "Архимед 2 ООД",
-              "eur": 360935,
-              "contracts": 138
+              "eur": 366458,
+              "contracts": 141
             }
           ]
         },
         {
           "id": "bit",
-          "eur": 284359,
+          "eur": 286857,
           "pct": 2.7,
-          "contracts": 141,
+          "contracts": 142,
           "entityCount": 1,
           "restEur": 0,
           "entities": [
             {
               "eik": "103795327",
               "name": "БИТ и Техника ООД",
-              "eur": 284359,
-              "contracts": 141
+              "eur": 286857,
+              "contracts": 142
             }
           ]
         },
         {
           "id": "domino",
-          "eur": 109377,
+          "eur": 110556,
           "pct": 1,
-          "contracts": 93,
+          "contracts": 94,
           "entityCount": 1,
           "restEur": 0,
           "entities": [
             {
               "eik": "833105041",
               "name": "Домино ЕООД",
-              "eur": 109377,
-              "contracts": 93
+              "eur": 110556,
+              "contracts": 94
             }
           ]
         },
         {
           "id": "kolibri",
-          "eur": 71663,
+          "eur": 74677,
           "pct": 0.7,
-          "contracts": 29,
+          "contracts": 30,
           "entityCount": 2,
           "restEur": 0,
           "entities": [
             {
               "eik": "040780729",
               "name": "Колибри ООД",
-              "eur": 69363,
-              "contracts": 28
+              "eur": 72377,
+              "contracts": 29
             },
             {
               "eik": "123130580",
@@ -3805,25 +4078,25 @@
         },
         {
           "id": "riva",
-          "eur": 67552,
+          "eur": 68601,
           "pct": 0.6,
-          "contracts": 46,
+          "contracts": 49,
           "entityCount": 1,
           "restEur": 0,
           "entities": [
             {
               "eik": "204152370",
               "name": "Издателска къща рива АД",
-              "eur": 67552,
-              "contracts": 46
+              "eur": 68601,
+              "contracts": 49
             }
           ]
         },
         {
           "id": "other",
-          "eur": 62079,
+          "eur": 63363,
           "pct": 0.6,
-          "contracts": 49,
+          "contracts": 50,
           "entityCount": 10,
           "restEur": 4156,
           "entities": [
@@ -3842,8 +4115,8 @@
             {
               "eik": "130857758",
               "name": "Издателство велес ООД",
-              "eur": 7634,
-              "contracts": 8
+              "eur": 8918,
+              "contracts": 9
             },
             {
               "eik": "121768602",
@@ -3867,17 +4140,17 @@
         },
         {
           "id": "pedagog6",
-          "eur": 59107,
+          "eur": 63335,
           "pct": 0.6,
-          "contracts": 73,
+          "contracts": 74,
           "entityCount": 1,
           "restEur": 0,
           "entities": [
             {
               "eik": "831408470",
               "name": "Педагог 6",
-              "eur": 59107,
-              "contracts": 73
+              "eur": 63335,
+              "contracts": 74
             }
           ]
         }
@@ -3885,9 +4158,9 @@
       "byBuyerType": [
         {
           "type": "school",
-          "eur": 9747373,
-          "contracts": 1465,
-          "buyers": 261
+          "eur": 9846771,
+          "contracts": 1488,
+          "buyers": 263
         },
         {
           "type": "other",

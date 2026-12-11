@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T00:55:27.608Z",
+  "generatedAt": "2026-12-11T01:00:05.430Z",
   "nodes": [
     {
       "id": "awarder:000000281",
@@ -13455,6 +13455,11 @@
     },
     {
       "source": "awarder:000291584",
+      "target": "contractor:206117083",
+      "valueEur": 102207.25
+    },
+    {
+      "source": "awarder:000291584",
       "target": "contractor:175410797",
       "valueEur": 26265.06
     },
@@ -14792,6 +14797,11 @@
       "source": "awarder:000673096",
       "target": "contractor:831609046",
       "valueEur": 90422.46
+    },
+    {
+      "source": "awarder:000673114",
+      "target": "contractor:831609046",
+      "valueEur": 230000
     },
     {
       "source": "awarder:000673114",
@@ -16666,7 +16676,7 @@
     {
       "source": "awarder:109080582",
       "target": "contractor:201679079",
-      "valueEur": 82605.96
+      "valueEur": 180069.86
     },
     {
       "source": "awarder:109080582",
@@ -21051,7 +21061,7 @@
     {
       "source": "contractor:206117083",
       "target": "mp:2093",
-      "valueEur": 48468989.01
+      "valueEur": 48571196.26
     },
     {
       "source": "contractor:175203485",
@@ -21846,22 +21856,22 @@
     {
       "source": "contractor:831609046",
       "target": "official:aleksandr-slavchev-aleksandrov-127a85",
-      "valueEur": 195759310.03
+      "valueEur": 195989310.03
     },
     {
       "source": "contractor:831609046",
       "target": "official:ivailo-ivov-epitropov-6342ef",
-      "valueEur": 195759310.03
+      "valueEur": 195989310.03
     },
     {
       "source": "contractor:831609046",
       "target": "official:milena-staikova-tsenova-5c008d",
-      "valueEur": 195759310.03
+      "valueEur": 195989310.03
     },
     {
       "source": "contractor:831609046",
       "target": "official:rozalina-deyanova-georgieva-a0ebce",
-      "valueEur": 195759310.03
+      "valueEur": 195989310.03
     },
     {
       "source": "contractor:205251243",
@@ -22456,7 +22466,7 @@
     {
       "source": "contractor:201679079",
       "target": "official:nikodim-totev-ninov-a07372",
-      "valueEur": 22393706.99
+      "valueEur": 22491170.89
     },
     {
       "source": "contractor:121660480",
@@ -24116,7 +24126,7 @@
     {
       "source": "contractor:175401944",
       "target": "official:ivan-aleksiev-aleksiev-b65ca8",
-      "valueEur": 479350.38
+      "valueEur": 481540.38
     },
     {
       "source": "contractor:109604177",
@@ -26671,7 +26681,7 @@
     {
       "source": "awarder:000696327",
       "target": "contractor:175401944",
-      "valueEur": 254972.48
+      "valueEur": 257162.48
     },
     {
       "source": "awarder:831661388",
