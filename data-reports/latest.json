@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "runAt": "2026-12-10T23:31:40.101Z",
+  "runAt": "2026-12-11T23:31:02.009Z",
   "egress": "US",
   "sources": [
     {
@@ -12,11 +12,9 @@
     {
       "id": "aop_experts",
       "label": "АОП — исторически списък с външни експерти по отм. чл. 232а, ал. 2 ЗОП (aop.bg)",
-      "status": "error",
-      "line": "The operation was aborted due to timeout (retried: via BG proxy: The operation was aborted due to timeout)",
-      "error": "The operation was aborted due to timeout (retried: via BG proxy: The operation was aborted due to timeout)",
-      "durationMs": 63350,
-      "consecutiveErrors": 2
+      "status": "unchanged",
+      "line": "unchanged (92 expert(s) — register closed since 2023-01-01)",
+      "durationMs": 33366
     },
     {
       "id": "isun_clean_delivery",
@@ -28,15 +26,15 @@
       "id": "parliament_votes",
       "label": "Parliament roll-call votes",
       "status": "changed",
-      "line": "1 new roll-call session(s) since 2026-12-09 (latest: 2026-12-09)",
-      "durationMs": 170922
+      "line": "2 new roll-call session(s) since 2026-12-10 (latest: 2026-12-10, 2026-12-11)",
+      "durationMs": 158793
     },
     {
       "id": "parliament_mps",
       "label": "Parliament MPs (active roster)",
       "status": "unchanged",
       "line": "unchanged (52-ро Народно събрание — 240 MPs)",
-      "durationMs": 730
+      "durationMs": 796
     },
     {
       "id": "ofac_sanctions",
@@ -49,7 +47,7 @@
       "label": "Комисия по досиетата (comdos.bg) — решения (ДС facet)",
       "status": "unchanged",
       "line": "unchanged (latest DecisionID 2212 on the comdos.bg archive)",
-      "durationMs": 1843
+      "durationMs": 2227
     },
     {
       "id": "regulator_rosters",
@@ -62,14 +60,14 @@
       "label": "Курирани решения за идентичност на лица",
       "status": "unchanged",
       "line": "unchanged (2 audited person identity decision(s))",
-      "durationMs": 3
+      "durationMs": 2
     },
     {
       "id": "zdoi_pitay",
       "label": "Платформа за достъп до обществена информация (pitay.government.bg) — заявления по ЗДОИ",
       "status": "changed",
-      "line": "51 new ЗДОИ request(s), newest id 23344 → 23395 — crawl and load (update-zdoi: zdoi:fetch --refresh)",
-      "durationMs": 1667
+      "line": "53 new ЗДОИ request(s), newest id 23395 → 23448 — crawl and load (update-zdoi: zdoi:fetch --refresh)",
+      "durationMs": 937
     },
     {
       "id": "rnfl_insolvency",
@@ -106,63 +104,63 @@
       "label": "BG Wikipedia polls (cross-check only)",
       "status": "unchanged",
       "line": "unchanged (115 parliamentary + 19 presidential poll table rows)",
-      "durationMs": 1964
+      "durationMs": 983
     },
     {
       "id": "polls_trend",
       "label": "Polls — Тренд (rctrend.bg)",
       "status": "unchanged",
       "line": "unchanged (no new electoral publications (newest id 213033))",
-      "durationMs": 3238
+      "durationMs": 2929
     },
     {
       "id": "polls_alpha_research",
       "label": "Polls — Алфа Рисърч",
       "status": "unchanged",
       "line": "unchanged (no new electoral publications (newest id 1062))",
-      "durationMs": 2919
+      "durationMs": 2231
     },
     {
       "id": "polls_market_links",
       "label": "Polls — Маркет ЛИНКС",
       "status": "unchanged",
       "line": "unchanged (no new electoral publications (newest id 122))",
-      "durationMs": 3770
+      "durationMs": 1961
     },
     {
       "id": "polls_sova_harris",
       "label": "Polls — Сова Харис",
       "status": "unchanged",
       "line": "unchanged (no new electoral publications (newest id 4159))",
-      "durationMs": 7200
+      "durationMs": 8497
     },
     {
       "id": "polls_myara",
       "label": "Polls — Мяра",
       "status": "unchanged",
       "line": "unchanged (no new electoral publications (newest id 1946))",
-      "durationMs": 1637
+      "durationMs": 1254
     },
     {
       "id": "polls_global_metrics",
       "label": "Polls — Глобал Метрикс",
       "status": "unchanged",
       "line": "unchanged (no new electoral publications (newest id 658))",
-      "durationMs": 1104
+      "durationMs": 977
     },
     {
       "id": "polls_gallup",
       "label": "Polls — Галъп (site + press)",
       "status": "unchanged",
       "line": "unchanged (site arm FAILED: non-JSON response from https://www.gallup-international.bg/wp-json/wp/v2/posts?per_page=25&_fields=id%2Cdate%2Clink%2Ctitle (site may be down or blocking): <!DOCTYPE html>\n<html lang=\"en-US\" data-vd-color-config=\"{&quot;selector&quot;:&quot;light-dark&quot;,&quot;default&quot · press: no new press coverage)",
-      "durationMs": 3724
+      "durationMs": 3501
     },
     {
       "id": "polls_press",
       "label": "Polls — press discovery (agencies without a site)",
       "status": "unchanged",
       "line": "unchanged (no new press coverage across any press-only agency)",
-      "durationMs": 2393
+      "durationMs": 7551
     },
     {
       "id": "wiki_governments",
@@ -181,7 +179,7 @@
       "label": "Сметна палата declarations — MPs",
       "status": "unchanged",
       "line": "unchanged (727 MP declarations in scope for 2026, hash 46cf32bda5447c0d)",
-      "durationMs": 8010
+      "durationMs": 3177
     },
     {
       "id": "cacbg_officials",
@@ -195,7 +193,7 @@
       "label": "Сметна палата declarations — municipal (mayors & councillors)",
       "status": "unchanged",
       "line": "unchanged (6499 declarations in scope for 2026, hash 5dbbf6f1df11f716)",
-      "durationMs": 127
+      "durationMs": 121
     },
     {
       "id": "smetna_palata",
@@ -219,8 +217,8 @@
       "id": "egov_commerce",
       "label": "data.egov.bg Commerce Registry (Търговски регистър)",
       "status": "changed",
-      "line": "1 new resource(s) on top: 1092258f-ade4-4188-8d59-438a8786ba22 · via BG proxy mac:8118",
-      "durationMs": 2177
+      "line": "1 new resource(s) on top: ace24756-3f1b-40be-8660-536a95e474fe · via BG proxy mac:8118",
+      "durationMs": 2270
     },
     {
       "id": "bgpost_postcodes",
@@ -231,22 +229,23 @@
     {
       "id": "egov_procurement",
       "label": "data.egov.bg АОП (Агенция по обществени поръчки)",
-      "status": "skipped",
-      "line": "6 datasets on page 1, latest OCDS resource „Автоматично генерирани данни за обявления, публикувани в ЦАИС ЕОП на 30.11.2026 г., съгласно стандарт OCDS\", hash 4769422a7be65089 · next check 2026-12-11"
+      "status": "unchanged",
+      "line": "unchanged (6 datasets on page 1, latest OCDS resource „Автоматично генерирани данни за обявления, публикувани в ЦАИС ЕОП на 30.11.2026 г., съгласно стандарт OCDS\", hash 4769422a7be65089) · via BG proxy mac:8118",
+      "durationMs": 4321
     },
     {
       "id": "eop_procurement",
       "label": "ЦАИС ЕОП open data (storage.eop.bg — договори + поръчки + OCDS обявления)",
       "status": "changed",
-      "line": "1 new publication day(s) (latest 2026-12-09) — run the incremental EOP gap-fill + geo refresh in /update-procurement",
-      "durationMs": 10127
+      "line": "1 new publication day(s) (latest 2026-12-10) — run the incremental EOP gap-fill + geo refresh in /update-procurement",
+      "durationMs": 8204
     },
     {
       "id": "tender_document_route",
       "label": "naiasno.bg /api/db/tender-document (ЦАИС signed-URL canary)",
-      "status": "changed",
-      "line": "2/2 documents sign to storage.eop.bg",
-      "durationMs": 1973
+      "status": "unchanged",
+      "line": "unchanged (2/2 documents sign to storage.eop.bg)",
+      "durationMs": 3252
     },
     {
       "id": "aop_debarred",
@@ -271,7 +270,7 @@
       "label": "МОН регистър на институциите (Tier R crosswalk + Tier B на awarder geo)",
       "status": "unchanged",
       "line": "unchanged (4512 institutions) · via BG proxy mac:8118",
-      "durationMs": 3293
+      "durationMs": 3936
     },
     {
       "id": "isun_eu_funds",
@@ -294,29 +293,30 @@
     {
       "id": "dfz_subsidies",
       "label": "ДФ Земеделие — изплатени субсидии",
-      "status": "skipped",
-      "line": "8 financial-year files · next check 2026-12-11"
+      "status": "unchanged",
+      "line": "unchanged (8 financial-year files) · via BG proxy mac:8118",
+      "durationMs": 1786
     },
     {
       "id": "interreg_calls",
       "label": "Interreg — трансгранични покани",
-      "status": "changed",
-      "line": "interreg-bg-mk: отново достъпна · недостъпни: interreg-bsb",
-      "durationMs": 14158
+      "status": "unchanged",
+      "line": "unchanged (31 покани от 5 програми · недостъпни: interreg-bsb)",
+      "durationMs": 9005
     },
     {
       "id": "ahu_calls",
       "label": "АХУ — конкурси за финансиране (хора с увреждания)",
       "status": "unchanged",
       "line": "unchanged (7 конкурса за финансиране на страницата с новини)",
-      "durationMs": 1727
+      "durationMs": 1750
     },
     {
       "id": "isun_procedures",
       "label": "ИСУН — отворени процедури",
       "status": "changed",
-      "line": "52 отворени · 0 за обсъждане (2 нови)",
-      "durationMs": 2606
+      "line": "53 отворени · 0 за обсъждане (1 нови)",
+      "durationMs": 1870
     },
     {
       "id": "sp2023_indicative",
@@ -327,14 +327,16 @@
     {
       "id": "egov_budget_execution",
       "label": "data.egov.bg бюджет (изпълнение на държавния бюджет)",
-      "status": "skipped",
-      "line": "10 monthly resource(s), hash 0a8da6da8261bd3a · next check 2026-12-11"
+      "status": "unchanged",
+      "line": "unchanged (10 monthly resource(s), hash 0a8da6da8261bd3a) · via BG proxy mac:8118",
+      "durationMs": 2047
     },
     {
       "id": "egov_municipal_execution",
       "label": "data.egov.bg общински бюджети (касово изпълнение по ЕБК)",
-      "status": "skipped",
-      "line": "18 muni-year execution report(s) tracked · hash 597a11ac64fa38df · next check 2026-12-11"
+      "status": "unchanged",
+      "line": "unchanged (18 muni-year execution report(s) tracked · hash 597a11ac64fa38df) · via BG proxy mac:8118",
+      "durationMs": 5386
     },
     {
       "id": "ministry_execution_reports",
@@ -363,8 +365,9 @@
     {
       "id": "eurostat_digital_skills",
       "label": "Eurostat digital skills (isoc_sk_dskl_i21)",
-      "status": "skipped",
-      "line": "isoc_sk_dskl_i21 updated 2026-04-17T11:00:00+0200 · next check 2026-12-11"
+      "status": "unchanged",
+      "line": "unchanged (isoc_sk_dskl_i21 updated 2026-04-17T11:00:00+0200)",
+      "durationMs": 854
     },
     {
       "id": "customs_revenue",
@@ -413,27 +416,28 @@
       "label": "ДВ — обнародвани бюджетни закони (ЗДБРБ / ЗБДОО / ЗБНЗОК)",
       "status": "unchanged",
       "line": "unchanged (бр. 111 от 2026-12-11 · 17 акт(а) в официалния раздел · 3 бюджетен(ни) закон(а) проследени · неинспектирани броеве: 100)",
-      "durationMs": 3137
+      "durationMs": 2180
     },
     {
       "id": "capital_programs",
       "label": "Общински капиталови програми (per-municipality capital lists)",
-      "status": "skipped",
-      "line": "54 programme(s) tracked across 5 year(s) · latest 2026 (1 муни) · 3 manual (2022/vidin, 2023/vidin, 2025/vidin) · hash bec381413128034e · next check 2026-12-11"
+      "status": "unchanged",
+      "line": "unchanged (54 programme(s) tracked across 5 year(s) · latest 2026 (1 муни) · 3 manual (2022/vidin, 2023/vidin, 2025/vidin) · hash bec381413128034e)",
+      "durationMs": 34482
     },
     {
       "id": "ipop_mrrb",
       "label": "МРРБ — ИПОП (Инвестиционна програма за общински проекти) изпълнение",
       "status": "unchanged",
       "line": "unchanged (IPOP CSV sample 32768B · hash eccad6ffd43d48de)",
-      "durationMs": 2932
+      "durationMs": 2552
     },
     {
       "id": "eurostat",
       "label": "Eurostat macro (BG): 31 datasets",
       "status": "changed",
-      "line": "new release · demo_mlexpec 2026-12-10T23:00:00+0100, ilc_di11 2026-12-08T23:00:00+0100, ilc_li02 2026-12-08T23:00:00+0100, ilc_peps01n 2026-12-08T23:00:00+0100, lfsi_emp_q 2026-12-10T23:00:00+0100, lfsi_sla_a 2026-12-10T23:00:00+0100, nama_10_gdp 2026-12-09T23:00:00+0100, nama_10_lp_ulc 2026-12-10T23:00:00+0100, namq_10_gdp 2026-12-09T23:00:00+0100, sts_inpr_q 2026-12-10T11:00:00+0100, sts_trtu_m 2026-12-09T11:00:00+0100, une_rt_q 2026-12-10T23:00:00+0100",
-      "durationMs": 10030
+      "line": "new release · sts_inpr_q 2026-12-11T11:00:00+0100, sts_trtu_m 2026-12-11T11:00:00+0100",
+      "durationMs": 7212
     },
     {
       "id": "eurostat_policy",
@@ -552,15 +556,15 @@
     {
       "id": "eurostat_rail",
       "label": "Eurostat rail (BG): жп пътници (rail_pa_total)",
-      "status": "changed",
-      "line": "Eurostat rail_pa_total republished (was 2026-10-29T23:00:00+0100) — run `pnpm exec tsx scripts/transport/fetch_rail_ridership.ts` to refresh the /sector/transport/money rail subsidy-per-passenger tile, then `pnpm run bucket:sync:paths transport/rail_ridership.json`",
-      "durationMs": 521
+      "status": "skipped",
+      "line": "rail_pa_total · update 2026-12-01T23:00:00+0100 · next check 2027-01-08"
     },
     {
       "id": "eurostat_env",
       "label": "Eurostat environment (BG): рециклиране на отпадъци (cei_wm011)",
-      "status": "skipped",
-      "line": "cei_wm011 · update 2026-10-15T11:00:00+0200 · next check 2026-12-11"
+      "status": "unchanged",
+      "line": "unchanged (cei_wm011 · update 2026-10-15T11:00:00+0200)",
+      "durationMs": 195
     },
     {
       "id": "nsi_regional",
@@ -595,8 +599,11 @@
     {
       "id": "minfin_mreports",
       "label": "Minfin КФП monthly bulletins (via Wayback)",
-      "status": "skipped",
-      "line": "371 bulletins cached · latest 2025-02 · next check 2026-12-11"
+      "status": "error",
+      "line": "The operation was aborted due to timeout (retried: via BG proxy: The operation was aborted due to timeout)",
+      "error": "The operation was aborted due to timeout (retried: via BG proxy: The operation was aborted due to timeout)",
+      "durationMs": 73669,
+      "consecutiveErrors": 1
     },
     {
       "id": "minfin_eurobond",
@@ -619,72 +626,71 @@
     {
       "id": "budget_law",
       "label": "State Budget Law promulgation (minfin, via Wayback)",
-      "status": "unchanged",
-      "line": "unchanged (45 budget-law file(s) cached · latest FY 2025)",
-      "durationMs": 13185
+      "status": "skipped",
+      "line": "45 budget-law file(s) cached · latest FY 2025 · next check 2026-12-16"
     },
     {
       "id": "indicators_az",
       "label": "AZ (Агенция по заетостта): annual unemployment reviews",
       "status": "unchanged",
       "line": "unchanged (18 annual reviews · latest 2025)",
-      "durationMs": 1117
+      "durationMs": 1054
     },
     {
       "id": "indicators_mon_dzi",
       "label": "МОН: ДЗИ резултати (data.egov.bg)",
       "status": "unchanged",
       "line": "unchanged (10 resources) · via BG proxy mac:8118",
-      "durationMs": 2290
+      "durationMs": 2204
     },
     {
       "id": "indicators_mon_nvo",
       "label": "МОН: НВО 7. клас резултати (data.egov.bg)",
       "status": "unchanged",
       "line": "unchanged (9 resources) · via BG proxy mac:8118",
-      "durationMs": 2268
+      "durationMs": 2207
     },
     {
       "id": "indicators_nsi_pop",
       "label": "НСИ: население по общини (timeseries XLSX)",
       "status": "unchanged",
       "line": "unchanged (351945 bytes)",
-      "durationMs": 1166
+      "durationMs": 1689
     },
     {
       "id": "indicators_nsi_vital",
       "label": "НСИ: раждания, умирания и миграция по общини (timeseries XLSX)",
       "status": "unchanged",
       "line": "unchanged (568322 bytes)",
-      "durationMs": 1889
+      "durationMs": 2171
     },
     {
       "id": "nsi_landuse",
       "label": "НСИ: Баланс на територията (LANDUSE annex)",
       "status": "unchanged",
       "line": "unchanged (1 upcoming · 9.06.2027: Баланс на територията на Република България по вид територии - 2026 година)",
-      "durationMs": 784
+      "durationMs": 858
     },
     {
       "id": "nsi_water_stats",
       "label": "НСИ: Население с водни услуги / воден режим (Ecology_9.8)",
       "status": "unchanged",
       "line": "unchanged (15 years · latest 2024)",
-      "durationMs": 246
+      "durationMs": 543
     },
     {
       "id": "grao",
       "label": "ГРАО: население по постоянен и настоящ адрес (по населени места)",
       "status": "unchanged",
       "line": "unchanged (2026-09-15 · 505573 bytes)",
-      "durationMs": 1932
+      "durationMs": 1805
     },
     {
       "id": "ted_bg",
       "label": "TED — обявления за България (api.ted.europa.eu)",
-      "status": "changed",
-      "line": "133 new BG notices (28,037 this year)",
-      "durationMs": 509
+      "status": "unchanged",
+      "line": "unchanged (28,037 BG notices published this year)",
+      "durationMs": 452
     },
     {
       "id": "transparency_cpi",
@@ -709,14 +715,14 @@
       "label": "CIK local-elections results bundles",
       "status": "unchanged",
       "line": "unchanged (0/2 regular bundle(s) reachable · 15 partial cycle(s) tracked)",
-      "durationMs": 3864
+      "durationMs": 2973
     },
     {
       "id": "cik_presidential",
       "label": "ЦИК presidential-elections results bundles",
       "status": "unchanged",
       "line": "unchanged (5 presidential cycle(s) in the index · 0 not yet ingested · 0 with a separate round-2 bundle)",
-      "durationMs": 1538
+      "durationMs": 1106
     },
     {
       "id": "iisda_mayors",
@@ -752,8 +758,8 @@
       "id": "council_minutes",
       "label": "Council resolutions + vote tallies",
       "status": "unchanged",
-      "line": "unchanged (16 município(s) wired, 970 session-link(s) total · 3 fetch error(s))",
-      "durationMs": 130425
+      "line": "unchanged (16 município(s) wired, 970 session-link(s) total · 2 fetch error(s))",
+      "durationMs": 97937
     },
     {
       "id": "ipi_local_taxes",
@@ -771,8 +777,8 @@
       "id": "kzp_prices",
       "label": "КЗП Колко струва (retail prices, kolkostruva.bg)",
       "status": "changed",
-      "line": "new daily price archive: 2026-12-10 (was 2026-12-09)",
-      "durationMs": 874
+      "line": "new daily price archive: 2026-12-11 (was 2026-12-10)",
+      "durationMs": 886
     },
     {
       "id": "ec_oil_bulletin",
@@ -783,8 +789,9 @@
     {
       "id": "eurostat_food_pli",
       "label": "Eurostat price levels (BG): PPP price level indices (prc_ppp_ind_1)",
-      "status": "skipped",
-      "line": "PLI updated 2026-07-09T23:00:00+0200 · next check 2026-12-11"
+      "status": "unchanged",
+      "line": "unchanged (PLI updated 2026-07-09T23:00:00+0200)",
+      "durationMs": 565
     },
     {
       "id": "nzok_hospital_bmp",
@@ -849,14 +856,16 @@
     {
       "id": "asp_benefits",
       "label": "АСП — отчети и доклади",
-      "status": "skipped",
-      "line": "21 годишни отчета на АСП · next check 2026-12-11"
+      "status": "changed",
+      "line": "21 годишни отчета на АСП",
+      "durationMs": 1532
     },
     {
       "id": "git_inspections",
       "label": "ГИТ — доклади за дейността",
-      "status": "skipped",
-      "line": "5 годишни доклада на ГИТ · next check 2026-12-11"
+      "status": "unchanged",
+      "line": "unchanged (5 годишни доклада на ГИТ)",
+      "durationMs": 759
     },
     {
       "id": "eurostat_road_safety",
@@ -875,35 +884,35 @@
       "label": "Procurement scope windows (calendar / election rollover)",
       "status": "unchanged",
       "line": "unchanged (16 year window(s) 2011..2026 + 13 election window(s) (+ all))",
-      "durationMs": 2
+      "durationMs": 4
     },
     {
       "id": "his_immunizations_daily",
       "label": "НЗИС — имунизации от началото на годината (his.bg)",
       "status": "changed",
-      "line": "2026: 1,508,696 immunizations, flu 437,874 (as of 2026-12-10T06:14:00) — flu +3,991",
-      "durationMs": 1063
+      "line": "2026: 1,516,796 immunizations, flu 441,525 (as of 2026-12-11T06:24:00) — flu +3,651",
+      "durationMs": 1013
     },
     {
       "id": "his_immunization_app",
       "label": "НЗИС — имунизации по месец, област, възраст (info-app)",
       "status": "changed",
-      "line": "113,550 cells to 2026-12, 11,232,131 immunizations",
-      "durationMs": 10977
+      "line": "113,633 cells to 2026-12, 11,239,452 immunizations",
+      "durationMs": 13316
     },
     {
       "id": "ial_shortage_list",
       "label": "ИАЛ СЕСПА — лекарства с установен недостиг (чл. 217в ЗЛПХМ)",
-      "status": "changed",
-      "line": "2026-12-11…2026-12-17: 43 products, vaccines: Fluenz · via BG proxy mac:8118",
-      "durationMs": 3714
+      "status": "unchanged",
+      "line": "unchanged (2026-12-11…2026-12-17: 43 products, vaccines: Fluenz) · via BG proxy mac:8118",
+      "durationMs": 2393
     },
     {
       "id": "ncipd_flu_weekly",
       "label": "НЦЗПБ — седмична заболяемост от грип и ОРЗ (grippe.gateway.bg)",
-      "status": "unchanged",
-      "line": "unchanged (week 49 (2026-11-30): 3,887 cases, 111.85 per 10,000)",
-      "durationMs": 893
+      "status": "changed",
+      "line": "week 49 (2026-11-30): 3,661 cases, 105.35 per 10,000",
+      "durationMs": 794
     },
     {
       "id": "eurostat_vaccine_trade",

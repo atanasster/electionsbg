@@ -1,22 +1,20 @@
-# Watch report — 2026-12-10 (11.12.2026 г., 01:31 Europe/Sofia)
+# Watch report — 2026-12-11 (12.12.2026 г., 01:31 Europe/Sofia)
 
 ## Changed
-- **Parliament roll-call votes**: 1 new roll-call session(s) since 2026-12-09 (latest: 2026-12-09)
-- **Платформа за достъп до обществена информация (pitay.government.bg) — заявления по ЗДОИ**: 51 new ЗДОИ request(s), newest id 23344 → 23395 — crawl and load (update-zdoi: zdoi:fetch --refresh)
-- **data.egov.bg Commerce Registry (Търговски регистър)**: 1 new resource(s) on top: 1092258f-ade4-4188-8d59-438a8786ba22 · via BG proxy mac:8118
-- **ЦАИС ЕОП open data (storage.eop.bg — договори + поръчки + OCDS обявления)**: 1 new publication day(s) (latest 2026-12-09) — run the incremental EOP gap-fill + geo refresh in /update-procurement
-- **naiasno.bg /api/db/tender-document (ЦАИС signed-URL canary)**: 2/2 documents sign to storage.eop.bg
-- **Interreg — трансгранични покани**: interreg-bg-mk: отново достъпна · недостъпни: interreg-bsb
-- **ИСУН — отворени процедури**: 52 отворени · 0 за обсъждане (2 нови)
-- **Eurostat macro (BG): 31 datasets**: new release · demo_mlexpec 2026-12-10T23:00:00+0100, ilc_di11 2026-12-08T23:00:00+0100, ilc_li02 2026-12-08T23:00:00+0100, ilc_peps01n 2026-12-08T23:00:00+0100, lfsi_emp_q 2026-12-10T23:00:00+0100, lfsi_sla_a 2026-12-10T23:00:00+0100, nama_10_gdp 2026-12-09T23:00:00+0100, nama_10_lp_ulc 2026-12-10T23:00:00+0100, namq_10_gdp 2026-12-09T23:00:00+0100, sts_inpr_q 2026-12-10T11:00:00+0100, sts_trtu_m 2026-12-09T11:00:00+0100, une_rt_q 2026-12-10T23:00:00+0100
-- **Eurostat rail (BG): жп пътници (rail_pa_total)**: Eurostat rail_pa_total republished (was 2026-10-29T23:00:00+0100) — run `pnpm exec tsx scripts/transport/fetch_rail_ridership.ts` to refresh the /sector/transport/money rail subsidy-per-passenger tile, then `pnpm run bucket:sync:paths transport/rail_ridership.json`
-- **TED — обявления за България (api.ted.europa.eu)**: 133 new BG notices (28,037 this year)
-- **КЗП Колко струва (retail prices, kolkostruva.bg)**: new daily price archive: 2026-12-10 (was 2026-12-09)
-- **НЗИС — имунизации от началото на годината (his.bg)**: 2026: 1,508,696 immunizations, flu 437,874 (as of 2026-12-10T06:14:00) — flu +3,991
-- **НЗИС — имунизации по месец, област, възраст (info-app)**: 113,550 cells to 2026-12, 11,232,131 immunizations
-- **ИАЛ СЕСПА — лекарства с установен недостиг (чл. 217в ЗЛПХМ)**: 2026-12-11…2026-12-17: 43 products, vaccines: Fluenz · via BG proxy mac:8118
+- **Parliament roll-call votes**: 2 new roll-call session(s) since 2026-12-10 (latest: 2026-12-10, 2026-12-11)
+- **Платформа за достъп до обществена информация (pitay.government.bg) — заявления по ЗДОИ**: 53 new ЗДОИ request(s), newest id 23395 → 23448 — crawl and load (update-zdoi: zdoi:fetch --refresh)
+- **data.egov.bg Commerce Registry (Търговски регистър)**: 1 new resource(s) on top: ace24756-3f1b-40be-8660-536a95e474fe · via BG proxy mac:8118
+- **ЦАИС ЕОП open data (storage.eop.bg — договори + поръчки + OCDS обявления)**: 1 new publication day(s) (latest 2026-12-10) — run the incremental EOP gap-fill + geo refresh in /update-procurement
+- **ИСУН — отворени процедури**: 53 отворени · 0 за обсъждане (1 нови)
+- **Eurostat macro (BG): 31 datasets**: new release · sts_inpr_q 2026-12-11T11:00:00+0100, sts_trtu_m 2026-12-11T11:00:00+0100
+- **КЗП Колко струва (retail prices, kolkostruva.bg)**: new daily price archive: 2026-12-11 (was 2026-12-10)
+- **АСП — отчети и доклади**: 21 годишни отчета на АСП
+- **НЗИС — имунизации от началото на годината (his.bg)**: 2026: 1,516,796 immunizations, flu 441,525 (as of 2026-12-11T06:24:00) — flu +3,651
+- **НЗИС — имунизации по месец, област, възраст (info-app)**: 113,633 cells to 2026-12, 11,239,452 immunizations
+- **НЦЗПБ — седмична заболяемост от грип и ОРЗ (grippe.gateway.bg)**: week 49 (2026-11-30): 3,661 cases, 105.35 per 10,000
 
 ## Unchanged
+- АОП — исторически списък с външни експерти по отм. чл. 232а, ал. 2 ЗОП (aop.bg): unchanged (92 expert(s) — register closed since 2023-01-01)
 - Parliament MPs (active roster): unchanged (52-ро Народно събрание — 240 MPs)
 - Комисия по досиетата (comdos.bg) — решения (ДС facet): unchanged (latest DecisionID 2212 on the comdos.bg archive)
 - Курирани решения за идентичност на лица: unchanged (2 audited person identity decision(s))
@@ -33,11 +31,19 @@
 - Сметна палата declarations — MPs: unchanged (727 MP declarations in scope for 2026, hash 46cf32bda5447c0d)
 - Сметна палата declarations — executive (officials): unchanged (11317 declarations in scope for 2026, hash 85857c57c626707e)
 - Сметна палата declarations — municipal (mayors & councillors): unchanged (6499 declarations in scope for 2026, hash 5dbbf6f1df11f716)
+- data.egov.bg АОП (Агенция по обществени поръчки): unchanged (6 datasets on page 1, latest OCDS resource „Автоматично генерирани данни за обявления, публикувани в ЦАИС ЕОП на 30.11.2026 г., съгласно стандарт OCDS", hash 4769422a7be65089) · via BG proxy mac:8118
+- naiasno.bg /api/db/tender-document (ЦАИС signed-URL canary): unchanged (2/2 documents sign to storage.eop.bg)
 - МОН регистър на институциите (Tier R crosswalk + Tier B на awarder geo): unchanged (4512 institutions) · via BG proxy mac:8118
+- ДФ Земеделие — изплатени субсидии: unchanged (8 financial-year files) · via BG proxy mac:8118
+- Interreg — трансгранични покани: unchanged (31 покани от 5 програми · недостъпни: interreg-bsb)
 - АХУ — конкурси за финансиране (хора с увреждания): unchanged (7 конкурса за финансиране на страницата с новини)
+- data.egov.bg бюджет (изпълнение на държавния бюджет): unchanged (10 monthly resource(s), hash 0a8da6da8261bd3a) · via BG proxy mac:8118
+- data.egov.bg общински бюджети (касово изпълнение по ЕБК): unchanged (18 muni-year execution report(s) tracked · hash 597a11ac64fa38df) · via BG proxy mac:8118
+- Eurostat digital skills (isoc_sk_dskl_i21): unchanged (isoc_sk_dskl_i21 updated 2026-04-17T11:00:00+0200)
 - ДВ — обнародвани бюджетни закони (ЗДБРБ / ЗБДОО / ЗБНЗОК): unchanged (бр. 111 от 2026-12-11 · 17 акт(а) в официалния раздел · 3 бюджетен(ни) закон(а) проследени · неинспектирани броеве: 100)
+- Общински капиталови програми (per-municipality capital lists): unchanged (54 programme(s) tracked across 5 year(s) · latest 2026 (1 муни) · 3 manual (2022/vidin, 2023/vidin, 2025/vidin) · hash bec381413128034e)
 - МРРБ — ИПОП (Инвестиционна програма за общински проекти) изпълнение: unchanged (IPOP CSV sample 32768B · hash eccad6ffd43d48de)
-- State Budget Law promulgation (minfin, via Wayback): unchanged (45 budget-law file(s) cached · latest FY 2025)
+- Eurostat environment (BG): рециклиране на отпадъци (cei_wm011): unchanged (cei_wm011 · update 2026-10-15T11:00:00+0200)
 - AZ (Агенция по заетостта): annual unemployment reviews: unchanged (18 annual reviews · latest 2025)
 - МОН: ДЗИ резултати (data.egov.bg): unchanged (10 resources) · via BG proxy mac:8118
 - МОН: НВО 7. клас резултати (data.egov.bg): unchanged (9 resources) · via BG proxy mac:8118
@@ -46,11 +52,14 @@
 - НСИ: Баланс на територията (LANDUSE annex): unchanged (1 upcoming · 9.06.2027: Баланс на територията на Република България по вид територии - 2026 година)
 - НСИ: Население с водни услуги / воден режим (Ecology_9.8): unchanged (15 years · latest 2024)
 - ГРАО: население по постоянен и настоящ адрес (по населени места): unchanged (2026-09-15 · 505573 bytes)
+- TED — обявления за България (api.ted.europa.eu): unchanged (28,037 BG notices published this year)
 - CIK local-elections results bundles: unchanged (0/2 regular bundle(s) reachable · 15 partial cycle(s) tracked)
 - ЦИК presidential-elections results bundles: unchanged (5 presidential cycle(s) in the index · 0 not yet ingested · 0 with a separate round-2 bundle)
-- Council resolutions + vote tallies: unchanged (16 município(s) wired, 970 session-link(s) total · 3 fetch error(s))
+- Council resolutions + vote tallies: unchanged (16 município(s) wired, 970 session-link(s) total · 2 fetch error(s))
+- Eurostat price levels (BG): PPP price level indices (prc_ppp_ind_1): unchanged (PLI updated 2026-07-09T23:00:00+0200)
+- ГИТ — доклади за дейността: unchanged (5 годишни доклада на ГИТ)
 - Procurement scope windows (calendar / election rollover): unchanged (16 year window(s) 2011..2026 + 13 election window(s) (+ all))
-- НЦЗПБ — седмична заболяемост от грип и ОРЗ (grippe.gateway.bg): unchanged (week 49 (2026-11-30): 3,887 cases, 111.85 per 10,000)
+- ИАЛ СЕСПА — лекарства с установен недостиг (чл. 217в ЗЛПХМ): unchanged (2026-12-11…2026-12-17: 43 products, vaccines: Fluenz) · via BG proxy mac:8118
 
 ## Skipped (off-cadence)
 - АДФИ — доклади от финансови инспекции (adfi.minfin.bg) (weekly): 2,297 inspection reports listed · next check 2026-12-15
@@ -68,22 +77,17 @@
 - Сметна палата annual-report index (monthly): 15 years, latest 2025 · next check 2026-12-17
 - ЕРИК campaign financing (Сметна палата, изборни дарения/отчети) (weekly): 2026_04_19: 25 participants, 848 donors, €1,300,979 donated (hash feee721e7018dc50) · next check 2026-12-15
 - Български пощи — пощенски кодове (data.egov.bg) (monthly): 5293 postcode rows, hash 3be6f2ba6308076e · next check 2027-01-03
-- data.egov.bg АОП (Агенция по обществени поръчки) (weekly): 6 datasets on page 1, latest OCDS resource „Автоматично генерирани данни за обявления, публикувани в ЦАИС ЕОП на 30.11.2026 г., съгласно стандарт OCDS", hash 4769422a7be65089 · next check 2026-12-11
 - АОП debarred-suppliers register (monthly): 3 entries on debarred register, hash 0f289ac0f9e9c51f · next check 2027-01-05
 - КЗК procurement-appeals register (жалби по ЗОП) (weekly): 1312 complaints this year, newest 300701037 (hash cd8d1842c1733e6a) · next check 2026-12-15
 - КЗК decisions register (решения и определения по ЗОП) (weekly): 644 acts this year, newest АКТ-1240-03.12.2026 (hash be9e871b4570753d) · next check 2026-12-15
 - ИСУН EU funds (beneficiaries) (weekly): 53274 beneficiaries · 84840 contracts · €46,577,919,420 contracted · next check 2026-12-15
 - ИСУН EU funds (projects) (weekly): 84840 contracts · €46,577,919,420 total · €20,990,317,588 paid · next check 2026-12-15
 - keep.eu Interreg (programme re-imports) (weekly): 11/22 programmes · newest import 2027-10-28 · next check 2026-12-15
-- ДФ Земеделие — изплатени субсидии (weekly): 8 financial-year files · next check 2026-12-11
 - ДФЗ — индикативен график (Стратегически план) (weekly): график 2026 · 21 KB · next check 2026-12-15
-- data.egov.bg бюджет (изпълнение на държавния бюджет) (weekly): 10 monthly resource(s), hash 0a8da6da8261bd3a · next check 2026-12-11
-- data.egov.bg общински бюджети (касово изпълнение по ЕБК) (weekly): 18 muni-year execution report(s) tracked · hash 597a11ac64fa38df · next check 2026-12-11
 - Per-ministry execution reports (програмен бюджет) (weekly): 14 report(s), hash dc10fd83f2ad56c9 · next check 2026-12-15
 - Доклад за състоянието на администрацията (IISDA) (weekly): 1 report(s) 2025–2025, hash 72e9a235091a22c5 · next check 2026-12-15
 - Административен регистър — услуги (IISDA) (weekly): 2683 services across 4 tiers, hash 9cd5a50c403f44ed · next check 2026-12-15
 - Eurostat e-government (isoc_ciegi_ac) (monthly): isoc_ciegi_ac updated 2026-04-17T11:00:00+0200 · next check 2027-01-05
-- Eurostat digital skills (isoc_sk_dskl_i21) (monthly): isoc_sk_dskl_i21 updated 2026-04-17T11:00:00+0200 · next check 2026-12-11
 - Агенция "Митници" — Митническа хроника annual reports (weekly): 4 report(s) tracked · latest 2025 · hash d49fd57c2ec128fe · next check 2026-12-15
 - Агенция "Митници" — регистър на лицензираните акцизни складодържатели (monthly): 809 licences (357 active) · hash f8c0bc020b74b4c4 · next check 2027-01-05
 - НАП — Годишен отчет за дейността (weekly): 1 report(s) tracked · latest 2024 · hash 9c9e26e9a2701b66 · next check 2026-12-15
@@ -91,7 +95,6 @@
 - НОИ — статистически годишник „Пенсии“ (ZIP) (weekly): 1/3 yearbook ZIP(s) published · tracking 2024, 2025, 2026 · hash 2791f1ed132aab47 · next check 2026-12-15
 - КФН — частни пенсионни фондове (тримесечни данни) (weekly): 3 КФН statistics period(s) listed (2024-2, 2025-2, 2026-2) · hash 574f4d54b6489a0b · next check 2026-12-15
 - ДВ — Инвестиционна програма за общински проекти (Приложение III) (weekly): 1 annex(es) tracked · latest 2025 · hash 657a36b688c71c35 · next check 2026-12-15
-- Общински капиталови програми (per-municipality capital lists) (weekly): 54 programme(s) tracked across 5 year(s) · latest 2026 (1 муни) · 3 manual (2022/vidin, 2023/vidin, 2025/vidin) · hash bec381413128034e · next check 2026-12-11
 - Eurostat policy-baseline (BG): consumption + tax aggregates (monthly): 5 datasets · latest update 2026-12-02T23:00:00+0100 · next check 2027-01-03
 - Eurostat energy prices (BG): household electricity (nrg_pc_204) + gas (nrg_pc_202) (monthly): nrg_pc_204:2026-10-19T23:00:00+0200 · nrg_pc_202:2026-10-19T11:00:00+0200 · next check 2027-01-05
 - Eurostat tourism (BG): nights by month & country of origin (tour_occ_nim, tour_occ_ninraw) (weekly): tour_occ_nim:2026-11-30T23:00:00+0100 · tour_occ_ninraw:2026-10-12T23:00:00+0200 · next check 2026-12-15
@@ -111,16 +114,16 @@
 - Фискален съвет — publications (weekly): 15 publication(s) · latest: ocenka-na-ramkata-na-programnite-biudgeti-na-ministerstvata-za-2027-2029 · next check 2026-12-15
 - АПИ — годишни приходи от пътни такси (винетки + тол) (weekly): АПИ road-charge revenue: latest FY2025 (no revenue press release on the front page) · next check 2026-12-15
 - Eurostat regional (BG): 5 NUTS3 datasets (monthly): 5 datasets · latest update 2026-07-21T23:00:00+0200 · next check 2027-01-05
-- Eurostat environment (BG): рециклиране на отпадъци (cei_wm011) (monthly): cei_wm011 · update 2026-10-15T11:00:00+0200 · next check 2026-12-11
+- Eurostat rail (BG): жп пътници (rail_pa_total) (monthly): rail_pa_total · update 2026-12-01T23:00:00+0100 · next check 2027-01-08
 - НСИ regional open-data (BG): 4 oblast datasets (monthly): 4 datasets · latest update 2026-11-30T11:00:00 · next check 2027-01-03
 - EC EU budget per-MS spreadsheet (BG receipts/contributions) (weekly): BG receipts/contributions XLSX · years 2000-2025 · next check 2026-12-15
 - EC Financial Transparency System (EU direct funds to BG NGOs) (weekly): latest FTS dataset year 2025 · next check 2026-12-15
 - BNB domestic ДЦК auctions (weekly): 26 auction(s) in 2025-2026 · latest 2026-11-09 · next check 2026-12-15
 - BNB monthly FDI flows (monthly): latest 2026-08 · next check 2026-12-17
-- Minfin КФП monthly bulletins (via Wayback) (monthly): 371 bulletins cached · latest 2025-02 · next check 2026-12-11
 - Minfin government-debt bulletins (Eurobond signal, via Wayback) (monthly): 137 debt bulletin(s) cached · latest 2025-02 · next check 2026-12-17
 - Minfin programme-budget execution reports (via Wayback) (monthly): 27 report(s) cached · latest 2024-06 (H1) · next check 2026-12-22
 - МВнР programmatic execution reports (via Wayback) (monthly): 22 report(s) cached · latest 2025-12 (annual) · next check 2027-01-05
+- State Budget Law promulgation (minfin, via Wayback) (weekly): 45 budget-law file(s) cached · latest FY 2025 · next check 2026-12-16
 - Transparency International CPI (Bulgaria) (monthly): 2025 CPI = 40/100, rank 84/182 (-3 y/y) · next check 2026-12-17
 - World Bank WGI (Bulgaria, Rule of Law canary) (monthly): 21 year(s) · latest 2025 = -0.046 (Rule of Law) · next check 2027-01-05
 - Standard Eurobarometer (institutional trust) (monthly): latest wave: Standard Eurobarometer 105 (Spring 2026) · next check 2026-12-17
@@ -132,7 +135,6 @@
 - ИПИ — Местни данъци (265 общини) (monthly): 5/5 indicator CSVs · latest year 2025 · next check 2026-12-21
 - Общински наредби за местни данъци (weekly): 10 município(s) wired · next check 2026-12-15
 - EC Weekly Oil Bulletin: consumer fuel prices (petrol 95 & diesel) (weekly): history XLSX 906e60ca… · next check 2026-12-15
-- Eurostat price levels (BG): PPP price level indices (prc_ppp_ind_1) (monthly): PLI updated 2026-07-09T23:00:00+0200 · next check 2026-12-11
 - НЗОК болнични плащания по лечебни заведения — БМП/ЛП/МИ (nhif.bg) (monthly): newest payments: bmp 2026-10 · drugs 2026-10 · devices 2026-10 · next check 2027-01-03
 - НЗОК Справка 5 (ПЛС2) — реимбурсирани лекарства по лечебни заведения (monthly): newest Справка 5: 2026-10 (76 files listed) · next check 2027-01-03
 - МЗ финансови показатели на болниците (ЕЕОФ, тримесечно) (monthly): newest quarter: 2026-Q3 (28 quarters listed) · next check 2027-01-03
@@ -143,15 +145,13 @@
 - НАТО — разходи за отбрана (monthly): 6 def-exp PDFs · latest edition 2026 · next check 2027-01-05
 - МО — доклад за отбраната (monthly): 10 МО PDFs · latest year 2026 · next check 2027-01-03
 - МИ — износ на оръжие (monthly): 54 export-report links · latest year 0 · next check 2027-01-03
-- АСП — отчети и доклади (monthly): 21 годишни отчета на АСП · next check 2026-12-11
-- ГИТ — доклади за дейността (monthly): 5 годишни доклада на ГИТ · next check 2026-12-11
 - Eurostat road safety (BG): пътни жертви (sdg_11_40) (monthly): sdg_11_40 · update 2026-11-26T11:00:00+0100 · next check 2027-01-05
 - Финансови показатели на общините (ЗПФ чл. 130г) — предстоящо тримесечие (weekly): up to date at 2026-Q2 · next check 2026-12-15
 - Eurostat Comext — търговия с ваксини (CN 3002 41) (weekly): updated 2026-11-13T11:00:00+0100, latest period 2026-12 · next check 2026-12-13
 - Eurostat — обхват с грипна ваксина 65+ (hlth_ps_immu) (weekly): updated 2026-07-13T11:00:00+0200; BG 2024 = 19.4% · next check 2026-12-13
 
 ## Errors
-- **АОП — исторически списък с външни експерти по отм. чл. 232а, ал. 2 ЗОП (aop.bg)**: The operation was aborted due to timeout (retried: via BG proxy: The operation was aborted due to timeout) _(failing 2 runs in a row)_
+- **Minfin КФП monthly bulletins (via Wayback)**: The operation was aborted due to timeout (retried: via BG proxy: The operation was aborted due to timeout)
 
 ---
-_Watcher run at 2026-12-10T23:31:40.101Z UTC._
+_Watcher run at 2026-12-11T23:31:02.009Z UTC._
