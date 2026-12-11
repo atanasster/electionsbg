@@ -1,6 +1,61 @@
 {
-  "updatedAt": "2026-12-10T01:55:21.032Z",
+  "updatedAt": "2026-12-11T00:13:54.066Z",
   "entries": [
+    {
+      "timestamp": "2026-12-11T00:13:54.066Z",
+      "date": "2026-12-11",
+      "skill": "eurostat_rail",
+      "summary": "1 step(s) ok",
+      "source": "Eurostat rail (BG): жп пътници (rail_pa_total)"
+    },
+    {
+      "timestamp": "2026-12-11T00:13:51.916Z",
+      "date": "2026-12-11",
+      "skill": "update-prices",
+      "summary": "КЗП retail prices refreshed through 2026-12-10 (+1 daily archive; 1,105,283 store rows, 167 settlements, 61 chains)",
+      "source": "КЗП Колко струва (retail prices)",
+      "key": "2026-12-10"
+    },
+    {
+      "timestamp": "2026-12-11T00:07:16.245Z",
+      "date": "2026-12-11",
+      "skill": "update-vaccines",
+      "summary": "4 step(s) ok",
+      "source": "НЗИС — имунизации от началото на годината (his.bg); НЗИС — имунизации по месец, област, възраст (info-app); ИАЛ СЕСПА — лекарства с установен недостиг (чл. 217в ЗЛПХМ)"
+    },
+    {
+      "timestamp": "2026-12-11T00:06:48.145Z",
+      "date": "2026-12-11",
+      "skill": "update-macro",
+      "summary": "6 step(s) ok",
+      "source": "Eurostat macro (BG): 31 datasets",
+      "links": [
+        {
+          "to": "/demographics",
+          "labelKey": "data_changes_link_demographics"
+        }
+      ]
+    },
+    {
+      "timestamp": "2026-12-10T23:59:14.691Z",
+      "date": "2026-12-10",
+      "skill": "update-open-calls",
+      "summary": "5 step(s) ok",
+      "source": "ИСУН — отворени процедури; Interreg — трансгранични покани"
+    },
+    {
+      "timestamp": "2026-12-10T23:48:22.044Z",
+      "date": "2026-12-10",
+      "skill": "update-rollcall",
+      "summary": "4 step(s) ok",
+      "source": "Parliament roll-call votes",
+      "links": [
+        {
+          "to": "/connections",
+          "labelKey": "data_changes_link_parliament"
+        }
+      ]
+    },
     {
       "timestamp": "2026-12-10T01:55:21.032Z",
       "date": "2026-12-10",

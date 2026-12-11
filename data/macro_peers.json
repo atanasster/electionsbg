@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-08T12:57:55.113Z",
+  "fetchedAt": "2026-12-11T00:06:44.562Z",
   "source": {
     "name": "Eurostat",
     "dataset": "gov_10a_main",
@@ -7647,7 +7647,7 @@
             "year": 2011,
             "quarter": 3,
             "period": "2011-Q3",
-            "value": 12.2
+            "value": 12.1
           },
           {
             "year": 2011,
@@ -7929,7 +7929,7 @@
             "year": 2023,
             "quarter": 2,
             "period": "2023-Q2",
-            "value": 4.4
+            "value": 4.5
           },
           {
             "year": 2023,
@@ -8001,6 +8001,12 @@
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
+            "value": 3.4
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
             "value": 3.4
           }
         ],
@@ -8424,6 +8430,12 @@
             "quarter": 2,
             "period": "2026-Q2",
             "value": 6.1
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 6.3
           }
         ],
         "RO": [
@@ -8743,7 +8755,7 @@
             "year": 2022,
             "quarter": 1,
             "period": "2022-Q1",
-            "value": 5.8
+            "value": 5.7
           },
           {
             "year": 2022,
@@ -8821,7 +8833,7 @@
             "year": 2025,
             "quarter": 2,
             "period": "2025-Q2",
-            "value": 6.1
+            "value": 6
           },
           {
             "year": 2025,
@@ -8846,6 +8858,12 @@
             "quarter": 2,
             "period": "2026-Q2",
             "value": 6.7
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 6.5
           }
         ],
         "GR": [
@@ -9213,7 +9231,7 @@
             "year": 2024,
             "quarter": 1,
             "period": "2024-Q1",
-            "value": 11.3
+            "value": 11.4
           },
           {
             "year": 2024,
@@ -9231,7 +9249,7 @@
             "year": 2024,
             "quarter": 4,
             "period": "2024-Q4",
-            "value": 9.7
+            "value": 9.6
           },
           {
             "year": 2025,
@@ -9249,7 +9267,7 @@
             "year": 2025,
             "quarter": 3,
             "period": "2025-Q3",
-            "value": 9
+            "value": 8.9
           },
           {
             "year": 2025,
@@ -9268,6 +9286,12 @@
             "quarter": 2,
             "period": "2026-Q2",
             "value": 8.3
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 8.4
           }
         ],
         "HU": [
@@ -9671,7 +9695,7 @@
             "year": 2025,
             "quarter": 3,
             "period": "2025-Q3",
-            "value": 4.6
+            "value": 4.5
           },
           {
             "year": 2025,
@@ -9689,7 +9713,13 @@
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
-            "value": 4.5
+            "value": 4.6
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 4.7
           }
         ],
         "HR": [
@@ -9757,7 +9787,7 @@
             "year": 2011,
             "quarter": 3,
             "period": "2011-Q3",
-            "value": 13.8
+            "value": 13.7
           },
           {
             "year": 2011,
@@ -9991,7 +10021,7 @@
             "year": 2021,
             "quarter": 2,
             "period": "2021-Q2",
-            "value": 8.1
+            "value": 8
           },
           {
             "year": 2021,
@@ -10087,13 +10117,13 @@
             "year": 2025,
             "quarter": 2,
             "period": "2025-Q2",
-            "value": 5.1
+            "value": 5
           },
           {
             "year": 2025,
             "quarter": 3,
             "period": "2025-Q3",
-            "value": 4.5
+            "value": 4.6
           },
           {
             "year": 2025,
@@ -10105,22 +10135,28 @@
             "year": 2026,
             "quarter": 1,
             "period": "2026-Q1",
-            "value": 5.1
+            "value": 5
           },
           {
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
-            "value": 4.9
+            "value": 4.8
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 4.4
           }
         ]
       },
       "latestDistribution": {
-        "period": "2026-Q2",
+        "period": "2026-Q3",
         "year": 2026,
-        "quarter": 2,
+        "quarter": 3,
         "bgValue": 3.4,
-        "euAverage": 6.1,
+        "euAverage": 6.3,
         "rank": 3,
         "total": 27,
         "direction": "lower"
@@ -10467,7 +10503,7 @@
             "year": 2022,
             "quarter": 4,
             "period": "2022-Q4",
-            "value": 76.8
+            "value": 76.9
           },
           {
             "year": 2023,
@@ -10509,7 +10545,7 @@
             "year": 2024,
             "quarter": 3,
             "period": "2024-Q3",
-            "value": 76.8
+            "value": 76.9
           },
           {
             "year": 2024,
@@ -10533,7 +10569,7 @@
             "year": 2025,
             "quarter": 3,
             "period": "2025-Q3",
-            "value": 76.9
+            "value": 77
           },
           {
             "year": 2025,
@@ -10545,13 +10581,19 @@
             "year": 2026,
             "quarter": 1,
             "period": "2026-Q1",
-            "value": 76.9
+            "value": 76.8
           },
           {
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
-            "value": 76.8
+            "value": 76.7
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 76.6
           }
         ],
         "EU27_2020": [
@@ -10673,7 +10715,7 @@
             "year": 2013,
             "quarter": 4,
             "period": "2013-Q4",
-            "value": 66.9
+            "value": 67
           },
           {
             "year": 2014,
@@ -10883,7 +10925,7 @@
             "year": 2022,
             "quarter": 3,
             "period": "2022-Q3",
-            "value": 74.6
+            "value": 74.7
           },
           {
             "year": 2022,
@@ -10973,6 +11015,12 @@
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
+            "value": 76.4
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
             "value": 76.4
           }
         ],
@@ -11263,7 +11311,7 @@
             "year": 2020,
             "quarter": 4,
             "period": "2020-Q4",
-            "value": 65.7
+            "value": 65.6
           },
           {
             "year": 2021,
@@ -11317,7 +11365,7 @@
             "year": 2023,
             "quarter": 1,
             "period": "2023-Q1",
-            "value": 68.8
+            "value": 68.9
           },
           {
             "year": 2023,
@@ -11347,13 +11395,13 @@
             "year": 2024,
             "quarter": 2,
             "period": "2024-Q2",
-            "value": 69.4
+            "value": 69.5
           },
           {
             "year": 2024,
             "quarter": 3,
             "period": "2024-Q3",
-            "value": 69.4
+            "value": 69.3
           },
           {
             "year": 2024,
@@ -11371,13 +11419,13 @@
             "year": 2025,
             "quarter": 2,
             "period": "2025-Q2",
-            "value": 68.8
+            "value": 69
           },
           {
             "year": 2025,
             "quarter": 3,
             "period": "2025-Q3",
-            "value": 69.3
+            "value": 69
           },
           {
             "year": 2025,
@@ -11389,13 +11437,19 @@
             "year": 2026,
             "quarter": 1,
             "period": "2026-Q1",
-            "value": 68.6
+            "value": 68.9
           },
           {
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
-            "value": 68.4
+            "value": 68.7
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 69.5
           }
         ],
         "GR": [
@@ -11685,7 +11739,7 @@
             "year": 2020,
             "quarter": 4,
             "period": "2020-Q4",
-            "value": 59
+            "value": 59.1
           },
           {
             "year": 2021,
@@ -11793,7 +11847,7 @@
             "year": 2025,
             "quarter": 2,
             "period": "2025-Q2",
-            "value": 70.9
+            "value": 70.8
           },
           {
             "year": 2025,
@@ -11817,6 +11871,12 @@
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
+            "value": 72.2
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
             "value": 72.2
           }
         ],
@@ -11981,7 +12041,7 @@
             "year": 2015,
             "quarter": 3,
             "period": "2015-Q3",
-            "value": 71.4
+            "value": 71.3
           },
           {
             "year": 2015,
@@ -12215,13 +12275,13 @@
             "year": 2025,
             "quarter": 2,
             "period": "2025-Q2",
-            "value": 80.9
+            "value": 81
           },
           {
             "year": 2025,
             "quarter": 3,
             "period": "2025-Q3",
-            "value": 81.3
+            "value": 81.2
           },
           {
             "year": 2025,
@@ -12233,13 +12293,19 @@
             "year": 2026,
             "quarter": 1,
             "period": "2026-Q1",
-            "value": 81
+            "value": 81.1
           },
           {
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
             "value": 81.1
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 81.4
           }
         ],
         "HR": [
@@ -12662,14 +12728,20 @@
             "quarter": 2,
             "period": "2026-Q2",
             "value": 74.8
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 75.1
           }
         ]
       },
       "latestDistribution": {
-        "period": "2026-Q2",
+        "period": "2026-Q3",
         "year": 2026,
-        "quarter": 2,
-        "bgValue": 76.8,
+        "quarter": 3,
+        "bgValue": 76.6,
         "euAverage": 76.4,
         "rank": 18,
         "total": 27,
@@ -13077,13 +13149,13 @@
             "year": 2025,
             "quarter": 2,
             "period": "2025-Q2",
-            "value": 79.9
+            "value": 79.8
           },
           {
             "year": 2025,
             "quarter": 3,
             "period": "2025-Q3",
-            "value": 79.8
+            "value": 79.9
           },
           {
             "year": 2025,
@@ -13101,7 +13173,13 @@
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
-            "value": 79.4
+            "value": 79.3
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 79.2
           }
         ],
         "EU27_2020": [
@@ -13487,7 +13565,7 @@
             "year": 2024,
             "quarter": 4,
             "period": "2024-Q4",
-            "value": 80.3
+            "value": 80.4
           },
           {
             "year": 2025,
@@ -13511,7 +13589,7 @@
             "year": 2025,
             "quarter": 4,
             "period": "2025-Q4",
-            "value": 80.9
+            "value": 80.8
           },
           {
             "year": 2026,
@@ -13524,6 +13602,12 @@
             "quarter": 2,
             "period": "2026-Q2",
             "value": 81.1
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 81.3
           }
         ],
         "RO": [
@@ -13801,7 +13885,7 @@
             "year": 2020,
             "quarter": 2,
             "period": "2020-Q2",
-            "value": 68.4
+            "value": 68.5
           },
           {
             "year": 2020,
@@ -13831,7 +13915,7 @@
             "year": 2021,
             "quarter": 3,
             "period": "2021-Q3",
-            "value": 71.1
+            "value": 71
           },
           {
             "year": 2021,
@@ -13879,13 +13963,13 @@
             "year": 2023,
             "quarter": 3,
             "period": "2023-Q3",
-            "value": 72.8
+            "value": 72.7
           },
           {
             "year": 2023,
             "quarter": 4,
             "period": "2023-Q4",
-            "value": 72.9
+            "value": 72.8
           },
           {
             "year": 2024,
@@ -13903,7 +13987,7 @@
             "year": 2024,
             "quarter": 3,
             "period": "2024-Q3",
-            "value": 73.1
+            "value": 73
           },
           {
             "year": 2024,
@@ -13915,37 +13999,43 @@
             "year": 2025,
             "quarter": 1,
             "period": "2025-Q1",
-            "value": 72.9
+            "value": 73
           },
           {
             "year": 2025,
             "quarter": 2,
             "period": "2025-Q2",
-            "value": 72.9
+            "value": 73
           },
           {
             "year": 2025,
             "quarter": 3,
             "period": "2025-Q3",
-            "value": 73.4
+            "value": 73.1
           },
           {
             "year": 2025,
             "quarter": 4,
             "period": "2025-Q4",
-            "value": 73.1
+            "value": 73
           },
           {
             "year": 2026,
             "quarter": 1,
             "period": "2026-Q1",
-            "value": 73
+            "value": 73.2
           },
           {
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
-            "value": 73
+            "value": 73.4
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 74.1
           }
         ],
         "GR": [
@@ -14145,7 +14235,7 @@
             "year": 2017,
             "quarter": 1,
             "period": "2017-Q1",
-            "value": 73.5
+            "value": 73.6
           },
           {
             "year": 2017,
@@ -14223,7 +14313,7 @@
             "year": 2020,
             "quarter": 2,
             "period": "2020-Q2",
-            "value": 67.3
+            "value": 67.4
           },
           {
             "year": 2020,
@@ -14367,7 +14457,13 @@
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
-            "value": 78.5
+            "value": 78.6
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 78.7
           }
         ],
         "HU": [
@@ -14669,7 +14765,7 @@
             "year": 2021,
             "quarter": 2,
             "period": "2021-Q2",
-            "value": 82.1
+            "value": 82.2
           },
           {
             "year": 2021,
@@ -14717,7 +14813,7 @@
             "year": 2023,
             "quarter": 2,
             "period": "2023-Q2",
-            "value": 83.9
+            "value": 84
           },
           {
             "year": 2023,
@@ -14771,7 +14867,7 @@
             "year": 2025,
             "quarter": 3,
             "period": "2025-Q3",
-            "value": 85
+            "value": 84.9
           },
           {
             "year": 2025,
@@ -14790,6 +14886,12 @@
             "quarter": 2,
             "period": "2026-Q2",
             "value": 84.7
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 85.2
           }
         ],
         "HR": [
@@ -14929,7 +15031,7 @@
             "year": 2014,
             "quarter": 3,
             "period": "2014-Q3",
-            "value": 71.7
+            "value": 71.6
           },
           {
             "year": 2014,
@@ -15133,7 +15235,7 @@
             "year": 2023,
             "quarter": 1,
             "period": "2023-Q1",
-            "value": 75.2
+            "value": 75.1
           },
           {
             "year": 2023,
@@ -15169,7 +15271,7 @@
             "year": 2024,
             "quarter": 3,
             "period": "2024-Q3",
-            "value": 77.5
+            "value": 77.6
           },
           {
             "year": 2024,
@@ -15199,7 +15301,7 @@
             "year": 2025,
             "quarter": 4,
             "period": "2025-Q4",
-            "value": 78.1
+            "value": 78.2
           },
           {
             "year": 2026,
@@ -15211,16 +15313,22 @@
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
-            "value": 78.3
+            "value": 78.2
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 78.2
           }
         ]
       },
       "latestDistribution": {
-        "period": "2026-Q2",
+        "period": "2026-Q3",
         "year": 2026,
-        "quarter": 2,
-        "bgValue": 79.4,
-        "euAverage": 81.1,
+        "quarter": 3,
+        "bgValue": 79.2,
+        "euAverage": 81.3,
         "rank": 21,
         "total": 27,
         "direction": "higher"
@@ -26479,7 +26587,7 @@
             "year": 2014,
             "quarter": 1,
             "period": "2014-Q1",
-            "value": 28.4
+            "value": 28.5
           },
           {
             "year": 2014,
@@ -26515,7 +26623,7 @@
             "year": 2015,
             "quarter": 3,
             "period": "2015-Q3",
-            "value": 23.6
+            "value": 23.5
           },
           {
             "year": 2015,
@@ -26539,7 +26647,7 @@
             "year": 2016,
             "quarter": 3,
             "period": "2016-Q3",
-            "value": 22.6
+            "value": 22.5
           },
           {
             "year": 2016,
@@ -26671,13 +26779,13 @@
             "year": 2022,
             "quarter": 1,
             "period": "2022-Q1",
-            "value": 12.8
+            "value": 12.9
           },
           {
             "year": 2022,
             "quarter": 2,
             "period": "2022-Q2",
-            "value": 10.9
+            "value": 11
           },
           {
             "year": 2022,
@@ -26701,13 +26809,13 @@
             "year": 2023,
             "quarter": 2,
             "period": "2023-Q2",
-            "value": 11.9
+            "value": 12
           },
           {
             "year": 2023,
             "quarter": 3,
             "period": "2023-Q3",
-            "value": 13.2
+            "value": 13.1
           },
           {
             "year": 2023,
@@ -26725,13 +26833,13 @@
             "year": 2024,
             "quarter": 2,
             "period": "2024-Q2",
-            "value": 11.8
+            "value": 11.9
           },
           {
             "year": 2024,
             "quarter": 3,
             "period": "2024-Q3",
-            "value": 12.4
+            "value": 12.3
           },
           {
             "year": 2024,
@@ -26743,19 +26851,19 @@
             "year": 2025,
             "quarter": 1,
             "period": "2025-Q1",
-            "value": 10.6
+            "value": 10.7
           },
           {
             "year": 2025,
             "quarter": 2,
             "period": "2025-Q2",
-            "value": 13
+            "value": 13.1
           },
           {
             "year": 2025,
             "quarter": 3,
             "period": "2025-Q3",
-            "value": 15.3
+            "value": 15.1
           },
           {
             "year": 2025,
@@ -26773,7 +26881,13 @@
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
-            "value": 12.2
+            "value": 12.4
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 14.6
           }
         ],
         "EU27_2020": [
@@ -26787,7 +26901,7 @@
             "year": 2009,
             "quarter": 2,
             "period": "2009-Q2",
-            "value": 21
+            "value": 21.1
           },
           {
             "year": 2009,
@@ -27111,7 +27225,7 @@
             "year": 2022,
             "quarter": 4,
             "period": "2022-Q4",
-            "value": 14.5
+            "value": 14.4
           },
           {
             "year": 2023,
@@ -27147,7 +27261,7 @@
             "year": 2024,
             "quarter": 2,
             "period": "2024-Q2",
-            "value": 14.8
+            "value": 14.9
           },
           {
             "year": 2024,
@@ -27195,7 +27309,13 @@
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
-            "value": 15.6
+            "value": 15.7
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 15.7
           }
         ],
         "RO": [
@@ -27455,7 +27575,7 @@
             "year": 2019,
             "quarter": 3,
             "period": "2019-Q3",
-            "value": 21.4
+            "value": 21.5
           },
           {
             "year": 2019,
@@ -27515,7 +27635,7 @@
             "year": 2022,
             "quarter": 1,
             "period": "2022-Q1",
-            "value": 23.5
+            "value": 23.4
           },
           {
             "year": 2022,
@@ -27533,13 +27653,13 @@
             "year": 2022,
             "quarter": 4,
             "period": "2022-Q4",
-            "value": 21.9
+            "value": 21.8
           },
           {
             "year": 2023,
             "quarter": 1,
             "period": "2023-Q1",
-            "value": 22.1
+            "value": 22
           },
           {
             "year": 2023,
@@ -27551,7 +27671,7 @@
             "year": 2023,
             "quarter": 3,
             "period": "2023-Q3",
-            "value": 20.8
+            "value": 20.9
           },
           {
             "year": 2023,
@@ -27563,7 +27683,7 @@
             "year": 2024,
             "quarter": 1,
             "period": "2024-Q1",
-            "value": 20.2
+            "value": 20.1
           },
           {
             "year": 2024,
@@ -27575,7 +27695,7 @@
             "year": 2024,
             "quarter": 3,
             "period": "2024-Q3",
-            "value": 26
+            "value": 26.3
           },
           {
             "year": 2024,
@@ -27587,19 +27707,19 @@
             "year": 2025,
             "quarter": 1,
             "period": "2025-Q1",
-            "value": 25.1
+            "value": 24.9
           },
           {
             "year": 2025,
             "quarter": 2,
             "period": "2025-Q2",
-            "value": 24.8
+            "value": 24.7
           },
           {
             "year": 2025,
             "quarter": 3,
             "period": "2025-Q3",
-            "value": 26
+            "value": 26.6
           },
           {
             "year": 2025,
@@ -27611,13 +27731,19 @@
             "year": 2026,
             "quarter": 1,
             "period": "2026-Q1",
-            "value": 28.6
+            "value": 28
           },
           {
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
-            "value": 30.7
+            "value": 30
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 26.7
           }
         ],
         "GR": [
@@ -27679,7 +27805,7 @@
             "year": 2011,
             "quarter": 2,
             "period": "2011-Q2",
-            "value": 43.8
+            "value": 43.9
           },
           {
             "year": 2011,
@@ -27709,7 +27835,7 @@
             "year": 2012,
             "quarter": 3,
             "period": "2012-Q3",
-            "value": 58.4
+            "value": 58.5
           },
           {
             "year": 2012,
@@ -27733,7 +27859,7 @@
             "year": 2013,
             "quarter": 3,
             "period": "2013-Q3",
-            "value": 59.8
+            "value": 59.9
           },
           {
             "year": 2013,
@@ -27751,7 +27877,7 @@
             "year": 2014,
             "quarter": 2,
             "period": "2014-Q2",
-            "value": 52.9
+            "value": 53
           },
           {
             "year": 2014,
@@ -27805,7 +27931,7 @@
             "year": 2016,
             "quarter": 3,
             "period": "2016-Q3",
-            "value": 47
+            "value": 46.9
           },
           {
             "year": 2016,
@@ -27847,19 +27973,19 @@
             "year": 2018,
             "quarter": 2,
             "period": "2018-Q2",
-            "value": 40.2
+            "value": 40.3
           },
           {
             "year": 2018,
             "quarter": 3,
             "period": "2018-Q3",
-            "value": 39.6
+            "value": 39.5
           },
           {
             "year": 2018,
             "quarter": 4,
             "period": "2018-Q4",
-            "value": 41.3
+            "value": 41.4
           },
           {
             "year": 2019,
@@ -27895,7 +28021,7 @@
             "year": 2020,
             "quarter": 2,
             "period": "2020-Q2",
-            "value": 40.8
+            "value": 40.9
           },
           {
             "year": 2020,
@@ -27919,13 +28045,13 @@
             "year": 2021,
             "quarter": 2,
             "period": "2021-Q2",
-            "value": 37.6
+            "value": 37.7
           },
           {
             "year": 2021,
             "quarter": 3,
             "period": "2021-Q3",
-            "value": 32.8
+            "value": 32.7
           },
           {
             "year": 2021,
@@ -27943,13 +28069,13 @@
             "year": 2022,
             "quarter": 2,
             "period": "2022-Q2",
-            "value": 32
+            "value": 32.1
           },
           {
             "year": 2022,
             "quarter": 3,
             "period": "2022-Q3",
-            "value": 32
+            "value": 31.9
           },
           {
             "year": 2022,
@@ -27973,7 +28099,7 @@
             "year": 2023,
             "quarter": 3,
             "period": "2023-Q3",
-            "value": 27
+            "value": 26.9
           },
           {
             "year": 2023,
@@ -27985,7 +28111,7 @@
             "year": 2024,
             "quarter": 1,
             "period": "2024-Q1",
-            "value": 24.4
+            "value": 24.5
           },
           {
             "year": 2024,
@@ -27997,7 +28123,7 @@
             "year": 2024,
             "quarter": 3,
             "period": "2024-Q3",
-            "value": 18.2
+            "value": 18
           },
           {
             "year": 2024,
@@ -28009,7 +28135,7 @@
             "year": 2025,
             "quarter": 1,
             "period": "2025-Q1",
-            "value": 20
+            "value": 20.1
           },
           {
             "year": 2025,
@@ -28039,7 +28165,13 @@
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
-            "value": 18.4
+            "value": 18.2
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 19.1
           }
         ],
         "HU": [
@@ -28077,7 +28209,7 @@
             "year": 2010,
             "quarter": 2,
             "period": "2010-Q2",
-            "value": 26
+            "value": 26.1
           },
           {
             "year": 2010,
@@ -28462,6 +28594,12 @@
             "quarter": 2,
             "period": "2026-Q2",
             "value": 13.9
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 15.7
           }
         ],
         "HR": [
@@ -28529,7 +28667,7 @@
             "year": 2011,
             "quarter": 3,
             "period": "2011-Q3",
-            "value": 36.8
+            "value": 36.7
           },
           {
             "year": 2011,
@@ -28613,7 +28751,7 @@
             "year": 2015,
             "quarter": 1,
             "period": "2015-Q1",
-            "value": 42.9
+            "value": 43
           },
           {
             "year": 2015,
@@ -28649,7 +28787,7 @@
             "year": 2016,
             "quarter": 3,
             "period": "2016-Q3",
-            "value": 30.6
+            "value": 30.5
           },
           {
             "year": 2016,
@@ -28835,13 +28973,13 @@
             "year": 2024,
             "quarter": 2,
             "period": "2024-Q2",
-            "value": 15
+            "value": 14.9
           },
           {
             "year": 2024,
             "quarter": 3,
             "period": "2024-Q3",
-            "value": 17
+            "value": 17.1
           },
           {
             "year": 2024,
@@ -28853,19 +28991,19 @@
             "year": 2025,
             "quarter": 1,
             "period": "2025-Q1",
-            "value": 17.6
+            "value": 17.5
           },
           {
             "year": 2025,
             "quarter": 2,
             "period": "2025-Q2",
-            "value": 19
+            "value": 18.8
           },
           {
             "year": 2025,
             "quarter": 3,
             "period": "2025-Q3",
-            "value": 17.9
+            "value": 18.3
           },
           {
             "year": 2025,
@@ -28877,23 +29015,29 @@
             "year": 2026,
             "quarter": 1,
             "period": "2026-Q1",
-            "value": 17.3
+            "value": 17.1
           },
           {
             "year": 2026,
             "quarter": 2,
             "period": "2026-Q2",
-            "value": 20
+            "value": 19.5
+          },
+          {
+            "year": 2026,
+            "quarter": 3,
+            "period": "2026-Q3",
+            "value": 17.3
           }
         ]
       },
       "latestDistribution": {
-        "period": "2026-Q2",
+        "period": "2026-Q3",
         "year": 2026,
-        "quarter": 2,
-        "bgValue": 12.2,
-        "euAverage": 15.6,
-        "rank": 8,
+        "quarter": 3,
+        "bgValue": 14.6,
+        "euAverage": 15.7,
+        "rank": 10,
         "total": 27,
         "direction": "lower"
       }
@@ -33809,7 +33953,7 @@
     }
   },
   "wgi": {
-    "fetchedAt": "2026-12-08T12:57:55.109Z",
+    "fetchedAt": "2026-12-11T00:06:44.558Z",
     "latestYear": 2025,
     "source": {
       "name": "World Bank — Worldwide Governance Indicators",

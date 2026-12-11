@@ -5,11 +5,75 @@
   "events": [
     {
       "schemaVersion": 1,
+      "id": "funds:call_opened:isun:d162fd44-1f1d-4d82-81b8-8e2dd4420963",
+      "kind": "call_opened",
+      "category": "funds",
+      "effectiveAt": "2026-12-10T15:00:00.000Z",
+      "deadlineAt": "2027-03-10T15:00:00.000Z",
+      "firstSeenAt": "2026-12-10T00:00:00.000Z",
+      "dateBasis": "effective",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "opencalls_isun",
+        "labelKey": "home_source_opencalls",
+        "url": "https://eumis2020.government.bg/bg/s/Procedure/Info/d162fd44-1f1d-4d82-81b8-8e2dd4420963"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_calls_partial"
+      },
+      "route": "/funds/calls",
+      "factKey": "home_fact_call_opened_programme",
+      "factArgs": {
+        "title": "Предлагане на пазара",
+        "programme": "Програма за морско дело, рибарство и аквакултури 2021-2027 г."
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.4,
+      "actionability": 0.9
+    },
+    {
+      "schemaVersion": 1,
+      "id": "funds:call_opened:isun:75afe2d6-b7af-42fa-8658-2812deb7cbde",
+      "kind": "call_opened",
+      "category": "funds",
+      "effectiveAt": "2026-12-10T10:00:00.000Z",
+      "deadlineAt": "2027-03-15T15:00:00.000Z",
+      "firstSeenAt": "2026-12-10T00:00:00.000Z",
+      "dateBasis": "effective",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "opencalls_isun",
+        "labelKey": "home_source_opencalls",
+        "url": "https://eumis2020.government.bg/bg/s/Procedure/Info/75afe2d6-b7af-42fa-8658-2812deb7cbde"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_calls_partial"
+      },
+      "route": "/funds/calls",
+      "factKey": "home_fact_call_opened_programme",
+      "factArgs": {
+        "title": "Подкрепа за изграждане на полеви център за отбранителни технологии и решения с двойно предназначение в регион Стара Заго",
+        "programme": "Програма \"Развитие на регионите\" 2021-2027"
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.4,
+      "actionability": 0.9
+    },
+    {
+      "schemaVersion": 1,
       "id": "prices:promotion:500g-pasirani-domati-the-chefs",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-09T00:00:00.000Z",
-      "firstSeenAt": "2026-12-09T00:00:00.000Z",
+      "occurredAt": "2026-12-10T00:00:00.000Z",
+      "firstSeenAt": "2026-12-10T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -41,8 +105,8 @@
       "id": "prices:promotion:domati-cherveni",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-09T00:00:00.000Z",
-      "firstSeenAt": "2026-12-09T00:00:00.000Z",
+      "occurredAt": "2026-12-10T00:00:00.000Z",
+      "firstSeenAt": "2026-12-10T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -59,23 +123,23 @@
       "factKey": "home_fact_promotion",
       "factArgs": {
         "title": "ДОМАТИ ЧЕРВЕНИ",
-        "pct": 57,
+        "pct": 60,
         "promoEur": "1.00",
-        "regularEur": "2.35",
+        "regularEur": "2.49",
         "chains": 2
       },
       "backfill": false,
       "verification": "automatic",
-      "materiality": 0.8142857142857143,
+      "materiality": 0.8571428571428571,
       "actionability": 0.85
     },
     {
       "schemaVersion": 1,
-      "id": "parliament:sitting:2026-12-08",
+      "id": "parliament:sitting:2026-12-09",
       "kind": "plenary_sitting",
       "category": "parliament_elections",
-      "occurredAt": "2026-12-08T00:00:00.000Z",
-      "firstSeenAt": "2026-12-08T00:00:00.000Z",
+      "occurredAt": "2026-12-09T00:00:00.000Z",
+      "firstSeenAt": "2026-12-09T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -87,11 +151,11 @@
       "coverage": {
         "complete": true
       },
-      "route": "/votes/2026-12-08",
+      "route": "/votes/2026-12-09",
       "factKey": "home_fact_plenary_sittings",
       "factArgs": {
-        "items": 121,
-        "sittings": 14,
+        "items": 157,
+        "sittings": 15,
         "windowDays": 30
       },
       "backfill": false,
@@ -130,6 +194,100 @@
       "verification": "automatic",
       "materiality": 0.51,
       "actionability": 0.3
+    },
+    {
+      "schemaVersion": 1,
+      "id": "prices:promotion:krave-maslo-d-markenbutter-250gr",
+      "kind": "promotion_started",
+      "category": "prices",
+      "occurredAt": "2026-12-10T00:00:00.000Z",
+      "firstSeenAt": "2026-12-10T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "prices_grid",
+        "labelKey": "home_source_prices"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_prices_partial"
+      },
+      "route": "/product/krave-maslo-d-markenbutter-250gr",
+      "factKey": "home_fact_promotion",
+      "factArgs": {
+        "title": "КРАВЕ МАСЛО D.MARKENBUTTER 250ГР",
+        "pct": 58,
+        "promoEur": "1.69",
+        "regularEur": "4.07",
+        "chains": 2
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.8285714285714286,
+      "actionability": 0.85
+    },
+    {
+      "schemaVersion": 1,
+      "id": "macro:cpi_release:prc_hicp_minr:2026-11",
+      "kind": "cpi_released",
+      "category": "prices",
+      "publishedAt": "2026-12-01T10:00:00.000Z",
+      "firstSeenAt": "2026-12-01T00:00:00.000Z",
+      "dateBasis": "published",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "eurostat_hicp",
+        "labelKey": "home_source_eurostat",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table"
+      },
+      "coverage": {
+        "complete": true
+      },
+      "route": "/indicators",
+      "factKey": "home_fact_cpi_released",
+      "factArgs": {
+        "period": "2026-11",
+        "pct": "6.0"
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.8,
+      "actionability": 0.3
+    },
+    {
+      "schemaVersion": 1,
+      "id": "prices:basket_moved:2026-11-30",
+      "kind": "basket_moved",
+      "category": "prices",
+      "occurredAt": "2026-11-30T00:00:00.000Z",
+      "firstSeenAt": "2026-11-30T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "prices_grid",
+        "labelKey": "home_source_prices"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_prices_partial"
+      },
+      "route": "/consumption",
+      "factKey": "home_fact_basket_down",
+      "factArgs": {
+        "pct": "2.2",
+        "costEur": "15.77",
+        "days": 7
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.56225,
+      "actionability": 0.5
     },
     {
       "schemaVersion": 1,
@@ -194,100 +352,6 @@
       "verification": "automatic",
       "materiality": 0.4,
       "actionability": 0.9
-    },
-    {
-      "schemaVersion": 1,
-      "id": "prices:promotion:portokali",
-      "kind": "promotion_started",
-      "category": "prices",
-      "occurredAt": "2026-12-09T00:00:00.000Z",
-      "firstSeenAt": "2026-12-09T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "national"
-      },
-      "source": {
-        "id": "prices_grid",
-        "labelKey": "home_source_prices"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_prices_partial"
-      },
-      "route": "/product/portokali",
-      "factKey": "home_fact_promotion",
-      "factArgs": {
-        "title": "ПОРТОКАЛИ",
-        "pct": 56,
-        "promoEur": "0.79",
-        "regularEur": "1.79",
-        "chains": 2
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.8,
-      "actionability": 0.85
-    },
-    {
-      "schemaVersion": 1,
-      "id": "macro:cpi_release:prc_hicp_minr:2026-11",
-      "kind": "cpi_released",
-      "category": "prices",
-      "publishedAt": "2026-12-01T10:00:00.000Z",
-      "firstSeenAt": "2026-12-01T00:00:00.000Z",
-      "dateBasis": "published",
-      "scope": {
-        "level": "national"
-      },
-      "source": {
-        "id": "eurostat_hicp",
-        "labelKey": "home_source_eurostat",
-        "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table"
-      },
-      "coverage": {
-        "complete": true
-      },
-      "route": "/indicators",
-      "factKey": "home_fact_cpi_released",
-      "factArgs": {
-        "period": "2026-11",
-        "pct": "6.0"
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.8,
-      "actionability": 0.3
-    },
-    {
-      "schemaVersion": 1,
-      "id": "prices:basket_moved:2026-11-30",
-      "kind": "basket_moved",
-      "category": "prices",
-      "occurredAt": "2026-11-30T00:00:00.000Z",
-      "firstSeenAt": "2026-11-30T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "national"
-      },
-      "source": {
-        "id": "prices_grid",
-        "labelKey": "home_source_prices"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_prices_partial"
-      },
-      "route": "/consumption",
-      "factKey": "home_fact_basket_down",
-      "factArgs": {
-        "pct": "2.2",
-        "costEur": "15.77",
-        "days": 7
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.56225,
-      "actionability": 0.5
     },
     {
       "schemaVersion": 1,
@@ -778,14 +842,14 @@
     },
     "parliament": {
       "available": true,
-      "asOf": "2026-12-08",
+      "asOf": "2026-12-09",
       "staleAfterDays": 90,
       "stale": false
     },
     "prices": {
       "available": true,
-      "asOf": "2026-12-09",
-      "observedAt": "2026-12-09",
+      "asOf": "2026-12-10",
+      "observedAt": "2026-12-10",
       "staleAfterDays": 5,
       "stale": false
     }
