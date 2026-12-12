@@ -1,6 +1,34 @@
 {
-  "updatedAt": "2026-12-12T00:36:43.172Z",
+  "updatedAt": "2026-12-12T23:37:56.790Z",
   "entries": [
+    {
+      "timestamp": "2026-12-12T23:37:56.790Z",
+      "date": "2026-12-12",
+      "skill": "update-council-minutes",
+      "summary": "3 step(s) ok",
+      "source": "Council resolutions + vote tallies"
+    },
+    {
+      "timestamp": "2026-12-12T23:29:29.679Z",
+      "date": "2026-12-12",
+      "skill": "update-prices",
+      "summary": "КЗП retail prices refreshed through 2026-12-12 (+1 daily archive; 1,104,973 store rows, 167 settlements, 60 chains)",
+      "source": "КЗП Колко струва (retail prices)",
+      "key": "2026-12-12"
+    },
+    {
+      "timestamp": "2026-12-12T23:25:58.098Z",
+      "date": "2026-12-12",
+      "skill": "update-macro",
+      "summary": "6 step(s) ok",
+      "source": "Eurostat macro (BG): 31 datasets",
+      "links": [
+        {
+          "to": "/demographics",
+          "labelKey": "data_changes_link_demographics"
+        }
+      ]
+    },
     {
       "timestamp": "2026-12-12T00:36:43.172Z",
       "date": "2026-12-12",

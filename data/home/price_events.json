@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-12-11",
+  "computedAt": "2026-12-12",
   "thresholds": {
     "basketPids": [
       1,
@@ -85,23 +85,23 @@
       "chains": 2
     },
     {
-      "slug": "domati-cherveni",
-      "title": "ДОМАТИ ЧЕРВЕНИ",
-      "atOrBelowSince": "2026-12-09",
-      "promoEur": 1,
-      "regularEur": 2.49,
-      "discountPct": 60,
-      "stores": 6,
-      "chains": 2
-    },
-    {
       "slug": "krave-maslo-d-markenbutter-250gr",
       "title": "КРАВЕ МАСЛО D.MARKENBUTTER 250ГР",
       "atOrBelowSince": "2026-12-10",
       "promoEur": 1.69,
-      "regularEur": 4.07,
-      "discountPct": 58,
-      "stores": 214,
+      "regularEur": 4.1,
+      "discountPct": 59,
+      "stores": 216,
+      "chains": 2
+    },
+    {
+      "slug": "shokolad-lakmi-cherno-i-byalo-s-karamel-100gr",
+      "title": "ШОКОЛАД ЛАКМИ ЧЕРНО И БЯЛО С КАРАМЕЛ 100ГР",
+      "atOrBelowSince": "2026-12-10",
+      "promoEur": 0.79,
+      "regularEur": 1.82,
+      "discountPct": 57,
+      "stores": 6,
       "chains": 2
     }
   ]
