@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T01:00:05.430Z",
+  "generatedAt": "2026-12-12T00:12:08.290Z",
   "nodes": [
     {
       "id": "awarder:000000281",
@@ -6367,14 +6367,14 @@
       "label": "Александър Викторов Рашев"
     },
     {
-      "id": "mp:3674",
-      "type": "mp",
-      "label": "Андрей Николаев Михайлов"
-    },
-    {
       "id": "mp:5202",
       "type": "mp",
       "label": "Джипо Николов Джипов"
+    },
+    {
+      "id": "mp:3674",
+      "type": "mp",
+      "label": "Андрей Николаев Михайлов"
     },
     {
       "id": "mp:1618",
@@ -7487,6 +7487,21 @@
       "label": "Светлозар Веселинов Морфов"
     },
     {
+      "id": "official:atanas-valentinov-kovachganev-ed5ac7",
+      "type": "official",
+      "label": "Атанас Валентинов Ковачганев"
+    },
+    {
+      "id": "official:desislava-hristova-chalmova-af183e",
+      "type": "official",
+      "label": "Десислава Христова Чалъмова"
+    },
+    {
+      "id": "official:veselin-branimirov-borisov-b2e83b",
+      "type": "official",
+      "label": "Веселин Бранимиров Борисов"
+    },
+    {
       "id": "official:elvira-petrova-shopova-c52d82",
       "type": "official",
       "label": "Елвира Петрова Шопова"
@@ -7525,21 +7540,6 @@
       "id": "official:vasil-dobrev-petrov-09f96a",
       "type": "official",
       "label": "Васил Добрев Петров"
-    },
-    {
-      "id": "official:atanas-valentinov-kovachganev-ed5ac7",
-      "type": "official",
-      "label": "Атанас Валентинов Ковачганев"
-    },
-    {
-      "id": "official:desislava-hristova-chalmova-af183e",
-      "type": "official",
-      "label": "Десислава Христова Чалъмова"
-    },
-    {
-      "id": "official:veselin-branimirov-borisov-b2e83b",
-      "type": "official",
-      "label": "Веселин Бранимиров Борисов"
     },
     {
       "id": "official:anton-iordanov-adamov-a86294",
@@ -20476,7 +20476,7 @@
     {
       "source": "awarder:824106518",
       "target": "contractor:116011316",
-      "valueEur": 560430.61
+      "valueEur": 940430.61
     },
     {
       "source": "awarder:824106518",
@@ -20506,7 +20506,7 @@
     {
       "source": "awarder:826043778",
       "target": "contractor:206705510",
-      "valueEur": 5658513.78
+      "valueEur": 9108513.78
     },
     {
       "source": "awarder:826043778",
@@ -21124,19 +21124,19 @@
       "valueEur": 12753698.78
     },
     {
-      "source": "contractor:130158384",
-      "target": "mp:3674",
-      "valueEur": 10256896.71
-    },
-    {
       "source": "contractor:116011316",
       "target": "mp:2093",
-      "valueEur": 10136923.36
+      "valueEur": 10516923.36
     },
     {
       "source": "contractor:116011316",
       "target": "mp:5202",
-      "valueEur": 10136923.36
+      "valueEur": 10516923.36
+    },
+    {
+      "source": "contractor:130158384",
+      "target": "mp:3674",
+      "valueEur": 10256896.71
     },
     {
       "source": "contractor:101732851",
@@ -22099,6 +22099,26 @@
       "valueEur": 62295715.46
     },
     {
+      "source": "contractor:206705510",
+      "target": "official:atanas-valentinov-kovachganev-ed5ac7",
+      "valueEur": 52459885.21
+    },
+    {
+      "source": "contractor:206705510",
+      "target": "official:desislava-hristova-chalmova-af183e",
+      "valueEur": 52459885.21
+    },
+    {
+      "source": "contractor:206705510",
+      "target": "official:veselin-branimirov-borisov-b2e83b",
+      "valueEur": 52459885.21
+    },
+    {
+      "source": "contractor:206705510",
+      "target": "official:zdravko-asenov-anakiev-2af2c1",
+      "valueEur": 52459885.21
+    },
+    {
       "source": "contractor:833017552",
       "target": "official:elvira-petrova-shopova-c52d82",
       "valueEur": 49098214.15
@@ -22147,26 +22167,6 @@
       "source": "contractor:833017552",
       "target": "official:vasil-dobrev-petrov-09f96a",
       "valueEur": 49098214.15
-    },
-    {
-      "source": "contractor:206705510",
-      "target": "official:atanas-valentinov-kovachganev-ed5ac7",
-      "valueEur": 49009885.21
-    },
-    {
-      "source": "contractor:206705510",
-      "target": "official:desislava-hristova-chalmova-af183e",
-      "valueEur": 49009885.21
-    },
-    {
-      "source": "contractor:206705510",
-      "target": "official:veselin-branimirov-borisov-b2e83b",
-      "valueEur": 49009885.21
-    },
-    {
-      "source": "contractor:206705510",
-      "target": "official:zdravko-asenov-anakiev-2af2c1",
-      "valueEur": 49009885.21
     },
     {
       "source": "contractor:175203485",

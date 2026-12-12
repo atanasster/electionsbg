@@ -1,5 +1,5 @@
 {
-  "lastSuccessfulIngest": "2026-12-11T00:57:59.000Z",
+  "lastSuccessfulIngest": "2026-12-12T00:51:39.902Z",
   "skill": "update-procurement",
-  "summary": "ЦАИС ЕОП self-heal +160 rows/80 buyers (1 shard); no new АОП bundles; tenders 243,868 procedures; annex fold; TED 226,675 notices; db:refresh done (test:data: 2 persistent reds, see nightly report)"
+  "summary": "ЦАИС self-heal +156 rows (87 buyers), tenders 30-day window, анекси fold (7,488 current-value rows), db:refresh regenerated hub blobs"
 }
