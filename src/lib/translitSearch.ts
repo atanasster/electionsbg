@@ -80,6 +80,19 @@ const CYR_TO_LATIN: Record<string, string> = {
   ѕ: "s",
   ӧ: "o",
   ӓ: "a",
+  // Second batch (2026-12-12): Serbian letters typed for ъ/и/ц, the fita typed for Ø,
+  // pre-1945 yat/big yus, and и-with-macron. Same set as 000_search_fns.sql.
+  љ: "lj",
+  њ: "nj",
+  џ: "dzh",
+  ѳ: "f",
+  ѣ: "e",
+  ѫ: "a",
+  ӣ: "i",
+  ѓ: "gj",
+  ќ: "kj",
+  ђ: "dj",
+  ћ: "c",
 };
 
 /** Latin letters that NFD cannot decompose, and what the server folds them to.

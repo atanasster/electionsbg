@@ -349,6 +349,17 @@ describe("Cyrillic homoglyphs fold to their Latin lookalike", () => {
       ["ѕ", "s"],
       ["ӧ", "o"],
       ["ӓ", "a"],
+      ["љ", "lj"],
+      ["њ", "nj"],
+      ["џ", "dzh"],
+      ["ѳ", "f"],
+      ["ѣ", "e"],
+      ["ѫ", "a"],
+      ["ӣ", "i"],
+      ["ѓ", "gj"],
+      ["ќ", "kj"],
+      ["ђ", "dj"],
+      ["ћ", "c"],
     ];
     for (const [cyr, latin] of pairs) expect(latinSkeleton(cyr)).toBe(latin);
     // Uppercase rides on the lowercase pass, never on its own entry.

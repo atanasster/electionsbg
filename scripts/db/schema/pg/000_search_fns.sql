@@ -59,19 +59,38 @@ END $$;
 -- — and each is paired with its uppercase twin, because translate runs BEFORE lower().
 -- ї/Ї and ѐ/Ѐ are mapped too: they are the unused members of families whose siblings are
 -- in the corpus, and a 1:1 pair costs nothing to carry.
+--
+-- A second batch, measured 2026-12-12 after the gate went red on 11 tender-search rows
+-- and 3 ЗДОИ requests (each a buyer's or requester's own typo, copied verbatim):
+--   љ U+0459 21 · њ U+045A 4 · џ U+045F 6 — Serbian letters typed for ъ/и/ц
+--     („регистљр", „необходџмост"); multi-letter, so they go through replace(), not
+--     translate(), and take their standard romanizations lj / nj / dzh
+--   ѳ U+0473 8 — the old fita, typed for the diameter sign („ѳ6mm" = Ø6mm) → f
+--   ѣ U+0463 4 · ѫ U+046B 3 — pre-1945 Bulgarian yat and big yus → e / a (ѫ was
+--     pronounced ъ, which folds to a)
+--   ӣ U+04E3 1 — и with macron → i (unaccent leaves it alone, verified)
+--   ѓ ќ ђ ћ — Macedonian/Serbian letters in Interreg BG-MK / BG-RS partner names
+--     („граѓани", „Понишавља"): no stored fold holds one, but the trigram index over
+--     translit_bg_latin(partner_name) does → gj / kj / dj / c
+-- The romanization does not make the misspelled word findable by its correct spelling —
+-- nothing can — but it keeps the fold pure Latin, which is what the residue gate checks.
 CREATE OR REPLACE FUNCTION translit_bg_latin(txt text)
   RETURNS text LANGUAGE sql IMMUTABLE PARALLEL SAFE AS
 $$
   SELECT btrim(regexp_replace(
     lower(translate(
+    replace(replace(replace(replace(replace(replace(
+    replace(replace(replace(replace(replace(replace(
     replace(replace(replace(replace(replace(replace(replace(
     replace(replace(replace(replace(replace(replace(replace(
       public.unaccent('public.unaccent'::regdictionary, coalesce(txt, '')),
       'ж','zh'),'Ж','zh'),'ц','ts'),'Ц','ts'),'ч','ch'),'Ч','ch'),
       'ш','sh'),'Ш','sh'),'щ','sht'),'Щ','sht'),'ю','yu'),'Ю','yu'),
       'я','ya'),'Я','ya'),
-    'абвгдезийклмнопрстуфхъьАБВГДЕЗИЙКЛМНОПРСТУФХЪЬіІїЇѝЍѐЀэЭєЄыЫјЈѕЅӧӦӓӒѵѴ',
-    'abvgdeziyklmnoprstufhayabvgdeziyklmnoprstufhayiiiiiieeeeeeyyjjssooaaii')),
+      'љ','lj'),'Љ','lj'),'њ','nj'),'Њ','nj'),'џ','dzh'),'Џ','dzh'),
+      'ѓ','gj'),'Ѓ','gj'),'ќ','kj'),'Ќ','kj'),'ђ','dj'),'Ђ','dj'),
+    'абвгдезийклмнопрстуфхъьАБВГДЕЗИЙКЛМНОПРСТУФХЪЬіІїЇѝЍѐЀэЭєЄыЫјЈѕЅӧӦӓӒѵѴѳѲӣӢѣѢѫѪћЋ',
+    'abvgdeziyklmnoprstufhayabvgdeziyklmnoprstufhayiiiiiieeeeeeyyjjssooaaiiffiieeaacc')),
     '[[:space:]–—-]+', ' ', 'g'));
 $$;
 

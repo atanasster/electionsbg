@@ -701,19 +701,12 @@ const rebuildSearchTextBatch = async (
  *  Cheap because the INSERT ... ON CONFLICT is guarded by `fold IS DISTINCT FROM`, so a
  *  re-fold that changes nothing writes nothing. Batched through the same helper as the
  *  loader, so the two cannot project differently. */
-const refoldSearchText = async (args: { apply: boolean }): Promise<void> => {
+const refoldSearchText = async (args: {
+  apply: boolean;
+  residueOnly: boolean;
+}): Promise<void> => {
   await exec(fs.readFileSync(SCHEMA_FILE, "utf8"));
   await exec(fs.readFileSync(SEARCH_SCHEMA_FILE, "utf8"));
-
-  const { rows } = await getPool().query<{ unp: string }>(
-    "SELECT unp FROM tender_dossier ORDER BY unp",
-  );
-  const unps = rows.map((r) => r.unp);
-  if (unps.length === 0) {
-    console.log("→ tender_dossier is empty; nothing to re-fold.");
-    await end();
-    return;
-  }
 
   // ⚠️ THE STALENESS REPORT USES THE REGEX, NOT THE FOLD. The obvious form —
   // `count(*) WHERE translit_bg_latin(fold) IS DISTINCT FROM fold` — calls the fold once
@@ -732,6 +725,31 @@ const refoldSearchText = async (args: { apply: boolean }): Promise<void> => {
     );
     return Number(r.rows[0].n);
   };
+
+  // --residue-only re-projects just the rows whose stored fold still carries Cyrillic —
+  // the only rows a translit_bg_latin() change that ADDS mappings can move. Measured
+  // 2026-12-12: 11 of 137,892 rows, against a full pass that rewrites (well, re-derives)
+  // every procedure and costs the better part of an hour. A change that REMAPS an
+  // existing letter is not covered — its old output is Latin, invisible to the regex —
+  // and needs the full pass.
+  const { rows } = args.residueOnly
+    ? await getPool().query<{ unp: string }>(
+        "SELECT t_unp AS unp FROM tender_search_text WHERE fold ~ $1 ORDER BY t_unp",
+        [cyrillic],
+      )
+    : await getPool().query<{ unp: string }>(
+        "SELECT unp FROM tender_dossier ORDER BY unp",
+      );
+  const unps = rows.map((r) => r.unp);
+  if (unps.length === 0) {
+    console.log(
+      args.residueOnly
+        ? "→ no tender_search_text row carries Cyrillic; nothing to re-fold."
+        : "→ tender_dossier is empty; nothing to re-fold.",
+    );
+    await end();
+    return;
+  }
 
   const before = await countResidue();
   if (!args.apply) {
@@ -1023,10 +1041,18 @@ run(
           "after a translit_bg_latin() change. Writes nothing where the fold is unchanged.",
         defaultValue: () => false,
       }),
+      residueOnly: flag({
+        type: optional(boolean),
+        long: "residue-only",
+        description:
+          "With --refold: re-project only rows whose fold still carries Cyrillic " +
+          "(enough when translit_bg_latin() gained mappings; not when it remapped one).",
+        defaultValue: () => false,
+      }),
     },
     handler: (a) =>
       a.refold
-        ? refoldSearchText({ apply: !a.dryRun })
+        ? refoldSearchText({ apply: !a.dryRun, residueOnly: !!a.residueOnly })
         : main({ apply: !a.dryRun, incremental: !!a.incremental }),
   }),
   process.argv.slice(2),

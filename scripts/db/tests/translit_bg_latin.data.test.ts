@@ -52,6 +52,7 @@ test.skipIf(skip)("folding twice changes nothing", async () => {
     "Щърбов",
     "Юлия Ячкова",
     "ѝ ѐ э ы ј ѕ є ӓ ѵ",
+    "регистљр ѳ6mm ѣ ѫ ӣ",
   ];
   for (const c of cases) {
     const once = await fold(c);
@@ -70,7 +71,7 @@ test.skipIf(skip)("no Cyrillic survives the fold", async () => {
       charClass(BG_LETTERS),
       charClass(CYR_EXTRA),
       // Every Bulgarian letter, then every homoglyph measured in the corpus.
-      `${BG_LETTERS} іІѝЍэЭыЫјЈѕЅӧӦӓӒѵѴєЄїЇѐЀёЁ`,
+      `${BG_LETTERS} іІѝЍэЭыЫјЈѕЅӧӦӓӒѵѴєЄїЇѐЀёЁљЉњЊџЏѳѲӣӢѣѢѫѪѓЃќЌђЂћЋ`,
     ],
   );
   assert.equal(
@@ -150,6 +151,31 @@ test.skipIf(skip)("folds each documented case", async () => {
     ["Ѕ", "s", "uppercase twin"],
     ["Ӧ", "o", "uppercase twin"],
     ["Ӓ", "a", "uppercase twin"],
+    // Second batch (2026-12-12). љ/њ/џ are multi-letter, so they ride replace(), not
+    // translate(); the rest pin the translate tail, where a length slip would bite.
+    ["регистљр", "registljr", "Serbian љ typed for ъ, from a ЦАИС notice"],
+    ["љ", "lj", "U+0459"],
+    ["Љ", "lj", "uppercase twin"],
+    ["њ", "nj", "U+045A"],
+    ["Њ", "nj", "uppercase twin"],
+    ["џ", "dzh", "U+045F"],
+    ["Џ", "dzh", "uppercase twin"],
+    ["ѳ6mm", "f6mm", "the fita typed for the diameter sign Ø"],
+    ["Ѳ", "f", "uppercase twin"],
+    ["ӣ", "i", "U+04E3 — unaccent leaves it alone"],
+    ["Ӣ", "i", "uppercase twin"],
+    ["ѣ", "e", "U+0463, pre-1945 yat"],
+    ["Ѣ", "e", "uppercase twin"],
+    ["ѫ", "a", "U+046B, big yus (pronounced ъ)"],
+    ["Ѫ", "a", "uppercase twin"],
+    ["граѓани", "gragjani", "Macedonian ѓ, an Interreg BG-MK partner name"],
+    ["Ѓ", "gj", "uppercase twin"],
+    ["ќ", "kj", "U+045C"],
+    ["Ќ", "kj", "uppercase twin"],
+    ["ђ", "dj", "U+0452"],
+    ["Ђ", "dj", "uppercase twin"],
+    ["ћ", "c", "U+045B — the translate tail's last pair"],
+    ["Ћ", "c", "uppercase twin"],
     // ⚠️ These four are pinned because the reorder put them DOWNSTREAM of the server's
     // `unaccent.rules` for the first time. Before it, `translate` had already consumed
     // them; now a rules file that mapped й or ъ would change the fold of a large part of
