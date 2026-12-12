@@ -1,8 +1,8 @@
 {
-  "detail": "16 município(s) wired, 970 session-link(s) total · 2 fetch error(s)",
-  "fingerprint": "7d462ab868bc6748fab3eb64d3e02c0677c772930a165d20b43fb407a1df19f3",
-  "lastChanged": "2026-12-09T23:30:52.011Z",
-  "lastChecked": "2026-12-11T23:31:02.009Z",
+  "detail": "16 município(s) wired, 970 session-link(s) total · 3 fetch error(s)",
+  "fingerprint": "2cc544b7052524b6d7a8cccc1e76149d5b10f0da9109740416362ee4a6b34db9",
+  "lastChanged": "2026-12-12T23:15:55.621Z",
+  "lastChecked": "2026-12-12T23:15:55.621Z",
   "meta": {
     "counts": {
       "BGS01": 36,
@@ -18,7 +18,7 @@
       "SLV01": 115,
       "SOF": 0,
       "SZR01": -1,
-      "SZR12": 13,
+      "SZR12": -1,
       "VAR01": 424,
       "VTR01": 5
     },
@@ -42,8 +42,9 @@
     },
     "errors": [
       "DOB28",
-      "SZR01"
+      "SZR01",
+      "SZR12"
     ],
-    "heartbeatEpoch": 6932
+    "heartbeatEpoch": 6933
   }
 }
