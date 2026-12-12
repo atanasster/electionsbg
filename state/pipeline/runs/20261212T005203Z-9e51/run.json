@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "session": "20261212T005203Z-9e51",
+  "kind": "ingest",
+  "startedAt": "2026-12-12T00:52:13.527Z",
+  "git": {
+    "shaStart": "443ca04ae0e8833fb1f7b563b5303506deece801",
+    "shaEnd": "443ca04ae0e8833fb1f7b563b5303506deece801"
+  },
+  "env": {
+    "egress:bg": {
+      "ok": false,
+      "detail": "exit IP country US; КЗК, АСП and ГИТ answer only a Bulgarian exit — and no BG proxy answered (CLAUDE.md, \"Bulgarian egress via the Mac mini\")"
+    },
+    "reach:gov-hosts": {
+      "ok": true,
+      "detail": "www.mod.bg, www.parliament.bg answer (exit US)"
+    },
+    "pg-local": {
+      "ok": true,
+      "detail": "docker Postgres answers SELECT 1 on 127.0.0.1:5433"
+    },
+    "headed": {
+      "ok": true,
+      "detail": "a display is available for headed Playwright"
+    },
+    "drive:prices": {
+      "ok": true,
+      "detail": "raw_data/prices → /Volumes/Storage/data-bg/raw_data/prices"
+    },
+    "tr-state": {
+      "ok": true,
+      "detail": "raw_data/tr/state.sqlite present"
+    },
+    "bin:pdftotext": {
+      "ok": true,
+      "detail": "pdftotext on PATH"
+    },
+    "bin:unzip": {
+      "ok": true,
+      "detail": "unzip on PATH"
+    },
+    "gemini": {
+      "ok": true,
+      "detail": "GEMINI_API_KEY is set"
+    },
+    "proxy": {
+      "ok": true,
+      "detail": "Cloud SQL proxy answers SELECT 1 on 127.0.0.1:5434"
+    },
+    "bin:gsutil": {
+      "ok": true,
+      "detail": "gsutil on PATH"
+    },
+    "git": {
+      "ok": true,
+      "detail": "on main; 0 tracked file(s) under data/ with uncommitted changes"
+    },
+    "lock": {
+      "ok": true,
+      "detail": "no pipeline run holds the lock"
+    },
+    "pending-manifest": {
+      "ok": true,
+      "detail": "an unpublished manifest is 1 h old"
+    },
+    "pg-shm": {
+      "ok": true,
+      "detail": "Postgres /dev/shm is 1024 MB"
+    },
+    "disk": {
+      "ok": true,
+      "detail": "repo volume 17.7 GB free (min 10); Docker VM 40.9 GB free (min 8; `docker builder prune -af` frees space)"
+    },
+    "docker-vm": {
+      "ok": true,
+      "detail": "Docker VM 11.6 GB; 6 other container(s) use 506 MB (ravno120-extract-worker-qa-desktop 190 MB, ravno120-postgres-1 133 MB, ravno120-extract-worker-qa 100 MB, ravno120-extract-worker-1 47 MB); local Postgres crash-reset 0× in 24 h"
+    }
+  },
+  "units": [
+    {
+      "id": "eop_dossier",
+      "status": "blocked",
+      "sources": [
+        "eop_procurement"
+      ],
+      "steps": [],
+      "gates": [],
+      "why": "egress:bg: exit IP country US; КЗК, АСП and ГИТ answer only a Bulgarian exit — and no BG proxy answered (CLAUDE.md, \"Bulgarian egress via the Mac mini\")"
+    }
+  ],
+  "needsOperator": [],
+  "needsAgent": [],
+  "findings": [
+    "unrouted watcher sources: tender_document_route"
+  ],
+  "publish": {
+    "decision": "n/a",
+    "heldBecause": []
+  },
+  "exitCode": 0,
+  "endedAt": "2026-12-12T00:52:13.603Z",
+  "verdict": "degraded"
+}
