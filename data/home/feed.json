@@ -1,8 +1,136 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-12-10T23:59:59.999Z",
+  "computedAt": "2026-12-11T23:59:59.999Z",
   "windowDays": 30,
   "events": [
+    {
+      "schemaVersion": 1,
+      "id": "funds:call_opened:isun:40bc5a6f-05c9-4e02-b6f2-8ad1ff2beda1",
+      "kind": "call_opened",
+      "category": "funds",
+      "effectiveAt": "2026-12-11T15:30:00.000Z",
+      "deadlineAt": "2027-03-11T15:30:00.000Z",
+      "firstSeenAt": "2026-12-11T00:00:00.000Z",
+      "dateBasis": "effective",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "opencalls_isun",
+        "labelKey": "home_source_opencalls",
+        "url": "https://eumis2020.government.bg/bg/s/Procedure/Info/40bc5a6f-05c9-4e02-b6f2-8ad1ff2beda1"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_calls_partial"
+      },
+      "route": "/funds/calls",
+      "factKey": "home_fact_call_opened_programme",
+      "factArgs": {
+        "title": "Създаване на условия за провеждане на обучения по гражданска готовност в системата на училищното образование",
+        "programme": "Програма \"Образование\" 2021-2027"
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.4,
+      "actionability": 0.9
+    },
+    {
+      "schemaVersion": 1,
+      "id": "prices:promotion:500g-pasirani-domati-the-chefs",
+      "kind": "promotion_started",
+      "category": "prices",
+      "occurredAt": "2026-12-11T00:00:00.000Z",
+      "firstSeenAt": "2026-12-11T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "prices_grid",
+        "labelKey": "home_source_prices"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_prices_partial"
+      },
+      "route": "/product/500g-pasirani-domati-the-chefs",
+      "factKey": "home_fact_promotion",
+      "factArgs": {
+        "title": "500Г ПАСИРАНИ ДОМАТИ THE CHEFS",
+        "pct": 61,
+        "promoEur": "0.68",
+        "regularEur": "1.73",
+        "chains": 2
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.8714285714285714,
+      "actionability": 0.85
+    },
+    {
+      "schemaVersion": 1,
+      "id": "parliament:sitting:2026-12-11",
+      "kind": "plenary_sitting",
+      "category": "parliament_elections",
+      "occurredAt": "2026-12-11T00:00:00.000Z",
+      "firstSeenAt": "2026-12-11T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "parliament_votes",
+        "labelKey": "home_source_parliament"
+      },
+      "coverage": {
+        "complete": true
+      },
+      "route": "/votes/2026-12-11",
+      "factKey": "home_fact_plenary_sittings",
+      "factArgs": {
+        "items": 431,
+        "sittings": 16,
+        "windowDays": 30
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 1,
+      "actionability": 0.4
+    },
+    {
+      "schemaVersion": 1,
+      "id": "prices:promotion:domati-cherveni",
+      "kind": "promotion_started",
+      "category": "prices",
+      "occurredAt": "2026-12-11T00:00:00.000Z",
+      "firstSeenAt": "2026-12-11T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "prices_grid",
+        "labelKey": "home_source_prices"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_prices_partial"
+      },
+      "route": "/product/domati-cherveni",
+      "factKey": "home_fact_promotion",
+      "factArgs": {
+        "title": "ДОМАТИ ЧЕРВЕНИ",
+        "pct": 60,
+        "promoEur": "1.00",
+        "regularEur": "2.49",
+        "chains": 2
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.8571428571428571,
+      "actionability": 0.85
+    },
     {
       "schemaVersion": 1,
       "id": "funds:call_opened:isun:d162fd44-1f1d-4d82-81b8-8e2dd4420963",
@@ -34,134 +162,6 @@
       "verification": "automatic",
       "materiality": 0.4,
       "actionability": 0.9
-    },
-    {
-      "schemaVersion": 1,
-      "id": "funds:call_opened:isun:75afe2d6-b7af-42fa-8658-2812deb7cbde",
-      "kind": "call_opened",
-      "category": "funds",
-      "effectiveAt": "2026-12-10T10:00:00.000Z",
-      "deadlineAt": "2027-03-15T15:00:00.000Z",
-      "firstSeenAt": "2026-12-10T00:00:00.000Z",
-      "dateBasis": "effective",
-      "scope": {
-        "level": "national"
-      },
-      "source": {
-        "id": "opencalls_isun",
-        "labelKey": "home_source_opencalls",
-        "url": "https://eumis2020.government.bg/bg/s/Procedure/Info/75afe2d6-b7af-42fa-8658-2812deb7cbde"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_calls_partial"
-      },
-      "route": "/funds/calls",
-      "factKey": "home_fact_call_opened_programme",
-      "factArgs": {
-        "title": "Подкрепа за изграждане на полеви център за отбранителни технологии и решения с двойно предназначение в регион Стара Заго",
-        "programme": "Програма \"Развитие на регионите\" 2021-2027"
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.4,
-      "actionability": 0.9
-    },
-    {
-      "schemaVersion": 1,
-      "id": "prices:promotion:500g-pasirani-domati-the-chefs",
-      "kind": "promotion_started",
-      "category": "prices",
-      "occurredAt": "2026-12-10T00:00:00.000Z",
-      "firstSeenAt": "2026-12-10T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "national"
-      },
-      "source": {
-        "id": "prices_grid",
-        "labelKey": "home_source_prices"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_prices_partial"
-      },
-      "route": "/product/500g-pasirani-domati-the-chefs",
-      "factKey": "home_fact_promotion",
-      "factArgs": {
-        "title": "500Г ПАСИРАНИ ДОМАТИ THE CHEFS",
-        "pct": 61,
-        "promoEur": "0.68",
-        "regularEur": "1.73",
-        "chains": 2
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.8714285714285714,
-      "actionability": 0.85
-    },
-    {
-      "schemaVersion": 1,
-      "id": "prices:promotion:domati-cherveni",
-      "kind": "promotion_started",
-      "category": "prices",
-      "occurredAt": "2026-12-10T00:00:00.000Z",
-      "firstSeenAt": "2026-12-10T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "national"
-      },
-      "source": {
-        "id": "prices_grid",
-        "labelKey": "home_source_prices"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_prices_partial"
-      },
-      "route": "/product/domati-cherveni",
-      "factKey": "home_fact_promotion",
-      "factArgs": {
-        "title": "ДОМАТИ ЧЕРВЕНИ",
-        "pct": 60,
-        "promoEur": "1.00",
-        "regularEur": "2.49",
-        "chains": 2
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.8571428571428571,
-      "actionability": 0.85
-    },
-    {
-      "schemaVersion": 1,
-      "id": "parliament:sitting:2026-12-09",
-      "kind": "plenary_sitting",
-      "category": "parliament_elections",
-      "occurredAt": "2026-12-09T00:00:00.000Z",
-      "firstSeenAt": "2026-12-09T00:00:00.000Z",
-      "dateBasis": "occurred",
-      "scope": {
-        "level": "national"
-      },
-      "source": {
-        "id": "parliament_votes",
-        "labelKey": "home_source_parliament"
-      },
-      "coverage": {
-        "complete": true
-      },
-      "route": "/votes/2026-12-09",
-      "factKey": "home_fact_plenary_sittings",
-      "factArgs": {
-        "items": 157,
-        "sittings": 15,
-        "windowDays": 30
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 1,
-      "actionability": 0.4
     },
     {
       "schemaVersion": 1,
@@ -200,8 +200,8 @@
       "id": "prices:promotion:krave-maslo-d-markenbutter-250gr",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-10T00:00:00.000Z",
-      "firstSeenAt": "2026-12-10T00:00:00.000Z",
+      "occurredAt": "2026-12-11T00:00:00.000Z",
+      "firstSeenAt": "2026-12-11T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -227,6 +227,69 @@
       "verification": "automatic",
       "materiality": 0.8285714285714286,
       "actionability": 0.85
+    },
+    {
+      "schemaVersion": 1,
+      "id": "funds:call_opened:isun:75afe2d6-b7af-42fa-8658-2812deb7cbde",
+      "kind": "call_opened",
+      "category": "funds",
+      "effectiveAt": "2026-12-10T10:00:00.000Z",
+      "deadlineAt": "2027-03-15T15:00:00.000Z",
+      "firstSeenAt": "2026-12-10T00:00:00.000Z",
+      "dateBasis": "effective",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "opencalls_isun",
+        "labelKey": "home_source_opencalls",
+        "url": "https://eumis2020.government.bg/bg/s/Procedure/Info/75afe2d6-b7af-42fa-8658-2812deb7cbde"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_calls_partial"
+      },
+      "route": "/funds/calls",
+      "factKey": "home_fact_call_opened_programme",
+      "factArgs": {
+        "title": "Подкрепа за изграждане на полеви център за отбранителни технологии и решения с двойно предназначение в регион Стара Заго",
+        "programme": "Програма \"Развитие на регионите\" 2021-2027"
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.4,
+      "actionability": 0.9
+    },
+    {
+      "schemaVersion": 1,
+      "id": "prices:basket_moved:2026-12-11",
+      "kind": "basket_moved",
+      "category": "prices",
+      "occurredAt": "2026-12-11T00:00:00.000Z",
+      "firstSeenAt": "2026-12-11T00:00:00.000Z",
+      "dateBasis": "occurred",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "prices_grid",
+        "labelKey": "home_source_prices"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_prices_partial"
+      },
+      "route": "/consumption",
+      "factKey": "home_fact_basket_up",
+      "factArgs": {
+        "pct": "1.7",
+        "costEur": "16.05",
+        "days": 7
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.41275,
+      "actionability": 0.5
     },
     {
       "schemaVersion": 1,
@@ -836,20 +899,20 @@
     "opencalls": {
       "available": true,
       "asOf": "2026-11-12",
-      "observedAt": "2026-12-10",
+      "observedAt": "2026-12-11",
       "staleAfterDays": 45,
       "stale": false
     },
     "parliament": {
       "available": true,
-      "asOf": "2026-12-09",
+      "asOf": "2026-12-11",
       "staleAfterDays": 90,
       "stale": false
     },
     "prices": {
       "available": true,
-      "asOf": "2026-12-10",
-      "observedAt": "2026-12-10",
+      "asOf": "2026-12-11",
+      "observedAt": "2026-12-11",
       "staleAfterDays": 5,
       "stale": false
     }

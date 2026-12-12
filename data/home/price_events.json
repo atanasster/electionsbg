@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-12-10",
+  "computedAt": "2026-12-11",
   "thresholds": {
     "basketPids": [
       1,
@@ -61,6 +61,16 @@
       "prevCostEur": 16.136,
       "cohortCells": 1743,
       "cohortShare": 0.9521
+    },
+    {
+      "peakDay": "2026-12-11",
+      "startDay": "2026-12-11",
+      "endDay": "2026-12-11",
+      "pctChange": 1.651,
+      "costEur": 16.054,
+      "prevCostEur": 15.793,
+      "cohortCells": 1753,
+      "cohortShare": 0.9658
     }
   ],
   "promotions": [
@@ -81,7 +91,7 @@
       "promoEur": 1,
       "regularEur": 2.49,
       "discountPct": 60,
-      "stores": 5,
+      "stores": 6,
       "chains": 2
     },
     {
@@ -91,7 +101,7 @@
       "promoEur": 1.69,
       "regularEur": 4.07,
       "discountPct": 58,
-      "stores": 212,
+      "stores": 214,
       "chains": 2
     }
   ]
