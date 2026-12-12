@@ -1,7 +1,7 @@
 {
-  "session": "20261211T233057Z-2f42",
+  "session": "20261212T005439Z-30d5",
   "createdAt": "2026-12-11T23:47:17.665Z",
-  "commit": "443ca04ae0",
+  "commit": "8580490b76653e7237d49049cff1b68dbce81102",
   "skills": [
     "update-rollcall",
     "tr-daily-refresh",
@@ -74,6 +74,8 @@
     "pnpm run db:load:agri-hub-stats:pg:cloud",
     "pnpm run db:load:employer-links:pg:cloud",
     "pnpm run db:load:grant-links:pg:cloud",
-    "pnpm run db:load:procurement-scopes:pg:cloud"
+    "pnpm run db:load:procurement-scopes:pg:cloud",
+    "pnpm run db:load:tender-dossier:pg:cloud --incremental",
+    "pnpm run db:load:subcontractors:pg:cloud"
   ]
 }
