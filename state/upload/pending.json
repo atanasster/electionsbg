@@ -1,0 +1,51 @@
+{
+  "session": "20261211T233057Z-2f42",
+  "createdAt": "2026-12-11T23:47:17.665Z",
+  "commit": "71a1631d30ceeb31f1706dffec82e98deec49b0f",
+  "skills": [
+    "update-rollcall",
+    "tr-daily-refresh",
+    "update-open-calls",
+    "update-zdoi",
+    "update-macro",
+    "update-vaccines",
+    "update-prices"
+  ],
+  "paths": [
+    "parliament/votes",
+    "parliament/votes/derived/hub_stats.json",
+    "macro.json",
+    "macro_fdi.json",
+    "macro_peers.json",
+    "cofog.json",
+    "debt-emissions.json",
+    "debt-emissions-domestic.json",
+    "administration",
+    "social/poverty_impact.json",
+    "data_map.json",
+    "home",
+    "governance/hub_stats.json",
+    "home/flyover.json",
+    "home/price_events.json",
+    "home/feed.json"
+  ],
+  "cloudCommands": [
+    "pnpm run db:load:rollcall:pg:cloud",
+    "pnpm run db:load:rollcall-derived:pg:cloud",
+    "pnpm run db:load:tr:pg:cloud",
+    "pnpm run db:load:cr-nkid:pg:cloud",
+    "pnpm run db:load:company-founded:pg:cloud",
+    "pnpm run db:refresh:risk:cloud",
+    "pnpm run db:load:tr-announced-acts:pg:cloud",
+    "pnpm run db:load:persons-browse:pg:cloud",
+    "pnpm run db:load:person-search:pg:cloud",
+    "pnpm run db:load:graph:pg:cloud",
+    "pnpm run db:load:tr-company-place:pg:cloud",
+    "pnpm run db:load:open-calls:pg:cloud",
+    "pnpm run db:load:zdoi:pg:cloud",
+    "pnpm run db:load:place-dim:pg:cloud",
+    "pnpm run db:load:vaccines:pg:cloud",
+    "pnpm run prices:ingest:cloud",
+    "pnpm run myarea:alerts:cloud"
+  ]
+}
