@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "session": "20261213T231418Z-5521",
+  "kind": "ingest",
+  "startedAt": "2026-12-13T23:14:18.575Z",
+  "endedAt": "2026-12-13T23:14:23.609Z",
+  "git": {
+    "shaStart": "3e60b543520b3b19e16bafb2965561844546da08",
+    "shaEnd": "3e60b543520b3b19e16bafb2965561844546da08"
+  },
+  "env": {
+    "egress:bg": {
+      "ok": false,
+      "detail": "exit IP country US; КЗК, АСП and ГИТ answer only a Bulgarian exit — and no BG proxy answered (CLAUDE.md, \"Bulgarian egress via the Mac mini\")"
+    },
+    "reach:gov-hosts": {
+      "ok": true,
+      "detail": "www.parliament.bg, www.mod.bg answer (exit US)"
+    },
+    "pg-local": {
+      "ok": false,
+      "detail": "nothing listens on 127.0.0.1:5433 — start it with `pnpm run db:pg:up`"
+    },
+    "headed": {
+      "ok": true,
+      "detail": "a display is available for headed Playwright"
+    },
+    "drive:prices": {
+      "ok": false,
+      "detail": "raw_data/prices → /Volumes/Storage/data-bg/raw_data/prices: the link's target is not reachable — mount the external drive"
+    },
+    "tr-state": {
+      "ok": false,
+      "detail": "raw_data/tr/state.sqlite missing — run `pnpm run tr:daily-refresh` first"
+    },
+    "bin:pdftotext": {
+      "ok": true,
+      "detail": "pdftotext on PATH"
+    },
+    "bin:unzip": {
+      "ok": true,
+      "detail": "unzip on PATH"
+    },
+    "gemini": {
+      "ok": true,
+      "detail": "GEMINI_API_KEY is set"
+    },
+    "proxy": {
+      "ok": true,
+      "detail": "Cloud SQL proxy answers SELECT 1 on 127.0.0.1:5434"
+    },
+    "bin:gsutil": {
+      "ok": true,
+      "detail": "gsutil on PATH"
+    },
+    "git": {
+      "ok": true,
+      "detail": "on main; 0 tracked file(s) under data/ with uncommitted changes"
+    },
+    "lock": {
+      "ok": true,
+      "detail": "held by this run (session 20261213T231418Z-5521)"
+    },
+    "pending-manifest": {
+      "ok": true,
+      "detail": "no unpublished manifest"
+    },
+    "pg-shm": {
+      "ok": true,
+      "detail": "Postgres /dev/shm size unknown"
+    },
+    "disk": {
+      "ok": true,
+      "detail": "repo volume 38.8 GB free (min 10); Docker VM ? GB free (min 8; `docker builder prune -af` frees space)"
+    }
+  },
+  "units": [
+    {
+      "id": "preflight",
+      "status": "failed",
+      "why": "refused to start: pg-local: nothing listens on 127.0.0.1:5433 — start it with `pnpm run db:pg:up`",
+      "steps": [],
+      "gates": []
+    }
+  ],
+  "needsOperator": [],
+  "needsAgent": [],
+  "findings": [
+    "previous run 20261205T233139Z-2363 died without a report during ingest (step 7 db:load:vaccines:pg); last sign of life 2026-12-06T00:57:33.644Z — its live log is logs/pipeline/20261205T233139Z-2363/run.log, and its markers were not stamped for the unfinished work, so this run re-queues it",
+    "preflight started local Postgres (error); it was down at the start of the run",
+    "preflight refused: pg-local: nothing listens on 127.0.0.1:5433 — start it with `pnpm run db:pg:up`"
+  ],
+  "publish": {
+    "decision": "n/a",
+    "heldBecause": []
+  },
+  "exitCode": 3,
+  "verdict": "failed"
+}
