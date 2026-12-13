@@ -1,5 +1,5 @@
 {
-  "lastSuccessfulIngest": "2026-12-12T00:51:39.902Z",
+  "lastSuccessfulIngest": "2026-12-13T01:44:55.000Z",
   "skill": "update-procurement",
-  "summary": "ЦАИС self-heal +156 rows (87 buyers), tenders 30-day window, анекси fold (7,488 current-value rows), db:refresh regenerated hub blobs"
+  "summary": "ЦАИС self-heal +158 rows (84 buyers), tenders 30-day window, анекси fold, offline rebuild_from_cache + db:refresh regenerated hub blobs; АОП OCDS procurement:ingest DEFERRED (data.egov.bg 403 from US exit, BG proxy down)"
 }

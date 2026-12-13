@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T00:12:08.290Z",
+  "generatedAt": "2026-12-13T01:05:57.453Z",
   "nodes": [
     {
       "id": "contractor:121699202",
@@ -392,16 +392,6 @@
       "label": "Юлияна Петрова Калчева"
     },
     {
-      "id": "official:radoslav-todorov-milenkov-aee1d6",
-      "type": "official",
-      "label": "Радослав Тодоров Миленков"
-    },
-    {
-      "id": "official:tanya-zdravkova-georgieva-2cb015",
-      "type": "official",
-      "label": "Таня Здравкова Георгиева"
-    },
-    {
       "id": "official:antonii-ventsislavov-krstev-4aea1b",
       "type": "official",
       "label": "Антоний Венциславов Кръстев"
@@ -500,6 +490,16 @@
       "id": "official:rozalina-deyanova-georgieva-a0ebce",
       "type": "official",
       "label": "Розалина Деянова Георгиева"
+    },
+    {
+      "id": "official:radoslav-todorov-milenkov-aee1d6",
+      "type": "official",
+      "label": "Радослав Тодоров Миленков"
+    },
+    {
+      "id": "official:tanya-zdravkova-georgieva-2cb015",
+      "type": "official",
+      "label": "Таня Здравкова Георгиева"
     },
     {
       "id": "official:elitsa-aleksandrova-stoichev-5eed73",
@@ -979,16 +979,6 @@
       "valueEur": 263594020.26
     },
     {
-      "source": "contractor:130800278",
-      "target": "official:radoslav-todorov-milenkov-aee1d6",
-      "valueEur": 231846280.42
-    },
-    {
-      "source": "contractor:130800278",
-      "target": "official:tanya-zdravkova-georgieva-2cb015",
-      "valueEur": 231846280.42
-    },
-    {
       "source": "contractor:121396123",
       "target": "mp:1129",
       "valueEur": 223660954.67
@@ -1104,9 +1094,14 @@
       "valueEur": 195989310.03
     },
     {
-      "source": "awarder:000695406",
-      "target": "contractor:130800278",
-      "valueEur": 186621331.3
+      "source": "contractor:130800278",
+      "target": "official:radoslav-todorov-milenkov-aee1d6",
+      "valueEur": 192476805.57
+    },
+    {
+      "source": "contractor:130800278",
+      "target": "official:tanya-zdravkova-georgieva-2cb015",
+      "valueEur": 192476805.57
     },
     {
       "source": "contractor:205251243",
@@ -1117,6 +1112,11 @@
       "source": "awarder:103562052",
       "target": "contractor:205251243",
       "valueEur": 153288177.52
+    },
+    {
+      "source": "awarder:000695406",
+      "target": "contractor:130800278",
+      "valueEur": 147251856.45
     },
     {
       "source": "contractor:205615476",
@@ -1431,22 +1431,22 @@
     {
       "source": "contractor:206705510",
       "target": "official:atanas-valentinov-kovachganev-ed5ac7",
-      "valueEur": 52459885.21
+      "valueEur": 52459885.22
     },
     {
       "source": "contractor:206705510",
       "target": "official:desislava-hristova-chalmova-af183e",
-      "valueEur": 52459885.21
+      "valueEur": 52459885.22
     },
     {
       "source": "contractor:206705510",
       "target": "official:veselin-branimirov-borisov-b2e83b",
-      "valueEur": 52459885.21
+      "valueEur": 52459885.22
     },
     {
       "source": "contractor:206705510",
       "target": "official:zdravko-asenov-anakiev-2af2c1",
-      "valueEur": 52459885.21
+      "valueEur": 52459885.22
     },
     {
       "source": "awarder:130823243",
