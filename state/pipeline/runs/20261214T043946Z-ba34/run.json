@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "session": "20261214T043946Z-ba34",
+  "kind": "publish",
+  "startedAt": "2026-12-14T04:39:46.028Z",
+  "git": {
+    "shaStart": "7c9c121051f98abd398d90461acb73c12f2a93d2",
+    "shaEnd": "7c9c121051f98abd398d90461acb73c12f2a93d2"
+  },
+  "env": {
+    "proxy": {
+      "ok": true,
+      "detail": "up"
+    }
+  },
+  "units": [
+    {
+      "id": "bucket",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 1,
+          "id": "bucket:sync:paths:dry",
+          "command": "pnpm run bucket:sync:paths:dry data_map.json home governance/hub_stats.json",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2998,
+          "medianMs": 6687.5,
+          "log": "logs/pipeline/20261214T043946Z-ba34/001-bucket_sync_paths_dry.log"
+        },
+        {
+          "seq": 2,
+          "id": "bucket:sync:paths data_map.json",
+          "command": "pnpm run bucket:sync:paths data_map.json",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3032,
+          "medianMs": 3059.5,
+          "log": "logs/pipeline/20261214T043946Z-ba34/002-bucket_sync_paths_data_map.json.log"
+        },
+        {
+          "seq": 3,
+          "id": "bucket:sync:paths home",
+          "command": "pnpm run bucket:sync:paths home",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3710,
+          "medianMs": 3573.5,
+          "log": "logs/pipeline/20261214T043946Z-ba34/003-bucket_sync_paths_home.log"
+        },
+        {
+          "seq": 4,
+          "id": "bucket:sync:paths governance/hub_stats.json",
+          "command": "pnpm run bucket:sync:paths governance/hub_stats.json",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2807,
+          "medianMs": 2781,
+          "log": "logs/pipeline/20261214T043946Z-ba34/004-bucket_sync_paths_governance_hub_stats.json.log"
+        },
+        {
+          "seq": 5,
+          "id": "bucket:gz",
+          "command": "pnpm run bucket:gz --synced=data_map.json,home,governance/hub_stats.json",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3796,
+          "medianMs": 135589.5,
+          "log": "logs/pipeline/20261214T043946Z-ba34/005-bucket_gz.log"
+        }
+      ],
+      "gates": []
+    },
+    {
+      "id": "cloud",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 6,
+          "id": "db:load:place-dim:pg:cloud",
+          "command": "pnpm run db:load:place-dim:pg:cloud",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 5052,
+          "medianMs": 4114.5,
+          "log": "logs/pipeline/20261214T043946Z-ba34/006-db_load_place-dim_pg_cloud.log"
+        },
+        {
+          "seq": 7,
+          "id": "db:load:tender-dossier:pg:cloud --incremental",
+          "command": "pnpm run db:load:tender-dossier:pg:cloud --incremental",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 326245,
+          "medianMs": 1505268,
+          "log": "logs/pipeline/20261214T043946Z-ba34/007-db_load_tender-dossier_pg_cloud_--incremental.log"
+        },
+        {
+          "seq": 8,
+          "id": "db:load:subcontractors:pg:cloud",
+          "command": "pnpm run db:load:subcontractors:pg:cloud",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3550562,
+          "medianMs": 164238.5,
+          "log": "logs/pipeline/20261214T043946Z-ba34/008-db_load_subcontractors_pg_cloud.log"
+        },
+        {
+          "seq": 9,
+          "id": "db:load:vaccines:pg:cloud",
+          "command": "pnpm run db:load:vaccines:pg:cloud",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 24909,
+          "medianMs": 26282.5,
+          "log": "logs/pipeline/20261214T043946Z-ba34/009-db_load_vaccines_pg_cloud.log"
+        },
+        {
+          "seq": 10,
+          "id": "myarea:alerts:cloud",
+          "command": "pnpm run myarea:alerts:cloud",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 52749,
+          "medianMs": 32049.5,
+          "log": "logs/pipeline/20261214T043946Z-ba34/010-myarea_alerts_cloud.log"
+        }
+      ],
+      "gates": []
+    },
+    {
+      "id": "verify",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 11,
+          "id": "db:check-generated",
+          "command": "pnpm run db:check-generated",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1731,
+          "medianMs": 1723,
+          "log": "logs/pipeline/20261214T043946Z-ba34/011-db_check-generated.log"
+        },
+        {
+          "seq": 12,
+          "id": "db:check-cloud",
+          "command": "pnpm run db:check-cloud",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2932,
+          "medianMs": 2479,
+          "log": "logs/pipeline/20261214T043946Z-ba34/012-db_check-cloud.log"
+        }
+      ],
+      "gates": []
+    }
+  ],
+  "needsOperator": [],
+  "needsAgent": [],
+  "findings": [
+    "manifest cloud order differs from CLOUD_ORDER — reordered: manifest pnpm run db:load:place-dim:pg:cloud → pnpm run db:load:vaccines:pg:cloud → pnpm run myarea:alerts:cloud → pnpm run db:load:tender-dossier:pg:cloud --incremental → pnpm run db:load:subcontractors:pg:cloud; run as pnpm run db:load:place-dim:pg:cloud → pnpm run db:load:tender-dossier:pg:cloud --incremental → pnpm run db:load:subcontractors:pg:cloud → pnpm run db:load:vaccines:pg:cloud → pnpm run myarea:alerts:cloud"
+  ],
+  "manifestDigest": "6db1d52721b8a601",
+  "publish": {
+    "decision": "go",
+    "heldBecause": []
+  },
+  "exitCode": 0,
+  "endedAt": "2026-12-14T05:46:06.608Z",
+  "verdict": "clean"
+}
