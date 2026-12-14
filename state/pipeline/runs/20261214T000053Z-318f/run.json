@@ -1,0 +1,408 @@
+{
+  "schema": 1,
+  "session": "20261214T000053Z-318f",
+  "kind": "ingest",
+  "startedAt": "2026-12-14T00:03:50.387Z",
+  "git": {
+    "shaStart": "fb98cb2bbcfcfffa65b21d225d305ec635c233dd",
+    "shaEnd": "47453397e99c76e9e8f314972b4934e277eed59c"
+  },
+  "env": {
+    "egress:bg": {
+      "ok": false,
+      "detail": "exit IP country US; КЗК, АСП and ГИТ answer only a Bulgarian exit — and no BG proxy answered (CLAUDE.md, \"Bulgarian egress via the Mac mini\")"
+    },
+    "reach:gov-hosts": {
+      "ok": true,
+      "detail": "www.parliament.bg, www.mod.bg answer (exit US)"
+    },
+    "pg-local": {
+      "ok": true,
+      "detail": "docker Postgres answers SELECT 1 on 127.0.0.1:5433"
+    },
+    "headed": {
+      "ok": true,
+      "detail": "a display is available for headed Playwright"
+    },
+    "drive:prices": {
+      "ok": true,
+      "detail": "raw_data/prices → /Volumes/Storage/data-bg/raw_data/prices"
+    },
+    "tr-state": {
+      "ok": true,
+      "detail": "raw_data/tr/state.sqlite present"
+    },
+    "bin:pdftotext": {
+      "ok": true,
+      "detail": "pdftotext on PATH"
+    },
+    "bin:unzip": {
+      "ok": true,
+      "detail": "unzip on PATH"
+    },
+    "gemini": {
+      "ok": true,
+      "detail": "GEMINI_API_KEY is set"
+    },
+    "proxy": {
+      "ok": true,
+      "detail": "Cloud SQL proxy answers SELECT 1 on 127.0.0.1:5434"
+    },
+    "bin:gsutil": {
+      "ok": true,
+      "detail": "gsutil on PATH"
+    },
+    "git": {
+      "ok": true,
+      "detail": "on main; 0 tracked file(s) under data/ with uncommitted changes"
+    },
+    "lock": {
+      "ok": true,
+      "detail": "held by this run (session 20261214T000053Z-318f)"
+    },
+    "pending-manifest": {
+      "ok": true,
+      "detail": "no unpublished manifest"
+    },
+    "pg-shm": {
+      "ok": true,
+      "detail": "Postgres /dev/shm is 1024 MB"
+    },
+    "disk": {
+      "ok": true,
+      "detail": "repo volume 35.3 GB free (min 10); Docker VM 41.9 GB free (min 8; `docker builder prune -af` frees space)"
+    },
+    "docker-vm": {
+      "ok": true,
+      "detail": "Docker VM 11.6 GB; 5 other container(s) use 1061 MB (ravno120-extract-worker-qa 533 MB, ravno120-extract-worker-1 204 MB, ravno120-postgres-1 198 MB, ai_finance_postgres 89 MB); local Postgres crash-reset 0× in 24 h"
+    }
+  },
+  "units": [
+    {
+      "id": "watcher",
+      "status": "partial",
+      "steps": [
+        {
+          "seq": 1,
+          "id": "watch",
+          "command": "pnpm run watch",
+          "phase": "plan",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 162714,
+          "medianMs": 324111,
+          "log": "logs/pipeline/20261214T000053Z-318f/001-watch.log"
+        }
+      ],
+      "gates": [],
+      "summary": "1 blocked, 6 changed, 6 error, 95 skipped, 36 unchanged",
+      "why": "standing problem(s): minfin_mreports failing 4 runs in a row; iaos_air_quality failing 3 runs in a row"
+    },
+    {
+      "id": "update-procurement",
+      "status": "skipped",
+      "sources": [
+        "eop_procurement",
+        "ted_bg"
+      ],
+      "steps": [],
+      "gates": [],
+      "why": "delegated to the update-procurement runbook (not yet a script)"
+    },
+    {
+      "id": "eop_dossier",
+      "status": "blocked",
+      "sources": [
+        "eop_procurement"
+      ],
+      "steps": [],
+      "gates": [],
+      "why": "egress:bg: exit IP country US; КЗК, АСП and ГИТ answer only a Bulgarian exit — and no BG proxy answered (CLAUDE.md, \"Bulgarian egress via the Mac mini\")"
+    },
+    {
+      "id": "update-zdoi",
+      "status": "ok",
+      "sources": [
+        "zdoi_pitay"
+      ],
+      "steps": [
+        {
+          "seq": 2,
+          "id": "zdoi:fetch --refresh",
+          "command": "pnpm run zdoi:fetch --refresh",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 338211,
+          "medianMs": 5468023,
+          "log": "logs/pipeline/20261214T000053Z-318f/002-zdoi_fetch_--refresh.log"
+        },
+        {
+          "seq": 3,
+          "id": "db:load:zdoi:pg",
+          "command": "pnpm run db:load:zdoi:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 50395,
+          "medianMs": 45695,
+          "log": "logs/pipeline/20261214T000053Z-318f/003-db_load_zdoi_pg.log"
+        },
+        {
+          "seq": 4,
+          "id": "zdoi.data.test",
+          "command": "pnpm exec vitest run scripts/db/tests/zdoi.data.test.ts",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 29144,
+          "medianMs": 25153,
+          "log": "logs/pipeline/20261214T000053Z-318f/004-zdoi.data.test.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [],
+      "summary": "3 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "update-vaccines",
+      "status": "blocked",
+      "sources": [
+        "his_immunizations_daily",
+        "ncipd_flu_weekly"
+      ],
+      "steps": [],
+      "gates": [],
+      "why": "egress:bg: exit IP country US; КЗК, АСП and ГИТ answer only a Bulgarian exit — and no BG proxy answered (CLAUDE.md, \"Bulgarian egress via the Mac mini\")"
+    },
+    {
+      "id": "update-prices",
+      "status": "ok",
+      "sources": [
+        "kzp_prices"
+      ],
+      "steps": [
+        {
+          "seq": 5,
+          "id": "prices",
+          "command": "pnpm run prices",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 261070,
+          "medianMs": 482540,
+          "log": "logs/pipeline/20261214T000053Z-318f/005-prices.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/data-changes.json",
+        "data/prices/product_slugs.json"
+      ],
+      "summary": "1 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "post:myarea-alerts",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 6,
+          "id": "myarea:alerts",
+          "command": "pnpm run myarea:alerts",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 46905,
+          "medianMs": 24770.5,
+          "log": "logs/pipeline/20261214T000053Z-318f/006-myarea_alerts.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    },
+    {
+      "id": "post:data-map",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 7,
+          "id": "data:map",
+          "command": "pnpm run data:map",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 5910,
+          "medianMs": 5413.5,
+          "log": "logs/pipeline/20261214T000053Z-318f/007-data_map.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/data_map.json"
+      ]
+    },
+    {
+      "id": "post:governance-hub-stats",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 8,
+          "id": "db:gen-governance-hub-stats",
+          "command": "pnpm run db:gen-governance-hub-stats",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 673,
+          "medianMs": 683.5,
+          "log": "logs/pipeline/20261214T000053Z-318f/008-db_gen-governance-hub-stats.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/governance/hub_stats.json"
+      ]
+    },
+    {
+      "id": "post:home",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 9,
+          "id": "db:gen-home-hub-stats",
+          "command": "pnpm run db:gen-home-hub-stats",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 447,
+          "medianMs": 444.5,
+          "log": "logs/pipeline/20261214T000053Z-318f/009-db_gen-home-hub-stats.log"
+        },
+        {
+          "seq": 10,
+          "id": "db:gen-home-flyover",
+          "command": "pnpm run db:gen-home-flyover",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 13534,
+          "medianMs": 9087,
+          "log": "logs/pipeline/20261214T000053Z-318f/010-db_gen-home-flyover.log"
+        },
+        {
+          "seq": 11,
+          "id": "db:gen-home-price-events",
+          "command": "pnpm run db:gen-home-price-events",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 19186,
+          "medianMs": 13527.5,
+          "log": "logs/pipeline/20261214T000053Z-318f/011-db_gen-home-price-events.log"
+        },
+        {
+          "seq": 12,
+          "id": "db:gen-home-feed",
+          "command": "pnpm run db:gen-home-feed",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1144,
+          "medianMs": 1134.5,
+          "log": "logs/pipeline/20261214T000053Z-318f/012-db_gen-home-feed.log"
+        },
+        {
+          "seq": 13,
+          "id": "home:health",
+          "command": "pnpm run home:health",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 437,
+          "medianMs": 453.5,
+          "log": "logs/pipeline/20261214T000053Z-318f/013-home_health.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/home/feed.json",
+        "data/home/flyover.json",
+        "data/home/price_events.json"
+      ]
+    },
+    {
+      "id": "post:check-generated",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 14,
+          "id": "db:check-generated",
+          "command": "pnpm run db:check-generated",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 1,
+          "durationMs": 2013,
+          "medianMs": 1718,
+          "log": "logs/pipeline/20261214T000053Z-318f/014-db_check-generated.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    },
+    {
+      "id": "post:check-cloud",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 15,
+          "id": "db:check-cloud",
+          "command": "pnpm run db:check-cloud",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3160,
+          "medianMs": 2418,
+          "log": "logs/pipeline/20261214T000053Z-318f/015-db_check-cloud.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    }
+  ],
+  "needsOperator": [],
+  "needsAgent": [
+    {
+      "unit": "update-procurement",
+      "id": "run-runbook",
+      "instruction": "Run update-procurement for eop_procurement, ted_bg. Planned steps: pnpm exec tsx scripts/procurement/ingest_eop.ts --self-heal --apply → pnpm run procurement:ingest → pnpm exec tsx scripts/procurement/ingest_tenders.ts --apply → pnpm exec tsx scripts/procurement/eop_field_map.ts --apply → pnpm exec tsx scripts/procurement/by_id_shards.ts → pnpm exec tsx scripts/procurement/ingest_anexi.ts → pnpm exec tsx scripts/procurement/anexi_current_value.ts --apply → pnpm run proc:backfill-unp:apply → pnpm run proc:reconcile:apply → pnpm exec tsx scripts/procurement/rebuild_from_cache.ts → pnpm exec tsx scripts/procurement/contract_index.ts → pnpm exec tsx scripts/procurement/rebuild_derived.ts → pnpm run db:refresh → pnpm run ted:ingest --apply → pnpm run db:load:ted:pg.",
+      "doc": ".claude/skills/update-procurement/SKILL.md"
+    }
+  ],
+  "findings": [
+    "previous run 20261205T233139Z-2363 died without a report during ingest (step 7 db:load:vaccines:pg); last sign of life 2026-12-06T00:57:33.644Z — its live log is logs/pipeline/20261205T233139Z-2363/run.log, and its markers were not stamped for the unfinished work, so this run re-queues it",
+    "preflight docker-vm: Docker VM 11.6 GB; 6 other container(s) use 5782 MB (agentgarm-ci-local-central-walk-45141 5153 MB, ravno120-postgres-1 214 MB, ravno120-extract-worker-1 204 MB, ai_finance_postgres 89 MB); local Postgres crash-reset 0× in 24 h — other projects hold over 40% of the VM's memory; stop what is idle before a heavy run",
+    "watcher: egov_commerce errored (2 run(s) in a row): HTTP 403 Forbidden",
+    "watcher: mon_ri_register errored (2 run(s) in a row): POST getResourceData → 403 Forbidden",
+    "watcher: minfin_mreports errored (4 run(s) in a row): The operation was aborted due to timeout",
+    "watcher: indicators_mon_dzi errored (2 run(s) in a row): HTTP 403 Forbidden",
+    "watcher: indicators_mon_nvo errored (2 run(s) in a row): HTTP 403 Forbidden",
+    "watcher: iaos_air_quality errored (3 run(s) in a row): HTTP 403 Forbidden",
+    "watcher: 1 source(s) not probed from exit US: ial_shortage_list",
+    "watcher STANDING: minfin_mreports failing 4 runs in a row",
+    "watcher STANDING: iaos_air_quality failing 3 runs in a row",
+    "unrouted watcher sources: tender_document_route",
+    "db:check-generated exited 1: it found something — read logs/pipeline/20261214T000053Z-318f/014-db_check-generated.log"
+  ],
+  "publish": {
+    "decision": "go",
+    "heldBecause": []
+  },
+  "exitCode": 0,
+  "endedAt": "2026-12-14T01:31:56.991Z",
+  "verdict": "degraded",
+  "published": {
+    "exitCode": 0,
+    "report": "state/pipeline/runs/20261214T001645Z-a91b/report.md"
+  }
+}
