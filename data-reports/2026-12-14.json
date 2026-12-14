@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "runAt": "2026-12-14T00:01:03.714Z",
+  "runAt": "2026-12-14T23:14:24.607Z",
   "egress": "US",
   "sources": [
     {
@@ -26,14 +26,14 @@
       "label": "Parliament roll-call votes",
       "status": "unchanged",
       "line": "unchanged (no new sessions (max id 11212, 2026-12-11))",
-      "durationMs": 160421
+      "durationMs": 160358
     },
     {
       "id": "parliament_mps",
       "label": "Parliament MPs (active roster)",
       "status": "unchanged",
       "line": "unchanged (52-ро Народно събрание — 240 MPs)",
-      "durationMs": 713
+      "durationMs": 771
     },
     {
       "id": "ofac_sanctions",
@@ -46,7 +46,7 @@
       "label": "Комисия по досиетата (comdos.bg) — решения (ДС facet)",
       "status": "unchanged",
       "line": "unchanged (latest DecisionID 2212 on the comdos.bg archive)",
-      "durationMs": 1219
+      "durationMs": 1248
     },
     {
       "id": "regulator_rosters",
@@ -65,8 +65,8 @@
       "id": "zdoi_pitay",
       "label": "Платформа за достъп до обществена информация (pitay.government.bg) — заявления по ЗДОИ",
       "status": "changed",
-      "line": "19 new ЗДОИ request(s), newest id 23465 → 23484 — crawl and load (update-zdoi: zdoi:fetch --refresh)",
-      "durationMs": 724
+      "line": "27 new ЗДОИ request(s), newest id 23484 → 23511 — crawl and load (update-zdoi: zdoi:fetch --refresh)",
+      "durationMs": 1173
     },
     {
       "id": "rnfl_insolvency",
@@ -103,63 +103,63 @@
       "label": "BG Wikipedia polls (cross-check only)",
       "status": "unchanged",
       "line": "unchanged (115 parliamentary + 19 presidential poll table rows)",
-      "durationMs": 733
+      "durationMs": 1152
     },
     {
       "id": "polls_trend",
       "label": "Polls — Тренд (rctrend.bg)",
       "status": "unchanged",
       "line": "unchanged (no new electoral publications (newest id 213033))",
-      "durationMs": 2309
+      "durationMs": 2755
     },
     {
       "id": "polls_alpha_research",
       "label": "Polls — Алфа Рисърч",
       "status": "unchanged",
       "line": "unchanged (no new electoral publications (newest id 1062))",
-      "durationMs": 1799
+      "durationMs": 2342
     },
     {
       "id": "polls_market_links",
       "label": "Polls — Маркет ЛИНКС",
       "status": "unchanged",
       "line": "unchanged (no new electoral publications (newest id 122))",
-      "durationMs": 1443
+      "durationMs": 2016
     },
     {
       "id": "polls_sova_harris",
       "label": "Polls — Сова Харис",
       "status": "unchanged",
       "line": "unchanged (no new electoral publications (newest id 4159))",
-      "durationMs": 8472
+      "durationMs": 7679
     },
     {
       "id": "polls_myara",
       "label": "Polls — Мяра",
       "status": "unchanged",
       "line": "unchanged (no new electoral publications (newest id 1946))",
-      "durationMs": 1443
+      "durationMs": 950
     },
     {
       "id": "polls_global_metrics",
       "label": "Polls — Глобал Метрикс",
       "status": "unchanged",
       "line": "unchanged (no new electoral publications (newest id 658))",
-      "durationMs": 926
+      "durationMs": 943
     },
     {
       "id": "polls_gallup",
       "label": "Polls — Галъп (site + press)",
       "status": "unchanged",
       "line": "unchanged (site arm FAILED: non-JSON response from https://www.gallup-international.bg/wp-json/wp/v2/posts?per_page=25&_fields=id%2Cdate%2Clink%2Ctitle (site may be down or blocking): <!DOCTYPE html>\n<html lang=\"en-US\" data-vd-color-config=\"{&quot;selector&quot;:&quot;light-dark&quot;,&quot;default&quot · press: no new press coverage)",
-      "durationMs": 5203
+      "durationMs": 3392
     },
     {
       "id": "polls_press",
       "label": "Polls — press discovery (agencies without a site)",
       "status": "unchanged",
       "line": "unchanged (no new press coverage across any press-only agency)",
-      "durationMs": 7262
+      "durationMs": 1987
     },
     {
       "id": "wiki_governments",
@@ -178,21 +178,21 @@
       "label": "Сметна палата declarations — MPs",
       "status": "unchanged",
       "line": "unchanged (727 MP declarations in scope for 2026, hash 46cf32bda5447c0d)",
-      "durationMs": 3764
+      "durationMs": 12066
     },
     {
       "id": "cacbg_officials",
       "label": "Сметна палата declarations — executive (officials)",
       "status": "unchanged",
       "line": "unchanged (11317 declarations in scope for 2026, hash 85857c57c626707e)",
-      "durationMs": 246
+      "durationMs": 243
     },
     {
       "id": "cacbg_local",
       "label": "Сметна палата declarations — municipal (mayors & councillors)",
       "status": "unchanged",
       "line": "unchanged (6499 declarations in scope for 2026, hash 5dbbf6f1df11f716)",
-      "durationMs": 162
+      "durationMs": 160
     },
     {
       "id": "smetna_palata",
@@ -215,11 +215,9 @@
     {
       "id": "egov_commerce",
       "label": "data.egov.bg Commerce Registry (Търговски регистър)",
-      "status": "error",
-      "line": "HTTP 403 Forbidden",
-      "error": "HTTP 403 Forbidden",
-      "durationMs": 6808,
-      "consecutiveErrors": 2
+      "status": "changed",
+      "line": "2 new resource(s) on top: 115db4b1-ee82-45ce-9733-d53c4416d7b3, dfb53114-0af0-4dd8-a4aa-8f7c4520e2c5 · via BG proxy mac:8118",
+      "durationMs": 2863
     },
     {
       "id": "bgpost_postcodes",
@@ -237,15 +235,15 @@
       "id": "eop_procurement",
       "label": "ЦАИС ЕОП open data (storage.eop.bg — договори + поръчки + OCDS обявления)",
       "status": "changed",
-      "line": "1 new publication day(s) (latest 2026-12-12) — run the incremental EOP gap-fill + geo refresh in /update-procurement",
-      "durationMs": 10834
+      "line": "1 new publication day(s) (latest 2026-12-13) — run the incremental EOP gap-fill + geo refresh in /update-procurement · via BG proxy mac:8118",
+      "durationMs": 1886
     },
     {
       "id": "tender_document_route",
       "label": "naiasno.bg /api/db/tender-document (ЦАИС signed-URL canary)",
       "status": "unchanged",
       "line": "unchanged (2/2 documents sign to storage.eop.bg)",
-      "durationMs": 1145
+      "durationMs": 1323
     },
     {
       "id": "aop_debarred",
@@ -268,11 +266,9 @@
     {
       "id": "mon_ri_register",
       "label": "МОН регистър на институциите (Tier R crosswalk + Tier B на awarder geo)",
-      "status": "error",
-      "line": "POST getResourceData → 403 Forbidden",
-      "error": "POST getResourceData → 403 Forbidden",
-      "durationMs": 5153,
-      "consecutiveErrors": 2
+      "status": "unchanged",
+      "line": "unchanged (4512 institutions) · via BG proxy mac:8118",
+      "durationMs": 12817
     },
     {
       "id": "isun_eu_funds",
@@ -303,21 +299,21 @@
       "label": "Interreg — трансгранични покани",
       "status": "unchanged",
       "line": "unchanged (31 покани от 5 програми · недостъпни: interreg-bsb)",
-      "durationMs": 12754
+      "durationMs": 11302
     },
     {
       "id": "ahu_calls",
       "label": "АХУ — конкурси за финансиране (хора с увреждания)",
       "status": "unchanged",
       "line": "unchanged (7 конкурса за финансиране на страницата с новини)",
-      "durationMs": 2257
+      "durationMs": 1944
     },
     {
       "id": "isun_procedures",
       "label": "ИСУН — отворени процедури",
       "status": "unchanged",
       "line": "unchanged (53 отворени · 0 за обсъждане)",
-      "durationMs": 5123
+      "durationMs": 1970
     },
     {
       "id": "sp2023_indicative",
@@ -413,8 +409,8 @@
       "id": "dv_laws",
       "label": "ДВ — обнародвани бюджетни закони (ЗДБРБ / ЗБДОО / ЗБНЗОК)",
       "status": "unchanged",
-      "line": "unchanged (бр. 111 от 2026-12-11 · 17 акт(а) в официалния раздел · 3 бюджетен(ни) закон(а) проследени · неинспектирани броеве: 100)",
-      "durationMs": 4930
+      "line": "unchanged (бр. 112 от 2026-12-15 · 12 акт(а) в официалния раздел · 3 бюджетен(ни) закон(а) проследени · неинспектирани броеве: 100)",
+      "durationMs": 2300
     },
     {
       "id": "capital_programs",
@@ -427,14 +423,14 @@
       "label": "МРРБ — ИПОП (Инвестиционна програма за общински проекти) изпълнение",
       "status": "unchanged",
       "line": "unchanged (IPOP CSV sample 32768B · hash eccad6ffd43d48de)",
-      "durationMs": 5429
+      "durationMs": 3433
     },
     {
       "id": "eurostat",
       "label": "Eurostat macro (BG): 31 datasets",
       "status": "unchanged",
       "line": "unchanged (31 datasets · latest update 2026-12-12T11:00:00+0100)",
-      "durationMs": 11580
+      "durationMs": 7094
     },
     {
       "id": "eurostat_policy",
@@ -595,11 +591,9 @@
     {
       "id": "minfin_mreports",
       "label": "Minfin КФП monthly bulletins (via Wayback)",
-      "status": "error",
-      "line": "The operation was aborted due to timeout",
-      "error": "The operation was aborted due to timeout",
-      "durationMs": 39557,
-      "consecutiveErrors": 4
+      "status": "unchanged",
+      "line": "unchanged (371 bulletins cached · latest 2025-02) · via BG proxy mac:8118",
+      "durationMs": 23397
     },
     {
       "id": "minfin_eurobond",
@@ -630,67 +624,63 @@
       "label": "AZ (Агенция по заетостта): annual unemployment reviews",
       "status": "unchanged",
       "line": "unchanged (18 annual reviews · latest 2025)",
-      "durationMs": 1284
+      "durationMs": 1308
     },
     {
       "id": "indicators_mon_dzi",
       "label": "МОН: ДЗИ резултати (data.egov.bg)",
-      "status": "error",
-      "line": "HTTP 403 Forbidden",
-      "error": "HTTP 403 Forbidden",
-      "durationMs": 4774,
-      "consecutiveErrors": 2
+      "status": "unchanged",
+      "line": "unchanged (10 resources) · via BG proxy mac:8118",
+      "durationMs": 2465
     },
     {
       "id": "indicators_mon_nvo",
       "label": "МОН: НВО 7. клас резултати (data.egov.bg)",
-      "status": "error",
-      "line": "HTTP 403 Forbidden",
-      "error": "HTTP 403 Forbidden",
-      "durationMs": 5047,
-      "consecutiveErrors": 2
+      "status": "unchanged",
+      "line": "unchanged (9 resources) · via BG proxy mac:8118",
+      "durationMs": 2512
     },
     {
       "id": "indicators_nsi_pop",
       "label": "НСИ: население по общини (timeseries XLSX)",
       "status": "unchanged",
       "line": "unchanged (351945 bytes)",
-      "durationMs": 1451
+      "durationMs": 1331
     },
     {
       "id": "indicators_nsi_vital",
       "label": "НСИ: раждания, умирания и миграция по общини (timeseries XLSX)",
       "status": "unchanged",
       "line": "unchanged (568322 bytes)",
-      "durationMs": 2226
+      "durationMs": 2525
     },
     {
       "id": "nsi_landuse",
       "label": "НСИ: Баланс на територията (LANDUSE annex)",
       "status": "unchanged",
       "line": "unchanged (1 upcoming · 9.06.2027: Баланс на територията на Република България по вид територии - 2026 година)",
-      "durationMs": 669
+      "durationMs": 657
     },
     {
       "id": "nsi_water_stats",
       "label": "НСИ: Население с водни услуги / воден режим (Ecology_9.8)",
       "status": "unchanged",
       "line": "unchanged (15 years · latest 2024)",
-      "durationMs": 575
+      "durationMs": 621
     },
     {
       "id": "grao",
       "label": "ГРАО: население по постоянен и настоящ адрес (по населени места)",
       "status": "unchanged",
       "line": "unchanged (2026-09-15 · 505573 bytes)",
-      "durationMs": 1563
+      "durationMs": 1537
     },
     {
       "id": "ted_bg",
       "label": "TED — обявления за България (api.ted.europa.eu)",
       "status": "changed",
-      "line": "108 new BG notices (28,145 this year)",
-      "durationMs": 489
+      "line": "86 new BG notices (28,231 this year)",
+      "durationMs": 823
     },
     {
       "id": "transparency_cpi",
@@ -713,16 +703,20 @@
     {
       "id": "cik_results",
       "label": "CIK local-elections results bundles",
-      "status": "unchanged",
-      "line": "unchanged (0/2 regular bundle(s) reachable · 15 partial cycle(s) tracked)",
-      "durationMs": 3649
+      "status": "error",
+      "line": "browserType.launch: Executable doesn't exist at /Users/atanasster/Library/Caches/ms-playwright/chromium-1248/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝ (retried: via BG proxy: ╚════════════════════════════════════════════════════════════╝)",
+      "error": "browserType.launch: Executable doesn't exist at /Users/atanasster/Library/Caches/ms-playwright/chromium-1248/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝ (retried: via BG proxy: ╚════════════════════════════════════════════════════════════╝)",
+      "durationMs": 1115,
+      "consecutiveErrors": 1
     },
     {
       "id": "cik_presidential",
       "label": "ЦИК presidential-elections results bundles",
-      "status": "unchanged",
-      "line": "unchanged (5 presidential cycle(s) in the index · 0 not yet ingested · 0 with a separate round-2 bundle)",
-      "durationMs": 1097
+      "status": "error",
+      "line": "browserType.launch: Executable doesn't exist at /Users/atanasster/Library/Caches/ms-playwright/chromium-1248/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝ (retried: via BG proxy: ╚════════════════════════════════════════════════════════════╝)",
+      "error": "browserType.launch: Executable doesn't exist at /Users/atanasster/Library/Caches/ms-playwright/chromium-1248/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     pnpm exec playwright install                           ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝ (retried: via BG proxy: ╚════════════════════════════════════════════════════════════╝)",
+      "durationMs": 763,
+      "consecutiveErrors": 1
     },
     {
       "id": "iisda_mayors",
@@ -733,11 +727,9 @@
     {
       "id": "iaos_air_quality",
       "label": "ИАОС air quality (data.egov.bg)",
-      "status": "error",
-      "line": "HTTP 403 Forbidden",
-      "error": "HTTP 403 Forbidden",
-      "durationMs": 4685,
-      "consecutiveErrors": 3
+      "status": "unchanged",
+      "line": "unchanged (6 total resources · PM10 6 res) · via BG proxy mac:8118",
+      "durationMs": 2529
     },
     {
       "id": "ti_bg_lisi",
@@ -762,7 +754,7 @@
       "label": "Council resolutions + vote tallies",
       "status": "unchanged",
       "line": "unchanged (16 município(s) wired, 970 session-link(s) total · 5 fetch error(s))",
-      "durationMs": 142125
+      "durationMs": 153489
     },
     {
       "id": "ipi_local_taxes",
@@ -780,8 +772,8 @@
       "id": "kzp_prices",
       "label": "КЗП Колко струва (retail prices, kolkostruva.bg)",
       "status": "changed",
-      "line": "new daily price archive: 2026-12-13 (was 2026-12-12)",
-      "durationMs": 788
+      "line": "new daily price archive: 2026-12-14 (was 2026-12-13)",
+      "durationMs": 896
     },
     {
       "id": "ec_oil_bulletin",
@@ -884,49 +876,47 @@
       "label": "Procurement scope windows (calendar / election rollover)",
       "status": "unchanged",
       "line": "unchanged (16 year window(s) 2011..2026 + 13 election window(s) (+ all))",
-      "durationMs": 3
+      "durationMs": 2
     },
     {
       "id": "his_immunizations_daily",
       "label": "НЗИС — имунизации от началото на годината (his.bg)",
       "status": "changed",
-      "line": "2026: 1,523,420 immunizations, flu 444,943 (as of 2026-12-13T06:57:00) — flu +192",
-      "durationMs": 1017
+      "line": "2026: 1,523,829 immunizations, flu 445,053 (as of 2026-12-14T07:26:00) — flu +110",
+      "durationMs": 1042
     },
     {
       "id": "his_immunization_app",
       "label": "НЗИС — имунизации по месец, област, възраст (info-app)",
-      "status": "unchanged",
-      "line": "unchanged (113,633 cells to 2026-12, 11,239,452 immunizations)",
-      "durationMs": 20917
+      "status": "changed",
+      "line": "113,752 cells to 2026-12, 11,254,585 immunizations",
+      "durationMs": 17795
     },
     {
       "id": "ial_shortage_list",
       "label": "ИАЛ СЕСПА — лекарства с установен недостиг (чл. 217в ЗЛПХМ)",
-      "status": "blocked",
-      "line": "needs a Bulgarian exit; this run exits via US",
-      "consecutiveBlocked": 2
+      "status": "unchanged",
+      "line": "unchanged (2026-12-11…2026-12-17: 43 products, vaccines: Fluenz) · via BG proxy mac:8118",
+      "durationMs": 4312
     },
     {
       "id": "ncipd_flu_weekly",
       "label": "НЦЗПБ — седмична заболяемост от грип и ОРЗ (grippe.gateway.bg)",
       "status": "changed",
-      "line": "week 50 (2026-12-07): 3,264 cases, 93.52 per 10,000",
-      "durationMs": 1027
+      "line": "week 50 (2026-12-07): 3,906 cases, 111.88 per 10,000",
+      "durationMs": 831
     },
     {
       "id": "eurostat_vaccine_trade",
       "label": "Eurostat Comext — търговия с ваксини (CN 3002 41)",
-      "status": "unchanged",
-      "line": "unchanged (updated 2026-11-13T11:00:00+0100, latest period 2026-12)",
-      "durationMs": 306
+      "status": "skipped",
+      "line": "updated 2026-11-13T11:00:00+0100, latest period 2026-12 · next check 2026-12-20"
     },
     {
       "id": "eurostat_flu_coverage",
       "label": "Eurostat — обхват с грипна ваксина 65+ (hlth_ps_immu)",
-      "status": "unchanged",
-      "line": "unchanged (updated 2026-07-13T11:00:00+0200; BG 2024 = 19.4%)",
-      "durationMs": 353
+      "status": "skipped",
+      "line": "updated 2026-07-13T11:00:00+0200; BG 2024 = 19.4% · next check 2026-12-20"
     }
   ]
 }

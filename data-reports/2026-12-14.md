@@ -1,12 +1,14 @@
-# Watch report — 2026-12-14 (14.12.2026 г., 02:01 Europe/Sofia)
+# Watch report — 2026-12-14 (15.12.2026 г., 01:14 Europe/Sofia)
 
 ## Changed
-- **Платформа за достъп до обществена информация (pitay.government.bg) — заявления по ЗДОИ**: 19 new ЗДОИ request(s), newest id 23465 → 23484 — crawl and load (update-zdoi: zdoi:fetch --refresh)
-- **ЦАИС ЕОП open data (storage.eop.bg — договори + поръчки + OCDS обявления)**: 1 new publication day(s) (latest 2026-12-12) — run the incremental EOP gap-fill + geo refresh in /update-procurement
-- **TED — обявления за България (api.ted.europa.eu)**: 108 new BG notices (28,145 this year)
-- **КЗП Колко струва (retail prices, kolkostruva.bg)**: new daily price archive: 2026-12-13 (was 2026-12-12)
-- **НЗИС — имунизации от началото на годината (his.bg)**: 2026: 1,523,420 immunizations, flu 444,943 (as of 2026-12-13T06:57:00) — flu +192
-- **НЦЗПБ — седмична заболяемост от грип и ОРЗ (grippe.gateway.bg)**: week 50 (2026-12-07): 3,264 cases, 93.52 per 10,000
+- **Платформа за достъп до обществена информация (pitay.government.bg) — заявления по ЗДОИ**: 27 new ЗДОИ request(s), newest id 23484 → 23511 — crawl and load (update-zdoi: zdoi:fetch --refresh)
+- **data.egov.bg Commerce Registry (Търговски регистър)**: 2 new resource(s) on top: 115db4b1-ee82-45ce-9733-d53c4416d7b3, dfb53114-0af0-4dd8-a4aa-8f7c4520e2c5 · via BG proxy mac:8118
+- **ЦАИС ЕОП open data (storage.eop.bg — договори + поръчки + OCDS обявления)**: 1 new publication day(s) (latest 2026-12-13) — run the incremental EOP gap-fill + geo refresh in /update-procurement · via BG proxy mac:8118
+- **TED — обявления за България (api.ted.europa.eu)**: 86 new BG notices (28,231 this year)
+- **КЗП Колко струва (retail prices, kolkostruva.bg)**: new daily price archive: 2026-12-14 (was 2026-12-13)
+- **НЗИС — имунизации от началото на годината (his.bg)**: 2026: 1,523,829 immunizations, flu 445,053 (as of 2026-12-14T07:26:00) — flu +110
+- **НЗИС — имунизации по месец, област, възраст (info-app)**: 113,752 cells to 2026-12, 11,254,585 immunizations
+- **НЦЗПБ — седмична заболяемост от грип и ОРЗ (grippe.gateway.bg)**: week 50 (2026-12-07): 3,906 cases, 111.88 per 10,000
 
 ## Unchanged
 - Parliament roll-call votes: unchanged (no new sessions (max id 11212, 2026-12-11))
@@ -27,25 +29,26 @@
 - Сметна палата declarations — executive (officials): unchanged (11317 declarations in scope for 2026, hash 85857c57c626707e)
 - Сметна палата declarations — municipal (mayors & councillors): unchanged (6499 declarations in scope for 2026, hash 5dbbf6f1df11f716)
 - naiasno.bg /api/db/tender-document (ЦАИС signed-URL canary): unchanged (2/2 documents sign to storage.eop.bg)
+- МОН регистър на институциите (Tier R crosswalk + Tier B на awarder geo): unchanged (4512 institutions) · via BG proxy mac:8118
 - Interreg — трансгранични покани: unchanged (31 покани от 5 програми · недостъпни: interreg-bsb)
 - АХУ — конкурси за финансиране (хора с увреждания): unchanged (7 конкурса за финансиране на страницата с новини)
 - ИСУН — отворени процедури: unchanged (53 отворени · 0 за обсъждане)
-- ДВ — обнародвани бюджетни закони (ЗДБРБ / ЗБДОО / ЗБНЗОК): unchanged (бр. 111 от 2026-12-11 · 17 акт(а) в официалния раздел · 3 бюджетен(ни) закон(а) проследени · неинспектирани броеве: 100)
+- ДВ — обнародвани бюджетни закони (ЗДБРБ / ЗБДОО / ЗБНЗОК): unchanged (бр. 112 от 2026-12-15 · 12 акт(а) в официалния раздел · 3 бюджетен(ни) закон(а) проследени · неинспектирани броеве: 100)
 - МРРБ — ИПОП (Инвестиционна програма за общински проекти) изпълнение: unchanged (IPOP CSV sample 32768B · hash eccad6ffd43d48de)
 - Eurostat macro (BG): 31 datasets: unchanged (31 datasets · latest update 2026-12-12T11:00:00+0100)
+- Minfin КФП monthly bulletins (via Wayback): unchanged (371 bulletins cached · latest 2025-02) · via BG proxy mac:8118
 - AZ (Агенция по заетостта): annual unemployment reviews: unchanged (18 annual reviews · latest 2025)
+- МОН: ДЗИ резултати (data.egov.bg): unchanged (10 resources) · via BG proxy mac:8118
+- МОН: НВО 7. клас резултати (data.egov.bg): unchanged (9 resources) · via BG proxy mac:8118
 - НСИ: население по общини (timeseries XLSX): unchanged (351945 bytes)
 - НСИ: раждания, умирания и миграция по общини (timeseries XLSX): unchanged (568322 bytes)
 - НСИ: Баланс на територията (LANDUSE annex): unchanged (1 upcoming · 9.06.2027: Баланс на територията на Република България по вид територии - 2026 година)
 - НСИ: Население с водни услуги / воден режим (Ecology_9.8): unchanged (15 years · latest 2024)
 - ГРАО: население по постоянен и настоящ адрес (по населени места): unchanged (2026-09-15 · 505573 bytes)
-- CIK local-elections results bundles: unchanged (0/2 regular bundle(s) reachable · 15 partial cycle(s) tracked)
-- ЦИК presidential-elections results bundles: unchanged (5 presidential cycle(s) in the index · 0 not yet ingested · 0 with a separate round-2 bundle)
+- ИАОС air quality (data.egov.bg): unchanged (6 total resources · PM10 6 res) · via BG proxy mac:8118
 - Council resolutions + vote tallies: unchanged (16 município(s) wired, 970 session-link(s) total · 5 fetch error(s))
 - Procurement scope windows (calendar / election rollover): unchanged (16 year window(s) 2011..2026 + 13 election window(s) (+ all))
-- НЗИС — имунизации по месец, област, възраст (info-app): unchanged (113,633 cells to 2026-12, 11,239,452 immunizations)
-- Eurostat Comext — търговия с ваксини (CN 3002 41): unchanged (updated 2026-11-13T11:00:00+0100, latest period 2026-12)
-- Eurostat — обхват с грипна ваксина 65+ (hlth_ps_immu): unchanged (updated 2026-07-13T11:00:00+0200; BG 2024 = 19.4%)
+- ИАЛ СЕСПА — лекарства с установен недостиг (чл. 217в ЗЛПХМ): unchanged (2026-12-11…2026-12-17: 43 products, vaccines: Fluenz) · via BG proxy mac:8118
 
 ## Skipped (off-cadence)
 - АДФИ — доклади от финансови инспекции (adfi.minfin.bg) (weekly): 2,297 inspection reports listed · next check 2026-12-15
@@ -143,17 +146,28 @@
 - ГИТ — доклади за дейността (monthly): 5 годишни доклада на ГИТ · next check 2027-01-09
 - Eurostat road safety (BG): пътни жертви (sdg_11_40) (monthly): sdg_11_40 · update 2026-11-26T11:00:00+0100 · next check 2027-01-05
 - Финансови показатели на общините (ЗПФ чл. 130г) — предстоящо тримесечие (weekly): up to date at 2026-Q2 · next check 2026-12-15
-
-## Blocked (wrong exit country — not probed)
-- ИАЛ СЕСПА — лекарства с установен недостиг (чл. 217в ЗЛПХМ): needs a Bulgarian exit; this run exits via US _(blocked 2 runs in a row)_
+- Eurostat Comext — търговия с ваксини (CN 3002 41) (weekly): updated 2026-11-13T11:00:00+0100, latest period 2026-12 · next check 2026-12-20
+- Eurostat — обхват с грипна ваксина 65+ (hlth_ps_immu) (weekly): updated 2026-07-13T11:00:00+0200; BG 2024 = 19.4% · next check 2026-12-20
 
 ## Errors
-- **data.egov.bg Commerce Registry (Търговски регистър)**: HTTP 403 Forbidden _(failing 2 runs in a row)_
-- **МОН регистър на институциите (Tier R crosswalk + Tier B на awarder geo)**: POST getResourceData → 403 Forbidden _(failing 2 runs in a row)_
-- **Minfin КФП monthly bulletins (via Wayback)**: The operation was aborted due to timeout _(failing 4 runs in a row)_
-- **МОН: ДЗИ резултати (data.egov.bg)**: HTTP 403 Forbidden _(failing 2 runs in a row)_
-- **МОН: НВО 7. клас резултати (data.egov.bg)**: HTTP 403 Forbidden _(failing 2 runs in a row)_
-- **ИАОС air quality (data.egov.bg)**: HTTP 403 Forbidden _(failing 3 runs in a row)_
+- **CIK local-elections results bundles**: browserType.launch: Executable doesn't exist at /Users/atanasster/Library/Caches/ms-playwright/chromium-1248/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     pnpm exec playwright install                           ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝ (retried: via BG proxy: ╚════════════════════════════════════════════════════════════╝)
+- **ЦИК presidential-elections results bundles**: browserType.launch: Executable doesn't exist at /Users/atanasster/Library/Caches/ms-playwright/chromium-1248/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     pnpm exec playwright install                           ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝ (retried: via BG proxy: ╚════════════════════════════════════════════════════════════╝)
 
 ---
-_Watcher run at 2026-12-14T00:01:03.714Z UTC._
+_Watcher run at 2026-12-14T23:14:24.607Z UTC._
