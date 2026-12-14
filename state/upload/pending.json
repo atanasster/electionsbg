@@ -1,9 +1,10 @@
 {
-  "session": "20261214T043001Z-f89c",
+  "session": "20261214T043158Z-e17d",
   "createdAt": "2026-12-14T04:30:12.876Z",
-  "commit": "769d719348c26a260be371a358af25ff52654dcc",
+  "commit": "efe3c437d82a4bd9c583ce298a8879860e9be488",
   "skills": [
-    "update-vaccines"
+    "update-vaccines",
+    "update-procurement"
   ],
   "paths": [
     "data_map.json",
@@ -13,6 +14,8 @@
   "cloudCommands": [
     "pnpm run db:load:place-dim:pg:cloud",
     "pnpm run db:load:vaccines:pg:cloud",
-    "pnpm run myarea:alerts:cloud"
+    "pnpm run myarea:alerts:cloud",
+    "pnpm run db:load:tender-dossier:pg:cloud --incremental",
+    "pnpm run db:load:subcontractors:pg:cloud"
   ]
 }
