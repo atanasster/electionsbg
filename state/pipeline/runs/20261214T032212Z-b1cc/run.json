@@ -1,0 +1,482 @@
+{
+  "schema": 1,
+  "session": "20261214T032212Z-b1cc",
+  "kind": "publish",
+  "startedAt": "2026-12-14T03:22:12.797Z",
+  "git": {
+    "shaStart": "554620e03b1d7e438d7356b2b565b85ee59d1565",
+    "shaEnd": "554620e03b1d7e438d7356b2b565b85ee59d1565"
+  },
+  "env": {
+    "proxy": {
+      "ok": true,
+      "detail": "up"
+    }
+  },
+  "units": [
+    {
+      "id": "bucket",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 1,
+          "id": "bucket:sync:paths:dry",
+          "command": "pnpm run bucket:sync:paths:dry procurement/roads.json procurement/derived/mp_party.json procurement/derived/hub_stats.json procurement/derived/sector_stats.json roads/derived/hub_stats.json water/flood_maintenance.json water/derived/hub_stats.json transport/derived/hub_stats.json education/derived/hub_stats.json health/derived/hub_stats.json culture/derived/hub_stats.json culture/derived/fund_sources.json governance/declarations_hub_stats.json governance/hub_stats.json home/flyover.json home/hub_stats.json",
+          "phase": "verify",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 2,
+          "id": "bucket:sync:paths procurement/roads.json",
+          "command": "pnpm run bucket:sync:paths procurement/roads.json",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 3,
+          "id": "bucket:sync:paths procurement/derived/mp_party.json",
+          "command": "pnpm run bucket:sync:paths procurement/derived/mp_party.json",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 4,
+          "id": "bucket:sync:paths procurement/derived/hub_stats.json",
+          "command": "pnpm run bucket:sync:paths procurement/derived/hub_stats.json",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 5,
+          "id": "bucket:sync:paths procurement/derived/sector_stats.json",
+          "command": "pnpm run bucket:sync:paths procurement/derived/sector_stats.json",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 6,
+          "id": "bucket:sync:paths roads/derived/hub_stats.json",
+          "command": "pnpm run bucket:sync:paths roads/derived/hub_stats.json",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 7,
+          "id": "bucket:sync:paths water/flood_maintenance.json",
+          "command": "pnpm run bucket:sync:paths water/flood_maintenance.json",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 8,
+          "id": "bucket:sync:paths water/derived/hub_stats.json",
+          "command": "pnpm run bucket:sync:paths water/derived/hub_stats.json",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 9,
+          "id": "bucket:sync:paths transport/derived/hub_stats.json",
+          "command": "pnpm run bucket:sync:paths transport/derived/hub_stats.json",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 10,
+          "id": "bucket:sync:paths education/derived/hub_stats.json",
+          "command": "pnpm run bucket:sync:paths education/derived/hub_stats.json",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 11,
+          "id": "bucket:sync:paths health/derived/hub_stats.json",
+          "command": "pnpm run bucket:sync:paths health/derived/hub_stats.json",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 12,
+          "id": "bucket:sync:paths culture/derived/hub_stats.json",
+          "command": "pnpm run bucket:sync:paths culture/derived/hub_stats.json",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 13,
+          "id": "bucket:sync:paths culture/derived/fund_sources.json",
+          "command": "pnpm run bucket:sync:paths culture/derived/fund_sources.json",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 14,
+          "id": "bucket:sync:paths governance/declarations_hub_stats.json",
+          "command": "pnpm run bucket:sync:paths governance/declarations_hub_stats.json",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 15,
+          "id": "bucket:sync:paths governance/hub_stats.json",
+          "command": "pnpm run bucket:sync:paths governance/hub_stats.json",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 16,
+          "id": "bucket:sync:paths home/flyover.json",
+          "command": "pnpm run bucket:sync:paths home/flyover.json",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 17,
+          "id": "bucket:sync:paths home/hub_stats.json",
+          "command": "pnpm run bucket:sync:paths home/hub_stats.json",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 18,
+          "id": "bucket:gz",
+          "command": "pnpm run bucket:gz --synced=procurement/roads.json,procurement/derived/mp_party.json,procurement/derived/hub_stats.json,procurement/derived/sector_stats.json,roads/derived/hub_stats.json,water/flood_maintenance.json,water/derived/hub_stats.json,transport/derived/hub_stats.json,education/derived/hub_stats.json,health/derived/hub_stats.json,culture/derived/hub_stats.json,culture/derived/fund_sources.json,governance/declarations_hub_stats.json,governance/hub_stats.json,home/flyover.json,home/hub_stats.json",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        }
+      ],
+      "gates": []
+    },
+    {
+      "id": "cloud",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 19,
+          "id": "db:load:pg:cloud",
+          "command": "pnpm run db:load:pg:cloud",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 20,
+          "id": "db:load:tenders:pg:cloud",
+          "command": "pnpm run db:load:tenders:pg:cloud",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 21,
+          "id": "db:load:awarder-seats:pg:cloud",
+          "command": "pnpm run db:load:awarder-seats:pg:cloud",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 22,
+          "id": "proc:verify-seats:cloud",
+          "command": "pnpm run proc:verify-seats:cloud",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 23,
+          "id": "db:load:annexes:pg:cloud",
+          "command": "pnpm run db:load:annexes:pg:cloud",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 24,
+          "id": "db:load:procurement-scopes:pg:cloud",
+          "command": "pnpm run db:load:procurement-scopes:pg:cloud",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 25,
+          "id": "db:load:nzok-hospital-map:pg:cloud",
+          "command": "pnpm run db:load:nzok-hospital-map:pg:cloud",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 26,
+          "id": "db:load:water-operator-map:pg:cloud",
+          "command": "pnpm run db:load:water-operator-map:pg:cloud",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 27,
+          "id": "db:load:mvr-directorate-map:pg:cloud",
+          "command": "pnpm run db:load:mvr-directorate-map:pg:cloud",
+          "phase": "publish",
+          "status": "skipped",
+          "exitCode": null,
+          "durationMs": 0,
+          "log": "",
+          "firstError": "--start-at db:load:transport-project-map:pg:cloud (done in 20261214T024313Z-847c)"
+        },
+        {
+          "seq": 28,
+          "id": "db:load:transport-project-map:pg:cloud",
+          "command": "pnpm run db:load:transport-project-map:pg:cloud",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 13259,
+          "medianMs": 5072.5,
+          "log": "logs/pipeline/20261214T032212Z-b1cc/028-db_load_transport-project-map_pg_cloud.log"
+        },
+        {
+          "seq": 29,
+          "id": "db:load:transport-facility-map:pg:cloud",
+          "command": "pnpm run db:load:transport-facility-map:pg:cloud",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 7189,
+          "medianMs": 4120.5,
+          "log": "logs/pipeline/20261214T032212Z-b1cc/029-db_load_transport-facility-map_pg_cloud.log"
+        },
+        {
+          "seq": 30,
+          "id": "db:load:ted:pg:cloud",
+          "command": "pnpm run db:load:ted:pg:cloud",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 71891,
+          "medianMs": 11664,
+          "log": "logs/pipeline/20261214T032212Z-b1cc/030-db_load_ted_pg_cloud.log"
+        },
+        {
+          "seq": 31,
+          "id": "db:load:employer-links:pg:cloud",
+          "command": "pnpm run db:load:employer-links:pg:cloud",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 40686,
+          "medianMs": 36371.5,
+          "log": "logs/pipeline/20261214T032212Z-b1cc/031-db_load_employer-links_pg_cloud.log"
+        },
+        {
+          "seq": 32,
+          "id": "db:load:grant-links:pg:cloud",
+          "command": "pnpm run db:load:grant-links:pg:cloud",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 8665,
+          "medianMs": 7343,
+          "log": "logs/pipeline/20261214T032212Z-b1cc/032-db_load_grant-links_pg_cloud.log"
+        },
+        {
+          "seq": 33,
+          "id": "db:load:persons-browse:pg:cloud",
+          "command": "pnpm run db:load:persons-browse:pg:cloud",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 70655,
+          "medianMs": 74591,
+          "log": "logs/pipeline/20261214T032212Z-b1cc/033-db_load_persons-browse_pg_cloud.log"
+        },
+        {
+          "seq": 34,
+          "id": "db:load:person-search:pg:cloud",
+          "command": "pnpm run db:load:person-search:pg:cloud",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 88300,
+          "medianMs": 88668.5,
+          "log": "logs/pipeline/20261214T032212Z-b1cc/034-db_load_person-search_pg_cloud.log"
+        },
+        {
+          "seq": 35,
+          "id": "db:load:graph:pg:cloud",
+          "command": "pnpm run db:load:graph:pg:cloud",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 95440,
+          "medianMs": 80337.5,
+          "log": "logs/pipeline/20261214T032212Z-b1cc/035-db_load_graph_pg_cloud.log"
+        },
+        {
+          "seq": 36,
+          "id": "db:load:agri-hub-stats:pg:cloud",
+          "command": "pnpm run db:load:agri-hub-stats:pg:cloud",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 65418,
+          "medianMs": 63348.5,
+          "log": "logs/pipeline/20261214T032212Z-b1cc/036-db_load_agri-hub-stats_pg_cloud.log"
+        },
+        {
+          "seq": 37,
+          "id": "db:load:tr-company-place:pg:cloud",
+          "command": "pnpm run db:load:tr-company-place:pg:cloud",
+          "phase": "publish",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 451354,
+          "medianMs": 59588.5,
+          "log": "logs/pipeline/20261214T032212Z-b1cc/037-db_load_tr-company-place_pg_cloud.log"
+        }
+      ],
+      "gates": []
+    },
+    {
+      "id": "verify",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 38,
+          "id": "db:check-generated",
+          "command": "pnpm run db:check-generated",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3061,
+          "medianMs": 1710,
+          "log": "logs/pipeline/20261214T032212Z-b1cc/038-db_check-generated.log"
+        },
+        {
+          "seq": 39,
+          "id": "db:check-cloud",
+          "command": "pnpm run db:check-cloud",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 5427,
+          "medianMs": 2433,
+          "log": "logs/pipeline/20261214T032212Z-b1cc/039-db_check-cloud.log"
+        }
+      ],
+      "gates": []
+    }
+  ],
+  "needsOperator": [],
+  "needsAgent": [],
+  "findings": [
+    "resumed publish 20261214T024313Z-847c at db:load:transport-project-map:pg:cloud",
+    "manifest cloud order differs from CLOUD_ORDER — reordered: manifest pnpm run db:load:pg:cloud → pnpm run db:load:tenders:pg:cloud → pnpm run db:load:awarder-seats:pg:cloud → pnpm run proc:verify-seats:cloud → pnpm run db:load:annexes:pg:cloud → pnpm run db:load:nzok-hospital-map:pg:cloud → pnpm run db:load:water-operator-map:pg:cloud → pnpm run db:load:mvr-directorate-map:pg:cloud → pnpm run db:load:transport-project-map:pg:cloud → pnpm run db:load:transport-facility-map:pg:cloud → pnpm run db:load:persons-browse:pg:cloud → pnpm run db:load:person-search:pg:cloud → pnpm run db:load:graph:pg:cloud → pnpm run db:load:agri-hub-stats:pg:cloud → pnpm run db:load:tr-company-place:pg:cloud → pnpm run db:load:employer-links:pg:cloud → pnpm run db:load:grant-links:pg:cloud → pnpm run db:load:procurement-scopes:pg:cloud → pnpm run db:load:ted:pg:cloud; run as pnpm run db:load:pg:cloud → pnpm run db:load:tenders:pg:cloud → pnpm run db:load:awarder-seats:pg:cloud → pnpm run proc:verify-seats:cloud → pnpm run db:load:annexes:pg:cloud → pnpm run db:load:procurement-scopes:pg:cloud → pnpm run db:load:nzok-hospital-map:pg:cloud → pnpm run db:load:water-operator-map:pg:cloud → pnpm run db:load:mvr-directorate-map:pg:cloud → pnpm run db:load:transport-project-map:pg:cloud → pnpm run db:load:transport-facility-map:pg:cloud → pnpm run db:load:ted:pg:cloud → pnpm run db:load:employer-links:pg:cloud → pnpm run db:load:grant-links:pg:cloud → pnpm run db:load:persons-browse:pg:cloud → pnpm run db:load:person-search:pg:cloud → pnpm run db:load:graph:pg:cloud → pnpm run db:load:agri-hub-stats:pg:cloud → pnpm run db:load:tr-company-place:pg:cloud"
+  ],
+  "manifestDigest": "1b6d00049b392698",
+  "publish": {
+    "decision": "go",
+    "heldBecause": []
+  },
+  "exitCode": 0,
+  "endedAt": "2026-12-14T03:37:34.343Z",
+  "verdict": "clean"
+}
