@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-12-13T23:59:59.999Z",
+  "computedAt": "2026-12-14T23:59:59.999Z",
   "windowDays": 30,
   "events": [
     {
@@ -8,8 +8,8 @@
       "id": "prices:promotion:500g-pasirani-domati-the-chefs",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-13T00:00:00.000Z",
-      "firstSeenAt": "2026-12-13T00:00:00.000Z",
+      "occurredAt": "2026-12-14T00:00:00.000Z",
+      "firstSeenAt": "2026-12-14T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -41,8 +41,8 @@
       "id": "prices:promotion:krave-maslo-d-markenbutter-250gr",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-13T00:00:00.000Z",
-      "firstSeenAt": "2026-12-13T00:00:00.000Z",
+      "occurredAt": "2026-12-14T00:00:00.000Z",
+      "firstSeenAt": "2026-12-14T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -200,8 +200,8 @@
       "id": "prices:promotion:shokolad-lakmi-cherno-i-byalo-s-karamel-100gr",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-13T00:00:00.000Z",
-      "firstSeenAt": "2026-12-13T00:00:00.000Z",
+      "occurredAt": "2026-12-14T00:00:00.000Z",
+      "firstSeenAt": "2026-12-14T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -880,8 +880,8 @@
     },
     "prices": {
       "available": true,
-      "asOf": "2026-12-13",
-      "observedAt": "2026-12-13",
+      "asOf": "2026-12-14",
+      "observedAt": "2026-12-14",
       "staleAfterDays": 5,
       "stale": false
     }

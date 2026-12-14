@@ -1,6 +1,21 @@
 {
-  "updatedAt": "2026-12-14T04:30:12.873Z",
+  "updatedAt": "2026-12-14T23:36:12.222Z",
   "entries": [
+    {
+      "timestamp": "2026-12-14T23:36:12.222Z",
+      "date": "2026-12-14",
+      "skill": "update-prices",
+      "summary": "КЗП retail prices refreshed through 2026-12-14 (+1 daily archive; 1,102,975 store rows, 167 settlements, 61 chains)",
+      "source": "КЗП Колко струва (retail prices)",
+      "key": "2026-12-14"
+    },
+    {
+      "timestamp": "2026-12-14T23:30:22.636Z",
+      "date": "2026-12-14",
+      "skill": "update-vaccines",
+      "summary": "4 step(s) ok",
+      "source": "НЗИС — имунизации от началото на годината (his.bg); НЗИС — имунизации по месец, област, възраст (info-app); НЦЗПБ — седмична заболяемост от грип и ОРЗ (grippe.gateway.bg)"
+    },
     {
       "timestamp": "2026-12-14T04:30:12.873Z",
       "date": "2026-12-14",
