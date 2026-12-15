@@ -1,5 +1,5 @@
 {
-  "lastSuccessfulIngest": "2026-12-14T02:42:48.000Z",
+  "lastSuccessfulIngest": "2026-12-15T02:08:13.000Z",
   "skill": "update-procurement",
-  "summary": "ЦАИС self-heal +17 rows (13 buyers), tenders 30-day window, анекси fold (3 new days), offline rebuild_from_cache + db:refresh regenerated hub blobs; TED 226,783 notices (2026: 28,145); АОП OCDS procurement:ingest DEFERRED (data.egov.bg 403 from US exit, BG proxy down; egov_procurement did not flip)"
+  "summary": "ЦАИС self-heal +16 rows (12 buyers), procurement:ingest via BG proxy (430,477 contracts), tenders 30-day window (243,868 procedures), анекси fold (3 new days), reconcile 0 evictions, rebuild_from_cache + contract_index + rebuild_derived, db:refresh (test:data: 7 load-flakes repaired/green on re-run); TED 226,869 notices; awarder seats verified locally (1804/1804)"
 }
