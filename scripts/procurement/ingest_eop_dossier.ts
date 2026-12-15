@@ -39,7 +39,7 @@ import {
   type EopResult,
 } from "./eop_api";
 import { EopDossierStore, type DossierKind } from "./eop_dossier_store";
-import { isUnsettled } from "./eop_refresh";
+import { refreshReason, type RefreshReason } from "./eop_refresh";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const STORE_FILE = path.resolve(
@@ -101,8 +101,8 @@ type Counters = {
   failures: number;
   skipped: number;
   denied: number;
-  /** Stored tenders re-fetched by --refresh-open (eop_refresh.ts). */
-  refreshed: number;
+  /** Stored tenders re-fetched by --refresh-open (eop_refresh.ts), per lane. */
+  refreshed: Record<RefreshReason, number>;
   /** `<kind> <reason>[ <status>]` → count, so a summary names WHAT failed. A dry
    *  run writes no failure rows, so without this its failures are unreadable. */
   failuresBy: Map<string, number>;
@@ -114,7 +114,7 @@ const newCounters = (): Counters => ({
   failures: 0,
   skipped: 0,
   denied: 0,
-  refreshed: 0,
+  refreshed: { "award-pending": 0, unsettled: 0 },
   failuresBy: new Map(),
 });
 
@@ -210,19 +210,44 @@ const main = async (args: {
   const explicit = args.limit ? parseInt(args.limit, 10) : null;
   const limit =
     explicit && Number.isFinite(explicit) ? explicit : args.probe ? 200 : null;
+  // The award-pending lane (eop_refresh.ts) needs two facts about the STORED
+  // dossier: its offer deadline and whether it holds a contract. Both are read from
+  // the local projection, which the eop_dossier handler reloads right after every
+  // crawl, so they lag the store by at most one run. A database without that
+  // projection (a fresh clone) simply has no award-pending lane — never a failure.
+  const projected =
+    args.refreshOpen &&
+    (
+      await allRows<{ ok: boolean }>(
+        `SELECT to_regclass('public.tender_dossier') IS NOT NULL
+            AND to_regclass('public.tender_contract_item') IS NOT NULL AS ok`,
+      )
+    )[0]?.ok === true;
   const rows = await allRows<{
     tender_id: number;
     unp: string;
     publication_date: string | null;
+    is_cancelled: boolean | null;
+    offer_phase_end: string | null;
+    has_contract: boolean | null;
   }>(
-    `SELECT tender_id, unp, publication_date FROM tenders WHERE ${where.join(" AND ")}
-      ORDER BY publication_date DESC, unp
+    `SELECT t.tender_id, t.unp, t.publication_date, t.is_cancelled,
+            ${
+              projected
+                ? `to_char(d.offer_phase_end AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS offer_phase_end,
+            CASE WHEN d.unp IS NULL THEN NULL
+                 ELSE EXISTS (SELECT 1 FROM tender_contract_item c WHERE c.unp = t.unp)
+            END AS has_contract`
+                : `NULL::text AS offer_phase_end, NULL::boolean AS has_contract`
+            }
+       FROM tenders t
+       ${projected ? "LEFT JOIN tender_dossier d ON d.unp = t.unp" : ""}
+      WHERE ${where.map((w) => `t.${w}`).join(" AND ")}
+      ORDER BY t.publication_date DESC, t.unp
       ${limit ? `LIMIT ${limit}` : ""}`,
   );
   const ids = rows.map((r) => Number(r.tender_id));
-  const publishedAt = new Map(
-    rows.map((r) => [Number(r.tender_id), r.publication_date]),
-  );
+  const workRow = new Map(rows.map((r) => [Number(r.tender_id), r]));
   console.log(
     `→ work set: ${ids.length.toLocaleString()} tender(s)` +
       (fromYear || toYear ? ` in ${fromYear ?? "…"}–${toYear ?? "…"}` : "") +
@@ -272,15 +297,20 @@ const main = async (args: {
     // have settled is re-fetched WHOLE (all five kinds), so its award trail and its
     // details stay one vintage. A dry run has no store and so selects nothing.
     const dm = details?.get(tenderId);
-    const stale =
-      args.refreshOpen &&
-      !!store &&
-      isUnsettled({
-        publishedAt: publishedAt.get(tenderId),
-        fetchedAt: dm?.fetchedAt ?? null,
-        explicitStatus: dm?.explicitStatus,
-      });
-    if (stale) c.refreshed++;
+    const wr = workRow.get(tenderId);
+    const reason =
+      args.refreshOpen && store
+        ? refreshReason({
+            publishedAt: wr?.publication_date,
+            fetchedAt: dm?.fetchedAt ?? null,
+            explicitStatus: dm?.explicitStatus,
+            cancelled: wr?.is_cancelled,
+            offerPhaseEnd: wr?.offer_phase_end,
+            hasContract: wr?.has_contract,
+          })
+        : null;
+    const stale = reason !== null;
+    if (reason) c.refreshed[reason]++;
     for (const { kind, method } of TENDER_METHODS) {
       if (!args.refresh && !stale && isStored(kind, tenderId)) {
         c.skipped++;
@@ -359,7 +389,8 @@ const main = async (args: {
         : "") +
       `, ${c.skipped.toLocaleString()} already cached` +
       (args.refreshOpen
-        ? `, ${c.refreshed.toLocaleString()} stored tender(s) re-fetched as unsettled`
+        ? `, ${(c.refreshed["award-pending"] + c.refreshed.unsettled).toLocaleString()} stored tender(s) re-fetched ` +
+          `(${c.refreshed["award-pending"].toLocaleString()} award-pending, ${c.refreshed.unsettled.toLocaleString()} unsettled)`
         : ""),
   );
   for (const [key, n] of [...c.failuresBy].sort((a, b) => b[1] - a[1]))

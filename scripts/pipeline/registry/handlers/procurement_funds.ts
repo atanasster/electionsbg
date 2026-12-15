@@ -339,6 +339,10 @@ export const PROCUREMENT_FUNDS: Handler[] = [
     // 2026-11-30 (the reason 2023→ held ~1% coverage): new procedures, and
     // `--refresh-open` re-fetches of procedures fetched while still unsettled
     // (eop_refresh.ts — the award trail lands for months after the offer phase).
+    // That has two lanes: every 90 days while a tender is under 24 months old, and
+    // WEEKLY for the 180 days after its offer deadline until a contract is stored
+    // (the award-pending lane, ~850 tenders a night; its first run catches up
+    // ~6k at once, and a timeout there resumes next night).
     // `--from-year` reaches back two calendar years so every tender under the
     // 24-month SETTLE window stays in the work set.
     id: "eop_dossier",

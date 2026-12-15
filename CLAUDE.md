@@ -2315,7 +2315,12 @@ Its input is `raw_data/procurement/eop_dossier.sqlite`, **gitignored**, written 
 `update-procurement`, on `eop_procurement`): new procedures plus `--refresh-open`, which
 re-fetches a stored procedure fetched while under 24 months old, ≥90 days ago
 (`eop_refresh.ts` — the award trail lands for months after the offer phase, so "past
-`offer_phase_end`" is NOT settled). It is its own handler because ЦАИС's REST API answers
+`offer_phase_end`" is NOT settled). A SECOND, weekly lane covers the award itself:
+a procedure whose offer deadline passed < 180 days ago and whose stored dossier holds
+no contract is re-fetched every 7 days (at once if the stored copy predates the
+deadline), reading `offer_phase_end` and contract presence from the local
+`tender_dossier` projection. Without it a procedure crawled the week its offers were
+due showed no opening, протокол or award for three months. It is its own handler because ЦАИС's REST API answers
 only a Bulgarian exit, and an unmet `egress:bg` blocks the whole handler it sits on.
 `scripts/procurement/ingest_eop_spec_text.ts` is the tier-B pass over the same store:
 sign → fetch → extract text → **discard the bytes**; it stays manual and must never run

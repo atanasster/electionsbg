@@ -21,6 +21,20 @@
 // ExplicitTenderStatus 0 („None") is 79% of the corpus and covers live and finished
 // procedures alike — but a CANCELLED or ARCHIVED procedure is terminal and is never
 // re-fetched.
+//
+// ⚠️ THE 90-DAY CADENCE ALONE LEAVES A HOLE AT THE MOMENT THAT MATTERS MOST. A tender
+// is typically crawled while its offer phase is still open — the day it is published
+// — and the opening, the протоколи, the award decision and the contract all land in
+// the weeks AFTER. Under MIN_REFETCH_DAYS alone a tender crawled the day before its
+// deadline is next looked at three months later, so a live award is invisible for a
+// quarter. Measured on 00640-2026-0051 (СУ / INSAIT servers, €7.5m): fetched
+// 2026-11-30, offers due 2026-12-10, earliest refresh 2027-02-28.
+//
+// So there is a SECOND, faster lane — AWARD_PENDING: the offer phase has ended within
+// AWARD_WATCH_DAYS, the stored dossier holds no contract yet, and the stored copy
+// either predates the offer deadline (re-fetch at once: it cannot contain the
+// opening) or is AWARD_REFETCH_DAYS old. It retires itself the same way the slow lane
+// does: a stored contract, or the window closing, drops the tender out.
 
 /** NX1.Model.Enums.ExplicitTenderStatus, read from app.eop.bg's main bundle. */
 export const ExplicitTenderStatus = {
@@ -52,6 +66,19 @@ export const MIN_REFETCH_DAYS = 90;
 const DAY_MS = 86_400_000;
 const MONTH_MS = 30.44 * DAY_MS;
 
+/** The award-pending lane watches a tender for this long after its offer deadline.
+ *  Measured 2026-12-15 over the dossiers in local Postgres: of tenders whose offer
+ *  phase ended 0–30 / 30–90 / 90–180 / 180–270 days ago, 1% / 19% / 46% / 51% hold a
+ *  contract — the curve flattens after ~6 months, and a tender still contract-less
+ *  then is mostly one that never gets one in the dossier (lot-level or cancelled),
+ *  which the slow lane still covers at its own cadence. */
+export const AWARD_WATCH_DAYS = 180;
+/** …re-fetched weekly. ~6.9k tenders sit in the window at today's volume, so ~1k
+ *  re-fetches a night, ~6k calls, ~11 min at the crawl's measured 9 req/s. */
+export const AWARD_REFETCH_DAYS = 7;
+
+export type RefreshReason = "award-pending" | "unsettled";
+
 export type RefreshInput = {
   /** tenders.publication_date (ISO date or datetime). Null → never refreshed. */
   publishedAt: string | null | undefined;
@@ -59,26 +86,60 @@ export type RefreshInput = {
   fetchedAt: string | null | undefined;
   /** ExplicitTenderStatus from the stored details body, if any. */
   explicitStatus?: number | null;
+  /** tenders.is_cancelled — terminal, like a Canceled ExplicitTenderStatus. */
+  cancelled?: boolean | null;
+  /** OfferPhaseEndDate of the STORED details (tender_dossier.offer_phase_end). */
+  offerPhaseEnd?: string | null;
+  /** Whether the stored dossier holds a contract. Null/undefined = unknown, and the
+   *  award-pending lane never selects on an unknown. */
+  hasContract?: boolean | null;
   now?: number;
 };
 
 /**
- * True when a stored dossier should be re-fetched: it was fetched while the tender
- * was under SETTLE_MONTHS old, at least MIN_REFETCH_DAYS ago, and the procedure is
- * not cancelled/archived. Anything unparseable answers false — this selects extra
- * work, so the safe failure is to select less of it.
+ * Why a stored dossier should be re-fetched, or null. Anything unparseable answers
+ * null for the lane it feeds — this selects extra work, so the safe failure is to
+ * select less of it.
+ *
+ *   award-pending  offer phase ended < AWARD_WATCH_DAYS ago, no stored contract, and
+ *                  the stored copy predates the deadline or is AWARD_REFETCH_DAYS old
+ *   unsettled      fetched while under SETTLE_MONTHS old, MIN_REFETCH_DAYS ago
+ *
+ * Cancelled/archived procedures are terminal for both.
  */
-export const isUnsettled = ({
+export const refreshReason = ({
   publishedAt,
   fetchedAt,
   explicitStatus,
+  cancelled,
+  offerPhaseEnd,
+  hasContract,
   now = Date.now(),
-}: RefreshInput): boolean => {
-  if (!publishedAt || !fetchedAt) return false;
-  const pub = Date.parse(publishedAt);
+}: RefreshInput): RefreshReason | null => {
+  if (!fetchedAt) return null;
   const fetched = Date.parse(fetchedAt);
-  if (!Number.isFinite(pub) || !Number.isFinite(fetched)) return false;
-  if (explicitStatus != null && TERMINAL.has(explicitStatus)) return false;
-  if (now - fetched < MIN_REFETCH_DAYS * DAY_MS) return false;
-  return fetched - pub < SETTLE_MONTHS * MONTH_MS;
+  if (!Number.isFinite(fetched)) return null;
+  if (explicitStatus != null && TERMINAL.has(explicitStatus)) return null;
+  if (cancelled === true) return null;
+
+  if (offerPhaseEnd && hasContract === false) {
+    const end = Date.parse(offerPhaseEnd);
+    if (
+      Number.isFinite(end) &&
+      end <= now &&
+      now - end < AWARD_WATCH_DAYS * DAY_MS &&
+      (fetched < end || now - fetched >= AWARD_REFETCH_DAYS * DAY_MS)
+    )
+      return "award-pending";
+  }
+
+  if (!publishedAt) return null;
+  const pub = Date.parse(publishedAt);
+  if (!Number.isFinite(pub)) return null;
+  if (now - fetched < MIN_REFETCH_DAYS * DAY_MS) return null;
+  return fetched - pub < SETTLE_MONTHS * MONTH_MS ? "unsettled" : null;
 };
+
+/** True when either lane selects the tender (see refreshReason). */
+export const isUnsettled = (input: RefreshInput): boolean =>
+  refreshReason(input) !== null;
