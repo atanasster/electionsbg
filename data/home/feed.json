@@ -1,15 +1,47 @@
 {
   "schemaVersion": 1,
-  "computedAt": "2026-12-14T23:59:59.999Z",
+  "computedAt": "2026-12-16T23:59:59.999Z",
   "windowDays": 30,
   "events": [
+    {
+      "schemaVersion": 1,
+      "id": "funds:call_opened:isun:437be539-0daa-4ec6-b1be-4e486b98d0f3",
+      "kind": "call_opened",
+      "category": "funds",
+      "effectiveAt": "2026-12-15T15:00:00.000Z",
+      "deadlineAt": "2027-03-15T15:00:00.000Z",
+      "firstSeenAt": "2026-12-15T00:00:00.000Z",
+      "dateBasis": "effective",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "opencalls_isun",
+        "labelKey": "home_source_opencalls",
+        "url": "https://eumis2020.government.bg/bg/s/Procedure/Info/437be539-0daa-4ec6-b1be-4e486b98d0f3"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_calls_partial"
+      },
+      "route": "/funds/calls",
+      "factKey": "home_fact_call_opened_programme",
+      "factArgs": {
+        "title": "Подобряване на достъпа до трудова заетост и активиране за включване на пазара на труда - ВОМР",
+        "programme": "Програма \"Развитие на човешките ресурси\" 2021-2027"
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.4,
+      "actionability": 0.9
+    },
     {
       "schemaVersion": 1,
       "id": "prices:promotion:500g-pasirani-domati-the-chefs",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-14T00:00:00.000Z",
-      "firstSeenAt": "2026-12-14T00:00:00.000Z",
+      "occurredAt": "2026-12-15T00:00:00.000Z",
+      "firstSeenAt": "2026-12-15T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -41,8 +73,8 @@
       "id": "prices:promotion:krave-maslo-d-markenbutter-250gr",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-14T00:00:00.000Z",
-      "firstSeenAt": "2026-12-14T00:00:00.000Z",
+      "occurredAt": "2026-12-15T00:00:00.000Z",
+      "firstSeenAt": "2026-12-15T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -133,38 +165,6 @@
     },
     {
       "schemaVersion": 1,
-      "id": "funds:call_opened:isun:d162fd44-1f1d-4d82-81b8-8e2dd4420963",
-      "kind": "call_opened",
-      "category": "funds",
-      "effectiveAt": "2026-12-10T15:00:00.000Z",
-      "deadlineAt": "2027-03-10T15:00:00.000Z",
-      "firstSeenAt": "2026-12-10T00:00:00.000Z",
-      "dateBasis": "effective",
-      "scope": {
-        "level": "national"
-      },
-      "source": {
-        "id": "opencalls_isun",
-        "labelKey": "home_source_opencalls",
-        "url": "https://eumis2020.government.bg/bg/s/Procedure/Info/d162fd44-1f1d-4d82-81b8-8e2dd4420963"
-      },
-      "coverage": {
-        "complete": false,
-        "noteKey": "home_coverage_calls_partial"
-      },
-      "route": "/funds/calls",
-      "factKey": "home_fact_call_opened_programme",
-      "factArgs": {
-        "title": "Предлагане на пазара",
-        "programme": "Програма за морско дело, рибарство и аквакултури 2021-2027 г."
-      },
-      "backfill": false,
-      "verification": "automatic",
-      "materiality": 0.4,
-      "actionability": 0.9
-    },
-    {
-      "schemaVersion": 1,
       "id": "council:resolution:VTR01-2026-prot50-r1189",
       "kind": "council_resolution",
       "category": "local",
@@ -200,8 +200,8 @@
       "id": "prices:promotion:shokolad-lakmi-cherno-i-byalo-s-karamel-100gr",
       "kind": "promotion_started",
       "category": "prices",
-      "occurredAt": "2026-12-14T00:00:00.000Z",
-      "firstSeenAt": "2026-12-14T00:00:00.000Z",
+      "occurredAt": "2026-12-15T00:00:00.000Z",
+      "firstSeenAt": "2026-12-15T00:00:00.000Z",
       "dateBasis": "occurred",
       "scope": {
         "level": "national"
@@ -227,6 +227,38 @@
       "verification": "automatic",
       "materiality": 0.8142857142857143,
       "actionability": 0.85
+    },
+    {
+      "schemaVersion": 1,
+      "id": "funds:call_opened:isun:d162fd44-1f1d-4d82-81b8-8e2dd4420963",
+      "kind": "call_opened",
+      "category": "funds",
+      "effectiveAt": "2026-12-10T15:00:00.000Z",
+      "deadlineAt": "2027-03-10T15:00:00.000Z",
+      "firstSeenAt": "2026-12-10T00:00:00.000Z",
+      "dateBasis": "effective",
+      "scope": {
+        "level": "national"
+      },
+      "source": {
+        "id": "opencalls_isun",
+        "labelKey": "home_source_opencalls",
+        "url": "https://eumis2020.government.bg/bg/s/Procedure/Info/d162fd44-1f1d-4d82-81b8-8e2dd4420963"
+      },
+      "coverage": {
+        "complete": false,
+        "noteKey": "home_coverage_calls_partial"
+      },
+      "route": "/funds/calls",
+      "factKey": "home_fact_call_opened_programme",
+      "factArgs": {
+        "title": "Предлагане на пазара",
+        "programme": "Програма за морско дело, рибарство и аквакултури 2021-2027 г."
+      },
+      "backfill": false,
+      "verification": "automatic",
+      "materiality": 0.4,
+      "actionability": 0.9
     },
     {
       "schemaVersion": 1,
@@ -868,7 +900,7 @@
     "opencalls": {
       "available": true,
       "asOf": "2026-11-12",
-      "observedAt": "2026-12-11",
+      "observedAt": "2026-12-16",
       "staleAfterDays": 45,
       "stale": false
     },
@@ -880,8 +912,8 @@
     },
     "prices": {
       "available": true,
-      "asOf": "2026-12-14",
-      "observedAt": "2026-12-14",
+      "asOf": "2026-12-15",
+      "observedAt": "2026-12-15",
       "staleAfterDays": 5,
       "stale": false
     }
