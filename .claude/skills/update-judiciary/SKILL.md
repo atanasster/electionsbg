@@ -178,7 +178,7 @@ generating the JSON:
 ```bash
 pnpm run db:load:court-load:pg
 pnpm run db:load:magistrates:pg
-pnpm run db:load:magistrate-filing-assets:pg   # REPAIRS what the line above wipes — see below
+pnpm run db:load:magistrate-filing-assets:pg   # fills filings new to the roster — see below
 pnpm run db:load:judicial-bodies:pg            # MUST follow court-load AND magistrates
 ```
 
@@ -193,10 +193,8 @@ step 28, immediately after the roster, pinned by an `ORDER_PAIRS` entry in
 `TOLERATED_GITIGNORED_INPUTS`, and the loader skips-and-warns at exit 0 without the cache.
 So a `db:refresh` no longer needs a hand-run repair.
 
-⚠️ **THE CLOUD SIDE IS UNCHANGED AND STILL MANUAL.** `db:refresh` only ever touches local
-Postgres. `db:load:magistrates:pg:cloud` inflicts exactly the same wipe on the SERVING
-database with nothing following it, which is the path an `ivss_declarations` watcher flip
-takes — so the `:cloud` block below is still the thing that must not be split up.
+⚠️ **`db:refresh` only ever touches local Postgres**, so the `:cloud` block below is still owed
+after an `ivss_declarations` flip and must not be split up.
 
 **Then publish to Cloud SQL — nothing does this automatically**, and the order is the
 same. Written out in full rather than as a bare-suffix shorthand: that form reads fine to a
@@ -214,30 +212,23 @@ pnpm run db:load:judicial-bodies:pg:cloud   # MUST follow court-load AND magistr
 pnpm run db:resolve:persons:cloud
 ```
 
-⚠️ **`db:load:magistrate-filing-assets:pg[:cloud]` is a REPAIR, not an optional extra, and
-the magistrates loader is what makes it necessary. This paragraph is the ONE home for that
-rule — `process-watch-report` points here rather than restating it.**
+⚠️ **`db:load:magistrate-filing-assets:pg[:cloud]` must follow every magistrates load. This
+paragraph is the ONE home for that rule — `process-watch-report` points here rather than
+restating it.**
 
-`db:load:magistrates:pg`'s load transaction opens with `TRUNCATE magistrate CASCADE`.
-⚠️ `TRUNCATE … CASCADE` keys on the mere EXISTENCE of a foreign key, **not** on its
-`ON DELETE` action — verified: a child with `ON DELETE RESTRICT` is truncated just the same.
-So `magistrate_filing`, which references `magistrate(name)`, is emptied and reloaded
-**without** the facts only the document carries: `kind`, `period_year`, `form_version` and
-the two `table*_refused` flags, plus `magistrate.real_estate_count_parsed`, which comes back
-NULL. Measured on the current corpus, local and prod alike: `kind` on **36,995 of 37,023
-filings** and a parsed property count on **3,587 of 3,594 magistrates**.
+`db:load:magistrates:pg` opens with `TRUNCATE magistrate CASCADE`, which empties
+`magistrate_filing` too. Since 2026-12-16 it carries the facts only the document states (`kind`,
+`period_year`, `form_version`, the two `table*_refused` flags and
+`magistrate.real_estate_count_parsed`) across the reload, keyed on `source_url`
+(`scripts/db/lib/magistrate_filing_facts.ts`). Before that a roster load blanked them with every
+row count matching: on 2026-12-09 `update-persons` published the roster alone, and Cloud SQL
+served 37,023 untyped declarations for a week.
 
-`070_magistrates.sql` records that the card then shows **no count at all** rather than
-falling back to the heuristic one, deliberately: the heuristic invents property against
-magistrates who declared none. So every `ivss_declarations` flip that runs the magistrates
-loader takes the count off every card site-wide until this repair runs. On the CLOUD side
-that is still every time, because nothing sequences the repair there. Locally a full
-`pnpm run db:refresh` now heals itself — the repair is chain step 28, pinned by ORDER_PAIRS
-(see the local block above) — but a hand-run `pnpm run db:load:magistrates:pg` on its own
-still leaves the count blank until you run the repair after it.
-
-`magistrate_filing_asset` itself has no foreign key and survives the CASCADE, which is why
-the row count reconciles while the cards are blank.
+The carry-over does not make the asset loader optional. It can only keep what was already
+there: a filing NEW to the roster arrives with no type and no count until this loader reads it
+from the crawl cache, and on a database whose facts are already blank there is nothing to carry.
+The magistrates loader prints both cases. `coverage.test.ts` fails if any handler publishes the
+roster without this step on the same trigger.
 
 **It needs no new crawl.** It re-derives from the already-cached
 `raw_data/judiciary/filing_cache.json` (the ~3.5 h operator crawl in

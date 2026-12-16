@@ -24,9 +24,9 @@
 // only verification step, on every single run. It now runs at chain step 28, immediately
 // after the roster; refresh_coverage.test.ts's ORDER_PAIRS pins that order.
 //
-// ⚠️ NOTHING RUNS IT ON THE CLOUD SIDE. `db:load:magistrates:pg:cloud` inflicts the same
-// wipe on the serving database, so the `:cloud` twin must follow it by hand — see
-// .claude/skills/update-judiciary/SKILL.md and docs/plans/red-gates-repair-v1.md §2a.
+// Since 2026-12-16 the roster loader carries these facts across its own TRUNCATE
+// (lib/magistrate_filing_facts.ts), so a roster reload no longer wipes them. This loader is
+// still owed after one, on both sides: filings new to the roster have nothing to carry.
 //
 // ⚠️ IT ONLY EVER FILLS ROWS FOR FILINGS ALREADY IN `magistrate_filing`. The crawl covers all
 // 51,040 filings across 5,579 names; the published roster is 3,594 magistrates and 37,023

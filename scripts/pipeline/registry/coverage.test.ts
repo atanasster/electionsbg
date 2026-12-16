@@ -668,6 +668,28 @@ describe("review fixes (2026-11-13)", () => {
     );
   });
 
+  it("never publishes the magistrate roster without the filing facts behind it", () => {
+    // 2026-12-09: update-persons published the roster alone and Cloud SQL lost
+    // the type of all 37,023 declarations, at a 200 with every count matching.
+    const roster = "pnpm run db:load:magistrates:pg:cloud";
+    const facts = "pnpm run db:load:magistrate-filing-assets:pg:cloud";
+    const publishers = HANDLERS.filter((x) =>
+      (x.publish?.cloud ?? []).some(
+        (c) => (typeof c === "string" ? c : c.run) === roster,
+      ),
+    ).map((x) => x.id);
+    expect(publishers).toContain("update-persons");
+    expect(publishers).toContain("update-judiciary");
+    // Same trigger, or the roster still goes out alone on some source.
+    for (const id of publishers)
+      expect(cloudOn(id, facts), id).toEqual(cloudOn(id, roster));
+    before(
+      CLOUD_ORDER,
+      "db:load:magistrates:pg:cloud",
+      "db:load:magistrate-filing-assets:pg:cloud",
+    );
+  });
+
   it("runs the local twins of update-persons' cloud dimensions before the resolver", () => {
     const ids = stepIds("update-persons");
     before(ids, "db:load:place-dim:pg", "db:resolve:persons");

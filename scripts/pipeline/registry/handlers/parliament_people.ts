@@ -386,6 +386,12 @@ export const PARLIAMENT_PEOPLE: Handler[] = [
           run: "pnpm run db:load:magistrates:pg:cloud",
           on: ["ivss_declarations", "vss_court_statistics"],
         },
+        // Never the roster without this: it fills the declaration type and
+        // property count of filings the new roster adds.
+        {
+          run: "pnpm run db:load:magistrate-filing-assets:pg:cloud",
+          on: ["ivss_declarations", "vss_court_statistics"],
+        },
         "pnpm run db:load:judicial-bodies:pg:cloud",
         "pnpm run db:load:tr-name-fold-people:pg:cloud",
         { run: "pnpm run db:load:ds:pg:cloud", on: ["comdos_ds"] },

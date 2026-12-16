@@ -11,7 +11,6 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  allRows,
   end,
   exec,
   refreshMatviewConcurrently,
@@ -20,6 +19,10 @@ import {
 } from "./lib/pg";
 import { copyRows } from "./lib/copy";
 import { recordIngestBatch } from "./lib/ingest_changelog";
+import {
+  FILING_FACT_COLUMNS,
+  readCarriedFacts,
+} from "./lib/magistrate_filing_facts";
 // Shared with the client hook (usePersonMagistrateHoldings) so the /person lookup key
 // can never drift — see the module comment. tsx resolves the @/ alias in scripts.
 import { normName } from "@/data/judiciary/normName";
@@ -125,9 +128,15 @@ const run = async (): Promise<void> => {
   // carried and the table does not.
   const duplicateFilings: string[] = [];
   const malformedFilings: string[] = [];
+  let factsBefore = 0;
+  let factsCarried = 0;
 
   await withClient(async (client) => {
     await client.query("BEGIN");
+    // Snapshot what only the crawled documents say before the TRUNCATE takes it, and write it
+    // back in the same COPY. See lib/magistrate_filing_facts.ts.
+    const facts = await readCarriedFacts(client);
+    factsBefore = facts.size;
     await client.query("TRUNCATE magistrate CASCADE");
     await copyRows(
       client,
@@ -142,6 +151,7 @@ const run = async (): Promise<void> => {
         "bank_cash_lv",
         "securities_lv",
         "real_estate_count",
+        "real_estate_count_parsed",
         "source_url",
         "filings_name_ambiguous",
       ],
@@ -157,6 +167,7 @@ const run = async (): Promise<void> => {
             m.financials?.bankCashLv ?? null,
             m.financials?.securitiesLv ?? null,
             m.financials?.realEstateCount ?? null,
+            facts.propertyCount(m.sourceUrl),
             m.sourceUrl ?? null,
             m.filingsNameAmbiguous ?? false,
           ];
@@ -185,7 +196,15 @@ const run = async (): Promise<void> => {
     await copyRows(
       client,
       "magistrate_filing",
-      ["magistrate_name", "year", "register_dir", "ref", "source_url", "ord"],
+      [
+        "magistrate_name",
+        "year",
+        "register_dir",
+        "ref",
+        "source_url",
+        "ord",
+        ...(facts.available ? FILING_FACT_COLUMNS : []),
+      ],
       (function* () {
         for (const m of ms) {
           const seen = new Set<string>();
@@ -211,6 +230,8 @@ const run = async (): Promise<void> => {
             // `ref` is NOT NULL DEFAULT '' and '' MEANS „the register published no входящ
             // номер" (334 real cases). A missing field is a different thing — a writer
             // regression — so it is reported above rather than silently folded into ''.
+            const carried = facts.available ? facts.filing(f.sourceUrl) : [];
+            if (carried[0] != null) factsCarried++;
             yield [
               m.name,
               f.year,
@@ -218,6 +239,7 @@ const run = async (): Promise<void> => {
               f.ref ?? "",
               f.sourceUrl,
               ord++,
+              ...carried,
             ];
           }
         }
@@ -285,48 +307,25 @@ const run = async (): Promise<void> => {
         "without declaration links.",
     );
 
-  // ⚠️ THIS RELOAD JUST BLANKED THE PROPERTY COUNT ON EVERY MAGISTRATE CARD, and nothing
-  // else will say so. The TRUNCATE above clears magistrate.real_estate_count_parsed and the
-  // magistrate_filing.kind metadata its derivation needs; only
-  // db:load:magistrate-filing-assets:pg can refill them. The card renders no count rather
-  // than falling back to the old heuristic — deliberate, since that heuristic fabricates
-  // property — which makes the failure invisible unless it is announced here.
-  //
-  // ⚠️ THIS WARNING IS FOR THE STANDALONE AND CLOUD PATHS, NOT FOR db:refresh, and it used
-  // to say the opposite ("that loader is a REFRESH_EXCLUSIONS member, so db:refresh does
-  // NOT run it"). Since 2026-08-28 the chain runs the repair immediately after this loader
-  // and refresh_coverage.test.ts's ORDER_PAIRS pins it there, so a full local refresh
-  // self-heals. What still does NOT self-heal is every other way this loader runs: a
-  // hand-run `pnpm run db:load:magistrates:pg`, and above all
-  // `db:load:magistrates:pg:cloud`, which nothing follows automatically — that is the path
-  // an ivss_declarations watcher flip takes, so the warning stays.
-  // ⚠️ TWO STATEMENTS, NOT ONE GUARDED BY to_regclass. 185 is applied only by the asset
-  // loader, so on a database that has never run the operator crawl the table does not exist —
-  // and a `WHERE to_regclass(...) IS NOT NULL` guard does NOT save a query that names it,
-  // because Postgres resolves every relation at PARSE time, before any predicate runs. The
-  // guarded single-statement form raises 42P01 exactly where it is supposed to be safe.
-  // (Measured on Cloud SQL: the reload itself committed and this threw afterwards, so the
-  // loader exited non-zero on a successful load.)
-  //
-  // ⚠️ SECOND OCCURRENCE — load_grant_links_pg.ts's `relationExists` already documents this
-  // exact trap, file-locally. Two loaders having learned it independently is the argument for
-  // lifting that helper into scripts/db/lib/pg.ts; until someone does, this comment is what
-  // stops a third.
-  const [{ present }] = await allRows<{ present: boolean }>(
-    "SELECT to_regclass('public.magistrate_filing_asset') IS NOT NULL AS present",
-  );
-  const assets = present
-    ? (
-        await allRows<{ assets: string }>(
-          "SELECT count(*)::text AS assets FROM magistrate_filing_asset",
-        )
-      )[0].assets
-    : "0";
-  if (Number(assets) > 0)
+  // The document facts were carried over, so what is left to report is the filings NOBODY has
+  // read yet: new ones on this vintage, which only a crawl plus
+  // db:load:magistrate-filing-assets:pg can fill. A filing the register withdrew takes its
+  // facts with it, which is correct and worth seeing.
+  if (factsBefore) {
+    const unread = filingsLoaded - factsCarried;
+    console.log(
+      `  carried the declaration type and property count across the reload for ` +
+        `${factsCarried}/${factsBefore} read filing(s)` +
+        (unread
+          ? `; ${unread} listed filing(s) not read yet — ` +
+            `pnpm run db:load:magistrate-filing-assets:pg after the crawl`
+          : ""),
+    );
+  } else
+    // A database whose facts are already gone has nothing to carry: say how to refill it.
     console.warn(
-      `  ⚠️  ${assets} parsed property row(s) are still loaded, but this reload cleared the ` +
-        `per-magistrate counts derived from them — every card now shows NO property count. ` +
-        `Re-run: pnpm run db:load:magistrate-filing-assets:pg`,
+      `  ⚠️  no declaration facts were loaded before this reload, so cards show no property ` +
+        `count. Run: pnpm run db:load:magistrate-filing-assets:pg`,
     );
   await end();
 };

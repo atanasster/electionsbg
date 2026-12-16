@@ -1118,6 +1118,7 @@ steps, troubleshooting). Run it all with `pnpm run pipeline:nightly`.
 **Publish:**
 - cloud (global order applies): `pnpm run db:load:place-dim:pg:cloud`, `pnpm run db:load:judicial-bodies:pg:cloud`, `pnpm run db:load:tr-name-fold-people:pg:cloud`, `pnpm run db:load:declarations:pg:cloud`, `pnpm run db:resolve:persons:cloud`, `pnpm run db:load:declarations:pg:cloud --resolve`, `pnpm run db:load:company-politicians:pg:cloud`, `pnpm run db:load:employer-links:pg:cloud`, `pnpm run db:load:official-candidate-links:pg:cloud`, `pnpm run db:load:person-elections:pg:cloud`, `pnpm run db:load:council:pg:cloud`, `pnpm run db:load:persons-browse:pg:cloud`, `pnpm run db:load:person-search:pg:cloud`, `pnpm run db:load:graph:pg:cloud`, `pnpm run db:load:agri-hub-stats:pg:cloud`, `pnpm run db:load:tr-company-place:pg:cloud`, `pnpm run person:slugs:cloud`, `pnpm run data:local-person-refresh:cloud`
 - cloud, only on `ivss_declarations`, `vss_court_statistics`: `pnpm run db:load:magistrates:pg:cloud`
+- cloud, only on `ivss_declarations`, `vss_court_statistics`: `pnpm run db:load:magistrate-filing-assets:pg:cloud`
 - cloud, only on `comdos_ds`: `pnpm run db:load:ds:pg:cloud`
 
 ### `update-polls`
