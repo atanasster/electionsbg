@@ -1,11 +1,19 @@
 {
-  "detail": "latest published day 2026-12-13; 11/12 recent days published, hash c6964900e895b6c6",
-  "fingerprint": "c6964900e895b6c6",
-  "lastChanged": "2026-12-14T23:14:24.607Z",
-  "lastChecked": "2026-12-14T23:14:24.607Z",
+  "detail": "latest published day 2026-12-15; 11/12 recent days published, hash cbc05f71df53edb8",
+  "fingerprint": "cbc05f71df53edb8",
+  "lastChanged": "2026-12-16T15:45:46.737Z",
+  "lastChecked": "2026-12-16T15:45:46.737Z",
   "meta": {
-    "latestDay": "2026-12-13",
+    "latestDay": "2026-12-15",
     "days": [
+      {
+        "day": "2026-12-15",
+        "len": 482262
+      },
+      {
+        "day": "2026-12-14",
+        "len": 626038
+      },
       {
         "day": "2026-12-13",
         "len": 19879
@@ -41,14 +49,6 @@
       {
         "day": "2026-12-05",
         "len": 2
-      },
-      {
-        "day": "2026-12-04",
-        "len": 833593
-      },
-      {
-        "day": "2026-12-03",
-        "len": 486458
       }
     ]
   }

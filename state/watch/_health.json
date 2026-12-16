@@ -1,11 +1,11 @@
 {
   "adfi_inspections": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "ahu_calls": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "aop_debarred": {
     "consecutiveErrors": 0,
@@ -17,7 +17,7 @@
   },
   "api_road_charges": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "asp_benefits": {
     "consecutiveErrors": 0,
@@ -29,7 +29,7 @@
   },
   "bnb_auctions": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "bnb_fdi": {
     "consecutiveErrors": 0,
@@ -41,43 +41,39 @@
   },
   "cacbg_declarations": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "cacbg_local": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "cacbg_officials": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "capital_programs": {
     "consecutiveErrors": 0,
     "lastOkAt": "2026-12-11T23:31:02.009Z"
   },
   "cik_presidential": {
-    "consecutiveErrors": 1,
-    "lastOkAt": "2026-12-14T00:01:03.714Z",
-    "firstFailedAt": "2026-12-14T23:14:24.607Z",
-    "lastError": "browserType.launch: Executable doesn't exist at /Users/atanasster/Library/Caches/ms-playwright/chromium-1248/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just install"
+    "consecutiveErrors": 0,
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "cik_results": {
-    "consecutiveErrors": 1,
-    "lastOkAt": "2026-12-14T00:01:03.714Z",
-    "firstFailedAt": "2026-12-14T23:14:24.607Z",
-    "lastError": "browserType.launch: Executable doesn't exist at /Users/atanasster/Library/Caches/ms-playwright/chromium-1248/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just install"
+    "consecutiveErrors": 0,
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "comdos_ds": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "council_minutes": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "cprs_register": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "customs_excise_register": {
     "consecutiveErrors": 0,
@@ -85,7 +81,7 @@
   },
   "customs_revenue": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "dfz_subsidies": {
     "consecutiveErrors": 0,
@@ -93,27 +89,27 @@
   },
   "dv_investment_annex": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "dv_laws": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "ec_budget_per_ms": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "ec_forecast_bg": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "ec_fts": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "ec_oil_bulletin": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "ec_vat_gap": {
     "consecutiveErrors": 0,
@@ -125,7 +121,7 @@
   },
   "egov_commerce": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "egov_municipal_execution": {
     "consecutiveErrors": 0,
@@ -141,11 +137,11 @@
   },
   "eop_procurement": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "erik_campaign_financing": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "eu_alcohol_excise": {
     "consecutiveErrors": 0,
@@ -165,7 +161,7 @@
   },
   "eurostat": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "eurostat_digital_skills": {
     "consecutiveErrors": 0,
@@ -209,7 +205,7 @@
   },
   "eurostat_tourism": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "eurostat_tourism_annual": {
     "consecutiveErrors": 0,
@@ -225,7 +221,7 @@
   },
   "fiscal_council_bg": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "git_inspections": {
     "consecutiveErrors": 0,
@@ -233,19 +229,19 @@
   },
   "grao": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "his_immunization_app": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "his_immunizations_daily": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "ial_shortage_list": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "iaos_air_quality": {
     "consecutiveErrors": 0,
@@ -253,7 +249,7 @@
   },
   "iisda_doklad": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "iisda_mayors": {
     "consecutiveErrors": 0,
@@ -261,7 +257,7 @@
   },
   "iisda_services": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "imf_weo_bg": {
     "consecutiveErrors": 0,
@@ -269,27 +265,27 @@
   },
   "indicators_az": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "indicators_mon_dzi": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "indicators_mon_nvo": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "indicators_nsi_pop": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "indicators_nsi_vital": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "interreg_calls": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "ipi_local_taxes": {
     "consecutiveErrors": 0,
@@ -297,23 +293,23 @@
   },
   "ipop_mrrb": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "isun_clean_delivery": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "isun_eu_funds": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "isun_eu_funds_projects": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "isun_procedures": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "ivss_declarations": {
     "consecutiveErrors": 0,
@@ -321,23 +317,23 @@
   },
   "keep_eu_interreg": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "kfn_pensions": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "kzk_appeals": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "kzk_decisions": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "kzp_prices": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "mc_dki_register": {
     "consecutiveErrors": 0,
@@ -365,7 +361,7 @@
   },
   "ministry_execution_reports": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "mod_defense_report": {
     "consecutiveErrors": 0,
@@ -377,19 +373,19 @@
   },
   "mon_ri_register": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "municipal_fiscal_due": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "municipal_naredba": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "nap_annual": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "nato_defence": {
     "consecutiveErrors": 0,
@@ -401,11 +397,11 @@
   },
   "ncf_grant_results": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "ncipd_flu_weekly": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "nfc_commissions": {
     "consecutiveErrors": 0,
@@ -417,11 +413,11 @@
   },
   "nsi_edp": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "nsi_landuse": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "nsi_regional": {
     "consecutiveErrors": 0,
@@ -429,15 +425,15 @@
   },
   "nsi_water_stats": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "nssi_b1": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "nssi_yearbook": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "nzok_activities": {
     "consecutiveErrors": 0,
@@ -477,55 +473,55 @@
   },
   "parliament_mps": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "parliament_votes": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "person_link_overrides": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "policy_baseline_local": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "polls_alpha_research": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "polls_gallup": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "polls_global_metrics": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "polls_market_links": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "polls_myara": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "polls_press": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "polls_sova_harris": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "polls_trend": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "procurement_scope_windows": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "regulator_rosters": {
     "consecutiveErrors": 0,
@@ -533,23 +529,23 @@
   },
   "rnfl_insolvency": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "smetna_palata": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "sp2023_indicative": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "ted_bg": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "tender_document_route": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "ti_bg_lisi": {
     "consecutiveErrors": 0,
@@ -565,11 +561,11 @@
   },
   "wiki_governments": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-09T23:30:52.011Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "wiki_polls": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   },
   "worldbank_wgi": {
     "consecutiveErrors": 0,
@@ -577,6 +573,6 @@
   },
   "zdoi_pitay": {
     "consecutiveErrors": 0,
-    "lastOkAt": "2026-12-14T23:14:24.607Z"
+    "lastOkAt": "2026-12-16T15:45:46.737Z"
   }
 }
