@@ -8,7 +8,7 @@
 // This is the OpenPrescribing "ghost branded generics" framing — a concrete,
 // actionable € rather than a percentile. As everywhere in this pack, a price gap
 // is a SIGNPOST, not an irregularity: it can reflect volume, delivery period or
-// contract terms, and the comparison holds only at pack identity (Национален №).
+// contract terms, and the comparison holds only at pack identity (НЗОК код).
 
 import { FC } from "react";
 import { useTranslation } from "react-i18next";
@@ -126,8 +126,8 @@ export const NzokSavingsLeaderboardTile: FC<{ hideTitle?: boolean }> = ({
 
         <p className="text-[11px] text-muted-foreground/80">
           {bg
-            ? `Сравнението е по конкретна опаковка (Национален №), не по молекула, само за болници над прага от 5 опаковки. „Над медианата" НЕ е нередност — може да отразява обем, срок на доставка или условия по договора; това е указание накъде да се гледа, не присъда. Източник: НЗОК „Справка 5" (Наредба 10/2009), ${data.year} г.`
-            : `Compared at pack identity (Национален №), not molecule, and only for hospitals past the 5-pack floor. "Above median" is NOT an irregularity — it can reflect volume, delivery period or contract terms; it is a pointer, not a verdict. Source: НЗОК "Справка 5" (Наредба 10/2009), ${data.year}.`}
+            ? `Сравнението е по конкретна опаковка (НЗОК код), не по молекула, само за болници над прага от 5 опаковки. „Над медианата" НЕ е нередност — може да отразява обем, срок на доставка или условия по договора; това е указание накъде да се гледа, не присъда. Източник: НЗОК „Справка 5" (Наредба 10/2009), ${data.year} г.`
+            : `Compared at pack identity (НЗОК код), not molecule, and only for hospitals past the 5-pack floor. "Above median" is NOT an irregularity — it can reflect volume, delivery period or contract terms; it is a pointer, not a verdict. Source: НЗОК "Справка 5" (Наредба 10/2009), ${data.year}.`}
         </p>
       </CardContent>
     </Card>

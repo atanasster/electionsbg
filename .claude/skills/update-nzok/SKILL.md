@@ -171,7 +171,7 @@ only the FUNCTIONS changed — **060 has no other applier**, so omitting it leav
 publish entirely and the `/api/db` routes degrade to null in production while local is
 correct.
 
-Compare at **pack identity** (`Национален №`), never at INN: PEMETREXED alone
+Compare at **pack identity** (`НЗОК код`; `Национален №` is a label — one number can span two codes), never at INN: PEMETREXED alone
 spans five packs whose per-unit medians run €17–€66. A **5-pack volume floor**
 applies. Dispersion is not wrongdoing — volume, delivery period and contract terms
 all move a unit price. The defensible claim is *persistent* dispersion.

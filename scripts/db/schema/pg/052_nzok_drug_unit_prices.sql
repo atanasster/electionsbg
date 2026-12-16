@@ -8,8 +8,9 @@
 -- reading these tables:
 --
 --   1. PACK IDENTITY, NOT INN. A unit price is comparable only within one pack
---      identity — Национален № (national_no), falling back to the НЗОК код
---      (nzok_code) when the national number is blank. Comparing across INN is
+--      identity — НЗОК код (nzok_code), falling back to the Национален №
+--      when the code is blank. One national number can span two codes at different
+--      prices, so it never pools them. Comparing across INN is
 --      WRONG: pack size and dosage form silently drive the "anomaly". Every join
 --      and every distinct-pack count keys on (national_no, nzok_code).
 --
@@ -37,8 +38,8 @@
 -- --------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS nzok_drug_pack_stats (
   period          date NOT NULL,               -- month, normalised to the 1st
-  national_no     text NOT NULL,               -- Национален № (pack identity); '' when blank
-  nzok_code       text NOT NULL,               -- НЗОК код (fallback pack identity)
+  national_no     text NOT NULL,               -- Национален № (label); '' when blank
+  nzok_code       text NOT NULL,               -- НЗОК код (pack identity)
   inn             text,                         -- active substance (context, NOT the comparison key)
   trade_name      text,
   form            text,                         -- dosage form
@@ -73,7 +74,7 @@ CREATE INDEX IF NOT EXISTS idx_nzok_drug_ps_period_eur
 CREATE TABLE IF NOT EXISTS nzok_drug_overpay (
   id              bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   period          date,                         -- NULL: annual (latest full year) ranking
-  national_no     text NOT NULL,                -- pack identity; '' when blank
+  national_no     text NOT NULL,                -- Национален № (label); '' when blank
   nzok_code       text NOT NULL,
   inn             text,
   trade_name      text,
@@ -230,6 +231,19 @@ RETURNS jsonb LANGUAGE sql STABLE AS $$
   ) END;
 $$;
 
+-- A pack link minted while НЗОК left the Национален № blank carries '' there. Once
+-- the number is known the stored rows hold it, so resolve '' to the code's current
+-- number; anything else (including a pack that is still blank) passes through.
+CREATE OR REPLACE FUNCTION nzok_drug_pack_national_no(p_national_no text, p_nzok_code text)
+RETURNS text LANGUAGE sql STABLE AS $$
+  SELECT CASE WHEN COALESCE(p_national_no, '') <> '' THEN p_national_no
+    ELSE COALESCE(
+      (SELECT national_no FROM nzok_drug_pack_stats
+        WHERE nzok_code = p_nzok_code
+        ORDER BY (national_no = '') DESC, period DESC LIMIT 1), '')
+  END;
+$$;
+
 -- --------------------------------------------------------------------------
 -- One pack's monthly median/p25/p75 series, ascending by month. THIS is the
 -- "is the gap widening or closing?" query — persistent dispersion across months
@@ -241,10 +255,11 @@ CREATE OR REPLACE FUNCTION nzok_drug_pack_trend(p_national_no text, p_nzok_code 
 RETURNS jsonb LANGUAGE sql STABLE AS $$
   WITH s AS (
     SELECT * FROM nzok_drug_pack_stats
-    WHERE national_no = p_national_no AND nzok_code = p_nzok_code
+    WHERE national_no = nzok_drug_pack_national_no(p_national_no, p_nzok_code)
+      AND nzok_code = p_nzok_code
   )
   SELECT CASE WHEN COUNT(*) = 0 THEN NULL ELSE jsonb_build_object(
-    'nationalNo', p_national_no,
+    'nationalNo', nzok_drug_pack_national_no(p_national_no, p_nzok_code),
     'nzokCode',   p_nzok_code,
     'inn',        (SELECT min(inn COLLATE "C") FROM s),
     'tradeName',  (SELECT min(trade_name COLLATE "C") FROM s),
@@ -278,11 +293,12 @@ CREATE OR REPLACE FUNCTION nzok_drug_pack_detail(p_national_no text, p_nzok_code
 RETURNS jsonb LANGUAGE sql STABLE AS $$
   WITH s AS (
     SELECT * FROM nzok_drug_pack_stats
-    WHERE national_no = p_national_no AND nzok_code = p_nzok_code
+    WHERE national_no = nzok_drug_pack_national_no(p_national_no, p_nzok_code)
+      AND nzok_code = p_nzok_code
   ),
   latest AS (SELECT * FROM s ORDER BY period DESC LIMIT 1)
   SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM s) THEN NULL ELSE jsonb_build_object(
-    'nationalNo',       p_national_no,
+    'nationalNo',       nzok_drug_pack_national_no(p_national_no, p_nzok_code),
     'nzokCode',         p_nzok_code,
     'inn',              (SELECT min(inn COLLATE "C") FROM s),
     'tradeName',        (SELECT min(trade_name COLLATE "C") FROM s),
@@ -325,7 +341,8 @@ RETURNS jsonb LANGUAGE sql STABLE AS $$
       -- period IS NULL = the annual (latest-full-year) ranking, the only rows this
       -- table holds today; the guard keeps `rows` on one year if a future monthly
       -- ranking ever shares the table.
-      WHERE national_no = p_national_no AND nzok_code = p_nzok_code
+      WHERE national_no = nzok_drug_pack_national_no(p_national_no, p_nzok_code)
+        AND nzok_code = p_nzok_code
         AND period IS NULL)
   ) END;
 $$;

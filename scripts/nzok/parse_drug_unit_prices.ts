@@ -39,6 +39,27 @@ export interface DrugUnitPriceRow {
   amount: number;
 }
 
+/**
+ * НЗОК код → Национален №, learned from every row that carries both. Until 05.2026
+ * НЗОК left the national number blank on about half the packs and from 06.2026 it
+ * fills it everywhere, so without this one pack splits into two identities. A code
+ * seen with two different national numbers is omitted — never guessed.
+ */
+export const nationalNoByCode = (
+  rows: Iterable<Pick<DrugUnitPriceRow, "nationalNo" | "nzokCode">>,
+): Map<string, string> => {
+  const byCode = new Map<string, string>();
+  const ambiguous = new Set<string>();
+  for (const { nationalNo, nzokCode } of rows) {
+    if (!nationalNo || !nzokCode) continue;
+    const prev = byCode.get(nzokCode);
+    if (prev === undefined) byCode.set(nzokCode, nationalNo);
+    else if (prev !== nationalNo) ambiguous.add(nzokCode);
+  }
+  for (const code of ambiguous) byCode.delete(code);
+  return byCode;
+};
+
 // Columns are located by HEADER NAME, never by position: from 06.2026 НЗОК
 // prepends a „РЗОК" column, and fixed indices then read every field one cell to the
 // left — no error, just a hospital name in the ATC column and a pack count as the

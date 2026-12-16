@@ -115,8 +115,8 @@ export const NzokDrugUnitPriceTile: FC = () => {
 
         <p className="text-[11px] text-muted-foreground/80">
           {bg
-            ? `Сравнението е по конкретна опаковка (Национален №), не по молекула — една и съща молекула се предлага в опаковки с различен размер, чиито единични цени не са съпоставими. Включени са само доставки от поне ${data.volumeFloorPacks} опаковки: при единични бройки няма отстъпка за обем. Ценовата разлика НЕ е нередност — тя може да отразява обем, срок на доставка или условия по договора. Източник: НЗОК, „Справка 5" (Наредба 10/2009).`
-            : `Compared at pack identity (Национален №), not at molecule level — the same molecule ships in packs whose unit prices are not comparable. Only deliveries of at least ${data.volumeFloorPacks} packs are included: single units carry no volume discount. A price gap is NOT an irregularity — it can reflect volume, delivery period or contract terms. Source: НЗОК "Справка 5" (Наредба 10/2009).`}
+            ? `Сравнението е по конкретна опаковка (НЗОК код), не по молекула — една и съща молекула се предлага в опаковки с различен размер, чиито единични цени не са съпоставими. Включени са само доставки от поне ${data.volumeFloorPacks} опаковки: при единични бройки няма отстъпка за обем. Ценовата разлика НЕ е нередност — тя може да отразява обем, срок на доставка или условия по договора. Източник: НЗОК, „Справка 5" (Наредба 10/2009).`
+            : `Compared at pack identity (НЗОК код), not at molecule level — the same molecule ships in packs whose unit prices are not comparable. Only deliveries of at least ${data.volumeFloorPacks} packs are included: single units carry no volume discount. A price gap is NOT an irregularity — it can reflect volume, delivery period or contract terms. Source: НЗОК "Справка 5" (Наредба 10/2009).`}
         </p>
       </CardContent>
     </Card>

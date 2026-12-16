@@ -3031,7 +3031,7 @@ export interface NzokFinancialsByEik {
 // заведение × pack × МКБ. Unit price = реимбурсна сума / (опаковки × брой в
 // опаковка).
 //
-// Comparison is at PACK identity (`nationalNo`, falling back to `nzokCode`),
+// Comparison is at PACK identity (`nzokCode`, falling back to `nationalNo`),
 // NEVER at INN: one INN spans many packs (PEMETREXED has five), whose per-unit
 // medians range from €17 to €66, so an INN-level ratio measures pack size.
 // A `volumeFloorPacks` floor applies — a single-pack purchase has no negotiating

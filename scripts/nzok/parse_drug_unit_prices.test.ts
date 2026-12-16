@@ -4,7 +4,7 @@
 import { test } from "vitest";
 import assert from "node:assert/strict";
 import * as xlsx from "xlsx";
-import { parseSpravka5 } from "./parse_drug_unit_prices";
+import { nationalNoByCode, parseSpravka5 } from "./parse_drug_unit_prices";
 
 const HEADER = [
   "РЦЗ",
@@ -110,4 +110,17 @@ test("skips a leading lookup sheet (01.2025)", () => {
   const { period, rows } = parseSpravka5(buf);
   assert.equal(period, "06.2026");
   assert.equal(rows.length, 1);
+});
+
+test("nationalNoByCode learns a code's number and refuses an ambiguous one", () => {
+  const map = nationalNoByCode([
+    { nzokCode: "LH619", nationalNo: "" },
+    { nzokCode: "LH619", nationalNo: "47299" },
+    { nzokCode: "LH001", nationalNo: "1" },
+    { nzokCode: "LH001", nationalNo: "2" },
+    { nzokCode: "LH001", nationalNo: "1" },
+    { nzokCode: "LH002", nationalNo: "" },
+    { nzokCode: "", nationalNo: "3" },
+  ]);
+  assert.deepEqual([...map], [["LH619", "47299"]]);
 });

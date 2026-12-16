@@ -108,8 +108,8 @@ export const NzokDrugOverpayByEikTile: FC<{ eik: string }> = ({ eik }) => {
 
         <p className="text-[11px] text-muted-foreground/80">
           {bg
-            ? "Единичната цена, платена от тази болница, спрямо медианата за същата опаковка (Национален №) за всички болници през последната пълна година. Отворете опаковка, за да видите движението по месеци — устойчивото, а не еднократното отклонение е защитимият сигнал. Ценовата разлика НЕ е нередност — може да отразява обем, срок на доставка или условия по договора. Източник: НЗОК „Справка 5“ (Наредба 10/2009)."
-            : "The unit price this hospital paid versus the median for the same pack (Национален №) across all hospitals in the latest full year. Open a pack for its month-by-month trend — persistent, not one-off, dispersion is the defensible signal. A price gap is NOT an irregularity — it can reflect volume, delivery period or contract terms. Source: НЗОК “Справка 5” (Наредба 10/2009)."}
+            ? "Единичната цена, платена от тази болница, спрямо медианата за същата опаковка (НЗОК код) за всички болници през последната пълна година. Отворете опаковка, за да видите движението по месеци — устойчивото, а не еднократното отклонение е защитимият сигнал. Ценовата разлика НЕ е нередност — може да отразява обем, срок на доставка или условия по договора. Източник: НЗОК „Справка 5“ (Наредба 10/2009)."
+            : "The unit price this hospital paid versus the median for the same pack (НЗОК код) across all hospitals in the latest full year. Open a pack for its month-by-month trend — persistent, not one-off, dispersion is the defensible signal. A price gap is NOT an irregularity — it can reflect volume, delivery period or contract terms. Source: НЗОК “Справка 5” (Наредба 10/2009)."}
         </p>
       </CardContent>
     </Card>

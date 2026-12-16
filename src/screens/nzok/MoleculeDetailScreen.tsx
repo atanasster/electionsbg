@@ -308,8 +308,8 @@ export const MoleculeDetailScreen: FC = () => {
           {over && (
             <p className="mt-6 text-[11px] text-muted-foreground/80">
               {bg
-                ? `Сравнението е по конкретна опаковка (Национален №), не по молекула — една и съща молекула се предлага в опаковки с различен размер, чиито единични цени не са съпоставими. Ценовата разлика НЕ е нередност — може да отразява обем, срок на доставка или условия по договора. Отворете отделна опаковка, за да видите движението на цената по месеци. Източник: НЗОК „Справка 5" (Наредба 10/2009), ${over.year} г.`
-                : `Compared at pack identity (Национален №), not molecule — the same molecule ships in packs whose unit prices are not comparable. A price gap is NOT an irregularity — it can reflect volume, delivery period or contract terms. Open a pack for its month-by-month price trend. Source: NHIF "Справка 5" (Наредба 10/2009), ${over.year}.`}
+                ? `Сравнението е по конкретна опаковка (НЗОК код), не по молекула — една и съща молекула се предлага в опаковки с различен размер, чиито единични цени не са съпоставими. Ценовата разлика НЕ е нередност — може да отразява обем, срок на доставка или условия по договора. Отворете отделна опаковка, за да видите движението на цената по месеци. Източник: НЗОК „Справка 5" (Наредба 10/2009), ${over.year} г.`
+                : `Compared at pack identity (НЗОК код), not molecule — the same molecule ships in packs whose unit prices are not comparable. A price gap is NOT an irregularity — it can reflect volume, delivery period or contract terms. Open a pack for its month-by-month price trend. Source: NHIF "Справка 5" (Наредба 10/2009), ${over.year}.`}
             </p>
           )}
 

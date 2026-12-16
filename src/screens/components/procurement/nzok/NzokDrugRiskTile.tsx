@@ -3,7 +3,7 @@
 // (INN) by the total euros hospitals paid ABOVE the peer median for identical
 // packs in the latest full year — the readable "which drug leaks the most money"
 // view. Each INN expands to its packs so the comparison never silently drifts from
-// pack identity (Национален №) to molecule level, which the drug tile forbids: the
+// pack identity (НЗОК код) to molecule level, which the drug tile forbids: the
 // same molecule ships in packs whose unit prices are not comparable.
 //
 // As everywhere in this pack: a price gap is a SIGNPOST, not an irregularity. It
@@ -182,8 +182,8 @@ export const NzokDrugRiskTile: FC = () => {
 
         <p className="text-[11px] text-muted-foreground/80">
           {bg
-            ? `Сравнението е по конкретна опаковка (Национален №), не по молекула. Ценовата разлика НЕ е нередност — може да отразява обем, срок на доставка или условия по договора. Източник: НЗОК „Справка 5" (Наредба 10/2009), ${data.year} г.`
-            : `Compared at pack identity (Национален №), not molecule. A price gap is NOT an irregularity — it can reflect volume, delivery period or contract terms. Source: НЗОК "Справка 5" (Наредба 10/2009), ${data.year}.`}
+            ? `Сравнението е по конкретна опаковка (НЗОК код), не по молекула. Ценовата разлика НЕ е нередност — може да отразява обем, срок на доставка или условия по договора. Източник: НЗОК „Справка 5" (Наредба 10/2009), ${data.year} г.`
+            : `Compared at pack identity (НЗОК код), not molecule. A price gap is NOT an irregularity — it can reflect volume, delivery period or contract terms. Source: НЗОК "Справка 5" (Наредба 10/2009), ${data.year}.`}
         </p>
       </CardContent>
     </Card>

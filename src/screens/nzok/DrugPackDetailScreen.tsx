@@ -311,8 +311,8 @@ export const DrugPackDetailScreen: FC = () => {
 
           <p className="mt-6 text-[11px] text-muted-foreground/80">
             {bg
-              ? `Единичната цена = реимбурсна сума / (опаковки × брой в опаковка) за същата опаковка (Национален № ${data.nationalNo || "—"}). Включени са само доставки от поне ${data.volumeFloorPacks} опаковки. Ценовата разлика НЕ е нередност — може да отразява обем, срок на доставка или условия по договора. Източник: НЗОК „Справка 5" (Наредба 10/2009).`
-              : `Unit price = reimbursed sum / (packs × pack size) for the identical pack (Национален № ${data.nationalNo || "—"}). Only deliveries of at least ${data.volumeFloorPacks} packs are included. A price gap is NOT an irregularity — it can reflect volume, delivery period or contract terms. Source: NHIF "Справка 5" (Наредба 10/2009).`}
+              ? `Единичната цена = реимбурсна сума / (опаковки × брой в опаковка) за същата опаковка (НЗОК код ${data.nzokCode || "—"}). Включени са само доставки от поне ${data.volumeFloorPacks} опаковки. Ценовата разлика НЕ е нередност — може да отразява обем, срок на доставка или условия по договора. Източник: НЗОК „Справка 5" (Наредба 10/2009).`
+              : `Unit price = reimbursed sum / (packs × pack size) for the identical pack (НЗОК код ${data.nzokCode || "—"}). Only deliveries of at least ${data.volumeFloorPacks} packs are included. A price gap is NOT an irregularity — it can reflect volume, delivery period or contract terms. Source: NHIF "Справка 5" (Наредба 10/2009).`}
           </p>
 
           <p className="mt-4 flex items-center justify-center gap-2 text-sm">

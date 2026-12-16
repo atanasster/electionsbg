@@ -373,6 +373,22 @@ const main = async (): Promise<void> => {
           `overpay ${chk[0].on}/${chk[0].os} vs ${overpayRows.length}/${overpayEurSum}`,
       );
 
+    // The writer fills a blank national_no once НЗОК publishes it, which moves the
+    // pack's natural key. Carry the existing first-seen rows to the new key, or
+    // every past month of that pack itemises as new today.
+    await c.query(
+      `UPDATE ingest_first_seen f
+          SET key = to_char(t.period,'YYYY-MM') || '|' || t.national_no || '|' || t.nzok_code
+         FROM nzok_drug_pack_stats t
+        WHERE f.source = 'nzok_drug_unit_price'
+          AND t.national_no <> ''
+          AND f.key = to_char(t.period,'YYYY-MM') || '||' || t.nzok_code
+          AND NOT EXISTS (
+            SELECT 1 FROM ingest_first_seen x
+             WHERE x.source = f.source
+               AND x.key = to_char(t.period,'YYYY-MM') || '|' || t.national_no || '|' || t.nzok_code)`,
+    );
+
     // "What changed" changelog — atomic with the load. Natural key = (period,
     // pack identity) so a TRUNCATE+reload dedups and only genuinely-new
     // pack-months itemise. Keyed on the pack-stats table (the durable series);
