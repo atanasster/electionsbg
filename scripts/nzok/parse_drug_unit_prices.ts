@@ -1,5 +1,5 @@
 // Parser for НЗОК's "Справка 5" monthly antineoplastic/coagulopathy drug files
-// (nhif.bg/bg/nzok/medicine/5). Each file is a legacy cp1251 .xls with ONE sheet
+// (nhif.bg/bg/nzok/medicine/5). Each file is a legacy cp1251 .xls with one data sheet
 // named for the period ("05.2026"): row 0 is the title, row 1 the header, data
 // from row 2. ~18.8k rows for a recent month.
 //
@@ -39,27 +39,55 @@ export interface DrugUnitPriceRow {
   amount: number;
 }
 
-// Column indices, from the row-1 header (verified against 05.2026):
-// 0 РЦЗ | 1 lech.zavedenie | 2 ATC | 3 INN | 4 Национален № | 5 НЗОК код |
-// 6 trade name | 7 form | 8 strength | 9 Брой в опаковка | 10 МКБ | 11 diagnosis |
-// 12 Брой на ЗОЛ | 13 Опаковки | 14 Реимбурсна сума
-const COL = {
-  regNo: 0,
-  facility: 1,
-  atc: 2,
-  inn: 3,
-  nationalNo: 4,
-  nzokCode: 5,
-  tradeName: 6,
-  form: 7,
-  strength: 8,
-  packSize: 9,
-  icd: 10,
-  diagnosis: 11,
-  patients: 12,
-  packs: 13,
-  amount: 14,
+// Columns are located by HEADER NAME, never by position: from 06.2026 НЗОК
+// prepends a „РЗОК" column, and fixed indices then read every field one cell to the
+// left — no error, just a hospital name in the ATC column and a pack count as the
+// euro amount. A header we cannot find throws, so a renamed column stops the ingest.
+const HEADERS = {
+  regNo: "РЦЗ",
+  facility: "Наименование на леч.заведение",
+  atc: "ATC код",
+  inn: "Международно непатентно наименование (INN)",
+  nationalNo: "Национален №",
+  nzokCode: "НЗОК код",
+  tradeName: "Търговско наименование",
+  form: "Лекарствена форма",
+  strength: "Колич. на лекарственото в-во",
+  packSize: "Брой в опаковка",
+  icd: "МКБ код",
+  diagnosis: "Наименование на заболяването",
+  patients: "Брой на ЗОЛ-броени за периода",
+  packs: "Опаковки",
+  amount: "Реимбурсна сума",
 } as const;
+
+type Columns = Record<keyof typeof HEADERS, number>;
+
+const normHeader = (v: unknown): string =>
+  str(v).replace(/\s+/g, " ").toLowerCase();
+
+const resolveColumns = (
+  headerRow: unknown[] | undefined,
+  sheetName: string,
+): Columns => {
+  const found = Array.from(headerRow ?? [], normHeader);
+  const missing: string[] = [];
+  const col = {} as Columns;
+  for (const key of Object.keys(HEADERS) as (keyof typeof HEADERS)[]) {
+    col[key] = found.indexOf(normHeader(HEADERS[key]));
+  }
+  // 01.2026 left the „Национален №" heading blank over a filled column. Accept that
+  // only as an UNLABELLED cell immediately before „НЗОК код" — never as a guess.
+  if (col.nationalNo < 0 && col.nzokCode > 0 && found[col.nzokCode - 1] === "")
+    col.nationalNo = col.nzokCode - 1;
+  for (const key of Object.keys(HEADERS) as (keyof typeof HEADERS)[])
+    if (col[key] < 0) missing.push(HEADERS[key]);
+  if (missing.length)
+    throw new Error(
+      `Справка 5 "${sheetName}": header column(s) not found: ${missing.join(", ")} — layout changed?`,
+    );
+  return col;
+};
 
 const str = (v: unknown): string => (v == null ? "" : String(v).trim());
 // Cp1251 numbers usually parse via Number(); a stray decimal comma ("0,7") from a
@@ -96,12 +124,21 @@ export const parseSpravka5 = (
   buf: Buffer,
 ): { period: string; rows: DrugUnitPriceRow[] } => {
   const wb = xlsx.read(buf, { type: "buffer", codepage: 1251 });
-  const sheet = wb.Sheets[wb.SheetNames[0]];
-  const raw = xlsx.utils.sheet_to_json(sheet, {
-    header: 1,
-    defval: null,
-  }) as unknown[][];
-  const period = derivePeriod(wb.SheetNames[0], raw[0]);
+  // 01.2025 opens with a diagnosis-lookup sheet, so take the sheet that carries the
+  // „РЦЗ" header; with none, fall back to the first and let resolveColumns throw.
+  const sheets = wb.SheetNames.map((name) => ({
+    name,
+    raw: xlsx.utils.sheet_to_json(wb.Sheets[name], {
+      header: 1,
+      defval: null,
+    }) as unknown[][],
+  }));
+  const { name, raw } =
+    sheets.find((s) =>
+      s.raw[1]?.some((h) => normHeader(h) === normHeader(HEADERS.regNo)),
+    ) ?? sheets[0];
+  const period = derivePeriod(name, raw[0]);
+  const COL = resolveColumns(raw[1], name);
 
   const rows: DrugUnitPriceRow[] = [];
   // Data starts at row 2 (0 title, 1 header).
