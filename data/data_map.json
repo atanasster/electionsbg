@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "generatedAt": "2026-12-17T02:54:06.387Z",
+  "generatedAt": "2026-12-17T09:52:02.244Z",
   "nodes": [
     {
       "id": "src:water",
@@ -7734,8 +7734,8 @@
         {
           "node": "ds:connections",
           "text": {
-            "bg": "Този ЕИК е ключът към Търговския регистър — 19 273 изпълнителя се намират там като фирми със собственици и управители.",
-            "en": "That company number is the key into the Commerce Registry — 19,273 contractors are found there as companies with owners and directors."
+            "bg": "Този ЕИК е ключът към Търговския регистър — 19 277 изпълнителя се намират там като фирми със собственици и управители.",
+            "en": "That company number is the key into the Commerce Registry — 19,277 contractors are found there as companies with owners and directors."
           }
         },
         {
@@ -7898,7 +7898,7 @@
         "bg": "кой изпълнител на обществени поръчки е фирма от Търговския регистър",
         "en": "which procurement contractors are companies in the Commerce Registry"
       },
-      "overlap": 19273,
+      "overlap": 19277,
       "query": "contractors-in-the-registry"
     },
     {
@@ -7911,7 +7911,7 @@
         "bg": "кой е получил и обществени поръчки, и европейски средства",
         "en": "who received both public contracts and EU funds"
       },
-      "overlap": 5841,
+      "overlap": 5843,
       "query": "both-contracts-and-eu-funds"
     },
     {
@@ -8059,7 +8059,7 @@
         "bg": "в кое населено място е седалището на възложителя",
         "en": "which settlement a contracting authority is seated in"
       },
-      "overlap": 910
+      "overlap": 909
     },
     {
       "id": "connections|geo|ekatte",
