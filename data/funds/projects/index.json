@@ -1,57 +1,46 @@
 {
-  "generatedAt": "2026-12-10T00:00:39.002Z",
-  "lastIngest": "2026-12-10T00:00:39.002Z",
+  "generatedAt": "2026-12-17T01:42:16.799Z",
+  "lastIngest": "2026-12-17T01:42:16.799Z",
   "source": {
     "label": "ИСУН 2020 — публичен модул, Проекти (2020.eufunds.bg)",
     "url": "https://2020.eufunds.bg/bg/0/0/Project"
   },
   "totals": {
-    "contractCount": 84840,
-    "beneficiaryCount": 47760,
-    "totalEur": 46577919420.21,
-    "grantEur": 35512696634.41,
-    "paidEur": 20990317587.85,
+    "contractCount": 84937,
+    "beneficiaryCount": 47770,
+    "totalEur": 45961436657.35,
+    "grantEur": 35534967327.77,
+    "paidEur": 21151358916.33,
     "byLocationKind": {
-      "settlement": 72798,
-      "muni": 7712,
+      "settlement": 72889,
+      "muni": 7717,
       "region": 854,
-      "national": 3378,
+      "national": 3379,
       "unresolved": 98
     },
-    "withEik": 77595
+    "withEik": 77692
   },
   "byProgram": [
     {
       "programCode": "2021BG-RRP",
       "programName": "Национален план за възстановяване и устойчивост",
       "rollup": {
-        "contractCount": 14813,
+        "contractCount": 14814,
         "beneficiaryCount": 10088,
-        "totalEur": 17935022904.86,
-        "grantEur": 12476838139.48,
-        "paidEur": 5564563935.1
+        "totalEur": 17869993501.63,
+        "grantEur": 12456628164.72,
+        "paidEur": 5611459137.48
       }
     },
     {
       "programCode": "2021BG16FFPR003",
       "programName": "Програма \"Развитие на регионите\" 2021-2027",
       "rollup": {
-        "contractCount": 777,
-        "beneficiaryCount": 303,
-        "totalEur": 4375284843.45,
-        "grantEur": 3274759621.1,
-        "paidEur": 1005056006.91
-      }
-    },
-    {
-      "programCode": "2014BG16M1OP001",
-      "programName": "Транспорт и транспортна инфраструктура",
-      "rollup": {
-        "contractCount": 80,
-        "beneficiaryCount": 8,
-        "totalEur": 2979853592.93,
-        "grantEur": 1804558471.85,
-        "paidEur": 1746044993.67
+        "contractCount": 782,
+        "beneficiaryCount": 308,
+        "totalEur": 4377326606.13,
+        "grantEur": 3294826543.18,
+        "paidEur": 1054495519.55
       }
     },
     {
@@ -62,7 +51,18 @@
         "beneficiaryCount": 17,
         "totalEur": 2761312848.31,
         "grantEur": 1594851530.3,
-        "paidEur": 681400577.94
+        "paidEur": 696032423.48
+      }
+    },
+    {
+      "programCode": "2014BG16M1OP001",
+      "programName": "Транспорт и транспортна инфраструктура",
+      "rollup": {
+        "contractCount": 80,
+        "beneficiaryCount": 8,
+        "totalEur": 2382589002.37,
+        "grantEur": 1790953550.2,
+        "paidEur": 1746044993.67
       }
     },
     {
@@ -71,8 +71,8 @@
       "rollup": {
         "contractCount": 35332,
         "beneficiaryCount": 30093,
-        "totalEur": 2228894697.53,
-        "grantEur": 1730663139.23,
+        "totalEur": 2229012381.56,
+        "grantEur": 1730757286.45,
         "paidEur": 1662186169.63
       }
     },
@@ -82,8 +82,8 @@
       "rollup": {
         "contractCount": 12151,
         "beneficiaryCount": 5674,
-        "totalEur": 2072188440.48,
-        "grantEur": 1377811692.34,
+        "totalEur": 2072188440.45,
+        "grantEur": 1377811692.33,
         "paidEur": 1294865238.83
       }
     },
@@ -93,9 +93,9 @@
       "rollup": {
         "contractCount": 7174,
         "beneficiaryCount": 5744,
-        "totalEur": 1787618524.47,
-        "grantEur": 1296501494.05,
-        "paidEur": 467695273.59
+        "totalEur": 1786407617.84,
+        "grantEur": 1295778063.28,
+        "paidEur": 480010780.63
       }
     },
     {
@@ -104,9 +104,9 @@
       "rollup": {
         "contractCount": 210,
         "beneficiaryCount": 115,
-        "totalEur": 1785561367.1,
-        "grantEur": 1608232734.47,
-        "paidEur": 370974182.71
+        "totalEur": 1781011047.73,
+        "grantEur": 1605108030.15,
+        "paidEur": 388298034.42
       }
     },
     {
@@ -135,11 +135,11 @@
       "programCode": "2021BG05SFPR002",
       "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
       "rollup": {
-        "contractCount": 2128,
+        "contractCount": 2135,
         "beneficiaryCount": 1473,
-        "totalEur": 1578919129.43,
-        "grantEur": 1571436766.42,
-        "paidEur": 1013919226.43
+        "totalEur": 1583626662.75,
+        "grantEur": 1576154424.18,
+        "paidEur": 1013923225.01
       }
     },
     {
@@ -157,11 +157,11 @@
       "programCode": "2021BG05SFPR001",
       "programName": "Програма \"Образование\" 2021-2027",
       "rollup": {
-        "contractCount": 677,
-        "beneficiaryCount": 562,
-        "totalEur": 782488973.87,
-        "grantEur": 782488973.87,
-        "paidEur": 344418533.25
+        "contractCount": 680,
+        "beneficiaryCount": 564,
+        "totalEur": 782722918.1,
+        "grantEur": 782722918.1,
+        "paidEur": 356502934.26
       }
     },
     {
@@ -179,11 +179,11 @@
       "programCode": "2021BG16RFPR002",
       "programName": "Програма \"Научни изследвания, иновации и дигитализация за интелигентна трансформация\"",
       "rollup": {
-        "contractCount": 230,
-        "beneficiaryCount": 205,
-        "totalEur": 539788792.26,
-        "grantEur": 512743827.28,
-        "paidEur": 202698449.36
+        "contractCount": 296,
+        "beneficiaryCount": 267,
+        "totalEur": 581304267.59,
+        "grantEur": 544608823.49,
+        "paidEur": 202871061
       }
     },
     {
@@ -194,7 +194,7 @@
         "beneficiaryCount": 5,
         "totalEur": 381410007.83,
         "grantEur": 364328632.27,
-        "paidEur": 150022700.84
+        "paidEur": 152909214.92
       }
     },
     {
@@ -214,9 +214,9 @@
       "rollup": {
         "contractCount": 251,
         "beneficiaryCount": 225,
-        "totalEur": 230517487.94,
-        "grantEur": 230517487.94,
-        "paidEur": 190441070.62
+        "totalEur": 230803147.21,
+        "grantEur": 230803147.21,
+        "paidEur": 190441037.76
       }
     },
     {
@@ -271,18 +271,18 @@
         "beneficiaryCount": 80,
         "totalEur": 98826597.1,
         "grantEur": 98826597.1,
-        "paidEur": 42924927.31
+        "paidEur": 43364994.19
       }
     },
     {
       "programCode": "2021BG14MFPR001",
       "programName": "Програма за морско дело, рибарство и аквакултури 2021-2027 г.",
       "rollup": {
-        "contractCount": 232,
-        "beneficiaryCount": 159,
-        "totalEur": 88821350.85,
-        "grantEur": 72589005.53,
-        "paidEur": 23491876.06
+        "contractCount": 239,
+        "beneficiaryCount": 163,
+        "totalEur": 89436652.69,
+        "grantEur": 73204307.37,
+        "paidEur": 27521291.69
       }
     },
     {
@@ -291,9 +291,9 @@
       "rollup": {
         "contractCount": 42,
         "beneficiaryCount": 12,
-        "totalEur": 87472838.73,
-        "grantEur": 87472838.73,
-        "paidEur": 32428014.76
+        "totalEur": 87695343.52,
+        "grantEur": 87695343.52,
+        "paidEur": 32468596.11
       }
     },
     {
@@ -315,7 +315,7 @@
         "beneficiaryCount": 97,
         "totalEur": 68912985.98,
         "grantEur": 68912985.98,
-        "paidEur": 6611564.95
+        "paidEur": 6914638.84
       }
     },
     {
@@ -326,7 +326,7 @@
         "beneficiaryCount": 14,
         "totalEur": 45917055.65,
         "grantEur": 45872060.55,
-        "paidEur": 16366928.96
+        "paidEur": 16616716.39
       }
     },
     {
@@ -377,10 +377,10 @@
       "programCode": "BNSF",
       "programName": "Фонд Научни Изследвания",
       "rollup": {
-        "contractCount": 308,
-        "beneficiaryCount": 85,
-        "totalEur": 24656076.33,
-        "grantEur": 24611973.68,
+        "contractCount": 315,
+        "beneficiaryCount": 86,
+        "totalEur": 24976086.33,
+        "grantEur": 24931983.68,
         "paidEur": 0
       }
     },
@@ -480,7 +480,7 @@
         "beneficiaryCount": 1,
         "totalEur": 6955644.39,
         "grantEur": 6955644.39,
-        "paidEur": 0
+        "paidEur": 183061.77
       }
     },
     {
@@ -550,14 +550,25 @@
       }
     },
     {
+      "programCode": "AntiCorrupt",
+      "programName": "Борба с корупцията и насърчаване на интегритета",
+      "rollup": {
+        "contractCount": 1,
+        "beneficiaryCount": 1,
+        "totalEur": 1454616,
+        "grantEur": 1454616,
+        "paidEur": 0
+      }
+    },
+    {
       "programCode": "SBRP",
       "programName": "Програма за научни изследвания и иновации",
       "rollup": {
         "contractCount": 12,
         "beneficiaryCount": 11,
-        "totalEur": 1103191.48,
-        "grantEur": 1103191.48,
-        "paidEur": 820381.73
+        "totalEur": 1161156.95,
+        "grantEur": 1161156.95,
+        "paidEur": 862311.5
       }
     },
     {
@@ -576,21 +587,21 @@
     {
       "status": "В изпълнение (от дата на стартиране)",
       "rollup": {
-        "contractCount": 12583,
-        "beneficiaryCount": 7124,
-        "totalEur": 31495684006.19,
-        "grantEur": 22906208109.75,
-        "paidEur": 8745324341.13
+        "contractCount": 12246,
+        "beneficiaryCount": 6878,
+        "totalEur": 28143747994.49,
+        "grantEur": 21837870910.61,
+        "paidEur": 7815740736.58
       }
     },
     {
       "status": "Приключен (към датата на приключване)",
       "rollup": {
-        "contractCount": 55509,
-        "beneficiaryCount": 37368,
-        "totalEur": 11563442602.86,
-        "grantEur": 10035295261.61,
-        "paidEur": 9965065474.08
+        "contractCount": 55934,
+        "beneficiaryCount": 37605,
+        "totalEur": 14296926718.44,
+        "grantEur": 11123934020.83,
+        "paidEur": 11055060367.92
       }
     },
     {
@@ -598,16 +609,16 @@
       "rollup": {
         "contractCount": 12433,
         "beneficiaryCount": 5939,
-        "totalEur": 3296499322.44,
-        "grantEur": 2417687449.89,
-        "paidEur": 2247508309.17
+        "totalEur": 3296784981.68,
+        "grantEur": 2417973109.15,
+        "paidEur": 2247514276.31
       }
     },
     {
       "status": "Прекратен (към дата на прекратяване)",
       "rollup": {
-        "contractCount": 4256,
-        "beneficiaryCount": 3294,
+        "contractCount": 4264,
+        "beneficiaryCount": 3300,
         "totalEur": 130221794.18,
         "grantEur": 89607656.87,
         "paidEur": 14200632.46
@@ -616,11 +627,11 @@
     {
       "status": "В изпълнение (временно спрян)",
       "rollup": {
-        "contractCount": 46,
+        "contractCount": 47,
         "beneficiaryCount": 34,
-        "totalEur": 91450477.7,
-        "grantEur": 63302243.02,
-        "paidEur": 17995098.86
+        "totalEur": 93133951.72,
+        "grantEur": 64985717.04,
+        "paidEur": 18619170.91
       }
     },
     {
@@ -949,6 +960,7 @@
     "2021BG65BVPR001",
     "2021BG65ISPR001",
     "2023BG06AFSP001",
+    "AntiCorrupt",
     "BG-000695114",
     "BGCULTURE",
     "BGENERGY",
@@ -972,6 +984,6 @@
     "ZOVII"
   ],
   "ekatteShardCount": 3281,
-  "eikShardCount": 46333,
-  "multiLocationCount": 4330
+  "eikShardCount": 46343,
+  "multiLocationCount": 4331
 }

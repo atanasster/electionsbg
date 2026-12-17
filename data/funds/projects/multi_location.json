@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T00:00:38.867Z",
-  "totalContracts": 4330,
+  "generatedAt": "2026-12-17T01:42:16.470Z",
+  "totalContracts": 4331,
   "contracts": [
     {
       "programCode": "2021BG-RRP",
@@ -75,32 +75,6 @@
       }
     },
     {
-      "programCode": "2014BG16M1OP001",
-      "programName": "Транспорт и транспортна инфраструктура",
-      "beneficiaryEik": "130823243",
-      "beneficiaryName": "Национална компания \"Железопътна инфраструктура\"",
-      "orgType": "Държавна администрация",
-      "orgKind": "Изпълнителна агенция / административна структура, създадена с нормативен акт",
-      "orgForm": "Публично правна",
-      "hqAddress": "България, гр.София, 1233, Бул. \"Княгиня Мария Луиза\" № 110",
-      "locationRaw": "Югозападен",
-      "contractNumber": "BG16M1OP001-1.001-0004",
-      "title": "„Модернизация на железопътната линия София - Пловдив: жп участък Елин Пелин – Костенец – фаза 1“",
-      "totalEur": 806420194.52,
-      "grantEur": 205694817.98,
-      "ownCofinanceEur": 600725376.54,
-      "paidEur": 193487241.27,
-      "durationMonths": 96,
-      "status": "В изпълнение (от дата на стартиране)",
-      "location": {
-        "kind": "region",
-        "raw": "Югозападен",
-        "nutsCodes": [
-          "BG41"
-        ]
-      }
-    },
-    {
       "programCode": "2021BG-RRP",
       "programName": "Национален план за възстановяване и устойчивост",
       "beneficiaryEik": "831661388",
@@ -138,7 +112,7 @@
       "totalEur": 669843294.66,
       "grantEur": 258634234.43,
       "ownCofinanceEur": 411209060.23,
-      "paidEur": 144807795.68,
+      "paidEur": 154444865.3,
       "durationMonths": 36,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -161,7 +135,7 @@
       "totalEur": 633577751.51,
       "grantEur": 633577751.51,
       "ownCofinanceEur": 0,
-      "paidEur": 191193325.45,
+      "paidEur": 196334040.31,
       "durationMonths": 94,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -207,7 +181,7 @@
       "totalEur": 506009585.09,
       "grantEur": 506009585.09,
       "ownCofinanceEur": 0,
-      "paidEur": 468857585.01,
+      "paidEur": 506009585.01,
       "durationMonths": 48,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -450,6 +424,32 @@
       }
     },
     {
+      "programCode": "2014BG16M1OP001",
+      "programName": "Транспорт и транспортна инфраструктура",
+      "beneficiaryEik": "130823243",
+      "beneficiaryName": "Национална компания \"Железопътна инфраструктура\"",
+      "orgType": "Държавна администрация",
+      "orgKind": "Изпълнителна агенция / административна структура, създадена с нормативен акт",
+      "orgForm": "Публично правна",
+      "hqAddress": "България, гр.София, 1233, Бул. \"Княгиня Мария Луиза\" № 110",
+      "locationRaw": "Югозападен",
+      "contractNumber": "BG16M1OP001-1.001-0004",
+      "title": "„Модернизация на железопътната линия София - Пловдив: жп участък Елин Пелин – Костенец – фаза 1“",
+      "totalEur": 193505198.9,
+      "grantEur": 193505198.9,
+      "ownCofinanceEur": 0,
+      "paidEur": 193487241.27,
+      "durationMonths": 96,
+      "status": "Приключен (към датата на приключване)",
+      "location": {
+        "kind": "region",
+        "raw": "Югозападен",
+        "nutsCodes": [
+          "BG41"
+        ]
+      }
+    },
+    {
       "programCode": "2021BG-RRP",
       "programName": "Национален план за възстановяване и устойчивост",
       "beneficiaryEik": null,
@@ -582,7 +582,7 @@
       "totalEur": 169620029.22,
       "grantEur": 169620029.22,
       "ownCofinanceEur": 0,
-      "paidEur": 81977170.75,
+      "paidEur": 86525487.59,
       "durationMonths": 58,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -1097,12 +1097,38 @@
       "totalEur": 95738173.06,
       "grantEur": 95738173.06,
       "ownCofinanceEur": 0,
-      "paidEur": 34503098.33,
+      "paidEur": 36839688.94,
       "durationMonths": 60,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
         "kind": "national",
         "raw": "България"
+      }
+    },
+    {
+      "programCode": "2014BG16M1OP001",
+      "programName": "Транспорт и транспортна инфраструктура",
+      "beneficiaryEik": "130823243",
+      "beneficiaryName": "ДП Национална компания \"Железопътна инфраструктура\"",
+      "orgType": "Компания",
+      "orgKind": "Други компании",
+      "orgForm": "Публично правна",
+      "hqAddress": "България, гр.София, 1233, бул. Княгина Мария Луиза, номер 110",
+      "locationRaw": "София-Област (BG412)",
+      "contractNumber": "BG16M1OP001-1.001-0006",
+      "title": "Модернизация на железопътна линия София–Драгоман–сръбска граница: жп участък Волуяк–Драгоман – фаза 1",
+      "totalEur": 95043226.42,
+      "grantEur": 77977518.79,
+      "ownCofinanceEur": 17065707.63,
+      "paidEur": 77977518.79,
+      "durationMonths": 55,
+      "status": "Приключен (към датата на приключване)",
+      "location": {
+        "kind": "region",
+        "raw": "София-Област (BG412)",
+        "nutsCodes": [
+          "BG412"
+        ]
       }
     },
     {
@@ -1189,7 +1215,7 @@
       "totalEur": 85224873.3,
       "grantEur": 85224873.3,
       "ownCofinanceEur": 0,
-      "paidEur": 17101307.27,
+      "paidEur": 17292225.27,
       "durationMonths": 48,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -1209,8 +1235,8 @@
       "locationRaw": "България",
       "contractNumber": "BG-RRP-4.003-0001",
       "title": "C4.I3 „Подкрепа за енергийно ефективни системи за улично осветление“",
-      "totalEur": 83520630.11,
-      "grantEur": 83520630.11,
+      "totalEur": 83520630.2,
+      "grantEur": 83520630.2,
       "ownCofinanceEur": 0,
       "paidEur": 0,
       "durationMonths": 48,
@@ -1235,7 +1261,7 @@
       "totalEur": 83497245.05,
       "grantEur": 83497245.05,
       "ownCofinanceEur": 0,
-      "paidEur": 35755612.26,
+      "paidEur": 37831216.93,
       "durationMonths": 60,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -1272,32 +1298,6 @@
       "location": {
         "kind": "national",
         "raw": "България"
-      }
-    },
-    {
-      "programCode": "2014BG16M1OP001",
-      "programName": "Транспорт и транспортна инфраструктура",
-      "beneficiaryEik": "130823243",
-      "beneficiaryName": "ДП Национална компания \"Железопътна инфраструктура\"",
-      "orgType": "Компания",
-      "orgKind": "Други компании",
-      "orgForm": "Публично правна",
-      "hqAddress": "България, гр.София, 1233, бул. Княгина Мария Луиза, номер 110",
-      "locationRaw": "София-Област (BG412)",
-      "contractNumber": "BG16M1OP001-1.001-0006",
-      "title": "Модернизация на железопътна линия София–Драгоман–сръбска граница: жп участък Волуяк–Драгоман – фаза 1",
-      "totalEur": 79392821.36,
-      "grantEur": 79392821.36,
-      "ownCofinanceEur": 0,
-      "paidEur": 77977518.79,
-      "durationMonths": 55,
-      "status": "Приключен (към датата на приключване)",
-      "location": {
-        "kind": "region",
-        "raw": "София-Област (BG412)",
-        "nutsCodes": [
-          "BG412"
-        ]
       }
     },
     {
@@ -2221,7 +2221,7 @@
       "totalEur": 41943318.17,
       "grantEur": 41943318.17,
       "ownCofinanceEur": 0,
-      "paidEur": 21860896.03,
+      "paidEur": 22653358.47,
       "durationMonths": 76,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -2485,7 +2485,7 @@
       "totalEur": 34461502.98,
       "grantEur": 28861508.75,
       "ownCofinanceEur": 5599994.23,
-      "paidEur": 21249061.08,
+      "paidEur": 25065318.51,
       "durationMonths": 50,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -3073,32 +3073,6 @@
       }
     },
     {
-      "programCode": "2021BG16FFPR002",
-      "programName": "Програма \"Околна среда\" 2021-2027",
-      "beneficiaryEik": "000696327",
-      "beneficiaryName": "Столична Община",
-      "orgType": "Друга",
-      "orgKind": "Друго юридическо лице",
-      "orgForm": "Публично правна",
-      "hqAddress": "България, гр.София, 1000, ул. МОСКОВСКА № 33",
-      "locationRaw": "София-Град (BG411)",
-      "contractNumber": "BG16FFPR002-1.001-0008",
-      "title": "Изграждане на ВиК инфраструктура в Столична община – Фаза II",
-      "totalEur": 23749587.26,
-      "grantEur": 16308841.58,
-      "ownCofinanceEur": 7440745.68,
-      "paidEur": 6388911.18,
-      "durationMonths": 10,
-      "status": "В изпълнение (от дата на стартиране)",
-      "location": {
-        "kind": "region",
-        "raw": "София-Град (BG411)",
-        "nutsCodes": [
-          "BG411"
-        ]
-      }
-    },
-    {
       "programCode": "2021BG65BVPR001",
       "programName": "Програма на Република България по Инструмента за финансова подкрепа за управлението на границите и визовата политика",
       "beneficiaryEik": "129010125",
@@ -3533,7 +3507,7 @@
       "totalEur": 19621599.83,
       "grantEur": 17637856.09,
       "ownCofinanceEur": 1983743.74,
-      "paidEur": 6863183.51,
+      "paidEur": 8686686.62,
       "durationMonths": 26,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -3616,6 +3590,32 @@
         "raw": "Сливен (BG342)",
         "nutsCodes": [
           "BG342"
+        ]
+      }
+    },
+    {
+      "programCode": "2021BG16FFPR002",
+      "programName": "Програма \"Околна среда\" 2021-2027",
+      "beneficiaryEik": "000696327",
+      "beneficiaryName": "Столична Община",
+      "orgType": "Друга",
+      "orgKind": "Друго юридическо лице",
+      "orgForm": "Публично правна",
+      "hqAddress": "България, гр.София, 1000, ул. МОСКОВСКА № 33",
+      "locationRaw": "София-Град (BG411)",
+      "contractNumber": "BG16FFPR002-1.001-0008",
+      "title": "Изграждане на ВиК инфраструктура в Столична община – Фаза II",
+      "totalEur": 19199267.89,
+      "grantEur": 13184137.26,
+      "ownCofinanceEur": 6015130.63,
+      "paidEur": 13184137.25,
+      "durationMonths": 10,
+      "status": "Приключен (към датата на приключване)",
+      "location": {
+        "kind": "region",
+        "raw": "София-Град (BG411)",
+        "nutsCodes": [
+          "BG411"
         ]
       }
     },
@@ -3826,7 +3826,7 @@
       "totalEur": 17914883.48,
       "grantEur": 8421051.94,
       "ownCofinanceEur": 9493831.54,
-      "paidEur": 1240757.85,
+      "paidEur": 1731369.82,
       "durationMonths": 62,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -5526,7 +5526,7 @@
       "totalEur": 9227267.12,
       "grantEur": 9227267.12,
       "ownCofinanceEur": 0,
-      "paidEur": 7681612.45,
+      "paidEur": 7681579.59,
       "durationMonths": 58,
       "status": "Сключен",
       "location": {
@@ -5549,7 +5549,7 @@
       "totalEur": 8947607.92,
       "grantEur": 8947607.92,
       "ownCofinanceEur": 0,
-      "paidEur": 5186730.6,
+      "paidEur": 5518265.73,
       "durationMonths": 71,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -6285,29 +6285,6 @@
       }
     },
     {
-      "programCode": "2021BG05SFPR002",
-      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "beneficiaryEik": "000695395",
-      "beneficiaryName": "Главна дирекция \"Европейски фондове, международни програми и проекти\", Министерство на труда и социалната политика",
-      "orgType": "Държавна администрация",
-      "orgKind": "АМС / министерство",
-      "orgForm": "Публично правна",
-      "hqAddress": "България, гр.София, 1051, ул. \"Триадица\" № 2",
-      "locationRaw": "България",
-      "contractNumber": "BG05SFPR002-5.001-0003",
-      "title": "Подкрепа на Главна дирекция \"Европейски фондове, международни програми и проекти\" за управление и изпълнение на Програма \"Развитие на човешките ресурси\"",
-      "totalEur": 7055827.96,
-      "grantEur": 7055827.96,
-      "ownCofinanceEur": 0,
-      "paidEur": 5984874.83,
-      "durationMonths": 36,
-      "status": "В изпълнение (от дата на стартиране)",
-      "location": {
-        "kind": "national",
-        "raw": "България"
-      }
-    },
-    {
       "programCode": "2021BG-RRP",
       "programName": "Национален план за възстановяване и устойчивост",
       "beneficiaryEik": "000695025",
@@ -7032,7 +7009,7 @@
       "totalEur": 5645222.02,
       "grantEur": 5134329.42,
       "ownCofinanceEur": 510892.6,
-      "paidEur": 3106469.68,
+      "paidEur": 3616812.05,
       "durationMonths": 20,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -7153,6 +7130,29 @@
       "paidEur": 5566288.77,
       "durationMonths": 75,
       "status": "Приключен (към датата на приключване)",
+      "location": {
+        "kind": "national",
+        "raw": "България"
+      }
+    },
+    {
+      "programCode": "2021BG05SFPR002",
+      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
+      "beneficiaryEik": "000695395",
+      "beneficiaryName": "Главна дирекция \"Европейски фондове, международни програми и проекти\", Министерство на труда и социалната политика",
+      "orgType": "Държавна администрация",
+      "orgKind": "АМС / министерство",
+      "orgForm": "Публично правна",
+      "hqAddress": "България, гр.София, 1051, ул. \"Триадица\" № 2",
+      "locationRaw": "България",
+      "contractNumber": "BG05SFPR002-5.001-0003",
+      "title": "Подкрепа на Главна дирекция \"Европейски фондове, международни програми и проекти\" за управление и изпълнение на Програма \"Развитие на човешките ресурси\"",
+      "totalEur": 5528823,
+      "grantEur": 5528823,
+      "ownCofinanceEur": 0,
+      "paidEur": 5984874.83,
+      "durationMonths": 36,
+      "status": "В изпълнение (от дата на стартиране)",
       "location": {
         "kind": "national",
         "raw": "България"
@@ -7525,7 +7525,7 @@
       "grantEur": 4918185.93,
       "ownCofinanceEur": 0,
       "paidEur": 2879207.57,
-      "durationMonths": 36,
+      "durationMonths": 48,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
         "kind": "national",
@@ -7847,7 +7847,7 @@
       "grantEur": 4550496.23,
       "ownCofinanceEur": 0,
       "paidEur": 45866.67,
-      "durationMonths": 36,
+      "durationMonths": 60,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
         "kind": "national",
@@ -8686,7 +8686,7 @@
       "totalEur": 3690677.12,
       "grantEur": 3690677.12,
       "ownCofinanceEur": 0,
-      "paidEur": 1198851.81,
+      "paidEur": 1445887.94,
       "durationMonths": 54,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -8880,7 +8880,7 @@
       "totalEur": 3646243.77,
       "grantEur": 3646243.77,
       "ownCofinanceEur": 0,
-      "paidEur": 1217617.22,
+      "paidEur": 1367104.26,
       "durationMonths": 48,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -10329,7 +10329,7 @@
       "totalEur": 2729958.13,
       "grantEur": 2729958.13,
       "ownCofinanceEur": 0,
-      "paidEur": 542079.22,
+      "paidEur": 2456962.33,
       "durationMonths": 38,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -11688,7 +11688,7 @@
       "totalEur": 1999969.31,
       "grantEur": 1999969.31,
       "ownCofinanceEur": 0,
-      "paidEur": 1363672.23,
+      "paidEur": 1775765.87,
       "durationMonths": 46,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -11918,7 +11918,7 @@
       "totalEur": 1941315.22,
       "grantEur": 1941315.22,
       "ownCofinanceEur": 0,
-      "paidEur": 3624.84,
+      "paidEur": 4743.79,
       "durationMonths": 60,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -12286,7 +12286,7 @@
       "totalEur": 1774048.13,
       "grantEur": 1774048.13,
       "ownCofinanceEur": 0,
-      "paidEur": 1300350.44,
+      "paidEur": 1355991.78,
       "durationMonths": 67,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -12861,7 +12861,7 @@
       "totalEur": 1533875.64,
       "grantEur": 1533875.64,
       "ownCofinanceEur": 0,
-      "paidEur": 1428003.56,
+      "paidEur": 1497172.96,
       "durationMonths": 13,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -12912,7 +12912,7 @@
       "totalEur": 1533788.86,
       "grantEur": 1533788.86,
       "ownCofinanceEur": 0,
-      "paidEur": 726579.53,
+      "paidEur": 1227031.09,
       "durationMonths": 64,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -13050,7 +13050,7 @@
       "totalEur": 1502199.67,
       "grantEur": 1502199.67,
       "ownCofinanceEur": 0,
-      "paidEur": 574237.21,
+      "paidEur": 593561.87,
       "durationMonths": 64,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -13119,7 +13119,7 @@
       "totalEur": 1493481.52,
       "grantEur": 1493481.52,
       "ownCofinanceEur": 0,
-      "paidEur": 761109.35,
+      "paidEur": 840206.55,
       "durationMonths": 60,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -13349,7 +13349,7 @@
       "totalEur": 1382673.63,
       "grantEur": 1382673.63,
       "ownCofinanceEur": 0,
-      "paidEur": 351839.87,
+      "paidEur": 383473.64,
       "durationMonths": 60,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -13812,7 +13812,7 @@
       "totalEur": 1276455.16,
       "grantEur": 1276455.16,
       "ownCofinanceEur": 0,
-      "paidEur": 388420.25,
+      "paidEur": 425052.11,
       "durationMonths": 48,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -14539,7 +14539,7 @@
       "totalEur": 1107583.23,
       "grantEur": 1107583.23,
       "ownCofinanceEur": 0,
-      "paidEur": 664850.96,
+      "paidEur": 788050.96,
       "durationMonths": 64,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -14749,7 +14749,7 @@
       "totalEur": 1067207.91,
       "grantEur": 1067207.91,
       "ownCofinanceEur": 0,
-      "paidEur": 273412.75,
+      "paidEur": 320034.62,
       "durationMonths": 60,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -16685,7 +16685,7 @@
       "totalEur": 796068.1,
       "grantEur": 796068.1,
       "ownCofinanceEur": 0,
-      "paidEur": 309720.13,
+      "paidEur": 353252.39,
       "durationMonths": 72,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -16945,7 +16945,7 @@
       "totalEur": 772679.6,
       "grantEur": 772679.6,
       "ownCofinanceEur": 0,
-      "paidEur": 410226.82,
+      "paidEur": 456025.26,
       "durationMonths": 72,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -17555,7 +17555,7 @@
       "totalEur": 694775.05,
       "grantEur": 694775.05,
       "ownCofinanceEur": 0,
-      "paidEur": 368104.56,
+      "paidEur": 427151.88,
       "durationMonths": 54,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -17976,7 +17976,7 @@
       "grantEur": 659989.88,
       "ownCofinanceEur": 0,
       "paidEur": 103937.56,
-      "durationMonths": 30,
+      "durationMonths": 33,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
         "kind": "national",
@@ -18727,7 +18727,7 @@
       "totalEur": 592734.64,
       "grantEur": 592734.64,
       "ownCofinanceEur": 0,
-      "paidEur": 231786.69,
+      "paidEur": 265958.81,
       "durationMonths": 72,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -18845,7 +18845,7 @@
       "totalEur": 589521.44,
       "grantEur": 589521.44,
       "ownCofinanceEur": 0,
-      "paidEur": 321885.1,
+      "paidEur": 347431.81,
       "durationMonths": 72,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -19047,7 +19047,7 @@
       "grantEur": 562160.23,
       "ownCofinanceEur": 0,
       "paidEur": 206348.23,
-      "durationMonths": 36,
+      "durationMonths": 48,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
         "kind": "national",
@@ -19161,7 +19161,7 @@
       "totalEur": 548693.74,
       "grantEur": 548693.74,
       "ownCofinanceEur": 0,
-      "paidEur": 317582.36,
+      "paidEur": 341090.8,
       "durationMonths": 72,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -20297,7 +20297,7 @@
       "totalEur": 484233.8,
       "grantEur": 484233.8,
       "ownCofinanceEur": 0,
-      "paidEur": 234706.02,
+      "paidEur": 260116.12,
       "durationMonths": 72,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -20907,7 +20907,7 @@
       "totalEur": 437218.74,
       "grantEur": 437218.74,
       "ownCofinanceEur": 0,
-      "paidEur": 196414.75,
+      "paidEur": 234539.22,
       "durationMonths": 72,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -20936,6 +20936,29 @@
       "paidEur": 427466.47,
       "durationMonths": 29,
       "status": "Приключен (към датата на приключване)",
+      "location": {
+        "kind": "national",
+        "raw": "България"
+      }
+    },
+    {
+      "programCode": "2021BG14MFPR001",
+      "programName": "Програма за морско дело, рибарство и аквакултури 2021-2027 г.",
+      "beneficiaryEik": "000649519",
+      "beneficiaryName": "Изпълнителна агенция по рибарство и аквакултури",
+      "orgType": "Държавна администрация",
+      "orgKind": "Изпълнителна агенция / административна структура, създадена с нормативен акт",
+      "orgForm": "Публично правна",
+      "hqAddress": "България, гр.Бургас, 8000, ул.\"Княз Александър Батенберг\" №1",
+      "locationRaw": "България",
+      "contractNumber": "BG14MFPR001-1.001-0012",
+      "title": "\"Модул за записване и отчитане улова от любителския риболов към ИСС на ИАРА и интеграция с мобилното приложение за издаване на билети за любителски риболов, съгласно европейски изисквания\"",
+      "totalEur": 435555.36,
+      "grantEur": 435555.36,
+      "ownCofinanceEur": 0,
+      "paidEur": 0,
+      "durationMonths": 36,
+      "status": "В изпълнение (от дата на стартиране)",
       "location": {
         "kind": "national",
         "raw": "България"
@@ -21643,7 +21666,7 @@
       "totalEur": 398136.88,
       "grantEur": 398136.88,
       "ownCofinanceEur": 0,
-      "paidEur": 219482.53,
+      "paidEur": 285529.01,
       "durationMonths": 72,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -21968,7 +21991,7 @@
       "totalEur": 377994.01,
       "grantEur": 377994.01,
       "ownCofinanceEur": 0,
-      "paidEur": 169129.67,
+      "paidEur": 222808.19,
       "durationMonths": 75,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -22906,7 +22929,7 @@
       "totalEur": 319994.58,
       "grantEur": 319994.58,
       "ownCofinanceEur": 0,
-      "paidEur": 27861.1,
+      "paidEur": 39610.87,
       "durationMonths": 64,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -24277,7 +24300,7 @@
       "totalEur": 263826.61,
       "grantEur": 263826.61,
       "ownCofinanceEur": 0,
-      "paidEur": 202869.65,
+      "paidEur": 206626.41,
       "durationMonths": 48,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -24976,7 +24999,7 @@
       "ownCofinanceEur": 0,
       "paidEur": 0,
       "durationMonths": 26,
-      "status": "В изпълнение (временно спрян)",
+      "status": "В изпълнение (от дата на стартиране)",
       "location": {
         "kind": "region",
         "raw": "Югозападен (BG41)",
@@ -31632,7 +31655,7 @@
       "totalEur": 176132.52,
       "grantEur": 176132.52,
       "ownCofinanceEur": 0,
-      "paidEur": 70453,
+      "paidEur": 140906.01,
       "durationMonths": 18,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -33183,7 +33206,7 @@
       "grantEur": 161569.38,
       "ownCofinanceEur": 0,
       "paidEur": 0,
-      "durationMonths": 14,
+      "durationMonths": 16,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
         "kind": "region",
@@ -34478,7 +34501,7 @@
       "totalEur": 151497.72,
       "grantEur": 151497.72,
       "ownCofinanceEur": 0,
-      "paidEur": 0,
+      "paidEur": 30299.54,
       "durationMonths": 18,
       "status": "В изпълнение (от дата на стартиране)",
       "location": {
@@ -43816,7 +43839,7 @@
       "ownCofinanceEur": 0,
       "paidEur": 100600.04,
       "durationMonths": 30,
-      "status": "В изпълнение (от дата на стартиране)",
+      "status": "Приключен (към датата на приключване)",
       "location": {
         "kind": "region",
         "raw": "Южен централен (BG42)",
@@ -45270,32 +45293,6 @@
       "location": {
         "kind": "national",
         "raw": "Територията на ЕС"
-      }
-    },
-    {
-      "programCode": "2021BG05SFPR002",
-      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-      "beneficiaryEik": "120063258",
-      "beneficiaryName": "Югстрой ООД",
-      "orgType": "Компания",
-      "orgKind": "Дружество с ограничена отговорност ООД",
-      "orgForm": "Частно правна",
-      "hqAddress": "България, гр.Златоград, 4980, ул. Константин Фердинанд, номер 2",
-      "locationRaw": "Южен централен (BG42)",
-      "contractNumber": "BG05SFPR002-1.004-1863",
-      "title": "Адаптиране на работна среда в ЮГСТРОЙ ООД",
-      "totalEur": 96812.5,
-      "grantEur": 96812.5,
-      "ownCofinanceEur": 0,
-      "paidEur": 24788.78,
-      "durationMonths": 18,
-      "status": "В изпълнение (от дата на стартиране)",
-      "location": {
-        "kind": "region",
-        "raw": "Южен централен (BG42)",
-        "nutsCodes": [
-          "BG42"
-        ]
       }
     },
     {
@@ -68793,6 +68790,32 @@
       "location": {
         "kind": "national",
         "raw": "България"
+      }
+    },
+    {
+      "programCode": "2021BG05SFPR002",
+      "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
+      "beneficiaryEik": "120063258",
+      "beneficiaryName": "Югстрой ООД",
+      "orgType": "Компания",
+      "orgKind": "Дружество с ограничена отговорност ООД",
+      "orgForm": "Частно правна",
+      "hqAddress": "България, гр.Златоград, 4980, ул. Константин Фердинанд, номер 2",
+      "locationRaw": "Южен централен (BG42)",
+      "contractNumber": "BG05SFPR002-1.004-1863",
+      "title": "Адаптиране на работна среда в ЮГСТРОЙ ООД",
+      "totalEur": 24788.78,
+      "grantEur": 24788.78,
+      "ownCofinanceEur": 0,
+      "paidEur": 24788.78,
+      "durationMonths": 18,
+      "status": "Приключен (към датата на приключване)",
+      "location": {
+        "kind": "region",
+        "raw": "Южен централен (BG42)",
+        "nutsCodes": [
+          "BG42"
+        ]
       }
     },
     {

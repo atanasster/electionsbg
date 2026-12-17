@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "generatedAt": "2026-12-16T17:11:25.993Z",
+  "generatedAt": "2026-12-17T02:54:06.387Z",
   "nodes": [
     {
       "id": "src:water",
@@ -2439,7 +2439,7 @@
       "url": "https://ted.europa.eu/",
       "origin": "eu",
       "cadence": "hourly",
-      "freshness": "2026-12-16T15:45:46.737Z",
+      "freshness": "2026-12-17T01:31:22.349Z",
       "skills": [
         "update-procurement"
       ],
@@ -2449,7 +2449,7 @@
           "label": "TED — обявления за България (api.ted.europa.eu)",
           "url": "https://api.ted.europa.eu/v3/notices/search",
           "cadence": "hourly",
-          "freshness": "2026-12-16T15:45:46.737Z"
+          "freshness": "2026-12-17T01:31:22.349Z"
         }
       ],
       "issue": {
@@ -7985,7 +7985,7 @@
         "bg": "българските партньори по Interreg като фирми в регистъра",
         "en": "Bulgarian Interreg partners as registered companies"
       },
-      "overlap": 130
+      "overlap": 134
     },
     {
       "id": "interreg|procurement|eik",
@@ -7997,7 +7997,7 @@
         "bg": "партньори по Interreg, които печелят и обществени поръчки",
         "en": "Interreg partners who also win public contracts"
       },
-      "overlap": 45
+      "overlap": 46
     },
     {
       "id": "funds|interreg|boundary",

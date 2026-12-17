@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-10T00:00:41.851Z",
+  "generatedAt": "2026-12-17T01:42:20.645Z",
   "totals": {
-    "programmeCount": 50,
-    "highConcentrationCount": 18,
+    "programmeCount": 51,
+    "highConcentrationCount": 19,
     "moderateConcentrationCount": 7,
     "debarredOverlapCount": 0,
     "debarredOverlapEur": 0
@@ -59,7 +59,7 @@
       "period": "2014-20",
       "fundType": "Other",
       "totalEur": 6955644.39,
-      "paidEur": 0,
+      "paidEur": 183061.77,
       "contractCount": 2,
       "beneficiaryCount": 1,
       "hhi": 10000,
@@ -96,6 +96,21 @@
       "hhiBand": "high",
       "top1Share": 1,
       "top1Name": "Министерство на здравеопазването",
+      "debarredFlag": false
+    },
+    {
+      "programCode": "AntiCorrupt",
+      "programName": "Борба с корупцията и насърчаване на интегритета",
+      "period": "2014-20",
+      "fundType": "Other",
+      "totalEur": 1454616,
+      "paidEur": 0,
+      "contractCount": 1,
+      "beneficiaryCount": 1,
+      "hhi": 10000,
+      "hhiBand": "high",
+      "top1Share": 1,
+      "top1Name": "Център за изследване на демокрацията",
       "debarredFlag": false
     },
     {
@@ -149,7 +164,7 @@
       "period": "2021-27",
       "fundType": "Other",
       "totalEur": 381410007.83,
-      "paidEur": 150022700.84,
+      "paidEur": 152909214.92,
       "contractCount": 68,
       "beneficiaryCount": 5,
       "hhi": 6020.3,
@@ -163,11 +178,11 @@
       "programName": "Програма \"Образование\" 2021-2027",
       "period": "2021-27",
       "fundType": "ESF",
-      "totalEur": 782488973.87,
-      "paidEur": 344418533.25,
-      "contractCount": 677,
-      "beneficiaryCount": 562,
-      "hhi": 5083.8,
+      "totalEur": 782722918.1,
+      "paidEur": 356502934.26,
+      "contractCount": 680,
+      "beneficiaryCount": 564,
+      "hhi": 5080.8,
       "hhiBand": "high",
       "top1Share": 0.71,
       "top1Name": "Министерство на образованието и науката",
@@ -179,7 +194,7 @@
       "period": "2021-27",
       "fundType": "ERDF",
       "totalEur": 2761312848.31,
-      "paidEur": 681400577.94,
+      "paidEur": 696032423.48,
       "contractCount": 50,
       "beneficiaryCount": 17,
       "hhi": 4280.1,
@@ -193,29 +208,14 @@
       "programName": "Програма на Република България по фонд „Убежище, миграция и интеграция“",
       "period": "2021-27",
       "fundType": "Other",
-      "totalEur": 87472838.73,
-      "paidEur": 32428014.76,
+      "totalEur": 87695343.52,
+      "paidEur": 32468596.11,
       "contractCount": 42,
       "beneficiaryCount": 12,
-      "hhi": 3334.9,
+      "hhi": 3340.3,
       "hhiBand": "high",
       "top1Share": 0.44,
       "top1Name": "Държавна агенция за бежанците при Министерския съвет (ДАБ при МС)",
-      "debarredFlag": false
-    },
-    {
-      "programCode": "2014BG16M1OP001",
-      "programName": "Транспорт и транспортна инфраструктура",
-      "period": "2014-20",
-      "fundType": "CF",
-      "totalEur": 2979853592.93,
-      "paidEur": 1746044993.67,
-      "contractCount": 80,
-      "beneficiaryCount": 8,
-      "hhi": 3316.3,
-      "hhiBand": "high",
-      "top1Share": 0.47,
-      "top1Name": "Национална компания \"Железопътна инфраструктура\"",
       "debarredFlag": false
     },
     {
@@ -238,14 +238,29 @@
       "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
       "period": "2021-27",
       "fundType": "ESF",
-      "totalEur": 1578919129.43,
-      "paidEur": 1013919226.43,
-      "contractCount": 2128,
+      "totalEur": 1583626662.75,
+      "paidEur": 1013923225.01,
+      "contractCount": 2135,
       "beneficiaryCount": 1473,
-      "hhi": 2933.9,
+      "hhi": 2916,
       "hhiBand": "high",
       "top1Share": 0.52,
       "top1Name": "Агенция по заетостта",
+      "debarredFlag": false
+    },
+    {
+      "programCode": "2014BG16M1OP001",
+      "programName": "Транспорт и транспортна инфраструктура",
+      "period": "2014-20",
+      "fundType": "CF",
+      "totalEur": 2382589002.37,
+      "paidEur": 1746044993.67,
+      "contractCount": 80,
+      "beneficiaryCount": 8,
+      "hhi": 2859.7,
+      "hhiBand": "high",
+      "top1Share": 0.34,
+      "top1Name": "Национална компания \"Железопътна инфраструктура\"",
       "debarredFlag": false
     },
     {
@@ -269,7 +284,7 @@
       "period": "2021-27",
       "fundType": "Other",
       "totalEur": 98826597.1,
-      "paidEur": 42924927.31,
+      "paidEur": 43364994.19,
       "contractCount": 83,
       "beneficiaryCount": 80,
       "hhi": 2364.8,
@@ -359,7 +374,7 @@
       "period": "2021-27",
       "fundType": "Other",
       "totalEur": 45917055.65,
-      "paidEur": 16366928.96,
+      "paidEur": 16616716.39,
       "contractCount": 32,
       "beneficiaryCount": 14,
       "hhi": 1651.8,
@@ -388,11 +403,11 @@
       "programName": "Програма \"Конкурентоспособност и иновации в предприятията\" 2021-2027",
       "period": "2021-27",
       "fundType": "ERDF",
-      "totalEur": 1787618524.47,
-      "paidEur": 467695273.59,
+      "totalEur": 1786407617.84,
+      "paidEur": 480010780.63,
       "contractCount": 7174,
       "beneficiaryCount": 5744,
-      "hhi": 1268.1,
+      "hhi": 1269.9,
       "hhiBand": "low",
       "top1Share": 0.35,
       "top1Name": "Фонд мениджър на финансови инструменти в България ЕАД",
@@ -403,13 +418,13 @@
       "programName": "Програма за научни изследвания и иновации",
       "period": "2014-20",
       "fundType": "Other",
-      "totalEur": 1103191.48,
-      "paidEur": 820381.73,
+      "totalEur": 1161156.95,
+      "paidEur": 862311.5,
       "contractCount": 12,
       "beneficiaryCount": 11,
-      "hhi": 1185.3,
+      "hhi": 1136,
       "hhiBand": "low",
-      "top1Share": 0.23,
+      "top1Share": 0.21,
       "top1Name": "Дирекция \"Наука\" - Министерство на образованието и науката",
       "debarredFlag": false
     },
@@ -418,11 +433,11 @@
       "programName": "Програма \"Развитие на регионите\" 2021-2027",
       "period": "2021-27",
       "fundType": "ERDF",
-      "totalEur": 4375284843.45,
-      "paidEur": 1005056006.91,
-      "contractCount": 777,
-      "beneficiaryCount": 303,
-      "hhi": 826.6,
+      "totalEur": 4377326606.13,
+      "paidEur": 1054495519.55,
+      "contractCount": 782,
+      "beneficiaryCount": 308,
+      "hhi": 825.9,
       "hhiBand": "low",
       "top1Share": 0.19,
       "top1Name": "Столична Община",
@@ -433,29 +448,14 @@
       "programName": "Програма \"Храни и основно материално подпомагане\" 2021-2027",
       "period": "2021-27",
       "fundType": "ESF",
-      "totalEur": 230517487.94,
-      "paidEur": 190441070.62,
+      "totalEur": 230803147.21,
+      "paidEur": 190441037.76,
       "contractCount": 251,
       "beneficiaryCount": 225,
-      "hhi": 792.1,
+      "hhi": 790.4,
       "hhiBand": "low",
       "top1Share": 0.27,
       "top1Name": "Агенция за социално подпомагане",
-      "debarredFlag": false
-    },
-    {
-      "programCode": "MT",
-      "programName": "Министерство на туризма",
-      "period": "2014-20",
-      "fundType": "Other",
-      "totalEur": 4073265.25,
-      "paidEur": 0,
-      "contractCount": 21,
-      "beneficiaryCount": 14,
-      "hhi": 788.2,
-      "hhiBand": "low",
-      "top1Share": 0.1,
-      "top1Name": "Община Варна",
       "debarredFlag": false
     }
   ],
@@ -464,7 +464,7 @@
       "eik": "000696327",
       "name": "Столична Община",
       "programmeCount": 12,
-      "totalEur": 1268108655.37,
+      "totalEur": 1263558336,
       "topProgrammes": [
         {
           "programCode": "2021BG16FFPR003",
@@ -479,7 +479,7 @@
         {
           "programCode": "2021BG16FFPR002",
           "programName": "Програма \"Околна среда\" 2021-2027",
-          "eur": 132382861.47
+          "eur": 127832542.1
         },
         {
           "programCode": "2014BG16RFOP001",
@@ -662,7 +662,7 @@
       "eik": "000670680",
       "name": "Софийски университет \"СВ.КЛИМЕНТ Охридски\"",
       "programmeCount": 6,
-      "totalEur": 107237017.2,
+      "totalEur": 107262017.2,
       "topProgrammes": [
         {
           "programCode": "2014BG05M2OP001",
@@ -687,7 +687,7 @@
         {
           "programCode": "BNSF",
           "programName": "Фонд Научни Изследвания",
-          "eur": 4004869.97
+          "eur": 4029869.97
         }
       ]
     },
@@ -1145,7 +1145,7 @@
       "eik": "000695395",
       "name": "Министерство на труда и социалната политика",
       "programmeCount": 3,
-      "totalEur": 671442080.65,
+      "totalEur": 669915075.69,
       "topProgrammes": [
         {
           "programCode": "2021BG-RRP",
@@ -1160,7 +1160,7 @@
         {
           "programCode": "2021BG05SFPR002",
           "programName": "Програма \"Развитие на човешките ресурси\" 2021-2027",
-          "eur": 53505061.04
+          "eur": 51978056.08
         }
       ]
     },
@@ -1283,12 +1283,12 @@
       "eik": "831601932",
       "name": "Държавна агенция за бежанците при Министерския съвет (ДАБ при МС)",
       "programmeCount": 3,
-      "totalEur": 46715807.88,
+      "totalEur": 46938312.67,
       "topProgrammes": [
         {
           "programCode": "2021BG65AMPR001",
           "programName": "Програма на Република България по фонд „Убежище, миграция и интеграция“",
-          "eur": 38483249.34
+          "eur": 38705754.13
         },
         {
           "programCode": "2014BG65AMNP001",

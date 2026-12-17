@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-09T23:56:29.788Z",
+  "generatedAt": "2026-12-17T01:38:01.560Z",
   "total": 200,
   "mpCount": 167,
   "beneficiaryCount": 187,
-  "contractedEur": 4885311074.33,
-  "paidEur": 2277399848.2,
+  "contractedEur": 4885178701.11,
+  "paidEur": 2288586472.94,
   "entries": [
     {
       "mpId": 4507,
@@ -24,7 +24,7 @@
       ],
       "contractCount": 17,
       "contractedEur": 2118180923.56,
-      "paidEur": 981845575.49
+      "paidEur": 986986290.35
     },
     {
       "mpId": 4838,
@@ -40,7 +40,7 @@
       ],
       "contractCount": 17,
       "contractedEur": 2118180923.56,
-      "paidEur": 981845575.49
+      "paidEur": 986986290.35
     },
     {
       "mpId": 3551,
@@ -294,7 +294,7 @@
       ],
       "contractCount": 3,
       "contractedEur": 5486561.92,
-      "paidEur": 74801.06
+      "paidEur": 674801.06
     },
     {
       "mpId": 1582,
@@ -325,7 +325,7 @@
         }
       ],
       "contractCount": 1,
-      "contractedEur": 4125000,
+      "contractedEur": 4104267.75,
       "paidEur": 1641707.1
     },
     {
@@ -538,7 +538,7 @@
         }
       ],
       "contractCount": 1,
-      "contractedEur": 1265447.41,
+      "contractedEur": 1255221.53,
       "paidEur": 627610.71
     },
     {
@@ -804,8 +804,8 @@
         }
       ],
       "contractCount": 7,
-      "contractedEur": 710901.36,
-      "paidEur": 357350.15
+      "contractedEur": 700629.73,
+      "paidEur": 514759.67
     },
     {
       "mpId": 5205,
@@ -1037,26 +1037,6 @@
       "paidEur": 208729.8
     },
     {
-      "mpId": 5087,
-      "mpName": "Тихомир Евгениев Кръстев",
-      "beneficiaryEik": "203602334",
-      "beneficiaryName": "Вола софтуер ООД",
-      "orgType": "Компания",
-      "relations": [
-        {
-          "kind": "manager",
-          "isCurrent": true
-        },
-        {
-          "kind": "partner",
-          "isCurrent": true
-        }
-      ],
-      "contractCount": 1,
-      "contractedEur": 337452.64,
-      "paidEur": 0
-    },
-    {
       "mpId": 4373,
       "mpName": "Веселин Жеков Недев",
       "beneficiaryEik": "126005176",
@@ -1109,6 +1089,26 @@
       "contractCount": 1,
       "contractedEur": 293508.14,
       "paidEur": 146754.06
+    },
+    {
+      "mpId": 5087,
+      "mpName": "Тихомир Евгениев Кръстев",
+      "beneficiaryEik": "203602334",
+      "beneficiaryName": "Вола софтуер ООД",
+      "orgType": "Компания",
+      "relations": [
+        {
+          "kind": "manager",
+          "isCurrent": true
+        },
+        {
+          "kind": "partner",
+          "isCurrent": true
+        }
+      ],
+      "contractCount": 1,
+      "contractedEur": 246309.18,
+      "paidEur": 147785.5
     },
     {
       "mpId": 3533,
