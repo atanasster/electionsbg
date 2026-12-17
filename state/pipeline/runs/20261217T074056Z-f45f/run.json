@@ -1,0 +1,439 @@
+{
+  "schema": 1,
+  "session": "20261217T074056Z-f45f",
+  "kind": "ingest",
+  "startedAt": "2026-12-17T07:41:01.764Z",
+  "git": {
+    "shaStart": "a453f28f114f4446bb376c23e86509e9db297b62",
+    "shaEnd": "cb34ed88d555a569d0e53b5ab93d1cf008770719"
+  },
+  "env": {
+    "egress:bg": {
+      "ok": true,
+      "detail": "exit IP country US — met through the BG proxy mac:8118; КЗК, АСП and ГИТ answer only a Bulgarian exit"
+    },
+    "reach:gov-hosts": {
+      "ok": true,
+      "detail": "www.parliament.bg, www.mod.bg answer (exit US)"
+    },
+    "pg-local": {
+      "ok": true,
+      "detail": "docker Postgres answers SELECT 1 on 127.0.0.1:5433"
+    },
+    "headed": {
+      "ok": true,
+      "detail": "a display is available for headed Playwright"
+    },
+    "drive:prices": {
+      "ok": true,
+      "detail": "raw_data/prices → /Volumes/Storage/data-bg/raw_data/prices"
+    },
+    "tr-state": {
+      "ok": true,
+      "detail": "raw_data/tr/state.sqlite present"
+    },
+    "bin:pdftotext": {
+      "ok": true,
+      "detail": "pdftotext on PATH"
+    },
+    "bin:unzip": {
+      "ok": true,
+      "detail": "unzip on PATH"
+    },
+    "gemini": {
+      "ok": true,
+      "detail": "GEMINI_API_KEY is set"
+    },
+    "proxy": {
+      "ok": true,
+      "detail": "Cloud SQL proxy answers SELECT 1 on 127.0.0.1:5434"
+    },
+    "bin:gsutil": {
+      "ok": true,
+      "detail": "gsutil on PATH"
+    },
+    "git": {
+      "ok": true,
+      "detail": "on main; 0 tracked file(s) under data/ with uncommitted changes"
+    },
+    "lock": {
+      "ok": true,
+      "detail": "no pipeline run holds the lock"
+    },
+    "pending-manifest": {
+      "ok": true,
+      "detail": "an unpublished manifest is 0 h old"
+    },
+    "pg-shm": {
+      "ok": true,
+      "detail": "Postgres /dev/shm is 1024 MB"
+    },
+    "disk": {
+      "ok": true,
+      "detail": "repo volume 66.7 GB free (min 10); Docker VM 59.4 GB free (min 8; `docker builder prune -af` frees space)"
+    },
+    "docker-vm": {
+      "ok": true,
+      "detail": "Docker VM 11.6 GB; 7 other container(s) use 1753 MB (ravno120-extract-worker-qa 1027 MB, ravno120-extract-worker-qa-desktop 340 MB, ravno120-postgres-1 246 MB, ai_finance_postgres 65 MB); local Postgres crash-reset 0× in 24 h"
+    }
+  },
+  "units": [
+    {
+      "id": "eop_dossier",
+      "status": "ok",
+      "sources": [
+        "eop_procurement"
+      ],
+      "steps": [
+        {
+          "seq": 1,
+          "id": "ingest_eop_dossier",
+          "command": "pnpm exec tsx scripts/procurement/ingest_eop_dossier.ts --apply --refresh-open --from-year 2024",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 5452917,
+          "medianMs": 319769,
+          "log": "logs/pipeline/20261217T074056Z-f45f/001-ingest_eop_dossier.log"
+        },
+        {
+          "seq": 2,
+          "id": "db:load:tender-dossier:pg",
+          "command": "pnpm run db:load:tender-dossier:pg --incremental",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1906719,
+          "medianMs": 130501.5,
+          "log": "logs/pipeline/20261217T074056Z-f45f/002-db_load_tender-dossier_pg.log"
+        },
+        {
+          "seq": 3,
+          "id": "db:load:subcontractors:pg",
+          "command": "pnpm run db:load:subcontractors:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 49996,
+          "medianMs": 7773.5,
+          "log": "logs/pipeline/20261217T074056Z-f45f/003-db_load_subcontractors_pg.log"
+        },
+        {
+          "seq": 4,
+          "id": "dossier:gates",
+          "command": "pnpm exec vitest run scripts/db/tests/procurement_dossiers.data.test.ts scripts/db/tests/subcontractors.data.test.ts scripts/db/tests/tender_dossier_reconcile.data.test.ts scripts/db/tests/tender_search_text.data.test.ts",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 121036,
+          "medianMs": 85424,
+          "log": "logs/pipeline/20261217T074056Z-f45f/004-dossier_gates.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [],
+      "summary": "4 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "update-administration",
+      "status": "ok",
+      "sources": [
+        "iisda_services"
+      ],
+      "steps": [
+        {
+          "seq": 5,
+          "id": "admin:fetch_egov",
+          "command": "pnpm exec tsx scripts/administration/fetch_egov.ts",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3050,
+          "medianMs": 2859,
+          "log": "logs/pipeline/20261217T074056Z-f45f/005-admin_fetch_egov.log"
+        },
+        {
+          "seq": 6,
+          "id": "admin:fetch_digital_skills",
+          "command": "pnpm exec tsx scripts/administration/fetch_digital_skills.ts",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2362,
+          "medianMs": 2015,
+          "log": "logs/pipeline/20261217T074056Z-f45f/006-admin_fetch_digital_skills.log"
+        },
+        {
+          "seq": 7,
+          "id": "admin:fetch_services",
+          "command": "pnpm exec tsx scripts/administration/fetch_services.ts",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 68828,
+          "medianMs": 46446,
+          "log": "logs/pipeline/20261217T074056Z-f45f/007-admin_fetch_services.log"
+        },
+        {
+          "seq": 8,
+          "id": "admin:parse_service_quality",
+          "command": "pnpm exec tsx scripts/administration/parse_service_quality.ts",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3827,
+          "medianMs": 906,
+          "log": "logs/pipeline/20261217T074056Z-f45f/008-admin_parse_service_quality.log"
+        },
+        {
+          "seq": 9,
+          "id": "admin:build-context",
+          "command": "pnpm run admin:build-context",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2903,
+          "medianMs": 474.5,
+          "log": "logs/pipeline/20261217T074056Z-f45f/009-admin_build-context.log"
+        },
+        {
+          "seq": 10,
+          "id": "db:load:admin-services:pg",
+          "command": "pnpm run db:load:admin-services:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3122,
+          "medianMs": 625,
+          "log": "logs/pipeline/20261217T074056Z-f45f/010-db_load_admin-services_pg.log"
+        },
+        {
+          "seq": 11,
+          "id": "admin:eforms",
+          "command": "pnpm run admin:eforms",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 1,
+          "durationMs": 2169,
+          "medianMs": 4302.5,
+          "log": "logs/pipeline/20261217T074056Z-f45f/011-admin_eforms.log",
+          "firstError": "Error: POST listDatasets → 403 Forbidden",
+          "result": {
+            "warnings": [
+              "failed direct (unknown: Error: POST listDatasets → 403 Forbidden); succeeded via BG proxy mac:8118"
+            ]
+          }
+        },
+        {
+          "seq": 12,
+          "id": "admin:eforms › via BG proxy",
+          "command": "pnpm run admin:eforms",
+          "phase": "ingest",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 23389,
+          "medianMs": 14374,
+          "log": "logs/pipeline/20261217T074056Z-f45f/012-admin_eforms_via_BG_proxy.log"
+        },
+        {
+          "seq": 13,
+          "id": "db:load:admin-service-requests:pg",
+          "command": "pnpm run db:load:admin-service-requests:pg",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 3402,
+          "medianMs": 566,
+          "log": "logs/pipeline/20261217T074056Z-f45f/013-db_load_admin-service-requests_pg.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/administration/context.json",
+        "data/administration/digital_skills.json",
+        "data/administration/egov.json",
+        "data/administration/service_quality.json",
+        "data/administration/services_catalog.json",
+        "data/administration/services_overview.json"
+      ],
+      "summary": "9 step(s) ok",
+      "stamped": true
+    },
+    {
+      "id": "post:myarea-alerts",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 14,
+          "id": "myarea:alerts",
+          "command": "pnpm run myarea:alerts",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 188076,
+          "medianMs": 30821,
+          "log": "logs/pipeline/20261217T074056Z-f45f/014-myarea_alerts.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    },
+    {
+      "id": "post:data-map",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 15,
+          "id": "data:map",
+          "command": "pnpm run data:map",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 27645,
+          "medianMs": 6735.5,
+          "log": "logs/pipeline/20261217T074056Z-f45f/015-data_map.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/data_map.json"
+      ]
+    },
+    {
+      "id": "post:governance-hub-stats",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 16,
+          "id": "db:gen-governance-hub-stats",
+          "command": "pnpm run db:gen-governance-hub-stats",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1864,
+          "medianMs": 731.5,
+          "log": "logs/pipeline/20261217T074056Z-f45f/016-db_gen-governance-hub-stats.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": [
+        "data/governance/hub_stats.json"
+      ]
+    },
+    {
+      "id": "post:home",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 17,
+          "id": "db:gen-home-hub-stats",
+          "command": "pnpm run db:gen-home-hub-stats",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1495,
+          "medianMs": 445.5,
+          "log": "logs/pipeline/20261217T074056Z-f45f/017-db_gen-home-hub-stats.log"
+        },
+        {
+          "seq": 18,
+          "id": "db:gen-home-flyover",
+          "command": "pnpm run db:gen-home-flyover",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 25311,
+          "medianMs": 11595.5,
+          "log": "logs/pipeline/20261217T074056Z-f45f/018-db_gen-home-flyover.log"
+        },
+        {
+          "seq": 19,
+          "id": "db:gen-home-price-events",
+          "command": "pnpm run db:gen-home-price-events",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 25411,
+          "medianMs": 16865.5,
+          "log": "logs/pipeline/20261217T074056Z-f45f/019-db_gen-home-price-events.log"
+        },
+        {
+          "seq": 20,
+          "id": "db:gen-home-feed",
+          "command": "pnpm run db:gen-home-feed",
+          "phase": "derive",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 1466,
+          "medianMs": 1205.5,
+          "log": "logs/pipeline/20261217T074056Z-f45f/020-db_gen-home-feed.log"
+        },
+        {
+          "seq": 21,
+          "id": "home:health",
+          "command": "pnpm run home:health",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 541,
+          "medianMs": 470.5,
+          "log": "logs/pipeline/20261217T074056Z-f45f/021-home_health.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    },
+    {
+      "id": "post:check-generated",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 22,
+          "id": "db:check-generated",
+          "command": "pnpm run db:check-generated",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 1,
+          "durationMs": 1816,
+          "medianMs": 1843.5,
+          "log": "logs/pipeline/20261217T074056Z-f45f/022-db_check-generated.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    },
+    {
+      "id": "post:check-cloud",
+      "status": "ok",
+      "steps": [
+        {
+          "seq": 23,
+          "id": "db:check-cloud",
+          "command": "pnpm run db:check-cloud",
+          "phase": "verify",
+          "status": "ok",
+          "exitCode": 0,
+          "durationMs": 2649,
+          "medianMs": 3345,
+          "log": "logs/pipeline/20261217T074056Z-f45f/023-db_check-cloud.log"
+        }
+      ],
+      "gates": [],
+      "filesChanged": []
+    }
+  ],
+  "needsOperator": [],
+  "needsAgent": [],
+  "findings": [
+    "unrouted watcher sources: tender_document_route",
+    "db:check-generated exited 1: it found something — read logs/pipeline/20261217T074056Z-f45f/022-db_check-generated.log"
+  ],
+  "publish": {
+    "decision": "go",
+    "heldBecause": []
+  },
+  "exitCode": 0,
+  "endedAt": "2026-12-17T09:53:05.216Z",
+  "verdict": "clean"
+}
