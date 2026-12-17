@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   mergeOverrideRows,
   overrideKey,
+  parseCompanyUnlinks,
   parseOverrideRegistry,
 } from "./overrideRegistry";
 import type { OverrideRow } from "./overrides";
@@ -59,6 +60,40 @@ describe("parseOverrideRegistry", () => {
     expect(
       parseOverrideRegistry(registry([{ ...entry, decidedAt: "2024-02-29" }])),
     ).toHaveLength(1);
+  });
+});
+
+describe("parseCompanyUnlinks", () => {
+  const unlink = {
+    ref: "2017:a",
+    eik: "123456789",
+    note: "name match only",
+    decidedBy: "operator",
+    decidedAt: "2026-12-17",
+  };
+  const file = (companyUnlinks: unknown) => ({
+    ...registry([]),
+    companyUnlinks,
+  });
+
+  it("is empty when the registry carries none", () => {
+    expect(parseCompanyUnlinks(registry([]))).toEqual([]);
+  });
+
+  it("loads a ref + EIK refusal", () => {
+    expect(parseCompanyUnlinks(file([unlink]))).toEqual([
+      { ref: "2017:a", eik: "123456789" },
+    ]);
+  });
+
+  it.each([
+    [[{ ...unlink, eik: "12345" }], "9- or 13-digit EIK"],
+    [[{ ...unlink, ref: "" }], "ref must be a non-empty string"],
+    [[{ ...unlink, note: "" }], "note must be a non-empty string"],
+    [[unlink, unlink], "duplicate company unlink"],
+    [{}, "must be an array"],
+  ])("rejects malformed refusals", (bad, message) => {
+    expect(() => parseCompanyUnlinks(file(bad))).toThrow(message);
   });
 });
 

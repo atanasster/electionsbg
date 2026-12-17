@@ -62,7 +62,7 @@ import { parseName } from "./nameParts";
 import { writeIngestState } from "../lib/ingest-state";
 import { appendDataChange } from "../lib/data-changes";
 import { clusterBlock, type Mention } from "./cluster";
-import { BRIDGE_B_CTE, FOOTPRINT_CAP } from "./bridgeB";
+import { BRIDGE_B_CTE, FOOTPRINT_CAP, NOT_UNLINKED_SQL } from "./bridgeB";
 import { TIER_V_SERVED_IDENTITIES_SQL } from "./tierV";
 import { PERSON_GUID_SQL_PATTERN } from "../officials/slug_identity";
 import { decisionViewUrl } from "../comdos/sources";
@@ -74,7 +74,11 @@ import {
   type RosterMp,
 } from "./dsJoin";
 import { applyOverrides, parseOverrides, type OverrideRow } from "./overrides";
-import { loadOverrideRegistry, mergeOverrideRows } from "./overrideRegistry";
+import {
+  loadCompanyUnlinks,
+  loadOverrideRegistry,
+  mergeOverrideRows,
+} from "./overrideRegistry";
 import { chooseStableSlug } from "./slugLock";
 import { candidacyRegions, pickPrimaryMir } from "./candidateRegions";
 import { mirToOblast } from "../../src/data/parliament/nsFolders";
@@ -2684,6 +2688,19 @@ async function main(): Promise<void> {
     // reports rows=1 — so without the optimisation barrier the planner is free to
     // re-inline and rediscover exactly the plan above. The barrier is what makes the bad
     // estimate harmless rather than catastrophic.
+    const unlinks = loadCompanyUnlinks();
+    const unlinkRefs = unlinks.map((u) => u.ref);
+    // A ref that names nobody is a typo or a re-keyed mention, and ignoring it would
+    // republish the very link an operator refused. Fatal, like an unmatched ref-merge.
+    const { rows: deadUnlinks } = await c.query<{ ref: string }>(
+      `SELECT u.ref FROM unnest($1::text[]) AS u(ref)
+        WHERE NOT EXISTS (SELECT 1 FROM person_role r WHERE r.ref = u.ref)`,
+      [unlinkRefs],
+    );
+    if (deadUnlinks.length)
+      throw new Error(
+        `companyUnlinks ref(s) match no person: ${deadUnlinks.map((r) => r.ref).join(", ")}`,
+      );
     const bridgeB = await c.query(
       `WITH ${BRIDGE_B_CTE}
        INSERT INTO person_role (person_id, source, ref, role, confidence,
@@ -2700,8 +2717,9 @@ async function main(): Promise<void> {
          FROM hits h
          JOIN footprint f ON f.person_id = h.person_id
         WHERE f.n_uic <= $1
+          AND ${NOT_UNLINKED_SQL}
        ON CONFLICT (person_id, source, ref, role) DO NOTHING`,
-      [FOOTPRINT_CAP],
+      [FOOTPRINT_CAP, unlinkRefs, unlinks.map((u) => u.eik)],
     );
     bridgeBRoles = bridgeB.rowCount ?? 0;
 

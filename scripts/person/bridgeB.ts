@@ -42,6 +42,15 @@
 // purpose; see the note in `resolve_persons.ts` for what inlining them cost.
 export const FOOTPRINT_CAP = 5;
 
+// The operator's refusals (data/person/link_overrides.json `companyUnlinks`), as a predicate
+// over a `hits` row aliased `h`. Parameters: $2 = refs, $3 = EIKs, paired by position. It
+// filters the ATTACH, never `hits` itself, so a refused company still counts towards
+// FOOTPRINT_CAP: removing it there could let an over-sized footprint under the cap.
+export const NOT_UNLINKED_SQL = `NOT EXISTS (
+         SELECT 1 FROM unnest($2::text[], $3::text[]) AS u(ref, eik)
+           JOIN person_role own ON own.ref = u.ref
+          WHERE own.person_id = h.person_id AND u.eik = h.uic)`;
+
 // The CTE body. Callers prepend `WITH ` and append their own final statement, which may
 // read `elig`, `hits` or `footprint`. `count(DISTINCT uic)` groups by person_id rather than
 // by name_fold — equivalent here, because eligibility already forces the fold to be unique

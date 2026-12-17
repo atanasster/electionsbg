@@ -103,6 +103,41 @@ export const loadOverrideRegistry = (
 ): OverrideRow[] =>
   parseOverrideRegistry(JSON.parse(fs.readFileSync(file, "utf8")));
 
+/** A company the NAME bridge (Bridge B) must not attach to one person. Neither `split`
+ *  form can say this: Bridge B runs in SQL after the clusters are final, so there is no
+ *  mention to peel off. Keyed on one of the person's own source refs rather than the name
+ *  fold, so it says nothing about anybody else who carries the name. It does not veto
+ *  Bridge A: a link a register states is corrected at that register, not here. */
+export type CompanyUnlink = { ref: string; eik: string };
+
+export function parseCompanyUnlinks(value: unknown): CompanyUnlink[] {
+  const root = object(value, "person override registry");
+  if (root.companyUnlinks == null) return [];
+  if (!Array.isArray(root.companyUnlinks))
+    throw new Error("person override registry companyUnlinks must be an array");
+  const seen = new Set<string>();
+  return root.companyUnlinks.map((raw, i) => {
+    const label = `company unlink ${i + 1}`;
+    const entry = object(raw, label);
+    string(entry.note, `${label}.note`);
+    string(entry.decidedBy, `${label}.decidedBy`);
+    calendarDate(entry.decidedAt, `${label}.decidedAt`);
+    const ref = string(entry.ref, `${label}.ref`);
+    const eik = string(entry.eik, `${label}.eik`);
+    if (!/^\d{9}(\d{4})?$/.test(eik))
+      throw new Error(`${label}.eik must be a 9- or 13-digit EIK`);
+    const key = `${ref}\u0000${eik}`;
+    if (seen.has(key)) throw new Error(`duplicate ${label}: ${ref} / ${eik}`);
+    seen.add(key);
+    return { ref, eik };
+  });
+}
+
+export const loadCompanyUnlinks = (
+  file = OVERRIDE_REGISTRY_PATH,
+): CompanyUnlink[] =>
+  parseCompanyUnlinks(JSON.parse(fs.readFileSync(file, "utf8")));
+
 /** Committed decisions lead; an identical DB row is an emergency hotfix already promoted. */
 export function mergeOverrideRows(
   committed: OverrideRow[],
