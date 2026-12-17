@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T01:05:57.453Z",
+  "generatedAt": "2026-12-17T05:14:23.636Z",
   "nodes": [
     {
       "id": "awarder:000000281",
@@ -2082,6 +2082,11 @@
       "label": "Детска Градина 192 \"Лозичка\""
     },
     {
+      "id": "awarder:000667481",
+      "type": "awarder",
+      "label": "34-то Основно училище \"Стою Шишков\""
+    },
+    {
       "id": "awarder:000667503",
       "type": "awarder",
       "label": "49-ТО Основно училище \"Бенито хуарес\""
@@ -3955,6 +3960,11 @@
       "id": "awarder:115516059",
       "type": "awarder",
       "label": "Многопрофилна болница за активно лечение - първомай ЕООД"
+    },
+    {
+      "id": "awarder:115517517",
+      "type": "awarder",
+      "label": "Многопрофилна болница за активно лечение \"СВ. Пантелеймон - пловдив\" ЕООД"
     },
     {
       "id": "awarder:115518099",
@@ -8327,14 +8337,14 @@
       "label": "Соломон Елия Москона"
     },
     {
-      "id": "official:yuliyan-zhivkov-efendiiski-ad8654",
-      "type": "official",
-      "label": "Юлиян Живков Ефендийски"
-    },
-    {
       "id": "official:iordanka-vladimirova-bicheva-4acee4",
       "type": "official",
       "label": "Йорданка Владимирова Бичева"
+    },
+    {
+      "id": "official:yuliyan-zhivkov-efendiiski-ad8654",
+      "type": "official",
+      "label": "Юлиян Живков Ефендийски"
     },
     {
       "id": "official:nikolai-ivanov-kosev-4b83c6",
@@ -14146,7 +14156,7 @@
     {
       "source": "awarder:000590654",
       "target": "contractor:119547647",
-      "valueEur": 7523225.07
+      "valueEur": 7523350.37
     },
     {
       "source": "awarder:000590654",
@@ -14542,6 +14552,11 @@
       "source": "awarder:000666753",
       "target": "contractor:831609046",
       "valueEur": 76693.78
+    },
+    {
+      "source": "awarder:000667481",
+      "target": "contractor:831609046",
+      "valueEur": 150000
     },
     {
       "source": "awarder:000667503",
@@ -17034,6 +17049,11 @@
       "valueEur": 17692
     },
     {
+      "source": "awarder:115517517",
+      "target": "contractor:206117083",
+      "valueEur": 233150
+    },
+    {
       "source": "awarder:115518099",
       "target": "contractor:200852966",
       "valueEur": 36676.5
@@ -17461,7 +17481,7 @@
     {
       "source": "awarder:121203554",
       "target": "contractor:831609046",
-      "valueEur": 63911.49
+      "valueEur": 167411.49
     },
     {
       "source": "awarder:121242837",
@@ -17635,13 +17655,13 @@
     },
     {
       "source": "awarder:121513231",
-      "target": "contractor:201640770",
-      "valueEur": 156304.74
+      "target": "contractor:831609046",
+      "valueEur": 497573.3
     },
     {
       "source": "awarder:121513231",
-      "target": "contractor:831609046",
-      "valueEur": 155262.3
+      "target": "contractor:201640770",
+      "valueEur": 156304.74
     },
     {
       "source": "awarder:121516918",
@@ -18141,7 +18161,7 @@
     {
       "source": "awarder:128000893",
       "target": "contractor:128056792",
-      "valueEur": 175915.21
+      "valueEur": 340915.21
     },
     {
       "source": "awarder:128019541",
@@ -21071,7 +21091,7 @@
     {
       "source": "contractor:206117083",
       "target": "mp:2093",
-      "valueEur": 48571196.26
+      "valueEur": 48804346.26
     },
     {
       "source": "contractor:175203485",
@@ -21086,7 +21106,7 @@
     {
       "source": "contractor:128056792",
       "target": "mp:185",
-      "valueEur": 39092827.08
+      "valueEur": 39257827.08
     },
     {
       "source": "contractor:115813904",
@@ -21856,22 +21876,22 @@
     {
       "source": "contractor:831609046",
       "target": "official:aleksandr-slavchev-aleksandrov-127a85",
-      "valueEur": 195989310.03
+      "valueEur": 196815121.03
     },
     {
       "source": "contractor:831609046",
       "target": "official:ivailo-ivov-epitropov-6342ef",
-      "valueEur": 195989310.03
+      "valueEur": 196815121.03
     },
     {
       "source": "contractor:831609046",
       "target": "official:milena-staikova-tsenova-5c008d",
-      "valueEur": 195989310.03
+      "valueEur": 196815121.03
     },
     {
       "source": "contractor:831609046",
       "target": "official:rozalina-deyanova-georgieva-a0ebce",
-      "valueEur": 195989310.03
+      "valueEur": 196815121.03
     },
     {
       "source": "contractor:130800278",
@@ -22791,32 +22811,32 @@
     {
       "source": "contractor:202218735",
       "target": "official:ekaterina-angelova-stefanova-a6a92a",
-      "valueEur": 10423046.29
+      "valueEur": 10428670.5
     },
     {
       "source": "contractor:202218735",
       "target": "official:nikola-dimitrov-rogachev-3d9641",
-      "valueEur": 10423046.29
+      "valueEur": 10428670.5
     },
     {
       "source": "contractor:202218735",
       "target": "official:petr-ivov-seferov-eda5ec",
-      "valueEur": 10423046.29
+      "valueEur": 10428670.5
     },
     {
       "source": "contractor:202218735",
       "target": "official:rozalina-deyanova-georgieva-a0ebce",
-      "valueEur": 10423046.29
+      "valueEur": 10428670.5
     },
     {
       "source": "contractor:202218735",
       "target": "official:rumyana-marinova-milova-40d6e5",
-      "valueEur": 10423046.29
+      "valueEur": 10428670.5
     },
     {
       "source": "contractor:202218735",
       "target": "official:stanimir-hristov-arabadzhiev-30b095",
-      "valueEur": 10423046.29
+      "valueEur": 10428670.5
     },
     {
       "source": "contractor:175445129",
@@ -22896,12 +22916,12 @@
     {
       "source": "contractor:119547647",
       "target": "official:antonii-nikolaev-andonov-1ed026",
-      "valueEur": 7658682.94
+      "valueEur": 7658808.24
     },
     {
       "source": "contractor:119547647",
       "target": "official:margarita-ivanova-trifonova-30e0c5",
-      "valueEur": 7658682.94
+      "valueEur": 7658808.24
     },
     {
       "source": "contractor:831616457",
@@ -23004,14 +23024,14 @@
       "valueEur": 5395704.18
     },
     {
+      "source": "contractor:205175742",
+      "target": "official:iordanka-vladimirova-bicheva-4acee4",
+      "valueEur": 5380152.23
+    },
+    {
       "source": "contractor:000694329",
       "target": "official:yuliyan-zhivkov-efendiiski-ad8654",
       "valueEur": 5379447.92
-    },
-    {
-      "source": "contractor:205175742",
-      "target": "official:iordanka-vladimirova-bicheva-4acee4",
-      "valueEur": 5375982.23
     },
     {
       "source": "contractor:107564054",
@@ -23776,12 +23796,12 @@
     {
       "source": "contractor:830166530",
       "target": "official:kostadin-iliev-totev-86f4f8",
-      "valueEur": 943314.38
+      "valueEur": 953540.38
     },
     {
       "source": "contractor:830166530",
       "target": "official:rumyana-atanasova-yanchevska-f55f05",
-      "valueEur": 943314.38
+      "valueEur": 953540.38
     },
     {
       "source": "contractor:824124548",

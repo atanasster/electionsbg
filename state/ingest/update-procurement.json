@@ -1,5 +1,5 @@
 {
-  "lastSuccessfulIngest": "2026-12-15T02:08:13.000Z",
+  "lastSuccessfulIngest": "2026-12-17T07:40:34.230Z",
   "skill": "update-procurement",
-  "summary": "ЦАИС self-heal +16 rows (12 buyers), procurement:ingest via BG proxy (430,477 contracts), tenders 30-day window (243,868 procedures), анекси fold (3 new days), reconcile 0 evictions, rebuild_from_cache + contract_index + rebuild_derived, db:refresh (test:data: 7 load-flakes repaired/green on re-run); TED 226,869 notices; awarder seats verified locally (1804/1804)"
+  "summary": "ЦАИС self-heal +288 rows (132 buyers), 430,751 contract rows; tenders 243,868 procedures; анекси fold (4 new days); reconcile 0 evictions; ЦПРС 102,860 licences / 8,040 firms; TED 227,205 notices; АДФИ 2,319 inspections; awarder seats 1,810/1,810"
 }

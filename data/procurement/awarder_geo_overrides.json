@@ -1,50 +1,50 @@
 {
-  "generatedAt": "2026-11-07T04:05:37.142Z",
-  "count": 1804,
+  "generatedAt": "2026-12-17T05:41:29.525Z",
+  "count": 1810,
   "sources": {
-    "tr": 116,
-    "name+oblast": 63,
-    "ocds": 178,
-    "ri": 1115,
-    "name": 247,
-    "mon": 31,
-    "mon+oblast": 53,
+    "tr": 140,
+    "name+oblast": 62,
+    "ocds": 203,
+    "ri": 1098,
+    "name": 231,
+    "mon": 26,
+    "mon+oblast": 49,
     "school": 1
   },
   "run": {
-    "candidates": 2339,
-    "resolved": 1804,
-    "unresolved": 535
+    "candidates": 2310,
+    "resolved": 1810,
+    "unresolved": 500
   },
   "carriedOver": {},
   "tiers": {
     "ri": {
       "status": "ok",
-      "lastFreshAt": "2026-11-07T04:05:37.142Z"
+      "lastFreshAt": "2026-12-17T05:41:29.525Z"
     },
     "tr": {
       "status": "ok",
-      "lastFreshAt": "2026-11-07T04:05:37.142Z"
+      "lastFreshAt": "2026-12-17T05:41:29.525Z"
     },
     "school": {
       "status": "ok",
-      "lastFreshAt": "2026-11-07T04:05:37.142Z"
+      "lastFreshAt": "2026-12-17T05:41:29.525Z"
     },
     "ocds": {
       "status": "ok",
-      "lastFreshAt": "2026-11-07T04:05:37.142Z"
+      "lastFreshAt": "2026-12-17T05:41:29.525Z"
     },
     "mon": {
       "status": "ok",
-      "lastFreshAt": "2026-11-07T04:05:37.142Z"
+      "lastFreshAt": "2026-12-17T05:41:29.525Z"
     },
     "oblast": {
       "status": "ok",
-      "lastFreshAt": "2026-11-07T04:05:37.142Z"
+      "lastFreshAt": "2026-12-17T05:41:29.525Z"
     },
     "name": {
       "status": "ok",
-      "lastFreshAt": "2026-11-07T04:05:37.142Z"
+      "lastFreshAt": "2026-12-17T05:41:29.525Z"
     }
   },
   "awarders": {
@@ -69,11 +69,6 @@
       "confidence": "name+province"
     },
     "101050780": {
-      "ekatte": "04279",
-      "source": "ri",
-      "confidence": "exact"
-    },
-    "101074104": {
       "ekatte": "04279",
       "source": "ri",
       "confidence": "exact"
@@ -183,6 +178,11 @@
       "source": "ocds",
       "confidence": "name+province"
     },
+    "102927808": {
+      "ekatte": "07079",
+      "source": "tr",
+      "confidence": "name_only"
+    },
     "103003458": {
       "ekatte": "16050",
       "source": "name",
@@ -223,6 +223,11 @@
       "source": "mon",
       "confidence": "name+province"
     },
+    "103190755": {
+      "ekatte": "58503",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
     "103191953": {
       "ekatte": "10135",
       "source": "ri",
@@ -252,11 +257,6 @@
       "ekatte": "10135",
       "source": "name+oblast",
       "confidence": "name+province"
-    },
-    "103761353": {
-      "ekatte": "10135",
-      "source": "tr",
-      "confidence": "name_only"
     },
     "103801755": {
       "ekatte": "10135",
@@ -393,6 +393,11 @@
       "source": "tr",
       "confidence": "name_only"
     },
+    "106061235": {
+      "ekatte": "12259",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
     "106588180": {
       "ekatte": "37798",
       "source": "ocds",
@@ -407,6 +412,16 @@
       "ekatte": "65927",
       "source": "name",
       "confidence": "name_only"
+    },
+    "107053704": {
+      "ekatte": "14218",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
+    "107505537": {
+      "ekatte": "73403",
+      "source": "ocds",
+      "confidence": "name+province"
     },
     "107509905": {
       "ekatte": "65927",
@@ -533,6 +548,36 @@
       "source": "ri",
       "confidence": "exact"
     },
+    "108503830": {
+      "ekatte": "40909",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
+    "108503920": {
+      "ekatte": "40909",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
+    "108503951": {
+      "ekatte": "40909",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
+    "108503983": {
+      "ekatte": "40909",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
+    "108504028": {
+      "ekatte": "40909",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
+    "108504035": {
+      "ekatte": "40909",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
     "108507348": {
       "ekatte": "48996",
       "source": "name",
@@ -542,11 +587,6 @@
       "ekatte": "40909",
       "source": "tr",
       "confidence": "name_only"
-    },
-    "108557194": {
-      "ekatte": "40909",
-      "source": "ocds",
-      "confidence": "name+province"
     },
     "108560758": {
       "ekatte": "58387",
@@ -578,19 +618,19 @@
       "source": "ri",
       "confidence": "exact"
     },
-    "109513731": {
-      "ekatte": "15535",
-      "source": "tr",
-      "confidence": "name_only"
-    },
     "109514872": {
       "ekatte": "62671",
       "source": "ocds",
       "confidence": "name+province"
     },
+    "109530392": {
+      "ekatte": "41112",
+      "source": "tr",
+      "confidence": "name_only"
+    },
     "109568877": {
       "ekatte": "68789",
-      "source": "name",
+      "source": "tr",
       "confidence": "name_only"
     },
     "109600905": {
@@ -668,6 +708,11 @@
       "source": "name",
       "confidence": "name_only"
     },
+    "112505488": {
+      "ekatte": "10450",
+      "source": "tr",
+      "confidence": "name_only"
+    },
     "112518667": {
       "ekatte": "03592",
       "source": "ri",
@@ -675,7 +720,7 @@
     },
     "112520604": {
       "ekatte": "55302",
-      "source": "name",
+      "source": "tr",
       "confidence": "name_only"
     },
     "112672793": {
@@ -713,10 +758,10 @@
       "source": "name",
       "confidence": "name_only"
     },
-    "113553589": {
+    "113586518": {
       "ekatte": "55871",
-      "source": "ri",
-      "confidence": "exact"
+      "source": "ocds",
+      "confidence": "name+province"
     },
     "113594988": {
       "ekatte": "55871",
@@ -800,7 +845,7 @@
     },
     "114686820": {
       "ekatte": "56722",
-      "source": "name",
+      "source": "tr",
       "confidence": "name_only"
     },
     "114691493": {
@@ -847,6 +892,11 @@
       "ekatte": "56784",
       "source": "name",
       "confidence": "name_only"
+    },
+    "115602330": {
+      "ekatte": "56784",
+      "source": "ocds",
+      "confidence": "name+province"
     },
     "115631830": {
       "ekatte": "56784",
@@ -973,9 +1023,19 @@
       "source": "ri",
       "confidence": "exact"
     },
+    "117675942": {
+      "ekatte": "63427",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
     "118001185": {
       "ekatte": "66425",
       "source": "name+oblast",
+      "confidence": "name+province"
+    },
+    "118039613": {
+      "ekatte": "66425",
+      "source": "ocds",
       "confidence": "name+province"
     },
     "118500462": {
@@ -1163,6 +1223,11 @@
       "source": "name",
       "confidence": "name_only"
     },
+    "123526494": {
+      "ekatte": "18280",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
     "123533357": {
       "ekatte": "35167",
       "source": "ri",
@@ -1187,11 +1252,6 @@
       "ekatte": "35064",
       "source": "tr",
       "confidence": "name_only"
-    },
-    "124609886": {
-      "ekatte": "02508",
-      "source": "ocds",
-      "confidence": "name+province"
     },
     "124700599": {
       "ekatte": "35064",
@@ -1320,26 +1380,21 @@
     },
     "127513804": {
       "ekatte": "58222",
-      "source": "name",
-      "confidence": "name_only"
+      "source": "name+oblast",
+      "confidence": "name+province"
     },
-    "128042698": {
+    "128052865": {
       "ekatte": "87374",
-      "source": "ri",
-      "confidence": "exact"
+      "source": "ocds",
+      "confidence": "name+province"
     },
     "128501819": {
       "ekatte": "27382",
-      "source": "name+oblast",
+      "source": "ocds",
       "confidence": "name+province"
     },
     "129009030": {
       "ekatte": "68134",
-      "source": "ocds",
-      "confidence": "name+province"
-    },
-    "129009774": {
-      "ekatte": "10971",
       "source": "ocds",
       "confidence": "name+province"
     },
@@ -1425,7 +1480,7 @@
     },
     "129010805": {
       "ekatte": "48489",
-      "source": "name+oblast",
+      "source": "ocds",
       "confidence": "name+province"
     },
     "129010821": {
@@ -1507,11 +1562,6 @@
       "ekatte": "68134",
       "source": "ri",
       "confidence": "exact"
-    },
-    "130176603": {
-      "ekatte": "68134",
-      "source": "ocds",
-      "confidence": "name+province"
     },
     "130193990": {
       "ekatte": "68134",
@@ -1615,7 +1665,7 @@
     },
     "131372487": {
       "ekatte": "68134",
-      "source": "name",
+      "source": "tr",
       "confidence": "name_only"
     },
     "131426084": {
@@ -1625,7 +1675,7 @@
     },
     "131487151": {
       "ekatte": "68134",
-      "source": "name",
+      "source": "tr",
       "confidence": "name_only"
     },
     "140076078": {
@@ -1635,12 +1685,17 @@
     },
     "147098760": {
       "ekatte": "07079",
-      "source": "name",
+      "source": "tr",
       "confidence": "name_only"
     },
     "147138653": {
       "ekatte": "07079",
       "source": "name",
+      "confidence": "name_only"
+    },
+    "148018742": {
+      "ekatte": "10135",
+      "source": "tr",
       "confidence": "name_only"
     },
     "148045472": {
@@ -1665,7 +1720,7 @@
     },
     "160058895": {
       "ekatte": "56784",
-      "source": "name",
+      "source": "tr",
       "confidence": "name_only"
     },
     "160078022": {
@@ -1683,12 +1738,22 @@
       "source": "ocds",
       "confidence": "name+province"
     },
+    "175077093": {
+      "ekatte": "68134",
+      "source": "tr",
+      "confidence": "name_only"
+    },
     "175141707": {
       "ekatte": "68134",
       "source": "ri",
       "confidence": "exact"
     },
     "175200279": {
+      "ekatte": "68134",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
+    "175331015": {
       "ekatte": "68134",
       "source": "ocds",
       "confidence": "name+province"
@@ -1702,6 +1767,11 @@
       "ekatte": "10135",
       "source": "mon+oblast",
       "confidence": "name+province"
+    },
+    "175463110": {
+      "ekatte": "10135",
+      "source": "tr",
+      "confidence": "name_only"
     },
     "175474586": {
       "ekatte": "05815",
@@ -1771,6 +1841,11 @@
     "175811402": {
       "ekatte": "10135",
       "source": "name+oblast",
+      "confidence": "name+province"
+    },
+    "175814252": {
+      "ekatte": "68134",
+      "source": "ocds",
       "confidence": "name+province"
     },
     "175818051": {
@@ -1860,6 +1935,11 @@
     },
     "176182033": {
       "ekatte": "56784",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
+    "176267875": {
+      "ekatte": "67653",
       "source": "ocds",
       "confidence": "name+province"
     },
@@ -2063,17 +2143,32 @@
       "source": "ri",
       "confidence": "exact"
     },
+    "177477022": {
+      "ekatte": "72624",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
     "177477047": {
       "ekatte": "06848",
-      "source": "name",
-      "confidence": "name_only"
+      "source": "ocds",
+      "confidence": "name+province"
     },
     "177477182": {
       "ekatte": "67338",
       "source": "name",
       "confidence": "name_only"
     },
+    "180958724": {
+      "ekatte": "68134",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
     "181181545": {
+      "ekatte": "40909",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
+    "181420130": {
       "ekatte": "40909",
       "source": "ocds",
       "confidence": "name+province"
@@ -2090,13 +2185,18 @@
     },
     "200110954": {
       "ekatte": "04279",
-      "source": "name",
+      "source": "tr",
       "confidence": "name_only"
     },
-    "200429329": {
-      "ekatte": "10135",
-      "source": "ocds",
-      "confidence": "name+province"
+    "200111173": {
+      "ekatte": "87374",
+      "source": "tr",
+      "confidence": "name_only"
+    },
+    "200111255": {
+      "ekatte": "68134",
+      "source": "tr",
+      "confidence": "name_only"
     },
     "200451674": {
       "ekatte": "67653",
@@ -2140,7 +2240,7 @@
     },
     "201204876": {
       "ekatte": "56784",
-      "source": "name",
+      "source": "tr",
       "confidence": "name_only"
     },
     "201215716": {
@@ -2150,12 +2250,12 @@
     },
     "201242663": {
       "ekatte": "68134",
-      "source": "name",
+      "source": "tr",
       "confidence": "name_only"
     },
     "201299963": {
       "ekatte": "10135",
-      "source": "name",
+      "source": "tr",
       "confidence": "name_only"
     },
     "201379765": {
@@ -2170,12 +2270,12 @@
     },
     "201537560": {
       "ekatte": "56784",
-      "source": "name",
+      "source": "tr",
       "confidence": "name_only"
     },
     "201612434": {
       "ekatte": "83510",
-      "source": "name",
+      "source": "tr",
       "confidence": "name_only"
     },
     "201618489": {
@@ -2185,6 +2285,16 @@
     },
     "201664675": {
       "ekatte": "68134",
+      "source": "tr",
+      "confidence": "name_only"
+    },
+    "201739317": {
+      "ekatte": "56784",
+      "source": "tr",
+      "confidence": "name_only"
+    },
+    "201834348": {
+      "ekatte": "07079",
       "source": "tr",
       "confidence": "name_only"
     },
@@ -2215,7 +2325,7 @@
     },
     "202108197": {
       "ekatte": "68134",
-      "source": "name",
+      "source": "tr",
       "confidence": "name_only"
     },
     "202139132": {
@@ -2237,21 +2347,6 @@
       "ekatte": "07079",
       "source": "tr",
       "confidence": "name_only"
-    },
-    "204410995": {
-      "ekatte": "55871",
-      "source": "ocds",
-      "confidence": "name+province"
-    },
-    "205101934": {
-      "ekatte": "68850",
-      "source": "ocds",
-      "confidence": "name+province"
-    },
-    "205407678": {
-      "ekatte": "68134",
-      "source": "ocds",
-      "confidence": "name+province"
     },
     "205737455": {
       "ekatte": "61813",
@@ -2288,13 +2383,18 @@
       "source": "tr",
       "confidence": "name_only"
     },
-    "206935212": {
-      "ekatte": "54020",
-      "source": "ocds",
-      "confidence": "name+province"
-    },
     "206972762": {
       "ekatte": "68134",
+      "source": "tr",
+      "confidence": "name_only"
+    },
+    "207529823": {
+      "ekatte": "62004",
+      "source": "tr",
+      "confidence": "name_only"
+    },
+    "208092497": {
+      "ekatte": "48489",
       "source": "tr",
       "confidence": "name_only"
     },
@@ -2312,11 +2412,6 @@
       "ekatte": "68134",
       "source": "ocds",
       "confidence": "name_only"
-    },
-    "812117554": {
-      "ekatte": "07079",
-      "source": "ocds",
-      "confidence": "name+province"
     },
     "813106564": {
       "ekatte": "10135",
@@ -2377,6 +2472,11 @@
       "ekatte": "44327",
       "source": "ri",
       "confidence": "exact"
+    },
+    "821179126": {
+      "ekatte": "48489",
+      "source": "ocds",
+      "confidence": "name+province"
     },
     "822106633": {
       "ekatte": "10450",
@@ -3023,11 +3123,6 @@
       "source": "ri",
       "confidence": "exact"
     },
-    "000043044": {
-      "ekatte": "72864",
-      "source": "ri",
-      "confidence": "exact"
-    },
     "000043051": {
       "ekatte": "24699",
       "source": "ri",
@@ -3232,6 +3327,11 @@
       "ekatte": "53045",
       "source": "name",
       "confidence": "name_only"
+    },
+    "000047384": {
+      "ekatte": "53045",
+      "source": "ocds",
+      "confidence": "name+province"
     },
     "000047787": {
       "ekatte": "07079",
@@ -3488,11 +3588,6 @@
       "source": "ri",
       "confidence": "exact"
     },
-    "000083264": {
-      "ekatte": "10135",
-      "source": "ri",
-      "confidence": "exact"
-    },
     "000083277": {
       "ekatte": "03719",
       "source": "ri",
@@ -3637,11 +3732,6 @@
       "ekatte": "10135",
       "source": "tr",
       "confidence": "name_only"
-    },
-    "000093339": {
-      "ekatte": "10135",
-      "source": "ocds",
-      "confidence": "name+province"
     },
     "000120252": {
       "ekatte": "65766",
@@ -3818,11 +3908,6 @@
       "source": "name+oblast",
       "confidence": "name+province"
     },
-    "000134070": {
-      "ekatte": "16359",
-      "source": "ocds",
-      "confidence": "name+province"
-    },
     "000150808": {
       "ekatte": "10971",
       "source": "ri",
@@ -3845,11 +3930,6 @@
     },
     "000151454": {
       "ekatte": "10971",
-      "source": "ri",
-      "confidence": "exact"
-    },
-    "000151536": {
-      "ekatte": "00672",
       "source": "ri",
       "confidence": "exact"
     },
@@ -3907,11 +3987,6 @@
       "ekatte": "40525",
       "source": "tr",
       "confidence": "name_only"
-    },
-    "000153836": {
-      "ekatte": "10971",
-      "source": "ocds",
-      "confidence": "name+province"
     },
     "000154055": {
       "ekatte": "06224",
@@ -4117,11 +4192,6 @@
       "ekatte": "48043",
       "source": "tr",
       "confidence": "name_only"
-    },
-    "000185193": {
-      "ekatte": "12259",
-      "source": "ri",
-      "confidence": "exact"
     },
     "000185232": {
       "ekatte": "47714",
@@ -4393,11 +4463,6 @@
       "source": "ri",
       "confidence": "exact"
     },
-    "000252250": {
-      "ekatte": "39116",
-      "source": "ri",
-      "confidence": "exact"
-    },
     "000252268": {
       "ekatte": "39339",
       "source": "ri",
@@ -4442,6 +4507,11 @@
       "ekatte": "62671",
       "source": "name",
       "confidence": "name_only"
+    },
+    "000254380": {
+      "ekatte": "65365",
+      "source": "ocds",
+      "confidence": "name+province"
     },
     "000254803": {
       "ekatte": "41112",
@@ -4548,11 +4618,6 @@
       "source": "ri",
       "confidence": "exact"
     },
-    "000281750": {
-      "ekatte": "14386",
-      "source": "ri",
-      "confidence": "exact"
-    },
     "000281800": {
       "ekatte": "15758",
       "source": "ri",
@@ -4615,11 +4680,6 @@
     },
     "000284066": {
       "ekatte": "43952",
-      "source": "mon+oblast",
-      "confidence": "name+province"
-    },
-    "000284853": {
-      "ekatte": "14386",
       "source": "ocds",
       "confidence": "name+province"
     },
@@ -5188,20 +5248,10 @@
       "source": "ri",
       "confidence": "exact"
     },
-    "000345338": {
-      "ekatte": "55155",
-      "source": "ri",
-      "confidence": "exact"
-    },
     "000345498": {
       "ekatte": "55302",
       "source": "mon+oblast",
       "confidence": "name+province"
-    },
-    "000345831": {
-      "ekatte": "55155",
-      "source": "ri",
-      "confidence": "exact"
     },
     "000351519": {
       "ekatte": "55155",
@@ -5220,7 +5270,7 @@
     },
     "000377617": {
       "ekatte": "06286",
-      "source": "mon",
+      "source": "ocds",
       "confidence": "name+province"
     },
     "000377764": {
@@ -5335,23 +5385,13 @@
     },
     "000381687": {
       "ekatte": "61577",
-      "source": "mon",
+      "source": "ocds",
       "confidence": "name+province"
     },
     "000385090": {
       "ekatte": "55871",
       "source": "name",
       "confidence": "name_only"
-    },
-    "000386662": {
-      "ekatte": "30778",
-      "source": "ocds",
-      "confidence": "name+province"
-    },
-    "000386833": {
-      "ekatte": "55871",
-      "source": "ocds",
-      "confidence": "name+province"
     },
     "000401573": {
       "ekatte": "22407",
@@ -5573,13 +5613,8 @@
       "source": "ri",
       "confidence": "exact"
     },
-    "000450823": {
-      "ekatte": "00702",
-      "source": "ocds",
-      "confidence": "name+province"
-    },
-    "000450830": {
-      "ekatte": "00702",
+    "000412255": {
+      "ekatte": "18099",
       "source": "ocds",
       "confidence": "name+province"
     },
@@ -5624,11 +5659,6 @@
       "confidence": "name+province"
     },
     "000451334": {
-      "ekatte": "56784",
-      "source": "ocds",
-      "confidence": "name+province"
-    },
-    "000451341": {
       "ekatte": "56784",
       "source": "ocds",
       "confidence": "name+province"
@@ -6008,11 +6038,6 @@
       "source": "ri",
       "confidence": "exact"
     },
-    "000455029": {
-      "ekatte": "56784",
-      "source": "ri",
-      "confidence": "exact"
-    },
     "000455172": {
       "ekatte": "56784",
       "source": "ri",
@@ -6158,11 +6183,6 @@
       "source": "name+oblast",
       "confidence": "name+province"
     },
-    "000460187": {
-      "ekatte": "56784",
-      "source": "ocds",
-      "confidence": "name+province"
-    },
     "000460269": {
       "ekatte": "36498",
       "source": "ocds",
@@ -6188,15 +6208,15 @@
       "source": "name",
       "confidence": "name_only"
     },
-    "000463240": {
-      "ekatte": "56784",
-      "source": "ocds",
-      "confidence": "name+province"
-    },
     "000463404": {
       "ekatte": "56784",
       "source": "name",
       "confidence": "name_only"
+    },
+    "000463742": {
+      "ekatte": "56784",
+      "source": "ocds",
+      "confidence": "name+province"
     },
     "000471013": {
       "ekatte": "56784",
@@ -6338,11 +6358,6 @@
       "source": "ri",
       "confidence": "exact"
     },
-    "000520816": {
-      "ekatte": "63427",
-      "source": "ocds",
-      "confidence": "name+province"
-    },
     "000521010": {
       "ekatte": "32095",
       "source": "mon+oblast",
@@ -6468,6 +6483,11 @@
       "source": "name+oblast",
       "confidence": "name+province"
     },
+    "000524490": {
+      "ekatte": "63427",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
     "000524782": {
       "ekatte": "51679",
       "source": "mon+oblast",
@@ -6505,7 +6525,7 @@
     },
     "000557526": {
       "ekatte": "66425",
-      "source": "mon+oblast",
+      "source": "ocds",
       "confidence": "name+province"
     },
     "000557768": {
@@ -6783,6 +6803,16 @@
       "source": "ocds",
       "confidence": "name+province"
     },
+    "000605490": {
+      "ekatte": "67653",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
+    "000605519": {
+      "ekatte": "67653",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
     "000606140": {
       "ekatte": "41006",
       "source": "ri",
@@ -6883,6 +6913,11 @@
       "source": "mon+oblast",
       "confidence": "name+province"
     },
+    "000610904": {
+      "ekatte": "67653",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
     "000610911": {
       "ekatte": "31111",
       "source": "name",
@@ -6933,11 +6968,6 @@
       "source": "ocds",
       "confidence": "name+province"
     },
-    "000663675": {
-      "ekatte": "68134",
-      "source": "ocds",
-      "confidence": "name+province"
-    },
     "000663757": {
       "ekatte": "68134",
       "source": "ocds",
@@ -6973,6 +7003,11 @@
       "source": "mon+oblast",
       "confidence": "name+province"
     },
+    "000666550": {
+      "ekatte": "68134",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
     "000666746": {
       "ekatte": "68134",
       "source": "ocds",
@@ -6993,6 +7028,11 @@
       "source": "ocds",
       "confidence": "name+province"
     },
+    "000666931": {
+      "ekatte": "68134",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
     "000666949": {
       "ekatte": "68134",
       "source": "mon+oblast",
@@ -7004,8 +7044,8 @@
       "confidence": "name+province"
     },
     "000667086": {
-      "ekatte": "04916",
-      "source": "mon",
+      "ekatte": "68134",
+      "source": "ocds",
       "confidence": "name+province"
     },
     "000667093": {
@@ -7014,11 +7054,6 @@
       "confidence": "name+province"
     },
     "000667129": {
-      "ekatte": "68134",
-      "source": "ocds",
-      "confidence": "name+province"
-    },
-    "000667200": {
       "ekatte": "68134",
       "source": "ocds",
       "confidence": "name+province"
@@ -7035,7 +7070,7 @@
     },
     "000667314": {
       "ekatte": "68134",
-      "source": "mon+oblast",
+      "source": "ocds",
       "confidence": "name+province"
     },
     "000667474": {
@@ -7109,11 +7144,6 @@
       "confidence": "exact"
     },
     "000668245": {
-      "ekatte": "68134",
-      "source": "ri",
-      "confidence": "exact"
-    },
-    "000668277": {
       "ekatte": "68134",
       "source": "ri",
       "confidence": "exact"
@@ -7263,11 +7293,6 @@
       "source": "ri",
       "confidence": "exact"
     },
-    "000669030": {
-      "ekatte": "22472",
-      "source": "ri",
-      "confidence": "exact"
-    },
     "000669176": {
       "ekatte": "68134",
       "source": "ri",
@@ -7383,11 +7408,6 @@
       "source": "name+oblast",
       "confidence": "name+province"
     },
-    "000672329": {
-      "ekatte": "68134",
-      "source": "ocds",
-      "confidence": "name+province"
-    },
     "000672806": {
       "ekatte": "68134",
       "source": "ri",
@@ -7423,11 +7443,6 @@
       "source": "ocds",
       "confidence": "name+province"
     },
-    "000673694": {
-      "ekatte": "68134",
-      "source": "ocds",
-      "confidence": "name+province"
-    },
     "000673865": {
       "ekatte": "68134",
       "source": "ocds",
@@ -7435,7 +7450,7 @@
     },
     "000673897": {
       "ekatte": "68134",
-      "source": "mon",
+      "source": "ocds",
       "confidence": "name+province"
     },
     "000674180": {
@@ -7478,6 +7493,11 @@
       "source": "ri",
       "confidence": "exact"
     },
+    "000674935": {
+      "ekatte": "68134",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
     "000674974": {
       "ekatte": "68134",
       "source": "ri",
@@ -7503,6 +7523,11 @@
       "source": "ocds",
       "confidence": "name+province"
     },
+    "000675827": {
+      "ekatte": "68134",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
     "000676078": {
       "ekatte": "68134",
       "source": "ocds",
@@ -7513,9 +7538,14 @@
       "source": "ocds",
       "confidence": "name+province"
     },
+    "000676181": {
+      "ekatte": "68134",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
     "000676208": {
       "ekatte": "68134",
-      "source": "mon",
+      "source": "ocds",
       "confidence": "name+province"
     },
     "000676217": {
@@ -8378,11 +8408,6 @@
       "source": "ri",
       "confidence": "exact"
     },
-    "000866978": {
-      "ekatte": "57649",
-      "source": "ri",
-      "confidence": "exact"
-    },
     "000867037": {
       "ekatte": "00518",
       "source": "ri",
@@ -8390,11 +8415,6 @@
     },
     "000867126": {
       "ekatte": "15833",
-      "source": "ri",
-      "confidence": "exact"
-    },
-    "000867184": {
-      "ekatte": "39671",
       "source": "ri",
       "confidence": "exact"
     },
@@ -8538,11 +8558,6 @@
       "source": "ri",
       "confidence": "exact"
     },
-    "000892097": {
-      "ekatte": "21052",
-      "source": "ri",
-      "confidence": "exact"
-    },
     "000892179": {
       "ekatte": "77181",
       "source": "ri",
@@ -8678,6 +8693,11 @@
       "source": "ri",
       "confidence": "exact"
     },
+    "000893982": {
+      "ekatte": "65677",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
     "000895759": {
       "ekatte": "77195",
       "source": "name",
@@ -8740,7 +8760,7 @@
     },
     "000920575": {
       "ekatte": "83510",
-      "source": "mon+oblast",
+      "source": "ocds",
       "confidence": "name+province"
     },
     "000920664": {
@@ -8923,6 +8943,11 @@
       "source": "name",
       "confidence": "name_only"
     },
+    "000960573": {
+      "ekatte": "87374",
+      "source": "ocds",
+      "confidence": "name+province"
+    },
     "000961091": {
       "ekatte": "30096",
       "source": "ri",
@@ -9047,6 +9072,11 @@
       "ekatte": "87374",
       "source": "ri",
       "confidence": "exact"
+    },
+    "000969031": {
+      "ekatte": "87374",
+      "source": "ocds",
+      "confidence": "name+province"
     },
     "000970521": {
       "ekatte": "87374",

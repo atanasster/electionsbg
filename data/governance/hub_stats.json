@@ -1,9 +1,9 @@
 {
-  "computedAt": "2026-12-17T02:54:07.556Z",
+  "computedAt": "2026-12-17T07:22:44.638Z",
   "tiles": {
     "procurement": {
       "kind": "eur",
-      "value": 102810673952,
+      "value": 102893135359,
       "basis": "contracts"
     },
     "sectors": {
@@ -50,7 +50,7 @@
     },
     "connections": {
       "kind": "count",
-      "value": 212222,
+      "value": 212239,
       "basis": "edges"
     }
   },
@@ -131,7 +131,7 @@
   "coverage": [
     {
       "id": "contracts",
-      "value": 433319,
+      "value": 433598,
       "to": "/procurement/contracts?pscope=all"
     },
     {
