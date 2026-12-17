@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T05:45:14.868Z",
+  "generatedAt": "2026-12-17T05:46:27.241Z",
   "country": "BG",
   "baselineYear": 2025,
   "gdpEur": 116548500000,
@@ -12,7 +12,7 @@
     "consumption": "Eurostat nama_10_co3_p3 + nama_10_gdp (P31_S14)",
     "contributions": "Eurostat gov_10a_taxag D613CE 2024",
     "earnings": "split log-normal + Pareto fit — НОИ СОД 2024 + Eurostat earn_ses_hourly 2022 + the PIT/insurable-base identity",
-    "pensionFloor": "НОИ quarterly bulletin https://nssi.bg/wp-content/uploads/STATB22026.xls (към 2026-06-30)",
+    "pensionFloor": "НОИ quarterly bulletin https://nssi.bg/wp-content/uploads/STATB32026.xls (към 2026-09-30)",
     "teachers": "Eurostat educ_uoe_perp01 2024 + NSI open-data 612 A21 wages 2024"
   },
   "revenue": {
@@ -1684,48 +1684,48 @@
       "publicSectorShare": 0.18
     },
     "pensionFloor": {
-      "asOf": "2026-06-30",
-      "minimumEur": 322.37,
-      "totalPensioners": 2069079,
+      "asOf": "2026-09-30",
+      "minimumEur": 347.51,
+      "totalPensioners": 2067912,
       "bands": [
         {
-          "upToEur": 153.46,
-          "count": 2020,
-          "midEur": 76.73
+          "upToEur": 165.44,
+          "count": 1958,
+          "midEur": 82.72
         },
         {
-          "upToEur": 241.78,
-          "count": 126159,
-          "midEur": 197.62
+          "upToEur": 260.63,
+          "count": 124160,
+          "midEur": 213.04
         },
         {
-          "upToEur": 274.02,
-          "count": 277953,
-          "midEur": 257.9
+          "upToEur": 295.38,
+          "count": 281051,
+          "midEur": 278.01
         },
         {
-          "upToEur": 322.37,
-          "count": 404143,
-          "midEur": 298.2
+          "upToEur": 347.51,
+          "count": 401623,
+          "midEur": 321.45
         },
         {
           "upToEur": 400,
-          "count": 439734,
-          "midEur": 361.19
+          "count": 345177,
+          "midEur": 373.76
         },
         {
           "upToEur": 500,
-          "count": 244662,
+          "count": 262612,
           "midEur": 450
         },
         {
           "upToEur": 600,
-          "count": 160738,
+          "count": 173784,
           "midEur": 550
         },
         {
           "upToEur": 700,
-          "count": 111496,
+          "count": 122019,
           "midEur": 650
         }
       ]
