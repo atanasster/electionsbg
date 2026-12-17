@@ -121,6 +121,9 @@ export interface PublishPlan {
 
 const BUCKET_TIMEOUT_MIN = 45;
 const CLOUD_TIMEOUT_MIN = 90;
+/** The dossier load streams document text through the proxy: measured 2026-12-17
+ *  from a US exit, 91 min for 33k procedures and still running at 90 for 24k. */
+const DOSSIER_TIMEOUT_MIN = 180;
 const VERIFY_TIMEOUT_MIN = 10;
 
 /** `:cloud` package scripts carry their own URL; anything else is run as the
@@ -200,7 +203,9 @@ export const planPublish = (
         id: c.replace(/^pnpm run /, ""),
         run: c,
         phase: "publish",
-        timeoutMin: CLOUD_TIMEOUT_MIN,
+        timeoutMin: c.startsWith("pnpm run db:load:tender-dossier:pg:cloud")
+          ? DOSSIER_TIMEOUT_MIN
+          : CLOUD_TIMEOUT_MIN,
         db: dbPinOf(c),
         ...(bgProxy && needsBgEgress(c) ? { bgProxy } : {}),
       },
