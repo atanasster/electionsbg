@@ -1,7 +1,7 @@
 {
-  "session": "20261216T154541Z-4851",
+  "session": "20261217T013114Z-6c90",
   "createdAt": "2026-12-16T15:53:59.158Z",
-  "commit": "017d801667b3b8841e7332c42463b08750185579",
+  "commit": "c74770be140ecee5bcca07cbdfe3af1a6ff6ac80",
   "skills": [
     "tr-daily-refresh",
     "update-open-calls",
@@ -12,7 +12,9 @@
     "update-financing",
     "update-grao",
     "update-prices",
-    "update-council-minutes"
+    "update-council-minutes",
+    "update-kzk-appeals",
+    "update-funds"
   ],
   "paths": [
     "macro.json",
@@ -33,7 +35,13 @@
     "home/flyover.json",
     "home/hub_stats.json",
     "home/price_events.json",
-    "home/feed.json"
+    "home/feed.json",
+    "procurement/derived/hub_stats.json",
+    "roads/derived/hub_stats.json",
+    "water/derived/hub_stats.json",
+    "transport/derived/hub_stats.json",
+    "education/derived/hub_stats.json",
+    "health/derived/hub_stats.json"
   ],
   "cloudCommands": [
     "pnpm run db:load:tr:pg:cloud",
@@ -51,6 +59,15 @@
     "pnpm run db:load:vaccines:pg:cloud",
     "pnpm run prices:ingest:cloud",
     "pnpm run db:load:council:pg:cloud",
-    "pnpm run myarea:alerts:cloud"
+    "pnpm run myarea:alerts:cloud",
+    "pnpm run kzk:appeals:cloud --year 2026",
+    "pnpm run db:load:kzk-decisions:pg:cloud",
+    "pnpm run kzk:rejoin:cloud --apply",
+    "pnpm run db:load:funds:pg:cloud --full",
+    "pnpm run db:load:funds-fit:pg:cloud",
+    "pnpm run db:load:clean-delivery:pg:cloud",
+    "pnpm run db:load:grant-links:pg:cloud",
+    "pnpm run db:load:interreg:pg:cloud",
+    "pnpm run db:load:agri-hub-stats:pg:cloud"
   ]
 }
