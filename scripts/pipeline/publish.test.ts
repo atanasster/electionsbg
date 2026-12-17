@@ -108,6 +108,20 @@ const harness = (
 };
 
 describe("planPublish", () => {
+  it("gives the proxy-bound cloud steps 180 min and every other one 90", () => {
+    const slow = [
+      "pnpm run db:load:tender-dossier:pg:cloud --incremental",
+      "pnpm run db:load:subcontractors:pg:cloud",
+      "pnpm run prices:ingest:cloud",
+    ];
+    const cloudCommands = [...slow, "pnpm run db:load:tenders:pg:cloud"];
+    const p = planPublish(manifest({ cloudCommands }), deps, true);
+    const limit = (run: string) =>
+      p.steps.find((s) => s.spec.run === run)?.spec.timeoutMin;
+    for (const run of slow) expect(limit(run), run).toBe(180);
+    expect(limit("pnpm run db:load:tenders:pg:cloud")).toBe(90);
+  });
+
   const deps = {
     head: () => "h",
     containsCommit: () => true,
