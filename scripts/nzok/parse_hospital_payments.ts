@@ -292,15 +292,15 @@ const GROUPED_AMOUNT = /^-?\d{1,3}(?:[ \t\u00a0]\d{3})+$/u;
  *  the block then reconciles exactly. */
 const MAX_GLUE_FRAGMENT = 4;
 
-/** An amount whose first group carries a leading zero („034 134") is never
- *  printed that way — it is a cumulative whose leading group was left behind,
- *  free-standing, in the name on the line above. Moves that digit run back onto
- *  the amount. NOT safe on its own (a real name digit has the same shape); the
- *  parser applies it only inside a block that fails to reconcile, and keeps it
- *  only if the block then reconciles. */
+/** A cumulative that wrapped to the next line can leave its leading group behind,
+ *  free-standing, in the name above („… - 1  ВАРНА ЕООД⏎ 034 134"). Moves that
+ *  digit run back onto the amount when its first group has three digits (2026-10
+ *  printed „034 134", 2026-11 „168 050"). NOT safe on its own (a real name digit
+ *  has the same shape); the parser applies it only inside a block that fails to
+ *  reconcile, and keeps it only if the block then reconciles. */
 export const repairOrphanedLeadingGroup = (tail: string): string =>
   tail.replace(
-    /([^\s\d])[ \t\u00a0]+(\d{1,3})[ \t\u00a0]+(\p{L}[^\n]*)\n([ \t\u00a0]*)(0\d{2}(?:[ \t\u00a0]\d{3})+)(?!\d)/u,
+    /([^\s\d])[ \t\u00a0]+(\d{1,3})[ \t\u00a0]+(\p{L}[^\n]*)\n([ \t\u00a0]*)(\d{3}(?:[ \t\u00a0]\d{3})+)(?!\d)/u,
     "$1 $3\n$4$2 $5",
   );
 
@@ -429,8 +429,9 @@ export const extractAmounts = (
   const isAmountToken = (t: string): boolean =>
     /[ \t\u00a0]/.test(t) || Math.abs(num(t)) <= 999;
   const all = [...tail.matchAll(re())].filter((m) => isAmountToken(m[0]));
-  // `bmp` always prints both columns. `drugs`/`devices` leave the month blank
-  // when nothing moved, so one amount is a complete row there, not a dropped one.
+  // `drugs`/`devices` leave the month blank when nothing moved, so one amount is a
+  // complete row there. `bmp` normally prints both columns, so one amount is refused
+  // here; the parser re-admits it only where the block subtotal proves it (2026-11).
   if (all.length < (lenient ? 1 : 2)) return null;
 
   let cumulative: number;
@@ -935,13 +936,8 @@ export const parseHospitalPaymentsPdf = (
   // following continuation lines (a wrapped long name / an amount pushed to the
   // next line) until the next row start, a subtotal/total, or a blank line. Then
   // the trailing two numbers of the accumulated text are the amounts.
-  let pending: {
-    rzokCode: string;
-    rzokName: string;
-    ordinal: number | null;
-    regNo: string;
-    tail: string;
-  } | null = null;
+  type RowStart = NonNullable<ReturnType<typeof matchRowStart>>;
+  let pending: RowStart | null = null;
   /** Per block: the „№ по ред" ordinals seen, and how many rows carried none. */
   const seenOrdinals = new Map<string, Set<number>>();
   const unnumberedRows = new Map<string, number>();
@@ -949,6 +945,17 @@ export const parseHospitalPaymentsPdf = (
    *  kept so a block that fails to reconcile can be re-read (see
    *  `repairOrphanedLeadingGroup`). */
   const rowTails: string[] = [];
+  /** Rows that started but yielded no amounts — candidates for the block repair. */
+  const unread: RowStart[] = [];
+  const countOrdinal = (rzokName: string, ordinal: number | null) => {
+    if (ordinal === null)
+      unnumberedRows.set(rzokName, (unnumberedRows.get(rzokName) ?? 0) + 1);
+    else
+      (
+        seenOrdinals.get(rzokName) ??
+        seenOrdinals.set(rzokName, new Set()).get(rzokName)!
+      ).add(ordinal);
+  };
   const flush = () => {
     if (!pending) return;
     const tail = isLenient(stream)
@@ -960,16 +967,7 @@ export const parseHospitalPaymentsPdf = (
     // would report a facility as present that never reached the corpus — the
     // report would then be describing the document rather than the data.
     if (parsed) {
-      if (pending.ordinal === null)
-        unnumberedRows.set(
-          pending.rzokName,
-          (unnumberedRows.get(pending.rzokName) ?? 0) + 1,
-        );
-      else
-        (
-          seenOrdinals.get(pending.rzokName) ??
-          seenOrdinals.set(pending.rzokName, new Set()).get(pending.rzokName)!
-        ).add(pending.ordinal);
+      countOrdinal(pending.rzokName, pending.ordinal);
       rowTails.push(tail);
       rows.push({
         rzokCode: pending.rzokCode,
@@ -979,7 +977,7 @@ export const parseHospitalPaymentsPdf = (
         cumulativeEur: asEur(parsed.cumulative),
         monthEur: asEur(parsed.month),
       });
-    }
+    } else unread.push(pending);
     pending = null;
   };
 
@@ -1055,6 +1053,10 @@ export const parseHospitalPaymentsPdf = (
   // refused. A free digit in a name is usually real („ДКЦ 1 Добрич"), so this
   // splice is never applied on sight: only inside a block that FAILS, and kept
   // only when the block then reconciles within tolerance.
+  //
+  // The same gate re-admits a `bmp` row printing ONE amount: МБАЛДБ „Света
+  // Анастасия" (0204211036, 2026-11) was paid 4 392 in October and nothing since, so
+  // НЗОК left its month blank. On sight that is indistinguishable from a lost column.
   const blockDiff = (name: string): number => {
     const sub = subtotals.get(name);
     if (!sub) return 0;
@@ -1071,7 +1073,12 @@ export const parseHospitalPaymentsPdf = (
   };
   for (const name of subtotals.keys()) {
     if (!blockDiff(name)) continue;
-    const candidates: { i: number; row: HospitalPaymentRow }[] = [];
+    // No `i` means a row that had not been read at all, to be appended.
+    const candidates: {
+      i?: number;
+      ordinal?: number | null;
+      row: HospitalPaymentRow;
+    }[] = [];
     rows.forEach((r, i) => {
       if (r.rzokName !== name) return;
       const spliced = repairOrphanedLeadingGroup(rowTails[i]);
@@ -1088,15 +1095,38 @@ export const parseHospitalPaymentsPdf = (
           },
         });
     });
+    for (const u of unread) {
+      if (u.rzokName !== name) continue;
+      // The lenient reader is what accepts a single amount, as YTD with month 0.
+      const p = extractAmounts(u.tail, "drugs");
+      if (p)
+        candidates.push({
+          ordinal: u.ordinal,
+          row: {
+            rzokCode: u.rzokCode,
+            rzokName: u.rzokName,
+            regNo: u.regNo,
+            name: p.name,
+            cumulativeEur: asEur(p.cumulative),
+            monthEur: asEur(p.month),
+          },
+        });
+    }
     // Try every candidate alone, then all together; keep the first that closes
     // the block. Nothing that leaves the block open is ever kept.
     const tries = [...candidates.map((c) => [c]), candidates];
     for (const set of tries) {
       if (!set.length) continue;
-      const saved = set.map((c) => rows[c.i]);
-      for (const c of set) rows[c.i] = c.row;
-      if (!blockDiff(name)) break;
-      set.forEach((c, k) => (rows[c.i] = saved[k]));
+      const saved = [...rows];
+      for (const c of set)
+        if (c.i === undefined) rows.push(c.row);
+        else rows[c.i] = c.row;
+      if (!blockDiff(name)) {
+        for (const c of set)
+          if (c.i === undefined) countOrdinal(name, c.ordinal ?? null);
+        break;
+      }
+      rows.splice(0, rows.length, ...saved);
     }
   }
 

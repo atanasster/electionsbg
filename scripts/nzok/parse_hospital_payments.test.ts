@@ -854,3 +854,17 @@ test("repairOrphanedLeadingGroup: a real name digit with a normal amount is unto
     "   ДКЦ 1 Добрич ЕООД\n                    1 905 100         40 000";
   assert.equal(repairOrphanedLeadingGroup(t), t);
 });
+test("repairOrphanedLeadingGroup: works without a leading zero (bmp 2026-11)", () => {
+  const p = extractAmounts(
+    repairOrphanedLeadingGroup(
+      ORPHAN_TAIL.replace("034 134         220 000", "168 050         133 916"),
+    ),
+    "bmp",
+  );
+  assert.equal(p?.cumulative, 1_168_050);
+  assert.equal(p?.month, 133_916);
+});
+test("a bmp row with one amount is refused on sight", () => {
+  const t = "   МБАЛДБ „Света Анастасия“ ЕООД             4 392";
+  assert.equal(extractAmounts(t, "bmp"), null);
+});
